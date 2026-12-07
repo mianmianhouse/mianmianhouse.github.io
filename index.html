@@ -82,8 +82,8 @@ html,body{height:100%;overflow:hidden;font-family:-apple-system,"PingFang SC",sa
 <div id="tip">长按图标、照片、文字或空白处，就能换成自己的 ♡</div>
 <input type="file" id="fi" accept="image/*" style="display:none">
 <script>
-var VER='20261208f';
-(function(){var R=document.documentElement.style;function sz(){var w=window.innerWidth,h=window.innerHeight;if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)h=Math.max(h,screen.height);R.setProperty('--H',h+'px');var u=w/390,v=h/844;R.setProperty('--u',u+'px');R.setProperty('--v',v+'px');R.setProperty('--s',Math.min(u,v)+'px')}sz();window.addEventListener('resize',sz);window.addEventListener('orientationchange',function(){setTimeout(sz,300)})})();
+var VER='20261208g';
+(function(){var R=document.documentElement.style;function sz(){var w=window.innerWidth,h=window.innerHeight;if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)h=Math.max(h,screen.height,document.documentElement.clientHeight);R.setProperty('--H',h+'px');var u=w/390,v=h/844;R.setProperty('--u',u+'px');R.setProperty('--v',v+'px');R.setProperty('--s',Math.min(u,v)+'px')}sz();window.addEventListener('resize',sz);window.addEventListener('orientationchange',function(){setTimeout(sz,300)})})();
 function upd(){try{fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var v=(h.match(/var VER='([^']+)'/)||[])[1];if(!v||v===VER)return;var k='upd_'+v,n=+(sessionStorage.getItem(k)||0);if(n>=2)return;sessionStorage.setItem(k,n+1);location.replace(location.pathname+'?v='+v)}).catch(function(){})}catch(e){}}
 upd();setInterval(upd,300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)upd()});
 if(navigator.standalone)document.documentElement.classList.add('sa');
