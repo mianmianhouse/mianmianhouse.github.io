@@ -86,6 +86,47 @@ input[type=file]{display:none}
 .del{border:0;background:none;color:#a18d88;font-size:10px;padding:4px 0;margin-top:6px}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 30px);transform:translateX(-50%);background:rgba(52,53,50,.85);color:#fff;font-size:12px;padding:9px 16px;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10;white-space:nowrap}
 @media(max-width:360px){.shell{padding:20px 14px}.machine{height:245px}.globe{width:185px;height:185px}.card{grid-template-columns:100px 1fr}.card-photo{width:100px;height:140px}}
+
+h1{font-family:"Songti SC","STSong",serif;font-weight:700;letter-spacing:4px}
+.machine-wrap{background:radial-gradient(120% 80% at 50% 0%,#fffefb 0%,#f1f0ea 60%,#e9e8e0 100%);border:1px solid #fff;box-shadow:0 20px 40px #6d6a5218,inset 0 1px 0 #fff;padding:20px 18px 22px}
+.machine-head{font-family:"Didot","Times New Roman",serif;letter-spacing:5px;color:#9aa596}
+.gm{position:relative;height:330px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6px}
+.cap-top{width:96px;height:16px;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,#fff,#e4e3dc);box-shadow:0 2px 3px #0001;z-index:2}
+.dome{width:218px;height:200px;margin-top:-4px;border-radius:50% 50% 44% 44%/56% 56% 44% 44%;background:radial-gradient(circle at 50% 60%,#ffffff22 0,#eef2ee55 55%,#d9dfd977 100%);border:2px solid #ffffffcc;box-shadow:inset 0 -14px 26px #b9c2b533,inset 0 10px 20px #fff,0 10px 24px #78806f22;position:relative;overflow:hidden;backdrop-filter:blur(2px)}
+.shine{position:absolute;left:26px;top:22px;width:44px;height:96px;border-radius:50%;background:linear-gradient(180deg,#ffffffee,#fff0);transform:rotate(18deg);pointer-events:none}
+.shine2{position:absolute;right:30px;top:30px;width:14px;height:30px;border-radius:50%;background:#ffffffb0;transform:rotate(-20deg)}
+.capsules{position:absolute;inset:0}
+.gm .ball{position:absolute;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#f3f5f2cc 40%,#dfe4dd99 100%);border:1px solid #ffffffd0;box-shadow:inset 0 -6px 10px #a9b3a533,0 4px 8px #6e776a1c}
+.gm .ball:before{content:"";position:absolute;left:14px;top:12px;width:22px;height:28px;border-radius:4px;background:linear-gradient(#eceee9,#dde1da);opacity:.75;transform:rotate(-12deg)}
+.gm .ball:after{content:"";position:absolute;left:3px;right:3px;top:24px;height:1px;background:#ffffffcc}
+.gm .ball:nth-child(n){background:radial-gradient(circle at 35% 30%,#fff 0 18%,#f3f5f2cc 40%,#dfe4dd99 100%)}.ball:nth-child(1){left:18px;top:96px}.ball:nth-child(2){left:66px;top:118px}.ball:nth-child(3){left:118px;top:110px}.ball:nth-child(4){left:158px;top:86px}.ball:nth-child(5){left:40px;top:50px}.ball:nth-child(6){left:100px;top:62px}.ball:nth-child(7){left:142px;top:36px;transform:scale(.85)}
+.gm.spin .ball{animation:tumble .5s ease-in-out infinite alternate}
+.gm.spin .ball:nth-child(2n){animation-duration:.38s;animation-direction:alternate-reverse}
+.gm.spin .ball:nth-child(3n){animation-duration:.44s}
+@keyframes tumble{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(8px,-26px) rotate(140deg)}100%{transform:translate(-6px,-8px) rotate(260deg)}}
+.neck{width:150px;height:12px;background:linear-gradient(90deg,#d9d9d1,#fbfbf7,#d6d6ce);border-radius:4px;margin-top:-3px;z-index:2}
+.body{width:200px;height:92px;border-radius:10px 10px 18px 18px;background:linear-gradient(90deg,#e1e1d9,#fdfdf9 40%,#f6f6f1 60%,#dcdcd3);box-shadow:0 10px 18px #6d6a5222,inset 0 1px 0 #fff;position:relative}
+.plate{position:absolute;left:16px;top:16px;padding:5px 12px;border-radius:9px;border:1px solid #d6d9d1;background:#fbfbf7;font-family:"Songti SC",serif;font-size:13px;letter-spacing:2px;color:#8f9a8b;box-shadow:inset 0 1px 2px #0000000d}
+.dial{position:absolute;right:20px;top:12px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dcddd5);border:1px solid #cfd0c6;box-shadow:0 3px 6px #6d6a5226;transition:transform 1s cubic-bezier(.5,0,.3,1)}
+.dial span{position:absolute;left:50%;top:6px;width:9px;height:32px;margin-left:-4.5px;border-radius:5px;background:linear-gradient(90deg,#e6e7e0,#fff,#dcddd4);box-shadow:0 1px 2px #0002}
+.outlet{position:absolute;left:24px;bottom:10px;width:64px;height:34px;border-radius:16px 16px 8px 8px;background:linear-gradient(180deg,#bdbfb5,#e4e4dc);box-shadow:inset 0 4px 7px #0000002a;overflow:hidden}
+.drop{position:absolute;left:16px;top:-34px;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e7ebe5 60%,#cfd6cc);box-shadow:0 2px 4px #0002;opacity:0}
+.gm.out .drop{animation:dropin .5s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes dropin{0%{opacity:1;top:-34px}100%{opacity:1;top:4px}}
+.bow{position:absolute;right:calc(50% - 130px);top:-6px;width:76px;transform:rotate(14deg);z-index:3;filter:drop-shadow(0 3px 4px #6d6a5222)}
+.tagc{position:absolute;right:calc(50% - 132px);top:92px;transform:rotate(10deg);font-size:9px;letter-spacing:1px;color:#8d9789;background:#fbfbf7;border:1px solid #dfe2da;padding:7px 6px;border-radius:4px;z-index:3;writing-mode:vertical-rl}
+.spark{position:absolute;color:#c3cbbf;font-size:14px;animation:twk 2.4s ease-in-out infinite}
+.s1{left:calc(50% - 140px);top:60px}.s2{left:calc(50% - 128px);top:150px;font-size:18px;animation-delay:.8s}.s3{right:calc(50% - 138px);top:230px;animation-delay:1.5s}
+@keyframes twk{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.primary{background:linear-gradient(135deg,#9aac96,#7c8f78);letter-spacing:3px;box-shadow:0 8px 18px #71846f40,inset 0 1px 0 #ffffff55}
+.result{background:linear-gradient(160deg,#fffefb,#f6f5ef);box-shadow:0 14px 30px #6d6a5218;position:relative;overflow:hidden}
+.result.show{animation:reveal .7s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes reveal{0%{opacity:0;transform:perspective(600px) rotateY(80deg) scale(.9)}100%{opacity:1;transform:none}}
+.result.show:after{content:"";position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(90deg,#fff0,#ffffffcc,#fff0);transform:rotate(20deg);animation:sweep 1.4s .4s ease forwards;pointer-events:none}
+@keyframes sweep{to{left:130%}}
+.result.ssr{border-color:#e3d3a8;box-shadow:0 0 0 1px #efe3c2,0 14px 34px #c9a85a33}
+.result.ssr #resultRarity{color:#b7964c;font-weight:600}
+.card-photo{box-shadow:0 6px 14px #6d6a5222;border:3px solid #fff}
 </style>
 </head>
 <body>
@@ -97,12 +138,21 @@ input[type=file]{display:none}
 
   <section class="machine-wrap">
     <div class="machine-head">TODAY'S CHARACTER CAPSULE</div>
-    <div class="machine" id="machine">
-      <div class="globe"><div class="capsules" id="capsules">
-        <i class="ball"></i><i class="ball"></i><i class="ball"></i><i class="ball"></i><i class="ball"></i><i class="ball"></i>
-      </div></div>
+    <div class="gm" id="machine">
+      <svg class="bow" viewBox="0 0 120 90"><defs><linearGradient id="rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7ebe4"/><stop offset=".5" stop-color="#c9d1c5"/><stop offset="1" stop-color="#aab6a6"/></linearGradient></defs><path d="M60 40C40 8 8 10 12 34c3 18 30 14 48 6z" fill="url(#rb)" stroke="#9eab9a" stroke-width="1"/><path d="M60 40c20-32 52-30 48-6-3 18-30 14-48 6z" fill="url(#rb)" stroke="#9eab9a" stroke-width="1"/><path d="M58 42l-16 44 10-4 6 8 4-46zM62 42l14 42-10-3-5 8z" fill="url(#rb)" stroke="#9eab9a" stroke-width="1"/><circle cx="60" cy="41" r="7" fill="#c3ccbf" stroke="#9eab9a"/></svg>
+      <div class="tagc">✦ No.<span id="tagNo">000</span></div>
+      <div class="cap-top"></div>
+      <div class="dome"><div class="capsules" id="capsules">
+        <i class="ball"></i><i class="ball"></i><i class="ball"></i><i class="ball"></i><i class="ball"></i><i class="ball"></i><i class="ball"></i>
+      </div><div class="shine"></div><div class="shine2"></div></div>
+      <div class="neck"></div>
+      <div class="body">
+        <div class="plate">绵绵屋</div>
+        <div class="dial" id="dial"><span></span></div>
+        <div class="outlet"><i class="drop" id="drop"></i></div>
+      </div>
+      <div class="spark s1">✦</div><div class="spark s2">✧</div><div class="spark s3">✦</div>
     </div>
-    <div class="base"><div class="slot"></div><div class="knob"></div></div>
     <div class="machine-caption">A LITTLE STORY IS WAITING</div>
     <div class="actions">
       <button class="primary" id="drawBtn">扭一颗人设扭蛋</button>
@@ -218,11 +268,11 @@ function renderPersonaFiles(){
     chip.append(name, remove); wrap.appendChild(chip);
   });
 }
-let count=0,busy=false,cur=null;
+let count=0,busy=false,cur=null,rot=0;
 function draw(){
  if(busy)return;busy=true;
  const machine=$('machine'),btn=$('drawBtn');
- btn.disabled=true;btn.textContent='扭蛋正在转动…';machine.classList.add('spin');
+ btn.disabled=true;btn.textContent='扭蛋正在转动…';machine.classList.remove('out');machine.classList.add('spin');rot+=360;$('dial').style.transform='rotate('+rot+'deg)';setTimeout(()=>{machine.classList.add('out')},850);
  $('result').classList.remove('show');
  setTimeout(()=>{
    machine.classList.remove('spin');busy=false;btn.disabled=false;btn.textContent='扭一颗人设扭蛋';
@@ -239,10 +289,11 @@ function draw(){
    $('cardDesc').textContent=c.desc;
    $('cardPhoto').innerHTML='';
    if(c.image){const img=new Image();img.src=c.image;$('cardPhoto').appendChild(img);}else{$('cardPhoto').textContent='暂无图片';}
+   $('result').classList.toggle('ssr',/SSR|UR|SP/i.test(c.rarity||''));$('tagNo').textContent=String(count).padStart(3,'0');
    $('cardNo').textContent='POP! · '+String(count).padStart(4,'0');
    $('result').classList.add('show');
    $('result').scrollIntoView({behavior:'smooth',block:'nearest'});
- },1250);
+ },1500);
 }
 $('drawBtn').addEventListener('click',draw);$('againBtn').addEventListener('click',draw);
 $('resetBtn').addEventListener('click',()=>{
