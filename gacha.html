@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#f7f6f2">
+<title>绵绵屋 · 人设扭蛋</title>
+<style>
+:root{--bg:#f7f6f2;--paper:#fffefa;--ink:#343532;--muted:#96968e;--line:#e9e7df;--accent:#a6b6a2;--accent-dark:#71846f;--pink:#e9c9c6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.shell{max-width:480px;min-height:100vh;margin:auto;padding:24px 20px 42px;background:linear-gradient(180deg,#fbfaf7 0%,#f4f2ec 100%);position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.brand{font-size:12px;letter-spacing:3px;color:#85877e}.tiny{font-size:11px;color:var(--muted);letter-spacing:1px}
+h1{font-size:29px;letter-spacing:1px;font-weight:600;margin:0 0 7px}.sub{font-size:12px;color:var(--muted);letter-spacing:1px;margin:0 0 24px}
+.machine-wrap{background:#eeede6;border:1px solid #e5e3da;border-radius:30px;padding:18px 18px 20px;box-shadow:0 12px 30px #77745b12;position:relative}
+.machine-head{text-align:center;font-size:10px;letter-spacing:4px;color:#898b80;margin:2px 0 14px}
+.machine{height:270px;border-radius:23px 23px 19px 19px;background:linear-gradient(145deg,#fdfcf8,#e9e8df);border:1px solid #deddd4;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.globe{width:202px;height:202px;border-radius:50%;background:radial-gradient(circle at 35% 27%,#fffefa 0%,#f8f7f1 45%,#deded4 100%);border:8px solid #d8d8ce;box-shadow:inset 0 5px 14px #77745b16,0 8px 15px #77745b12;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.globe:after{content:"";position:absolute;inset:12px;border-radius:50%;border:1px solid #fff;opacity:.8}
+.capsules{position:absolute;inset:0;transition:transform .6s ease}
+.ball{position:absolute;width:43px;height:43px;border-radius:50%;background:linear-gradient(135deg,#f4d9d4 0 49%,#e8bcb9 50%);box-shadow:0 3px 6px #8d777422}
+.ball:nth-child(1){left:23px;top:35px;background:linear-gradient(135deg,#dce5d5 50%,#b9c9b1 50%)}.ball:nth-child(2){left:80px;top:22px}.ball:nth-child(3){right:24px;top:44px;background:linear-gradient(135deg,#e6dfef 50%,#cfc3df 50%)}.ball:nth-child(4){left:37px;bottom:30px;background:linear-gradient(135deg,#f2e2bd 50%,#e5cf9f 50%)}.ball:nth-child(5){left:91px;bottom:15px;background:linear-gradient(135deg,#d7e4e8 50%,#b7d0d6 50%)}.ball:nth-child(6){right:20px;bottom:35px}
+.machine.spin .capsules{animation:shake .18s infinite alternate}
+@keyframes shake{from{transform:rotate(-5deg) translateY(-3px)}to{transform:rotate(5deg) translateY(3px)}}
+.base{height:54px;width:100%;background:linear-gradient(90deg,#d8d8ce,#f7f6ef,#d5d5cb);border-radius:0 0 16px 16px;margin-top:-2px;position:relative;display:flex;align-items:center;justify-content:center}
+.slot{width:105px;height:19px;border-radius:20px;background:#aaa99f;box-shadow:inset 0 3px 5px #5553}
+.knob{position:absolute;right:28px;top:12px;width:29px;height:29px;border-radius:50%;background:linear-gradient(145deg,#fff,#c7c8bc);border:1px solid #c4c5b9;box-shadow:0 2px 4px #7773}
+.machine-caption{text-align:center;font-size:10px;letter-spacing:2px;color:#a0a095;margin-top:13px}
+.actions{display:flex;gap:10px;margin-top:17px}
+.primary,.secondary{border:0;border-radius:15px;padding:15px 12px;font-size:13px;letter-spacing:1px}
+.primary{flex:1;background:#899b86;color:white;box-shadow:0 5px 12px #71846f30}.primary:disabled{opacity:.6}.secondary{background:#fffefa;color:#77796f;border:1px solid var(--line)}
+.panel{margin-top:20px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px}
+.panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.panel-title strong{font-size:14px;font-weight:600}.panel-title span{font-size:10px;color:#a1a197;letter-spacing:1px}
+.upload{border:1px dashed #d6d5ca;border-radius:16px;padding:15px;display:flex;align-items:center;gap:14px;background:#fbfaf6}
+.preview{width:68px;height:82px;border-radius:11px;background:#eeede7;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#aaa99e;font-size:11px;flex-shrink:0}
+.preview img{width:100%;height:100%;object-fit:cover}.upload-copy{flex:1;min-width:0}.upload-copy b{display:block;font-size:12px;font-weight:500;margin-bottom:6px}.upload-copy small{font-size:10px;color:var(--muted);line-height:1.6}
+.upload-btn{display:inline-block;margin-top:8px;padding:7px 12px;border-radius:20px;background:#ecefe8;color:#71846f;font-size:11px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.field.full{grid-column:1/-1}.field label{display:block;font-size:10px;color:#929389;margin:0 0 6px 3px}.field input,.field textarea{width:100%;border:1px solid #ebe9e1;background:#fcfbf8;border-radius:11px;padding:11px 12px;font-size:12px;color:var(--ink);outline:none}.field textarea{resize:vertical;min-height:66px}
+.result{display:none;margin-top:20px;background:#fffefa;border:1px solid #e6e3da;border-radius:22px;padding:17px;animation:appear .45s ease}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.result.show{display:block}.result-top{display:flex;justify-content:space-between;font-size:10px;letter-spacing:2px;color:#9b9b90;margin-bottom:13px}
+.card{display:grid;grid-template-columns:116px 1fr;gap:15px;align-items:start}.card-photo{width:116px;height:154px;border-radius:13px;background:#efeee8;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:11px}.card-photo img{width:100%;height:100%;object-fit:cover}
+.card-info h2{font-size:19px;margin:3px 0 6px;font-weight:600}.author{font-size:10px;color:#9a9b90;margin-bottom:13px}.tag{display:inline-block;padding:5px 8px;background:#eef1eb;color:#758671;border-radius:20px;font-size:10px;margin:0 4px 5px 0}.desc{font-size:11px;line-height:1.8;color:#73746d;margin-top:9px;white-space:pre-wrap}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:15px;padding-top:12px;border-top:1px solid #efede6;color:#a0a095;font-size:10px}.again{border:0;background:none;color:#71846f;font-size:11px}
+.footer{text-align:center;margin-top:22px;color:#b0afa5;font-size:10px;letter-spacing:2px}
+
+.creator-panel{background:rgba(255,254,250,.92)}
+.creator-note{display:flex;gap:12px;align-items:center;padding:14px;border-radius:15px;background:#f3f4ef}
+.lock{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#e5eadf;color:#71846f;font-size:17px;flex-shrink:0}
+.creator-note b{display:block;font-size:12px;font-weight:550;margin-bottom:5px}
+.creator-note small{display:block;color:#929389;font-size:10px;line-height:1.7}
+.creator-actions{display:flex;flex-direction:column;gap:9px;margin-top:13px}
+.creator-actions button{width:100%}
+.claim-btn{padding:13px}
+.role-status{font-size:10px;color:#9a9b90;text-align:center;margin:12px 0 0}
+.viewer-mode .creator-panel{opacity:.75}
+.viewer-mode .creator-panel .claim-btn{display:none}
+.viewer-mode #result{display:block}
+
+
+.publish-hint{font-size:11px;line-height:1.8;color:#88897f;margin:0 0 13px}
+#publishBtn:disabled{opacity:.5;cursor:not-allowed}
+.gallery-empty{font-size:11px;color:#a1a197;text-align:center;padding:22px 8px;line-height:1.8}
+.gallery-item{display:grid;grid-template-columns:68px 1fr;gap:12px;padding:12px 0;border-top:1px solid #efede6}
+.gallery-item:first-child{border-top:0}
+.gallery-thumb{width:68px;height:82px;border-radius:10px;overflow:hidden;background:#efeee8;display:flex;align-items:center;justify-content:center;font-size:10px;color:#aaa}
+.gallery-thumb img{width:100%;height:100%;object-fit:cover}
+.gallery-item b{display:block;font-size:13px;margin:3px 0 5px}
+.gallery-item small{display:block;color:#9a9b90;font-size:10px;margin-bottom:7px}
+.gallery-item p{font-size:10px;line-height:1.6;color:#77786f;margin:0;white-space:pre-wrap}
+
+
+.file-upload{margin-top:13px;padding:14px;border:1px solid #ebe9e1;border-radius:15px;background:#fbfaf6}
+.file-upload-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.file-upload-head b{display:block;font-size:12px;font-weight:550;margin-bottom:5px}
+.file-upload-head small{display:block;font-size:10px;color:#99998f}
+.file-list{margin-top:11px;font-size:10px;color:#99998f;line-height:1.8;overflow-wrap:anywhere}
+.file-chip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;margin-top:6px;background:#f0f1eb;border-radius:9px;color:#70766b}
+.file-chip span{overflow-wrap:anywhere}
+.file-chip button{border:0;background:none;color:#a18d88;font-size:12px;padding:2px 5px}
+
+input[type=file]{display:none}
+.back{position:fixed;left:12px;top:calc(env(safe-area-inset-top) + 10px);z-index:9;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,254,250,.9);color:#71846f;font-size:22px;line-height:34px;text-align:center;padding:0}
+.shell{padding-top:calc(env(safe-area-inset-top) + 58px)}
+.res-actions{display:flex;gap:10px;margin-top:14px}.res-actions button{flex:1;padding:12px}
+.del{border:0;background:none;color:#a18d88;font-size:10px;padding:4px 0;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 30px);transform:translateX(-50%);background:rgba(52,53,50,.85);color:#fff;font-size:12px;padding:9px 16px;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:10;white-space:nowrap}
+@media(max-width:360px){.shell{padding:20px 14px}.machine{height:245px}.globe{width:185px;height:185px}.card{grid-template-columns:100px 1fr}.card-photo{width:100px;height:140px}}
+</style>
+</head>
+<body>
+<button class="back" id="backBtn">‹</button><div class="toast" id="toast"></div>
+<main class="shell">
+  <div class="top"><div class="brand">绵绵屋 · MIAN MIAN HOUSE</div><div class="tiny">NO. 001</div></div>
+  <h1>绵绵屋</h1>
+  <p class="sub">转动一点好运，遇见一个新故事。</p>
+
+  <section class="machine-wrap">
+    <div class="machine-head">TODAY'S CHARACTER CAPSULE</div>
+    <div class="machine" id="machine">
+      <div class="globe"><div class="capsules" id="capsules">
+        <i class="ball"></i><i class="ball"></i><i class="ball"></i><i class="ball"></i><i class="ball"></i><i class="ball"></i>
+      </div></div>
+    </div>
+    <div class="base"><div class="slot"></div><div class="knob"></div></div>
+    <div class="machine-caption">A LITTLE STORY IS WAITING</div>
+    <div class="actions">
+      <button class="primary" id="drawBtn">扭一颗人设扭蛋</button>
+      <button class="secondary" id="resetBtn">重置</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-title"><strong>上传作者的人设</strong><span>CREATE YOUR CAPSULE</span></div>
+    <div class="upload">
+      <div class="preview" id="preview">人设图片</div>
+      <div class="upload-copy">
+        <b>让你的角色成为扭蛋主角</b>
+        <small>支持 JPG / PNG / WEBP<br>上传后会显示在抽取结果的人设卡上</small>
+        <label class="upload-btn" for="imageInput">＋ 上传人设图</label>
+        <input id="imageInput" type="file" accept="image/*">
+      </div>
+    </div>
+    <div class="file-upload">
+      <div class="file-upload-head">
+        <div><b>上传人设文件</b><small>支持 DOCX、TXT、JSON、MD、PDF 等格式</small></div>
+        <label class="upload-btn" for="personaFileInput">＋ 选择文件</label>
+        <input id="personaFileInput" type="file" accept=".docx,.txt,.json,.md,.pdf,.rtf" multiple>
+      </div>
+      <div id="personaFileList" class="file-list">尚未选择人设文件</div>
+    </div>
+    <div class="fields">
+      <div class="field"><label for="charName">角色名称</label><input id="charName" placeholder="例如：雾岛遥"></div>
+      <div class="field"><label for="author">作者昵称</label><input id="author" placeholder="作者名称"></div>
+      <div class="field"><label for="tag">角色标签</label><input id="tag" placeholder="例如：温柔、慢热"></div>
+      <div class="field"><label for="rarity">卡片稀有度</label><input id="rarity" placeholder="例如：SSR / R / N"></div>
+      <div class="field full"><label for="desc">人设简介</label><textarea id="desc" placeholder="写下角色的性格、背景或故事……"></textarea></div>
+    </div>
+  </section>
+
+  <section class="result" id="result">
+    <div class="result-top"><span>✦ CAPSULE OPENED</span><span id="resultRarity">CHARACTER CARD</span></div>
+    <div class="card">
+      <div class="card-photo" id="cardPhoto">暂无图片</div>
+      <div class="card-info">
+        <h2 id="cardName">未命名角色</h2>
+        <div class="author" id="cardAuthor">BY · UNKNOWN</div>
+        <div id="cardTags"></div>
+        <div class="desc" id="cardDesc">这个角色还没有简介。</div>
+      </div>
+    </div>
+    <div class="card-bottom"><span id="cardNo">POP! · 0001</span><button class="again" id="againBtn">再扭一次 ↗</button></div>
+    <div class="res-actions"><button class="primary" id="importBtn">导入微信聊天</button><button class="secondary" id="delBtn">不满意，删除</button></div>
+  </section>
+
+  <section class="panel creator-panel">
+    <div class="panel-title"><strong>创作者中心</strong><span>CREATOR ONLY</span></div>
+    <div class="creator-note">
+      <span class="lock">✳</span>
+      <div><b>所有人都可以浏览已发布的人设卡</b><small>已发布的人设卡对所有访客开放；只有拥有创作者身份组的账号可以发布角色卡。</small></div>
+    </div>
+    <div class="creator-actions">
+      <button class="secondary" id="viewModeBtn">当前：创作者视角</button>
+      <button class="primary claim-btn" id="claimRoleBtn">领取「人设创作者」身份组</button>
+    </div>
+    <p class="role-status" id="roleStatus">尚未领取身份组 · 领取「人设创作者」后即可发布角色卡</p>
+  </section>
+
+
+  <section class="panel" id="publishPanel">
+    <div class="panel-title"><strong>发布角色卡</strong><span>CREATOR PUBLISH</span></div>
+    <p class="publish-hint">领取「人设创作者」身份组后，即可将填写的人设发布到公开展示区。所有访客均可浏览公开卡片。</p>
+    <button class="primary" id="publishBtn" disabled>领取创作者身份组后发布</button>
+  </section>
+  <section class="panel" id="publicGallery">
+    <div class="panel-title"><strong>公开角色卡</strong><span>PUBLIC COLLECTION</span></div>
+    <div id="galleryList" class="gallery-empty">这里还没有公开角色卡，等待创作者发布第一张卡片。</div>
+  </section>
+
+  <div class="footer">MIAN MIAN HOUSE · A LITTLE WORLD</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let imageData='';
+let personaFiles=[];
+$('imageInput').addEventListener('change',e=>{
+  const file=e.target.files&&e.target.files[0]; if(!file)return;
+  if(!file.type.startsWith('image/')){alert('请选择图片文件');return;}
+  const reader=new FileReader();
+  reader.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);imageData=c.toDataURL('image/jpeg',.85);$('preview').innerHTML='';const img=new Image();img.src=imageData;$('preview').appendChild(img);};im.src=reader.result;};
+  reader.readAsDataURL(file);
+});
+$('personaFileInput').addEventListener('change', e => {
+  const selected = Array.from(e.target.files || []);
+  selected.forEach(file => {
+    if (!personaFiles.some(existing => existing.name === file.name && existing.size === file.size)) {
+      personaFiles.push(file);
+    }
+  });
+  renderPersonaFiles();
+  e.target.value = '';
+});
+function renderPersonaFiles(){
+  const wrap = $('personaFileList');
+  wrap.innerHTML = '';
+  if (!personaFiles.length) {
+    wrap.textContent = '尚未选择人设文件';
+    return;
+  }
+  personaFiles.forEach((file, index) => {
+    const chip = document.createElement('div');
+    chip.className = 'file-chip';
+    const name = document.createElement('span');
+    name.textContent = file.name + ' · ' + (file.size < 1024*1024 ? (file.size/1024).toFixed(1)+' KB' : (file.size/1024/1024).toFixed(1)+' MB');
+    const remove = document.createElement('button');
+    remove.type = 'button'; remove.textContent = '移除';
+    remove.addEventListener('click', () => { personaFiles.splice(index,1); renderPersonaFiles(); });
+    chip.append(name, remove); wrap.appendChild(chip);
+  });
+}
+let count=0,busy=false,cur=null;
+function draw(){
+ if(busy)return;busy=true;
+ const machine=$('machine'),btn=$('drawBtn');
+ btn.disabled=true;btn.textContent='扭蛋正在转动…';machine.classList.add('spin');
+ $('result').classList.remove('show');
+ setTimeout(()=>{
+   machine.classList.remove('spin');busy=false;btn.disabled=false;btn.textContent='扭一颗人设扭蛋';
+   count++;
+   let c;
+   if(publishedCards.length){let k=Math.floor(Math.random()*publishedCards.length);if(publishedCards.length>1&&cur&&cur.id===publishedCards[k].id)k=(k+1)%publishedCards.length;c=publishedCards[k];}
+   else c={id:null,name:$('charName').value.trim()||'神秘来客',author:$('author').value.trim()||'匿名作者',tags:$('tag').value.trim(),rarity:$('rarity').value.trim()||'N',desc:$('desc').value.trim()||'一段关于这个角色的故事，正等待被开启。',image:imageData};
+   cur=c;
+   const tags=(c.tags||'').split(/[，,、\s]/).map(x=>x.trim()).filter(Boolean);
+   $('cardName').textContent=c.name;$('cardAuthor').textContent='BY · '+c.author;
+   $('resultRarity').textContent=(c.rarity||'N').toUpperCase();
+   $('cardTags').innerHTML='';
+   (tags.length?tags:['待探索']).forEach(t=>{const s=document.createElement('span');s.className='tag';s.textContent=t;$('cardTags').appendChild(s);});
+   $('cardDesc').textContent=c.desc;
+   $('cardPhoto').innerHTML='';
+   if(c.image){const img=new Image();img.src=c.image;$('cardPhoto').appendChild(img);}else{$('cardPhoto').textContent='暂无图片';}
+   $('cardNo').textContent='POP! · '+String(count).padStart(4,'0');
+   $('result').classList.add('show');
+   $('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+ },1250);
+}
+$('drawBtn').addEventListener('click',draw);$('againBtn').addEventListener('click',draw);
+$('resetBtn').addEventListener('click',()=>{
+ ['charName','author','tag','rarity','desc'].forEach(id=>$(id).value='');
+ imageData='';personaFiles=[];renderPersonaFiles();$('personaFileInput').value='';$('imageInput').value='';$('preview').textContent='人设图片';$('result').classList.remove('show');
+});
+
+
+const viewModeBtn = document.getElementById('viewModeBtn');
+const claimRoleBtn = document.getElementById('claimRoleBtn');
+const roleStatus = document.getElementById('roleStatus');
+const publishBtn = document.getElementById('publishBtn');
+const galleryList = document.getElementById('galleryList');
+let creatorView = true;
+let hasCreatorRole = localStorage.getItem('gc_role')==='1';
+let publishedCards = [];
+try{publishedCards=JSON.parse(localStorage.getItem('gc_pool')||'[]')}catch(e){}
+function savePool(){try{localStorage.setItem('gc_pool',JSON.stringify(publishedCards));return true}catch(e){toast('存储空间满了，删掉几张卡或换小一点的图');return false}}
+function toast(m){const el=$('toast');el.textContent=m;el.style.opacity=1;clearTimeout(el._t);el._t=setTimeout(()=>el.style.opacity=0,1800)}
+
+viewModeBtn.addEventListener('click', () => {
+  creatorView = !creatorView;
+  document.body.classList.toggle('viewer-mode', !creatorView);
+  viewModeBtn.textContent = creatorView ? '当前：创作者视角' : '当前：普通访客视角';
+  roleStatus.textContent = creatorView
+    ? (hasCreatorRole ? '创作者身份组已领取 · 可以发布角色卡' : '创作者视角 · 领取身份组后即可发布')
+    : '普通访客视角 · 可以浏览所有公开角色卡，但不能发布';
+});
+
+function applyRole(){
+  roleStatus.textContent = '已获得「人设创作者」身份组';
+  claimRoleBtn.textContent = '已领取「人设创作者」身份组';
+  claimRoleBtn.disabled = true;
+  publishBtn.disabled = false;
+  publishBtn.textContent = '发布我的角色卡';
+}
+claimRoleBtn.addEventListener('click', () => {
+  hasCreatorRole = true;localStorage.setItem('gc_role','1');
+  roleStatus.textContent = '已获得「人设创作者」身份组';
+  claimRoleBtn.textContent = '已领取「人设创作者」身份组';
+  claimRoleBtn.disabled = true;
+  publishBtn.disabled = false;
+  publishBtn.textContent = '发布我的角色卡';
+});
+
+publishBtn.addEventListener('click', () => {
+  if (!hasCreatorRole) return;
+  const name = $('charName').value.trim() || '未命名角色';
+  const author = $('author').value.trim() || '匿名作者';
+  const tags = $('tag').value.trim();
+  const rarity = $('rarity').value.trim() || 'N';
+  const desc = $('desc').value.trim() || '这个角色还没有简介。';
+  const item = {id: Date.now().toString(36), name, author, tags, rarity, desc, image: imageData, files: personaFiles.map(f => f.name)};
+  publishedCards.unshift(item);
+  if(!savePool()){publishedCards.shift();return}
+  renderGallery();toast('已放进扭蛋机，现在可以抽到它了');
+  publishBtn.textContent = '已发布 · 再次发布';
+});
+
+function renderGallery() {
+  galleryList.innerHTML = '';
+  if (!publishedCards.length) {
+    galleryList.className = 'gallery-empty';
+    galleryList.textContent = '这里还没有公开角色卡，等待创作者发布第一张卡片。';
+    return;
+  }
+  galleryList.className = '';
+  publishedCards.forEach(item => {
+    const card = document.createElement('article');
+    card.className = 'gallery-item';
+    const thumb = document.createElement('div');
+    thumb.className = 'gallery-thumb';
+    if (item.image) {
+      const img = new Image(); img.src = item.image; thumb.appendChild(img);
+    } else {
+      thumb.textContent = '角色卡';
+    }
+    const info = document.createElement('div');
+    const title = document.createElement('b'); title.textContent = item.name;
+    const meta = document.createElement('small'); meta.textContent = 'BY · ' + item.author + '　·　' + item.rarity;
+    const description = document.createElement('p');
+    description.textContent = (item.tags ? item.tags + '　/　' : '') + item.desc + (item.files && item.files.length ? '\n人设文件：' + item.files.join('、') : '');
+    const del = document.createElement('button'); del.className='del'; del.textContent='删除这张卡';
+    del.addEventListener('click',()=>{if(!confirm('删除「'+item.name+'」？'))return;removeCard(item.id)});
+    info.append(title, meta, description, del);
+    card.append(thumb, info);
+    galleryList.appendChild(card);
+  });
+}
+
+
+function removeCard(id){publishedCards=publishedCards.filter(c=>c.id!==id);savePool();renderGallery();if(cur&&cur.id===id){$('result').classList.remove('show');cur=null}toast('已删除')}
+$('delBtn').addEventListener('click',()=>{if(!cur)return;if(cur.id){if(!confirm('从扭蛋机里删除「'+cur.name+'」？'))return;removeCard(cur.id)}else{$('result').classList.remove('show');cur=null;toast('已丢掉这张卡')}});
+$('importBtn').addEventListener('click',()=>{if(!cur)return;let L=[];try{L=JSON.parse(localStorage.getItem('wx_extra')||'[]')}catch(e){}
+  const id=Date.now().toString(36);L.push({id,name:cur.name,img:cur.image||'',desc:cur.desc||''});
+  try{localStorage.setItem('wx_extra',JSON.stringify(L))}catch(e){toast('存储空间满了，换小一点的图试试');return}
+  toast('已导入微信 ✓');setTimeout(()=>{try{parent.gcToChat&&parent.gcToChat(id)}catch(e){}},700)});
+$('backBtn').addEventListener('click',()=>{try{if(parent!==window&&parent.closeGc)return parent.closeGc()}catch(e){}history.back()});
+if(hasCreatorRole)applyRole();
+renderGallery();
+</script>
+</body>
+</html>
