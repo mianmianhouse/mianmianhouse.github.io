@@ -127,6 +127,12 @@ h1{font-family:"Songti SC","STSong",serif;font-weight:700;letter-spacing:4px}
 .result.ssr{border-color:#e3d3a8;box-shadow:0 0 0 1px #efe3c2,0 14px 34px #c9a85a33}
 .result.ssr #resultRarity{color:#b7964c;font-weight:600}
 .card-photo{box-shadow:0 6px 14px #6d6a5222;border:3px solid #fff}
+
+.cr-only{display:none}body.creator .cr-only{display:block}body.creator .vw-only{display:none}
+body.creator .actions,body.creator .machine-caption{opacity:.55}
+#viewModeBtn{display:none}body.has-role #viewModeBtn{display:block}
+.pill{display:inline-block;font-size:9px;letter-spacing:1px;padding:3px 7px;border-radius:20px;background:#eef1eb;color:#758671;margin-left:6px}
+.new{background:#f6ecd4;color:#b08a3c}
 </style>
 </head>
 <body>
@@ -160,7 +166,7 @@ h1{font-family:"Songti SC","STSong",serif;font-weight:700;letter-spacing:4px}
     </div>
   </section>
 
-  <section class="panel">
+  <section class="panel cr-only" id="createPanel">
     <div class="panel-title"><strong>上传作者的人设</strong><span>CREATE YOUR CAPSULE</span></div>
     <div class="upload">
       <div class="preview" id="preview">人设图片</div>
@@ -207,7 +213,7 @@ h1{font-family:"Songti SC","STSong",serif;font-weight:700;letter-spacing:4px}
     <div class="panel-title"><strong>创作者中心</strong><span>CREATOR ONLY</span></div>
     <div class="creator-note">
       <span class="lock">✳</span>
-      <div><b>所有人都可以浏览已发布的人设卡</b><small>已发布的人设卡对所有访客开放；只有拥有创作者身份组的账号可以发布角色卡。</small></div>
+      <div><b id="crTitle">普通访客只能抽卡</b><small id="crSub">卡池里的角色是隐藏的，只有抽中才会出现在你的卡册。领取「人设创作者」身份组后才能上传和发布。</small></div>
     </div>
     <div class="creator-actions">
       <button class="secondary" id="viewModeBtn">当前：创作者视角</button>
@@ -217,14 +223,18 @@ h1{font-family:"Songti SC","STSong",serif;font-weight:700;letter-spacing:4px}
   </section>
 
 
-  <section class="panel" id="publishPanel">
+  <section class="panel cr-only" id="publishPanel">
     <div class="panel-title"><strong>发布角色卡</strong><span>CREATOR PUBLISH</span></div>
     <p class="publish-hint">领取「人设创作者」身份组后，即可将填写的人设发布到公开展示区。所有访客均可浏览公开卡片。</p>
     <button class="primary" id="publishBtn" disabled>领取创作者身份组后发布</button>
   </section>
-  <section class="panel" id="publicGallery">
-    <div class="panel-title"><strong>公开角色卡</strong><span>PUBLIC COLLECTION</span></div>
-    <div id="galleryList" class="gallery-empty">这里还没有公开角色卡，等待创作者发布第一张卡片。</div>
+  <section class="panel cr-only" id="publicGallery">
+    <div class="panel-title"><strong>扭蛋机卡池</strong><span>CREATOR ONLY</span></div>
+    <div id="galleryList" class="gallery-empty">卡池还是空的，发布第一张角色卡吧。</div>
+  </section>
+  <section class="panel vw-only" id="myBook">
+    <div class="panel-title"><strong>我的卡册</strong><span id="bookCount">0 / 0</span></div>
+    <div id="bookList" class="gallery-empty">还没有抽到角色，去扭一颗吧。</div>
   </section>
 
   <div class="footer">MIAN MIAN HOUSE · A LITTLE WORLD</div>
@@ -270,16 +280,18 @@ function renderPersonaFiles(){
 }
 let count=0,busy=false,cur=null,rot=0;
 function draw(){
- if(busy)return;busy=true;
+ if(busy)return;
+ if(creatorView){toast('切回普通访客视角才能抽卡');return}
+ if(!publishedCards.length){toast('扭蛋机还是空的，等创作者放入角色卡');return}
+ busy=true;
  const machine=$('machine'),btn=$('drawBtn');
  btn.disabled=true;btn.textContent='扭蛋正在转动…';machine.classList.remove('out');machine.classList.add('spin');rot+=360;$('dial').style.transform='rotate('+rot+'deg)';setTimeout(()=>{machine.classList.add('out')},850);
  $('result').classList.remove('show');
  setTimeout(()=>{
    machine.classList.remove('spin');busy=false;btn.disabled=false;btn.textContent='扭一颗人设扭蛋';
    count++;
-   let c;
-   if(publishedCards.length){let k=Math.floor(Math.random()*publishedCards.length);if(publishedCards.length>1&&cur&&cur.id===publishedCards[k].id)k=(k+1)%publishedCards.length;c=publishedCards[k];}
-   else c={id:null,name:$('charName').value.trim()||'神秘来客',author:$('author').value.trim()||'匿名作者',tags:$('tag').value.trim(),rarity:$('rarity').value.trim()||'N',desc:$('desc').value.trim()||'一段关于这个角色的故事，正等待被开启。',image:imageData};
+   let c,k=Math.floor(Math.random()*publishedCards.length);if(publishedCards.length>1&&cur&&cur.id===publishedCards[k].id)k=(k+1)%publishedCards.length;c=publishedCards[k];
+   const isNew=!got.includes(c.id);if(isNew){got.push(c.id);saveGot();renderBook()}
    cur=c;
    const tags=(c.tags||'').split(/[，,、\s]/).map(x=>x.trim()).filter(Boolean);
    $('cardName').textContent=c.name;$('cardAuthor').textContent='BY · '+c.author;
@@ -290,7 +302,7 @@ function draw(){
    $('cardPhoto').innerHTML='';
    if(c.image){const img=new Image();img.src=c.image;$('cardPhoto').appendChild(img);}else{$('cardPhoto').textContent='暂无图片';}
    $('result').classList.toggle('ssr',/SSR|UR|SP/i.test(c.rarity||''));$('tagNo').textContent=String(count).padStart(3,'0');
-   $('cardNo').textContent='POP! · '+String(count).padStart(4,'0');
+   $('cardNo').textContent='POP! · '+String(count).padStart(4,'0')+(isNew?'  ·  NEW!':'  ·  已拥有');
    $('result').classList.add('show');
    $('result').scrollIntoView({behavior:'smooth',block:'nearest'});
  },1500);
@@ -302,62 +314,55 @@ $('resetBtn').addEventListener('click',()=>{
 });
 
 
-const viewModeBtn = document.getElementById('viewModeBtn');
-const claimRoleBtn = document.getElementById('claimRoleBtn');
-const roleStatus = document.getElementById('roleStatus');
-const publishBtn = document.getElementById('publishBtn');
-const galleryList = document.getElementById('galleryList');
-let creatorView = true;
-let hasCreatorRole = localStorage.getItem('gc_role')==='1';
-let publishedCards = [];
+const viewModeBtn=$('viewModeBtn'),claimRoleBtn=$('claimRoleBtn'),roleStatus=$('roleStatus'),publishBtn=$('publishBtn'),galleryList=$('galleryList');
+let hasCreatorRole=localStorage.getItem('gc_role')==='1';
+let creatorView=hasCreatorRole&&localStorage.getItem('gc_view')==='c';
+let publishedCards=[],got=[];
 try{publishedCards=JSON.parse(localStorage.getItem('gc_pool')||'[]')}catch(e){}
+try{got=JSON.parse(localStorage.getItem('gc_got')||'[]')}catch(e){}
 function savePool(){try{localStorage.setItem('gc_pool',JSON.stringify(publishedCards));return true}catch(e){toast('存储空间满了，删掉几张卡或换小一点的图');return false}}
+function saveGot(){localStorage.setItem('gc_got',JSON.stringify(got))}
 function toast(m){const el=$('toast');el.textContent=m;el.style.opacity=1;clearTimeout(el._t);el._t=setTimeout(()=>el.style.opacity=0,1800)}
-
-viewModeBtn.addEventListener('click', () => {
-  creatorView = !creatorView;
-  document.body.classList.toggle('viewer-mode', !creatorView);
-  viewModeBtn.textContent = creatorView ? '当前：创作者视角' : '当前：普通访客视角';
-  roleStatus.textContent = creatorView
-    ? (hasCreatorRole ? '创作者身份组已领取 · 可以发布角色卡' : '创作者视角 · 领取身份组后即可发布')
-    : '普通访客视角 · 可以浏览所有公开角色卡，但不能发布';
-});
-
-function applyRole(){
-  roleStatus.textContent = '已获得「人设创作者」身份组';
-  claimRoleBtn.textContent = '已领取「人设创作者」身份组';
-  claimRoleBtn.disabled = true;
-  publishBtn.disabled = false;
-  publishBtn.textContent = '发布我的角色卡';
+function applyMode(){
+  document.body.classList.toggle('creator',creatorView);
+  document.body.classList.toggle('has-role',hasCreatorRole);
+  viewModeBtn.textContent=creatorView?'切回普通访客视角（去抽卡）':'切换到创作者视角（上传/管理）';
+  claimRoleBtn.style.display=hasCreatorRole?'none':'';
+  publishBtn.disabled=!hasCreatorRole;publishBtn.textContent=hasCreatorRole?'发布到扭蛋机卡池':'领取创作者身份组后发布';
+  $('crTitle').textContent=creatorView?'你正在创作者视角':'普通访客只能抽卡';
+  $('crSub').textContent=creatorView?'这里上传、发布和删除角色卡。发布的卡会悄悄放进扭蛋机，普通访客看不到卡池，只能靠抽。':'卡池里的角色是隐藏的，只有抽中才会出现在你的卡册。领取「人设创作者」身份组后才能上传和发布。';
+  roleStatus.textContent=hasCreatorRole?('已拥有「人设创作者」身份组 · 卡池共 '+publishedCards.length+' 张'):'当前身份：普通访客';
+  if(creatorView){$('result').classList.remove('show')}
+  renderGallery();renderBook();
 }
-claimRoleBtn.addEventListener('click', () => {
-  hasCreatorRole = true;localStorage.setItem('gc_role','1');
-  roleStatus.textContent = '已获得「人设创作者」身份组';
-  claimRoleBtn.textContent = '已领取「人设创作者」身份组';
-  claimRoleBtn.disabled = true;
-  publishBtn.disabled = false;
-  publishBtn.textContent = '发布我的角色卡';
-});
-
-publishBtn.addEventListener('click', () => {
-  if (!hasCreatorRole) return;
-  const name = $('charName').value.trim() || '未命名角色';
-  const author = $('author').value.trim() || '匿名作者';
-  const tags = $('tag').value.trim();
-  const rarity = $('rarity').value.trim() || 'N';
-  const desc = $('desc').value.trim() || '这个角色还没有简介。';
-  const item = {id: Date.now().toString(36), name, author, tags, rarity, desc, image: imageData, files: personaFiles.map(f => f.name)};
+viewModeBtn.addEventListener('click',()=>{creatorView=!creatorView;localStorage.setItem('gc_view',creatorView?'c':'v');applyMode();window.scrollTo({top:0,behavior:'smooth'})});
+claimRoleBtn.addEventListener('click',()=>{hasCreatorRole=true;creatorView=true;localStorage.setItem('gc_role','1');localStorage.setItem('gc_view','c');applyMode();toast('已领取「人设创作者」身份组');window.scrollTo({top:0,behavior:'smooth'})});
+publishBtn.addEventListener('click',()=>{
+  if(!hasCreatorRole)return;
+  const name=$('charName').value.trim();if(!name){toast('先填角色名称');return}
+  const item={id:Date.now().toString(36),name,author:$('author').value.trim()||'匿名作者',tags:$('tag').value.trim(),rarity:$('rarity').value.trim()||'N',desc:$('desc').value.trim()||'这个角色还没有简介。',image:imageData,files:personaFiles.map(f=>f.name)};
   publishedCards.unshift(item);
   if(!savePool()){publishedCards.shift();return}
-  renderGallery();toast('已放进扭蛋机，现在可以抽到它了');
-  publishBtn.textContent = '已发布 · 再次发布';
+  ['charName','author','tag','rarity','desc'].forEach(id=>$(id).value='');imageData='';personaFiles=[];renderPersonaFiles();$('preview').textContent='人设图片';
+  applyMode();toast('「'+name+'」已放进扭蛋机');
 });
-
+function renderBook(){
+  const L=$('bookList');const mine=got.map(id=>publishedCards.find(c=>c.id===id)).filter(Boolean);
+  $('bookCount').textContent=mine.length+' / '+publishedCards.length;
+  L.innerHTML='';
+  if(!mine.length){L.className='gallery-empty';L.textContent=publishedCards.length?'还没有抽到角色，去扭一颗吧。':'扭蛋机还是空的，等创作者放入角色卡。';return}
+  L.className='';
+  mine.forEach(item=>{const a=document.createElement('article');a.className='gallery-item';const th=document.createElement('div');th.className='gallery-thumb';if(item.image){const i=new Image();i.src=item.image;th.appendChild(i)}else th.textContent='角色卡';
+    const info=document.createElement('div');const b=document.createElement('b');b.textContent=item.name;const sm=document.createElement('small');sm.textContent='BY · '+item.author+'　·　'+item.rarity;const p=document.createElement('p');p.textContent=item.desc;
+    const row=document.createElement('div');const im=document.createElement('button');im.className='del';im.style.color='#71846f';im.style.marginRight='14px';im.textContent='导入微信';im.onclick=()=>{cur=item;doImport()};
+    const d=document.createElement('button');d.className='del';d.textContent='移出卡册';d.onclick=()=>{got=got.filter(x=>x!==item.id);saveGot();renderBook();toast('已移出卡册')};
+    row.append(im,d);info.append(b,sm,p,row);a.append(th,info);L.appendChild(a)});
+}
 function renderGallery() {
   galleryList.innerHTML = '';
   if (!publishedCards.length) {
     galleryList.className = 'gallery-empty';
-    galleryList.textContent = '这里还没有公开角色卡，等待创作者发布第一张卡片。';
+    galleryList.textContent = '卡池还是空的，发布第一张角色卡吧。';
     return;
   }
   galleryList.className = '';
@@ -385,15 +390,15 @@ function renderGallery() {
 }
 
 
-function removeCard(id){publishedCards=publishedCards.filter(c=>c.id!==id);savePool();renderGallery();if(cur&&cur.id===id){$('result').classList.remove('show');cur=null}toast('已删除')}
-$('delBtn').addEventListener('click',()=>{if(!cur)return;if(cur.id){if(!confirm('从扭蛋机里删除「'+cur.name+'」？'))return;removeCard(cur.id)}else{$('result').classList.remove('show');cur=null;toast('已丢掉这张卡')}});
-$('importBtn').addEventListener('click',()=>{if(!cur)return;let L=[];try{L=JSON.parse(localStorage.getItem('wx_extra')||'[]')}catch(e){}
+function removeCard(id){publishedCards=publishedCards.filter(c=>c.id!==id);savePool();got=got.filter(x=>x!==id);saveGot();applyMode();if(cur&&cur.id===id){$('result').classList.remove('show');cur=null}toast('已删除')}
+$('delBtn').addEventListener('click',()=>{if(!cur)return;got=got.filter(x=>x!==cur.id);saveGot();renderBook();$('result').classList.remove('show');cur=null;toast('已丢掉这张卡')});
+function doImport(){if(!cur)return;let L=[];try{L=JSON.parse(localStorage.getItem('wx_extra')||'[]')}catch(e){}
   const id=Date.now().toString(36);L.push({id,name:cur.name,img:cur.image||'',desc:cur.desc||''});
   try{localStorage.setItem('wx_extra',JSON.stringify(L))}catch(e){toast('存储空间满了，换小一点的图试试');return}
-  toast('已导入微信 ✓');setTimeout(()=>{try{parent.gcToChat&&parent.gcToChat(id)}catch(e){}},700)});
+  toast('已导入微信 ✓');setTimeout(()=>{try{parent.gcToChat&&parent.gcToChat(id)}catch(e){}},700)}
+$('importBtn').addEventListener('click',doImport);
 $('backBtn').addEventListener('click',()=>{try{if(parent!==window&&parent.closeGc)return parent.closeGc()}catch(e){}history.back()});
-if(hasCreatorRole)applyRole();
-renderGallery();
+applyMode();
 </script>
 </body>
 </html>
