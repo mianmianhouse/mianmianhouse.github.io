@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh"><head><link rel="apple-touch-icon" href="apple-touch-icon.png?v=5"><link rel="icon" href="apple-touch-icon.png?v=5"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="绵绵屋">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="绵绵屋">
 <meta name="application-name" content="绵绵屋"><meta name="theme-color" content="#fbfbfb"><title>绵绵屋</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -49,7 +49,7 @@ html,body{height:100%;min-height:100vh;overflow:hidden;font-family:-apple-system
 
 #wx{position:fixed;left:0;top:0;right:0;bottom:0;width:100%;background:#fcfcfc;z-index:7;display:none;flex-direction:column;font-family:"Songti SC","STSong",Georgia,serif;color:#222;animation:wxin .25s ease}
 #wx.on{display:flex}@keyframes wxin{from{transform:scale(.94);opacity:0}}
-#wx .hd{height:calc(62px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)!important;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #eee}
+#wx .hd{height:calc(56px + env(safe-area-inset-top));border-bottom:0!important;padding-top:env(safe-area-inset-top)!important;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #eee}
 #wx .hd b{font:italic 500 26px Georgia,"Times New Roman",serif;letter-spacing:.04em}
 #wx .hd i{width:30px;height:30px;display:flex;align-items:center;justify-content:center}
 #wx .bd2{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -141,7 +141,7 @@ html,body{height:100%;min-height:100vh;overflow:hidden;font-family:-apple-system
 .dyph{width:calc(var(--u)*86);height:calc(var(--u)*96);border-radius:calc(var(--u)*10);overflow:hidden;border:calc(var(--u)*4) solid #fff;box-shadow:0 3px 10px rgba(150,130,155,.22);transform:rotate(3deg);flex:0 0 auto}
 .mdots{position:absolute;left:0;right:0;bottom:calc(var(--u)*106);display:flex;justify-content:center;gap:calc(var(--u)*7)}.mdots i{width:calc(var(--u)*6.5);height:calc(var(--u)*6.5);border-radius:50%;background:rgba(170,155,172,.35)}.mdots i.on{background:#8f8592}
 .mdock{position:absolute;left:calc(var(--u)*12);right:calc(var(--u)*12);bottom:calc(var(--u)*12);height:calc(var(--u)*86);border-radius:calc(var(--u)*30);background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(255,255,255,.9),0 6px 20px rgba(160,140,165,.12);display:flex;justify-content:space-around;align-items:center;padding:0 calc(var(--u)*8)}
-</style></head><body>
+#sbs{position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:linear-gradient(rgba(60,50,65,.28),rgba(60,50,65,0));z-index:99;pointer-events:none}</style></head><body><div id="sbs"></div>
 <div id="wp"></div>
 <div id="sc">
 <div class="pg"><div class="in"><div class="ly">
@@ -191,7 +191,7 @@ html,body{height:100%;min-height:100vh;overflow:hidden;font-family:-apple-system
 <div id="tip">长按图标、照片、文字或空白处，就能换成自己的 ♡</div>
 <input type="file" id="fi" accept="image/*" style="display:none">
 <script>
-var VER='20261210f';
+var VER='20261210g';
 (function(){var R=document.documentElement.style;var pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;bottom:0;left:0;width:1px;visibility:hidden;pointer-events:none';document.documentElement.appendChild(pr);function sz(){var w=window.innerWidth,h=Math.max(window.innerHeight,pr.offsetHeight||0,document.documentElement.clientHeight||0);R.setProperty('--H',h+'px');var u=w/390,v=h/844;R.setProperty('--u',u+'px');R.setProperty('--v',v+'px');R.setProperty('--s',Math.min(u,v)+'px')}sz();window.addEventListener('resize',sz);window.addEventListener('orientationchange',function(){setTimeout(sz,300)})})();
 function upd(){try{fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var v=(h.match(/var VER='([^']+)'/)||[])[1];if(!v||v===VER)return;var k='upd_'+v,n=+(sessionStorage.getItem(k)||0);if(n>=2)return;sessionStorage.setItem(k,n+1);location.replace(location.pathname+'?v='+v)}).catch(function(){})}catch(e){}}
 upd();setInterval(upd,300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)upd()});
