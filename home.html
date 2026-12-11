@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f6f1e9">
+<title>小家</title>
+<style>
+:root{--serif:"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif;--en:"Didot","Bodoni 72",Georgia,serif;--ink:#2b2621;--mut:#9a8f82;--ln:#ebe3d7;--bg:#f6f1e9;--ac:#b8785a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:-apple-system,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased;font-size:15px}
+button{font:inherit;color:inherit;background:none;border:0}
+.app{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.hd{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;flex:none}
+.ib{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 1px 0 var(--ln),0 4px 14px rgba(90,70,40,.06)}
+.ib:active{transform:scale(.95)}
+.ttl{text-align:center}
+.ttl b{display:block;font-family:var(--en);font-style:italic;font-weight:400;font-size:21px;letter-spacing:1px}
+.ttl i{display:block;font-style:normal;font-size:10px;letter-spacing:3px;color:var(--mut);margin-top:1px}
+.sc{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 16px calc(40px + env(safe-area-inset-bottom))}
+/* who */
+.who{display:flex;align-items:center;gap:12px;padding:6px 4px 16px}
+.pair{display:flex;align-items:center}
+.pair .av{width:42px;height:42px;border-radius:50%;border:2px solid var(--bg);background:#e9dfd1;display:grid;place-items:center;font-family:var(--serif);font-size:16px;overflow:hidden;flex:none}
+.pair .av img{width:100%;height:100%;object-fit:cover}
+.pair .av+.av{margin-left:-12px}
+.who .tx{flex:1;min-width:0}
+.who .tx b{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:1px}
+.who .tx i{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-top:3px}
+.sw{height:30px;padding:0 12px;border-radius:15px;background:#fff;font-size:12px;color:#6e645a;box-shadow:0 1px 0 var(--ln)}
+.chs{display:flex;gap:8px;overflow-x:auto;padding:0 4px 14px;scrollbar-width:none}
+.chs::-webkit-scrollbar{display:none}
+.chs button{flex:none;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 4px;border-radius:17px;background:#fff;font-size:13px;box-shadow:0 1px 0 var(--ln)}
+.chs button.on{background:var(--ink);color:#fff}
+.chs .av{width:26px;height:26px;border-radius:50%;overflow:hidden;background:#e9dfd1;display:grid;place-items:center;font-size:11px;font-family:var(--serif)}
+.chs .av img{width:100%;height:100%;object-fit:cover}
+/* rooms tabs */
+.rms{display:flex;gap:6px;margin-bottom:12px}
+.rms button{flex:1;height:36px;border-radius:12px;font-size:13px;color:#8a7f73;background:transparent;font-family:var(--serif);letter-spacing:2px;position:relative}
+.rms button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 0 var(--ln),0 6px 16px rgba(90,70,40,.06)}
+.rms button i{position:absolute;top:6px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 2px #fff}
+/* room stage */
+.stage{position:relative;width:100%;aspect-ratio:4/3.3;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(90,70,40,.16),0 2px 0 rgba(255,255,255,.6) inset;touch-action:none}
+.wall{position:absolute;left:0;right:0;top:0;height:56%;background:var(--wall)}
+.wall:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(0,0,0,.04))}
+.base{position:absolute;left:0;right:0;top:56%;height:2.4%;background:rgba(255,255,255,.75);box-shadow:0 3px 6px rgba(0,0,0,.06)}
+.floor{position:absolute;left:0;right:0;bottom:0;top:58.4%;background:var(--floor)}
+.floor:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 17%,rgba(0,0,0,.06) 17% 17.6%),repeating-linear-gradient(90deg,transparent 0 23%,rgba(0,0,0,.035) 23% 23.4%)}
+.floor:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.10),transparent 30%,rgba(255,255,255,.08))}
+.light{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 25% 20%,rgba(255,246,225,.35),transparent 70%)}
+.it{position:absolute;transform:translate(-50%,-100%);transform-origin:50% 100%}
+.it svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 6px 6px rgba(60,40,20,.12))}
+.it.fl svg{transform:scaleX(-1)}
+.it.sel{outline:1.5px dashed rgba(43,38,33,.45);outline-offset:4px;border-radius:6px}
+.tb{position:absolute;z-index:999;display:none;gap:2px;background:var(--ink);border-radius:12px;padding:4px;transform:translate(-50%,-100%);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.tb.on{display:flex}
+.tb button{width:34px;height:30px;border-radius:8px;display:grid;place-items:center}
+.tb button:active{background:rgba(255,255,255,.12)}
+.char{position:absolute;z-index:500;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:auto}
+.char .bub{background:#fff;border-radius:12px;padding:6px 10px;font-size:11px;line-height:1.45;max-width:150px;text-align:center;box-shadow:0 6px 16px rgba(60,40,20,.14);position:relative;margin-bottom:8px;font-family:var(--serif);animation:fi .5s ease}
+.char .bub:after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:#fff;transform:translateX(-50%) rotate(45deg)}
+.char .me{width:44px;height:44px;border-radius:50%;border:2.5px solid #fff;overflow:hidden;background:#e9dfd1;display:grid;place-items:center;font-family:var(--serif);box-shadow:0 8px 16px rgba(60,40,20,.22);animation:bob 3.2s ease-in-out infinite}
+.char .me img{width:100%;height:100%;object-fit:cover}
+.char .sh{width:30px;height:6px;border-radius:50%;background:rgba(0,0,0,.14);margin-top:4px}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}}
+.hint{font-size:11px;color:var(--mut);text-align:center;margin:10px 0 0;letter-spacing:1px}
+/* deco bar */
+.bar{display:flex;gap:10px;margin-top:14px}
+.bar button{flex:1;height:46px;border-radius:15px;background:#fff;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-family:var(--serif);letter-spacing:2px;box-shadow:0 1px 0 var(--ln),0 6px 16px rgba(90,70,40,.05)}
+.bar button.on{background:var(--ink);color:#fff}
+.bar button:active{transform:scale(.98)}
+.deco{display:none;margin-top:12px;background:#fff;border-radius:18px;padding:14px 14px 12px;box-shadow:0 1px 0 var(--ln)}
+.deco.on{display:block;animation:fi .3s ease}
+.deco h6{font-size:11px;font-weight:500;color:var(--mut);letter-spacing:2px;margin-bottom:9px}
+.dots{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.dots button{width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.06) inset}
+.dots button.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink)}
+/* shop */
+.shop{display:none;margin-top:12px;background:#fff;border-radius:18px;padding:12px 12px 14px;box-shadow:0 1px 0 var(--ln)}
+.shop.on{display:block;animation:fi .3s ease}
+.cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;height:30px;padding:0 13px;border-radius:15px;font-size:12px;color:#8a7f73;background:#f6f1e9}
+.cats button.on{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gi{border-radius:14px;background:#faf7f2;padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.gi:active{transform:scale(.96);background:#f2ece2}
+.gi .th{width:100%;height:46px;display:flex;align-items:flex-end;justify-content:center}
+.gi .th svg{max-width:90%;max-height:46px;width:auto;height:auto}
+.gi span{font-size:11px;color:#6e645a}
+/* day */
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:30px 4px 12px}
+.sec b{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:2px}
+.sec span{font-family:var(--en);font-style:italic;font-size:13px;color:var(--mut)}
+.now{background:#fff;border-radius:18px;padding:16px;display:flex;gap:12px;align-items:center;box-shadow:0 1px 0 var(--ln)}
+.now .dot{width:9px;height:9px;border-radius:50%;background:#7fb08a;box-shadow:0 0 0 4px rgba(127,176,138,.18);flex:none;animation:pl 2s ease-in-out infinite}
+@keyframes pl{50%{box-shadow:0 0 0 7px rgba(127,176,138,.06)}}
+.now p{flex:1;font-family:var(--serif);font-size:14px;line-height:1.6}
+.now small{display:block;font-size:11px;color:var(--mut);font-family:-apple-system,"PingFang SC",sans-serif;margin-top:2px}
+.log{margin-top:12px;background:#fff;border-radius:18px;padding:8px 16px;box-shadow:0 1px 0 var(--ln)}
+.lg{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid #f3eee6}
+.lg:last-child{border-bottom:0}
+.lg em{font-style:normal;font-family:var(--en);font-size:14px;color:var(--ac);width:42px;flex:none;padding-top:1px}
+.lg div{flex:1}
+.lg small{font-size:11px;color:var(--mut);letter-spacing:1px}
+.lg p{font-family:var(--serif);font-size:14px;line-height:1.7;margin-top:2px}
+.rf{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:44px;margin-top:12px;border-radius:15px;background:var(--ink);color:#fff;font-size:14px;font-family:var(--serif);letter-spacing:3px}
+.rf[disabled]{opacity:.55}
+.foot{text-align:center;font-size:11px;color:#b3a898;margin-top:18px;letter-spacing:1px;line-height:1.7}
+.toast{position:fixed;left:50%;top:46%;transform:translate(-50%,6px);background:rgba(43,38,33,.92);color:#fff;font-size:13px;padding:9px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:all .22s;z-index:50;max-width:80vw;text-align:center;line-height:1.5}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hd"><button class="ib" id="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2b2621" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="ttl"><b>Our Home</b><i>我 们 的 小 家</i></div><button class="ib" id="swB"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2b2621" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18.5 14.4c1.8.8 3 2.6 3 5.6"/></svg></button></div>
+  <div class="sc" id="sc">
+    <div class="chs" id="chs" style="display:none"></div>
+    <div class="who" id="who"></div>
+    <div class="rms" id="rms"></div>
+    <div class="stage" id="stage"><div class="wall"></div><div class="base"></div><div class="floor"></div><div class="light"></div><div id="items"></div><div class="tb" id="tb"><button data-a="s-"><svg width="16" height="16" viewBox="0 0 24 24" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg></button><button data-a="s+"><svg width="16" height="16" viewBox="0 0 24 24" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button><button data-a="f"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></button><button data-a="up"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="3" width="13" height="13" rx="2" fill="#fff"/><rect x="3" y="8" width="13" height="13" rx="2"/></svg></button><button data-a="del"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f3a08a" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13"/></svg></button></div></div>
+    <div class="hint" id="hint">拖动家具摆放 · 轻点家具可缩放、翻转、删除</div>
+    <div class="bar"><button id="bShop"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M6 10V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3M7 18v2M17 18v2"/></svg>添置家具</button><button id="bDeco"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12v5H4zM16 6h3v5h-8v3"/><path d="M10 14h2v7h-2z"/></svg>装修房间</button></div>
+    <div class="shop" id="shop"><div class="cats" id="cats"></div><div class="grid" id="grid"></div></div>
+    <div class="deco" id="deco"><h6>墙面</h6><div class="dots" id="walls"></div><h6>地板</h6><div class="dots" id="floors"></div></div>
+    <div class="sec"><b id="dayT">TA 的一天</b><span id="dayD"></span></div>
+    <div class="now" id="now"></div>
+    <div class="log" id="log"></div>
+    <button class="rf" id="rf">看看 TA 现在在做什么</button>
+    <div class="foot">TA 的日常由你在「设置 › 聊天 API」里填的模型生成<br>没填 API 时，会根据你布置的家具随机生成</div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+var LS=localStorage;
+function $(s){return document.querySelector(s)}
+function g(k){return LS.getItem(k)||''}
+function J(k,d){try{var v=JSON.parse(LS.getItem(k));return v==null?d:v}catch(e){return d}}
+function S(k,v){try{LS.setItem(k,JSON.stringify(v));return true}catch(e){toast('存储空间满了');return false}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(t,ms){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},ms||1800)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function pad(n){return(n<10?'0':'')+n}
+function today(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+
+/* ---------- furniture library ---------- */
+var W='#6b4f3a',W2='#8a6548',L='#3a3530';
+var F={
+sofa:{n:'沙发',c:'客厅',w:42,vb:'0 0 200 100',s:'<rect x="12" y="22" width="176" height="46" rx="16" fill="#c9b5a1"/><rect x="24" y="30" width="72" height="30" rx="10" fill="#d6c4b1"/><rect x="104" y="30" width="72" height="30" rx="10" fill="#d6c4b1"/><rect x="0" y="44" width="30" height="44" rx="13" fill="#bba48e"/><rect x="170" y="44" width="30" height="44" rx="13" fill="#bba48e"/><rect x="22" y="56" width="156" height="30" rx="9" fill="#dccbb9"/><rect x="40" y="34" width="30" height="24" rx="7" fill="#e9b9a0" transform="rotate(-8 55 46)"/><rect x="16" y="88" width="7" height="12" rx="2" fill="'+W+'"/><rect x="177" y="88" width="7" height="12" rx="2" fill="'+W+'"/>'},
+arm:{n:'单人椅',c:'客厅',w:20,vb:'0 0 100 100',s:'<rect x="14" y="14" width="72" height="56" rx="18" fill="#9fb3a3"/><rect x="2" y="44" width="22" height="42" rx="10" fill="#8ca291"/><rect x="76" y="44" width="22" height="42" rx="10" fill="#8ca291"/><rect x="18" y="56" width="64" height="28" rx="9" fill="#afc2b2"/><path d="M20 86l-4 14M80 86l4 14" stroke="'+W+'" stroke-width="5" stroke-linecap="round"/>'},
+table:{n:'茶几',c:'客厅',w:24,vb:'0 0 120 50',s:'<ellipse cx="60" cy="14" rx="58" ry="12" fill="#a57c5b"/><ellipse cx="60" cy="11" rx="58" ry="11" fill="#c39a76"/><path d="M22 20v28M98 20v28M60 24v24" stroke="'+W+'" stroke-width="5" stroke-linecap="round"/><rect x="40" y="2" width="18" height="6" rx="2" fill="#f2ece2"/><circle cx="78" cy="5" r="5" fill="#e6d3bd"/>'},
+rug:{n:'地毯',c:'客厅',w:56,vb:'0 0 200 50',flat:1,s:'<ellipse cx="100" cy="25" rx="100" ry="25" fill="#e6d8c6"/><ellipse cx="100" cy="25" rx="86" ry="19" fill="none" stroke="#cdb59a" stroke-width="2"/><ellipse cx="100" cy="25" rx="70" ry="13" fill="none" stroke="#d9c4ab" stroke-width="1.5" stroke-dasharray="4 4"/>'},
+lamp:{n:'落地灯',c:'灯具',w:12,vb:'0 0 60 200',s:'<defs><radialGradient id="lg1"><stop offset="0" stop-color="#fff4d6" stop-opacity=".9"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></radialGradient></defs><circle cx="30" cy="40" r="30" fill="url(#lg1)"/><path d="M12 14h36l8 34H4z" fill="#f1e6d2"/><path d="M30 48v140" stroke="'+L+'" stroke-width="3"/><ellipse cx="30" cy="192" rx="16" ry="5" fill="'+L+'"/>'},
+plant:{n:'琴叶榕',c:'绿植',w:14,vb:'0 0 80 160',s:'<path d="M40 110V40" stroke="#5f7a4f" stroke-width="3"/><g fill="#7f9c69"><ellipse cx="26" cy="46" rx="16" ry="11" transform="rotate(-30 26 46)"/><ellipse cx="54" cy="36" rx="16" ry="11" transform="rotate(25 54 36)"/><ellipse cx="40" cy="18" rx="12" ry="16"/><ellipse cx="22" cy="78" rx="16" ry="11" transform="rotate(-20 22 78)"/><ellipse cx="58" cy="68" rx="16" ry="11" transform="rotate(20 58 68)"/></g><g fill="#93b07c"><ellipse cx="50" cy="90" rx="13" ry="9" transform="rotate(25 50 90)"/><ellipse cx="32" cy="58" rx="10" ry="7" transform="rotate(-25 32 58)"/></g><path d="M18 112h44l-6 46H24z" fill="#d9c2a8"/><rect x="16" y="108" width="48" height="8" rx="3" fill="#cdb497"/>'},
+pothos:{n:'小盆栽',c:'绿植',w:8,vb:'0 0 60 70',s:'<g fill="#86a66f"><ellipse cx="18" cy="22" rx="12" ry="8" transform="rotate(-30 18 22)"/><ellipse cx="42" cy="20" rx="12" ry="8" transform="rotate(30 42 20)"/><ellipse cx="30" cy="12" rx="8" ry="11"/></g><path d="M14 34h32l-4 34H18z" fill="#e7b89c"/>'},
+shelf:{n:'书架',c:'书房',w:20,vb:'0 0 100 180',s:'<rect x="0" y="0" width="100" height="176" rx="4" fill="'+W2+'"/><rect x="6" y="6" width="88" height="164" fill="#6a4c36"/><g fill="'+W2+'"><rect x="6" y="46" width="88" height="5"/><rect x="6" y="90" width="88" height="5"/><rect x="6" y="134" width="88" height="5"/></g><g><rect x="12" y="18" width="8" height="28" fill="#d9a38a"/><rect x="21" y="14" width="7" height="32" fill="#e8dcc8"/><rect x="29" y="20" width="9" height="26" fill="#9fb3a3"/><rect x="62" y="24" width="22" height="22" rx="11" fill="#c9d3dc"/><rect x="12" y="62" width="10" height="28" fill="#b8785a"/><rect x="23" y="58" width="7" height="32" fill="#e3c88f"/><rect x="31" y="64" width="8" height="26" fill="#8ca2b8"/><rect x="40" y="60" width="6" height="30" fill="#e8dcc8"/><rect x="66" y="74" width="20" height="16" rx="3" fill="#86a66f"/><rect x="50" y="110" width="9" height="24" fill="#d6c4b1"/><rect x="60" y="106" width="8" height="28" fill="#c97c6a"/><rect x="69" y="112" width="10" height="22" fill="#9fb3a3"/><rect x="14" y="116" width="24" height="18" rx="2" fill="#efe6d8"/></g><rect x="4" y="172" width="6" height="8" fill="'+W+'"/><rect x="90" y="172" width="6" height="8" fill="'+W+'"/>'},
+desk:{n:'书桌',c:'书房',w:30,vb:'0 0 160 90',s:'<rect x="0" y="20" width="160" height="10" rx="3" fill="#c39a76"/><path d="M10 30v58M150 30v58" stroke="'+W+'" stroke-width="5" stroke-linecap="round"/><rect x="104" y="30" width="40" height="28" rx="3" fill="#b48a66"/><rect x="118" y="42" width="12" height="3" rx="1.5" fill="'+W+'"/><rect x="30" y="0" width="44" height="20" rx="2" fill="#e8dcc8"/><rect x="34" y="3" width="36" height="14" fill="#c9d3dc"/><path d="M118 20V4l14-4" stroke="'+L+'" stroke-width="2.5" fill="none"/><path d="M128 0l10 6-6 4z" fill="#f1e6d2"/>'},
+chair:{n:'木椅',c:'书房',w:12,vb:'0 0 60 110',s:'<rect x="8" y="0" width="44" height="50" rx="8" fill="none" stroke="#a57c5b" stroke-width="6"/><path d="M14 16h32M14 30h32" stroke="#a57c5b" stroke-width="4"/><rect x="2" y="54" width="56" height="10" rx="4" fill="#c39a76"/><path d="M8 64l-4 44M52 64l4 44" stroke="'+W+'" stroke-width="5" stroke-linecap="round"/>'},
+clock:{n:'挂钟',c:'墙饰',w:9,vb:'0 0 60 60',wall:1,s:'<circle cx="30" cy="30" r="28" fill="#fffaf2" stroke="#3a3530" stroke-width="3"/><path d="M30 14v16l10 7" stroke="#3a3530" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="30" cy="30" r="2.5" fill="#b8785a"/>'},
+window:{n:'窗',c:'墙饰',w:26,vb:'0 0 120 130',wall:1,s:'<rect x="0" y="0" width="120" height="120" rx="60" ry="56" fill="#fffaf2"/><path d="M8 60a52 50 0 0 1 104 0v52H8z" fill="#cfe0ea"/><path d="M8 60a52 50 0 0 1 104 0v52H8z" fill="url(#sky)"/><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd6e6"/><stop offset="1" stop-color="#f3e3cf"/></linearGradient></defs><path d="M60 10v102M8 66h104" stroke="#fffaf2" stroke-width="5"/><rect x="-4" y="112" width="128" height="8" rx="3" fill="#efe6d8"/>'},
+art:{n:'挂画',c:'墙饰',w:16,vb:'0 0 80 100',wall:1,s:'<rect x="0" y="0" width="80" height="100" rx="2" fill="#c39a76"/><rect x="6" y="6" width="68" height="88" fill="#fbf6ee"/><circle cx="48" cy="38" r="14" fill="#e3a98c"/><path d="M6 94c14-26 26-34 40-22s20 8 28 0v22z" fill="#9fb3a3"/><path d="M6 94c10-14 18-18 26-12" stroke="#7f9c69" stroke-width="2" fill="none"/>'},
+art2:{n:'线条画',c:'墙饰',w:14,vb:'0 0 80 80',wall:1,s:'<rect x="0" y="0" width="80" height="80" rx="2" fill="#2b2621"/><rect x="5" y="5" width="70" height="70" fill="#f4efe6"/><path d="M20 58c6-20 14-30 20-30s10 8 8 16-12 10-14 2 6-24 22-22" stroke="#2b2621" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="56" cy="24" r="6" fill="#d9a38a"/>'},
+tv:{n:'电视柜',c:'客厅',w:34,vb:'0 0 170 120',s:'<rect x="30" y="0" width="110" height="66" rx="4" fill="#26231f"/><rect x="34" y="4" width="102" height="58" fill="#3b3a40"/><path d="M34 4h60L54 62H34z" fill="#fff" opacity=".05"/><rect x="0" y="76" width="170" height="34" rx="4" fill="#c39a76"/><path d="M57 80v26M113 80v26" stroke="#a57c5b" stroke-width="2"/><rect x="10" y="110" width="6" height="10" fill="'+W+'"/><rect x="154" y="110" width="6" height="10" fill="'+W+'"/><rect x="78" y="66" width="14" height="10" fill="#26231f"/>'},
+bed:{n:'双人床',c:'卧室',w:50,vb:'0 0 220 120',s:'<rect x="4" y="0" width="212" height="70" rx="12" fill="#a57c5b"/><rect x="12" y="8" width="196" height="54" rx="8" fill="#b48a66"/><rect x="0" y="56" width="220" height="50" rx="10" fill="#f4efe6"/><rect x="30" y="40" width="70" height="26" rx="12" fill="#fffaf2"/><rect x="120" y="40" width="70" height="26" rx="12" fill="#fffaf2"/><path d="M0 76h220v26a10 10 0 0 1-10 10H10A10 10 0 0 1 0 102z" fill="#c9d3dc"/><path d="M0 80h220" stroke="#b5c2cd" stroke-width="2"/><rect x="10" y="108" width="8" height="12" fill="'+W+'"/><rect x="202" y="108" width="8" height="12" fill="'+W+'"/>'},
+night:{n:'床头柜',c:'卧室',w:12,vb:'0 0 60 90',s:'<rect x="0" y="40" width="60" height="44" rx="4" fill="#c39a76"/><path d="M4 62h52" stroke="#a57c5b" stroke-width="2"/><circle cx="30" cy="52" r="2.5" fill="'+W+'"/><circle cx="30" cy="73" r="2.5" fill="'+W+'"/><rect x="6" y="84" width="5" height="6" fill="'+W+'"/><rect x="49" y="84" width="5" height="6" fill="'+W+'"/><path d="M18 40l4-22h16l4 22z" fill="#f1e6d2"/><rect x="28" y="12" width="4" height="8" fill="'+L+'"/><path d="M14 18h32l-6-14H20z" fill="#e9b9a0"/>'},
+ward:{n:'衣柜',c:'卧室',w:26,vb:'0 0 110 190',s:'<rect x="0" y="0" width="110" height="182" rx="4" fill="#e8dcc8"/><path d="M55 4v174" stroke="#cdbfa8" stroke-width="2"/><rect x="4" y="4" width="49" height="174" fill="#efe6d8"/><rect x="57" y="4" width="49" height="174" fill="#efe6d8"/><path d="M46 80v30M64 80v30" stroke="#a57c5b" stroke-width="3" stroke-linecap="round"/><rect x="6" y="182" width="6" height="8" fill="'+W+'"/><rect x="98" y="182" width="6" height="8" fill="'+W+'"/>'},
+counter:{n:'橱柜',c:'厨房',w:46,vb:'0 0 200 120',s:'<rect x="0" y="40" width="200" height="74" rx="3" fill="#dfe5ea"/><rect x="0" y="34" width="200" height="8" rx="2" fill="#f4efe6"/><path d="M50 44v66M100 44v66M150 44v66" stroke="#c7d0d8" stroke-width="2"/><g stroke="#8a8f96" stroke-width="3" stroke-linecap="round"><path d="M40 60v12M60 60v12M140 60v12M160 60v12"/></g><rect x="106" y="22" width="34" height="12" rx="3" fill="#3a3530"/><path d="M112 22c0-14 20-14 20 0" stroke="#3a3530" stroke-width="3" fill="none"/><rect x="20" y="14" width="18" height="20" rx="3" fill="#e9b9a0"/><rect x="42" y="20" width="12" height="14" rx="2" fill="#fffaf2"/><path d="M170 34V6h-14" stroke="#8a8f96" stroke-width="3" fill="none" stroke-linecap="round"/>'},
+fridge:{n:'冰箱',c:'厨房',w:18,vb:'0 0 80 180',s:'<rect x="0" y="0" width="80" height="176" rx="10" fill="#f1e6d2"/><path d="M0 64h80" stroke="#ddd0b8" stroke-width="2"/><path d="M66 20v28M66 80v40" stroke="#b48a66" stroke-width="4" stroke-linecap="round"/><rect x="14" y="88" width="16" height="12" rx="2" fill="#e9b9a0" transform="rotate(-6 22 94)"/><circle cx="36" cy="26" r="5" fill="#9fb3a3"/><rect x="6" y="176" width="8" height="4" fill="'+L+'"/><rect x="66" y="176" width="8" height="4" fill="'+L+'"/>'},
+dining:{n:'餐桌',c:'厨房',w:34,vb:'0 0 160 80',s:'<rect x="0" y="14" width="160" height="10" rx="3" fill="#c39a76"/><path d="M14 24v54M146 24v54" stroke="'+W+'" stroke-width="5" stroke-linecap="round"/><path d="M60 14V2h10v12M64 2c0-2 2-2 2 0" fill="#e8dcc8"/><rect x="58" y="0" width="14" height="14" rx="3" fill="#fffaf2"/><circle cx="65" cy="0" r="6" fill="#e3a98c"/><ellipse cx="108" cy="11" rx="20" ry="4" fill="#fffaf2"/><circle cx="104" cy="8" r="4" fill="#e3c88f"/><circle cx="112" cy="8" r="4" fill="#c97c6a"/>'},
+rattan:{n:'藤椅',c:'阳台',w:22,vb:'0 0 100 120',s:'<path d="M50 4C20 4 6 30 8 60c1 14 10 22 42 22s41-8 42-22C94 30 80 4 50 4z" fill="#d6b48a"/><path d="M50 14C28 14 18 34 20 58c1 10 8 14 30 14s29-4 30-14c2-24-8-44-30-44z" fill="#e3c79f"/><g stroke="#c9a578" stroke-width="1.5" fill="none" opacity=".8"><path d="M30 30c10 8 30 8 40 0M24 46c14 8 38 8 52 0"/></g><ellipse cx="50" cy="66" rx="30" ry="10" fill="#f4efe6"/><path d="M30 82l-8 36M70 82l8 36M50 82v36" stroke="#b48a66" stroke-width="4" stroke-linecap="round"/>'},
+catbed:{n:'猫窝',c:'阳台',w:16,vb:'0 0 90 60',s:'<ellipse cx="45" cy="42" rx="44" ry="17" fill="#d6c4b1"/><ellipse cx="45" cy="36" rx="34" ry="11" fill="#efe6d8"/><path d="M26 34c0-12 10-18 20-18s16 4 18 12c2 6-4 10-18 10s-20-1-20-4z" fill="#f0c49c"/><path d="M58 22l4-8 2 10zM46 18l2-8 4 8z" fill="#f0c49c"/><path d="M28 36c-8 0-10 4-6 6" stroke="#f0c49c" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M52 26c2 1 4 1 6 0" stroke="#7a5a43" stroke-width="1.4" fill="none" stroke-linecap="round"/>'},
+piano:{n:'钢琴',c:'书房',w:32,vb:'0 0 150 130',s:'<rect x="0" y="0" width="150" height="70" rx="4" fill="#2b2621"/><rect x="6" y="6" width="138" height="40" rx="2" fill="#3a3530"/><rect x="0" y="66" width="150" height="14" fill="#fffaf2"/><g fill="#2b2621"><rect x="12" y="66" width="5" height="8"/><rect x="24" y="66" width="5" height="8"/><rect x="42" y="66" width="5" height="8"/><rect x="54" y="66" width="5" height="8"/><rect x="66" y="66" width="5" height="8"/><rect x="84" y="66" width="5" height="8"/><rect x="96" y="66" width="5" height="8"/><rect x="114" y="66" width="5" height="8"/><rect x="126" y="66" width="5" height="8"/></g><rect x="0" y="80" width="150" height="40" fill="#2b2621"/><rect x="6" y="120" width="10" height="10" fill="#1d1a17"/><rect x="134" y="120" width="10" height="10" fill="#1d1a17"/><rect x="60" y="20" width="30" height="20" fill="#f4efe6" opacity=".9"/>'},
+bath:{n:'浴缸',c:'卧室',w:36,vb:'0 0 170 80',s:'<path d="M0 20h170v10c0 26-20 40-46 40H46C20 70 0 56 0 30z" fill="#fffaf2"/><path d="M6 20h158" stroke="#e8dcc8" stroke-width="3"/><ellipse cx="60" cy="18" rx="12" ry="5" fill="#fff"/><ellipse cx="74" cy="16" rx="9" ry="4" fill="#fff"/><path d="M150 20V2h-10" stroke="#b48a66" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M30 70l-6 10M140 70l6 10" stroke="#b48a66" stroke-width="5" stroke-linecap="round"/>'},
+cat:{n:'猫咪',c:'阳台',w:10,vb:'0 0 60 60',s:'<path d="M14 58c-6-14 0-30 16-30s22 16 16 30z" fill="#3a3530"/><circle cx="30" cy="22" r="13" fill="#3a3530"/><path d="M19 14l2-12 8 8zM41 14l-2-12-8 8z" fill="#3a3530"/><circle cx="25" cy="22" r="2.3" fill="#e3c88f"/><circle cx="35" cy="22" r="2.3" fill="#e3c88f"/><path d="M46 54c10 0 12-10 6-14" stroke="#3a3530" stroke-width="4" fill="none" stroke-linecap="round"/>'}
+};
+var CATS=['客厅','卧室','厨房','书房','阳台','绿植','灯具','墙饰'];
+var ROOMS=[{id:'lv',n:'客厅'},{id:'bd',n:'卧室'},{id:'kt',n:'厨房'},{id:'st',n:'书房'},{id:'bc',n:'阳台'}];
+var WALLS=['#efe6d8','#e6dccf','#dfe5ea','#dde3d3','#eedfdb','#f4efe6','#d9d2e3','#3c3f4b'];
+var FLOORS=['#c9a27c','#d8bd9c','#8a6548','#e2d2bb','#bdbab4','#a7b3a4','#e6dfd6'];
+function it(k,x,y,s,f){return{id:uid(),k:k,x:x,y:y,s:s||1,f:f||0}}
+function defHouse(){return{rooms:{
+ lv:{wall:'#efe6d8',floor:'#c9a27c',items:[it('window',30,44),it('art',72,38),it('rug',50,92),it('sofa',48,76),it('table',50,93),it('lamp',85,80),it('plant',13,84),it('cat',62,96)]},
+ bd:{wall:'#dfe5ea',floor:'#e2d2bb',items:[it('window',22,44),it('art2',62,36),it('ward',86,76),it('bed',48,84),it('night',17,86),it('pothos',17,70)]},
+ kt:{wall:'#f4efe6',floor:'#bdbab4',items:[it('clock',72,30),it('counter',34,74),it('fridge',82,74),it('dining',50,96)]},
+ st:{wall:'#dde3d3',floor:'#8a6548',items:[it('window',58,44),it('shelf',16,76),it('desk',60,84),it('chair',70,94),it('plant',90,86)]},
+ bc:{wall:'#eedfdb',floor:'#d8bd9c',items:[it('window',50,44),it('rattan',34,86),it('catbed',70,90),it('plant',88,80),it('pothos',12,72)]}}}}
+
+/* ---------- people ---------- */
+function me(){var n=g('st_name')||'我',a=g('st_av'),d='';try{var cid=g('me_cur');if(cid){var mi=J('me_ids',[]).filter(function(x){return x.id===cid})[0];if(mi){n=mi.name||n;a=mi.img||a;d=mi.desc||''}}}catch(e){}return{name:n,img:a,desc:d}}
+function chars(){var R=[];try{if(parent!==window&&parent.ctRows)parent.ctRows().forEach(function(r){if(r&&r.name)R.push({name:r.name,img:r.img||'',desc:''})})}catch(e){}
+ J('wx_extra',[]).forEach(function(c){if(c&&c.name)R.push({name:c.name,img:c.img||'',desc:c.desc||c.persona||c.setting||''})});if(!R.length)R.push({name:'TA',img:'',desc:''});return R}
+var CH=chars(),cur=CH.filter(function(c){return c.name===g('home_cur')})[0]||CH[0];
+function avH(p){return p.img?'<img src="'+esc(p.img)+'">':esc((p.name||'?').slice(0,1))}
+var H,room='lv',sel=null;
+function hk(){return'home_'+cur.name}
+function load(){H=J(hk(),null);if(!H){H=defHouse();save()}}
+function save(){S(hk(),H)}
+function R(){return H.rooms[room]}
+
+/* ---------- render ---------- */
+function renderWho(){var m=me();var days=J('home_since_'+cur.name,null);if(!days){days=today();S('home_since_'+cur.name,days)}
+ var n=Math.max(1,Math.round((new Date(today())-new Date(days))/864e5)+1);
+ $('#who').innerHTML='<div class="pair"><div class="av">'+avH(m)+'</div><div class="av">'+avH(cur)+'</div></div><div class="tx"><b>'+esc(m.name)+' & '+esc(cur.name)+'</b><i>一起住进小家的第 '+n+' 天</i></div>';
+ $('#dayT').textContent=cur.name+' 的一天';$('#rf').textContent='看看 '+cur.name+' 现在在做什么'}
+function renderChs(){$('#chs').innerHTML=CH.map(function(c){return'<button data-c="'+esc(c.name)+'" class="'+(c.name===cur.name?'on':'')+'"><span class="av">'+avH(c)+'</span>'+esc(c.name)+'</button>'}).join('')}
+function renderRooms(){var d=J('home_day_'+cur.name,{});var at=d.now&&d.now.room;$('#rms').innerHTML=ROOMS.map(function(r){return'<button data-r="'+r.id+'" class="'+(r.id===room?'on':'')+'">'+r.n+(at===r.n?'<i></i>':'')+'</button>'}).join('')}
+function svgOf(k,uidp){var f=F[k];if(!f)return'';var s=f.s;if(uidp)s=s.replace(/id="(\w+)"/g,'id="$1'+uidp+'"').replace(/url\(#(\w+)\)/g,'url(#$1'+uidp+')');return'<svg viewBox="'+f.vb+'" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>'}
+function renderStage(){var r=R(),st=$('#stage');st.style.setProperty('--wall',r.wall);st.style.setProperty('--floor',r.floor);
+ var L=r.items.slice().sort(function(a,b){var fa=F[a.k]||{},fb=F[b.k]||{};var za=fa.wall?0:fa.flat?1:2,zb=fb.wall?0:fb.flat?1:2;return za-zb||(a.z||0)-(b.z||0)||a.y-b.y});
+ var h=L.map(function(o,i){var f=F[o.k];if(!f)return'';return'<div class="it'+(o.f?' fl':'')+(sel===o.id?' sel':'')+'" data-i="'+o.id+'" style="left:'+o.x+'%;top:'+o.y+'%;width:'+(f.w*o.s)+'%;z-index:'+(i+1)+'">'+svgOf(o.k,o.id)+'</div>'}).join('');
+ var d=J('home_day_'+cur.name,{});var rn=ROOMS.filter(function(x){return x.id===room})[0].n;
+ if(d.now&&d.now.room===rn){h+='<div class="char" style="left:'+(d.now.x||64)+'%;top:'+(d.now.y||90)+'%"><div class="bub">'+esc(d.now.t)+'</div><div class="me">'+avH(cur)+'</div><div class="sh"></div></div>'}
+ $('#items').innerHTML=h;placeTb()}
+function placeTb(){var tb=$('#tb');var o=sel&&R().items.filter(function(x){return x.id===sel})[0];if(!o){tb.classList.remove('on');return}
+ var el=document.querySelector('.it[data-i="'+sel+'"]');if(!el){tb.classList.remove('on');return}var st=$('#stage').getBoundingClientRect(),b=el.getBoundingClientRect();
+ var x=(b.left+b.width/2-st.left),y=Math.max(46,b.top-st.top-10);x=Math.min(st.width-96,Math.max(96,x));tb.style.left=x+'px';tb.style.top=y+'px';tb.classList.add('on')}
+function renderAll(){renderWho();renderRooms();renderStage();renderDay()}
+
+/* ---------- drag ---------- */
+var drag=null;
+$('#stage').addEventListener('pointerdown',function(e){if(e.target.closest('#tb'))return;var el=e.target.closest('.it');if(!el){if(sel){sel=null;renderStage()}return}
+ var o=R().items.filter(function(x){return x.id===el.dataset.i})[0];if(!o)return;var st=this.getBoundingClientRect();drag={o:o,el:el,sx:e.clientX,sy:e.clientY,ox:o.x,oy:o.y,w:st.width,h:st.height,moved:false};el.setPointerCapture&&el.setPointerCapture(e.pointerId);$('#tb').classList.remove('on')});
+$('#stage').addEventListener('pointermove',function(e){if(!drag)return;var dx=(e.clientX-drag.sx)/drag.w*100,dy=(e.clientY-drag.sy)/drag.h*100;if(Math.abs(dx)+Math.abs(dy)>1.2)drag.moved=true;if(!drag.moved)return;
+ var f=F[drag.o.k];drag.o.x=Math.max(2,Math.min(98,drag.ox+dx));drag.o.y=Math.max(f.wall?14:30,Math.min(f.wall?56:100,drag.oy+dy));drag.el.style.left=drag.o.x+'%';drag.el.style.top=drag.o.y+'%'});
+function endDrag(){if(!drag)return;var d=drag;drag=null;if(d.moved){save();sel=d.o.id;renderStage()}else{sel=sel===d.o.id?null:d.o.id;renderStage()}}
+$('#stage').addEventListener('pointerup',endDrag);$('#stage').addEventListener('pointercancel',endDrag);
+$('#tb').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var r=R(),o=r.items.filter(function(x){return x.id===sel})[0];if(!o)return;var a=b.dataset.a;
+ if(a==='s-')o.s=Math.max(.5,+(o.s-.1).toFixed(2));if(a==='s+')o.s=Math.min(2,+(o.s+.1).toFixed(2));if(a==='f')o.f=o.f?0:1;
+ if(a==='up'){var mz=0;r.items.forEach(function(x){mz=Math.max(mz,x.z||0)});o.z=mz+1}
+ if(a==='del'){r.items=r.items.filter(function(x){return x.id!==o.id});sel=null;toast('已收起 '+F[o.k].n)}save();renderStage()});
+
+/* ---------- shop & deco ---------- */
+var cat='客厅';
+function renderShop(){$('#cats').innerHTML=CATS.map(function(c){return'<button data-k="'+c+'" class="'+(c===cat?'on':'')+'">'+c+'</button>'}).join('');
+ $('#grid').innerHTML=Object.keys(F).filter(function(k){return F[k].c===cat}).map(function(k){return'<button class="gi" data-f="'+k+'"><div class="th">'+svgOf(k,'t'+k)+'</div><span>'+F[k].n+'</span></button>'}).join('')}
+$('#bShop').onclick=function(){var on=!$('#shop').classList.contains('on');$('#shop').classList.toggle('on',on);this.classList.toggle('on',on);$('#deco').classList.remove('on');$('#bDeco').classList.remove('on');if(on){renderShop();setTimeout(function(){$('#shop').scrollIntoView({behavior:'smooth',block:'nearest'})},50)}};
+$('#cats').onclick=function(e){var b=e.target.closest('[data-k]');if(b){cat=b.dataset.k;renderShop()}};
+$('#grid').onclick=function(e){var b=e.target.closest('[data-f]');if(!b)return;var k=b.dataset.f,f=F[k];var o=it(k,40+Math.random()*20,f.wall?40:f.flat?92:84+Math.random()*8);R().items.push(o);sel=o.id;save();renderStage();$('#stage').scrollIntoView({behavior:'smooth',block:'center'});toast('添置了 '+f.n+'，拖动摆到喜欢的位置')};
+function renderDeco(){var r=R();$('#walls').innerHTML=WALLS.map(function(c){return'<button data-w="'+c+'" class="'+(c===r.wall?'on':'')+'" style="background:'+c+'"></button>'}).join('');$('#floors').innerHTML=FLOORS.map(function(c){return'<button data-fl="'+c+'" class="'+(c===r.floor?'on':'')+'" style="background:'+c+'"></button>'}).join('')}
+$('#bDeco').onclick=function(){var on=!$('#deco').classList.contains('on');$('#deco').classList.toggle('on',on);this.classList.toggle('on',on);$('#shop').classList.remove('on');$('#bShop').classList.remove('on');if(on)renderDeco()};
+$('#deco').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.w)R().wall=b.dataset.w;if(b.dataset.fl)R().floor=b.dataset.fl;save();renderDeco();renderStage()};
+$('#rms').onclick=function(e){var b=e.target.closest('[data-r]');if(!b)return;room=b.dataset.r;sel=null;renderRooms();renderStage();if($('#deco').classList.contains('on'))renderDeco()};
+$('#swB').onclick=function(){var c=$('#chs');c.style.display=c.style.display==='none'?'':'none';renderChs()};
+$('#chs').onclick=function(e){var b=e.target.closest('[data-c]');if(!b)return;cur=CH.filter(function(c){return c.name===b.dataset.c})[0]||cur;LS.setItem('home_cur',cur.name);room='lv';sel=null;load();renderChs();ensureDay();renderAll()};
+$('#back').onclick=function(){try{parent.closeHome&&parent.closeHome()}catch(e){history.back()}};
+addEventListener('resize',placeTb);
+
+/* ---------- daily life ---------- */
+var ACT={sofa:['窝在沙发上睡了个午觉','抱着靠枕在沙发上追剧'],arm:['坐在单人椅里发了会儿呆'],table:['在茶几上泡了一壶茶'],rug:['光着脚在地毯上做拉伸'],lamp:['开着落地灯看书'],plant:['给琴叶榕擦了叶子'],pothos:['给小盆栽浇了水'],shelf:['在书架前挑了一本旧书'],desk:['在书桌前写了很久的东西'],chair:['坐在木椅上晃着腿'],clock:['抬头看了看挂钟，等你回来'],window:['趴在窗边看了一会儿天'],art:['把挂画扶正了一点'],art2:['盯着那幅线条画看了很久'],tv:['开着电视当背景音'],bed:['赖床多睡了二十分钟','把被子叠得整整齐齐'],night:['在床头柜上留了张便利贴'],ward:['把你的衣服也挂进了衣柜'],counter:['在厨房给你做了早餐','煮了一锅汤'],fridge:['往冰箱里塞满了你爱喝的'],dining:['在餐桌上摆好了两副碗筷'],rattan:['在藤椅上晒着太阳睡着了'],catbed:['把猫窝拍松了一点'],piano:['弹了一首不成调的曲子'],bath:['泡了一个很长的澡'],cat:['陪猫咪玩了逗猫棒']};
+function fullList(){var L=[];ROOMS.forEach(function(r){var its=H.rooms[r.id].items.map(function(o){return F[o.k]&&F[o.k].n}).filter(Boolean);L.push(r.n+'：'+(its.join('、')||'空着'))});return L.join('\n')}
+function localDay(){var now=new Date(),h=now.getHours(),log=[],pool=[];ROOMS.forEach(function(r){H.rooms[r.id].items.forEach(function(o){(ACT[o.k]||[]).forEach(function(a){pool.push({room:r.n,e:a})})})});
+ if(!pool.length)pool=[{room:'客厅',e:'在空荡荡的客厅里转了一圈，想着该添点什么'}];
+ var slots=[7,9,11,13,15,17,19,21,23].filter(function(x){return x<=Math.max(7,h)});pool.sort(function(){return Math.random()-.5});
+ slots.forEach(function(s,i){var p=pool[i%pool.length];log.push({t:pad(s)+':'+pad(Math.floor(Math.random()*6)*10),room:p.room,e:p.e})});
+ var last=pool[Math.floor(Math.random()*pool.length)];return{date:today(),now:{room:last.room,t:last.e.replace(/^在/,'正在')},log:log,local:1}}
+function placeNow(d){d.now.x=30+Math.random()*45;d.now.y=88+Math.random()*8;return d}
+function ensureDay(){var d=J('home_day_'+cur.name,null);if(!d||d.date!==today()){d=placeNow(localDay());S('home_day_'+cur.name,d)}}
+function renderDay(){var d=J('home_day_'+cur.name,{});if(!d.now)return;$('#dayD').textContent=today().slice(5).replace('-','月')+'日';
+ $('#now').innerHTML='<span class="dot"></span><p>'+esc(d.now.t)+'<small>此刻在'+esc(d.now.room)+'</small></p>';
+ $('#log').innerHTML=(d.log||[]).slice().reverse().map(function(x){return'<div class="lg"><em>'+esc(x.t)+'</em><div><small>'+esc(x.room)+'</small><p>'+esc(x.e)+'</p></div></div>'}).join('')}
+function cfg(){var u=g('st_api_url').trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,''),k=g('st_api_key').trim();return u&&k?{u:u,k:k,m:g('st_api_model').trim()||'gpt-4o-mini'}:null}
+function parse(t){t=String(t).replace(/```(json)?/gi,'').trim();try{return JSON.parse(t)}catch(e){}var c=t.indexOf('{'),d=t.lastIndexOf('}');if(c>=0&&d>c)return JSON.parse(t.slice(c,d+1));throw new Error('格式不对')}
+var busy=false;
+$('#rf').onclick=function(){if(busy)return;var c=cfg(),b=this;
+ if(!c){var d0=placeNow(localDay());S('home_day_'+cur.name,d0);renderAll();toast(cur.name+' 换了个地方待着');return}
+ busy=true;b.disabled=true;b.textContent='正在悄悄看一眼…';var m=me(),n=new Date();
+ var pr='你在扮演「'+cur.name+'」'+(cur.desc?'，人设：'+cur.desc.slice(0,1200):'')+'。你和「'+m.name+'」'+(m.desc?'（'+m.desc.slice(0,300)+'）':'')+'共同住在一间虚拟小家里。家里各房间的陈设：\n'+fullList()+'\n\n现在是 '+pad(n.getHours())+':'+pad(n.getMinutes())+'。写出'+cur.name+'今天从早上到现在在家里的生活片段，只能用到上面存在的房间和家具，要符合人设，细腻、有生活感，偶尔和'+m.name+'有关（想念、给 TA 留东西、等 TA 回家）。返回 JSON：{"now":{"room":"此刻所在房间名（必须是 客厅/卧室/厨房/书房/阳台 之一）","t":"此刻状态，一句话 20 字内，第一人称口吻或动作描写"},"log":[{"t":"HH:MM","room":"房间名","e":"做了什么，30 字内"}]}，log 5~8 条按时间顺序，不能晚于现在。';
+ fetch(c.u+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.k},body:JSON.stringify({model:c.m,temperature:.95,messages:[{role:'system',content:'只输出合法 JSON，不要解释，不要代码块。'},{role:'user',content:pr}]})})
+ .then(function(r){return r.ok?r.json():r.text().then(function(t){throw new Error('API 出错（'+r.status+'）'+t.slice(0,60))})})
+ .then(function(j){var r=parse(j.choices[0].message.content);if(!r.now||!r.log)throw new Error('没生成出来，再试一次');var rn=ROOMS.map(function(x){return x.n});if(rn.indexOf(r.now.room)<0)r.now.room='客厅';
+  var d=placeNow({date:today(),now:{room:r.now.room,t:String(r.now.t||'')},log:r.log.filter(function(x){return x&&x.e}).map(function(x){return{t:String(x.t||''),room:String(x.room||''),e:String(x.e)}})});S('home_day_'+cur.name,d);
+  var rid=ROOMS.filter(function(x){return x.n===d.now.room})[0];if(rid)room=rid.id;renderAll();$('#stage').scrollIntoView({behavior:'smooth',block:'center'})})
+ .catch(function(e){toast(e.message||'出错了',2600)}).then(function(){busy=false;b.disabled=false;b.textContent='看看 '+cur.name+' 现在在做什么'})};
+
+/* init */
+load();ensureDay();(function(){var d=J('home_day_'+cur.name,{});var r=d.now&&ROOMS.filter(function(x){return x.n===d.now.room})[0];if(r)room=r.id})();renderAll();
+if(CH.length>1)$('#swB').style.display='';else $('#swB').style.visibility='hidden';
+})();
+</script>
+</body>
+</html>
