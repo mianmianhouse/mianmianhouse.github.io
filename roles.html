@@ -95,8 +95,8 @@ input,textarea{font:inherit;color:inherit;-webkit-user-select:text;user-select:t
 /* sheet + toast (same as 绵绵屋) */
 .zmask{position:fixed;inset:0;z-index:20;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .25s}
 .zmask.on{opacity:1;pointer-events:auto}
-.zsh{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);z-index:21;width:min(92vw,420px);background:#fff;border:1.5px solid #555;border-radius:26px;padding:24px 20px 18px;text-align:center;box-shadow:0 10px 30px #00000014;transform:translate(-50%,140%);transition:transform .32s cubic-bezier(.25,.9,.3,1)}
-.zsh.on{transform:translate(-50%,0)}
+.zsh{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);z-index:21;width:min(92vw,420px);background:#fff;border:1.5px solid #555;border-radius:26px;padding:24px 20px 18px;text-align:center;box-shadow:0 10px 30px #00000014;transform:translate(-50%,calc(100% + 120px));opacity:0;visibility:hidden;pointer-events:none;transition:transform .32s cubic-bezier(.25,.9,.3,1),opacity .2s,visibility 0s .32s}
+.zsh.on{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto;transition:transform .32s cubic-bezier(.25,.9,.3,1),opacity .2s,visibility 0s}
 .zsh h3{margin:0;font-size:18px;font-weight:600}
 .zsh p{margin:10px 0 18px;font-size:13px;color:#777;line-height:1.7}
 .zsh .rw{display:flex;gap:10px}
