@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f3f1ec">
+<title>私人博物馆</title>
+<style>
+:root{--wall:#f3f1ec;--wall2:#e9e5dd;--ink:#1f1d1b;--mu:#8c867c;--ln:rgba(31,29,27,.1);--br:#a08250;--serif:"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif;--en:"Didot","Bodoni 72",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--wall)}
+body{color:var(--ink);font-family:-apple-system,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased;font-size:15px}
+button,input,textarea{font:inherit;color:inherit;background:none;border:0;outline:0}
+input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:#0e0d0c;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .9s ease;overflow:hidden}
+#intro.out{opacity:0;pointer-events:none}
+.lamps{display:flex;gap:26px;margin-bottom:46px}
+.lamp{width:54px;height:72px;position:relative}
+.lamp:before{content:"";position:absolute;left:50%;top:-200px;width:180px;height:300px;transform:translateX(-50%);background:radial-gradient(ellipse 50% 100% at 50% 0,rgba(255,236,200,.35),transparent 70%);opacity:0;animation:on .5s ease forwards}
+.lamp i{position:absolute;inset:0;border:1px solid rgba(255,240,215,.0);background:#1a1816;opacity:0;animation:fr .6s ease forwards}
+.lamp:nth-child(1):before,.lamp:nth-child(1) i{animation-delay:.5s}
+.lamp:nth-child(2):before,.lamp:nth-child(2) i{animation-delay:1s}
+.lamp:nth-child(3):before,.lamp:nth-child(3) i{animation-delay:1.5s}
+.lamp:nth-child(2){height:88px;margin-top:-8px}
+@keyframes on{to{opacity:1}}
+@keyframes fr{to{opacity:1;border-color:rgba(255,240,215,.55);background:linear-gradient(160deg,#3a342c,#201d19)}}
+.in-t{color:#f3efe6;font-family:var(--serif);font-size:26px;letter-spacing:14px;text-indent:14px;opacity:0;animation:fu 1s ease 2.1s forwards}
+.in-l{width:0;height:1px;background:#a08250;margin:16px 0;animation:wl 1s ease 2.4s forwards}
+.in-s{color:#a39a8c;font-family:var(--en);font-size:11px;letter-spacing:6px;opacity:0;animation:fu 1s ease 2.6s forwards}
+@keyframes wl{to{width:120px}}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* shell */
+.app{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.hd{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;flex:none}
+.ib{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ln);background:#faf9f6}
+.ttl{text-align:center}
+.ttl b{display:block;font-family:var(--serif);font-weight:600;font-size:16px;letter-spacing:6px;text-indent:6px}
+.ttl i{display:block;font-style:normal;font-family:var(--en);font-size:9px;letter-spacing:4px;color:var(--mu);margin-top:2px}
+.sc{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 20px calc(52px + env(safe-area-inset-bottom))}
+.v{display:none;animation:fi .35s ease}.v.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.mu{color:var(--mu)}
+.eb{font-family:var(--en);font-size:10px;letter-spacing:4px;color:var(--br)}
+/* lobby */
+.lob{padding:22px 0 8px}
+.lob h1{font-family:var(--serif);font-weight:600;font-size:30px;letter-spacing:4px;line-height:1.35;margin-top:10px}
+.lob p{font-family:var(--serif);font-size:13.5px;color:var(--mu);line-height:1.9;margin-top:10px}
+.lob .st{display:flex;gap:26px;margin-top:20px;padding-top:16px;border-top:1px solid var(--ln)}
+.lob .st b{display:block;font-family:var(--en);font-weight:400;font-size:26px}
+.lob .st i{font-style:normal;font-size:11px;color:var(--mu);letter-spacing:1px}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:34px 0 14px}
+.sec b{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:3px}
+.sec b small{font-family:var(--en);font-style:italic;font-weight:400;font-size:11px;letter-spacing:2px;color:var(--mu);margin-left:8px}
+.sec button{font-size:12.5px;color:var(--br)}
+.hall{display:block;width:100%;text-align:left;position:relative;margin-bottom:16px;border-radius:2px;overflow:hidden;min-height:188px;padding:20px 20px 18px;display:flex;flex-direction:column;box-shadow:0 22px 40px -28px rgba(31,29,27,.55)}
+.hall .lt{position:absolute;left:50%;top:-80px;width:260px;height:260px;transform:translateX(-50%);background:radial-gradient(ellipse 50% 60% at 50% 30%,rgba(255,246,228,.55),transparent 70%);pointer-events:none}
+.hall .fr{display:flex;gap:10px;margin:6px 0 16px;position:relative;align-items:flex-end;height:74px}
+.hall .fr span{display:block;background:#fff center/cover;border:3px solid #fff;box-shadow:0 6px 14px -6px rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.06)}
+.hall .fr span.t{display:grid;place-items:center;font-family:var(--serif);font-size:9px;color:#555;padding:4px;line-height:1.3;text-align:center;overflow:hidden}
+.hall .no{font-family:var(--en);font-size:10px;letter-spacing:3px;opacity:.65;position:relative}
+.hall h3{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:3px;margin-top:auto;position:relative}
+.hall em{font-style:normal;font-size:12px;opacity:.7;margin-top:4px;position:relative;font-family:var(--serif)}
+.hall .ct{position:absolute;right:18px;bottom:18px;font-family:var(--en);font-size:12px;letter-spacing:1px;opacity:.7}
+.newh{width:100%;height:60px;border:1px dashed rgba(31,29,27,.25);border-radius:2px;color:var(--mu);font-family:var(--serif);letter-spacing:3px;font-size:13.5px}
+/* hall view */
+.hv-h{padding:26px 22px 22px;margin:0 -20px;position:relative;overflow:hidden}
+.hv-h .lt{position:absolute;left:50%;top:-120px;width:360px;height:320px;transform:translateX(-50%);background:radial-gradient(ellipse 50% 60% at 50% 30%,rgba(255,246,228,.5),transparent 70%);pointer-events:none}
+.hv-h h2{font-family:var(--serif);font-size:28px;letter-spacing:4px;margin-top:8px;position:relative}
+.hv-h p{font-family:var(--serif);font-size:13.5px;line-height:1.9;opacity:.75;margin-top:8px;position:relative}
+.sw{display:flex;gap:10px;margin-top:14px;position:relative;align-items:center}
+.sw button{width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.sw button.on{box-shadow:0 0 0 2px var(--wall),0 0 0 3.5px currentColor}
+.sw span{font-size:11px;opacity:.6;margin-right:2px}
+.wallr{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:30px 20px 10px}
+.wallr::-webkit-scrollbar{display:none}
+.pc{flex:none;width:62%;scroll-snap-align:center;text-align:center;position:relative}
+.pc:before{content:"";position:absolute;left:50%;top:-30px;width:200px;height:200px;transform:translateX(-50%);background:radial-gradient(ellipse 50% 55% at 50% 20%,rgba(255,244,222,.65),transparent 72%);pointer-events:none}
+.frm{position:relative;background:#fff;padding:10px;box-shadow:0 22px 34px -20px rgba(31,29,27,.6),0 0 0 1px rgba(31,29,27,.05);border:7px solid #2a2622}
+.frm.g{border-color:#b89a63}
+.frm.w{border-color:#f7f5f0}
+.frm .im{aspect-ratio:4/5;background:#ece8e0 center/cover}
+.frm .tx{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;padding:14px;font-family:var(--serif);font-size:14px;line-height:1.9;color:#2b2825;background:#fbfaf7;overflow:hidden;text-align:left}
+.frm .tx.s{font-size:12.5px}
+.plq{display:inline-block;margin-top:18px;background:#faf9f6;padding:8px 14px;text-align:left;box-shadow:0 1px 3px rgba(0,0,0,.08);min-width:70%}
+.plq b{display:block;font-family:var(--serif);font-size:13.5px;font-weight:600}
+.plq i{display:block;font-style:normal;font-size:10.5px;color:var(--mu);margin-top:2px;letter-spacing:.5px}
+.lst{margin-top:26px}
+.row{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln);width:100%;text-align:left}
+.row .th{width:52px;height:64px;flex:none;background:#ece8e0 center/cover;border:3px solid #fff;box-shadow:0 4px 10px -4px rgba(0,0,0,.3);display:grid;place-items:center;font-family:var(--serif);font-size:9px;color:#555;overflow:hidden;line-height:1.3;padding:2px}
+.row b{display:block;font-family:var(--serif);font-size:15px;font-weight:600}
+.row i{display:block;font-style:normal;font-size:11.5px;color:var(--mu);margin-top:3px}
+.row .n{margin-left:auto;font-family:var(--en);font-size:11px;color:var(--mu);letter-spacing:1px}
+.addb{width:100%;height:48px;margin-top:18px;background:var(--ink);color:#f3efe6;border-radius:2px;font-family:var(--serif);letter-spacing:4px;font-size:14px}
+.ghost{width:100%;height:42px;margin-top:10px;border:1px solid var(--ln);border-radius:2px;font-size:12.5px;color:var(--mu)}
+.empty{text-align:center;color:var(--mu);font-family:var(--serif);font-size:13.5px;line-height:1.9;padding:26px 10px}
+/* exhibit */
+.ex-st{position:relative;margin:0 -20px;padding:40px 18% 30px;text-align:center}
+.ex-st:before{content:"";position:absolute;left:50%;top:-40px;width:340px;height:340px;transform:translateX(-50%);background:radial-gradient(ellipse 50% 55% at 50% 22%,rgba(255,244,222,.75),transparent 72%);pointer-events:none}
+.ex-st .frm .im{aspect-ratio:auto;min-height:200px}
+.ex-st .frm .im img{display:block;width:100%}
+.ex-st .frm .tx{aspect-ratio:auto;min-height:220px;font-size:15px}
+.lab{background:#faf9f6;padding:22px 20px;box-shadow:0 1px 3px rgba(0,0,0,.06);position:relative}
+.lab .cn{font-family:var(--en);font-size:10.5px;letter-spacing:3px;color:var(--br)}
+.lab h2{font-family:var(--serif);font-size:23px;letter-spacing:2px;margin-top:8px;line-height:1.4}
+.lab .meta{display:grid;grid-template-columns:64px 1fr;gap:7px 10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--ln);font-size:12.5px}
+.lab .meta dt{color:var(--mu)}
+.lab .meta dd{font-family:var(--serif)}
+.cur{margin-top:22px}
+.cur p{font-family:var(--serif);font-size:15px;line-height:2.05;color:#2d2a27;white-space:pre-wrap}
+.cur p:empty:before{content:attr(data-ph);color:var(--mu)}
+.mini{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--ln);border-radius:16px;font-size:12px;color:var(--ink);margin-top:12px;background:#faf9f6}
+.gb{margin-top:6px}
+.rv{display:flex;gap:12px;padding:16px 0;border-bottom:1px solid var(--ln)}
+.av{width:36px;height:36px;border-radius:50%;overflow:hidden;background:#d9d3c8;display:grid;place-items:center;font-family:var(--serif);flex:none;font-size:13px}
+.av img{width:100%;height:100%;object-fit:cover}
+.rv .bd{flex:1;min-width:0}
+.rv .nm{display:flex;justify-content:space-between;font-size:12.5px}
+.rv .nm b{font-weight:600}
+.rv .nm span{color:var(--mu);font-family:var(--en);font-size:11px}
+.rv p{font-family:var(--serif);font-size:14.5px;line-height:1.85;margin-top:5px}
+.rv .x{font-size:11px;color:var(--mu);margin-top:4px}
+.chs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px 4px}
+.chs::-webkit-scrollbar{display:none}
+.chs button{flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 13px 0 3px;border-radius:18px;border:1px solid var(--ln);font-size:13px;background:#faf9f6}
+.chs button .av{width:30px;height:30px;font-size:11px}
+.chs button.on{background:var(--ink);color:#f3efe6;border-color:var(--ink)}
+.inv{width:100%;height:46px;margin-top:12px;border:1px solid var(--ink);border-radius:2px;font-family:var(--serif);letter-spacing:3px;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:8px}
+.inv[disabled]{opacity:.55}
+.del{display:block;margin:30px auto 0;font-size:12px;color:#a2463a}
+/* form */
+.seg{display:flex;border:1px solid var(--ink);border-radius:2px;overflow:hidden;margin-top:6px}
+.seg button{flex:1;height:40px;font-family:var(--serif);font-size:13.5px;letter-spacing:2px}
+.seg button.on{background:var(--ink);color:#f3efe6}
+.fl{margin-top:22px}
+.fl label{display:block;font-size:11px;letter-spacing:2px;color:var(--mu);margin-bottom:6px}
+.fl input,.fl textarea{width:100%;border-bottom:1px solid rgba(31,29,27,.2);padding:8px 0;font-family:var(--serif);font-size:15px;resize:none;line-height:1.8}
+.fl textarea{min-height:96px}
+.upl{width:100%;aspect-ratio:4/3;border:1px dashed rgba(31,29,27,.25);display:grid;place-items:center;color:var(--mu);font-size:12.5px;background:#faf9f6 center/contain no-repeat;position:relative}
+.hs{display:flex;gap:8px;flex-wrap:wrap}
+.hs button{height:34px;padding:0 13px;border:1px solid var(--ln);border-radius:17px;font-size:12.5px;font-family:var(--serif);background:#faf9f6}
+.hs button.on{background:var(--ink);color:#f3efe6;border-color:var(--ink)}
+.pick{max-height:300px;overflow-y:auto;border:1px solid var(--ln);background:#faf9f6;margin-top:8px}
+.pick button{display:block;width:100%;text-align:left;padding:10px 12px;border-bottom:1px solid var(--ln);font-size:13.5px;line-height:1.6}
+.pick button i{font-style:normal;font-size:11px;color:var(--mu);display:block}
+[contenteditable]{outline:0;border-radius:2px}
+[contenteditable]:focus{background:rgba(160,130,80,.08);box-shadow:0 0 0 1px rgba(160,130,80,.35)}
+.ld{display:inline-flex;gap:4px}.ld i{width:5px;height:5px;border-radius:50%;background:currentColor;animation:lp 1.2s infinite}.ld i:nth-child(2){animation-delay:.2s}.ld i:nth-child(3){animation-delay:.4s}
+@keyframes lp{50%{opacity:.25}}
+.toast{position:fixed;left:50%;top:44%;transform:translate(-50%,6px);background:rgba(31,29,27,.94);color:#f3efe6;font-size:13px;padding:9px 16px;border-radius:6px;opacity:0;pointer-events:none;transition:all .22s;z-index:120;max-width:82vw;text-align:center;line-height:1.5}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="intro"><div class="lamps"><div class="lamp"><i></i></div><div class="lamp"><i></i></div><div class="lamp"><i></i></div></div><div class="in-t">私人博物馆</div><div class="in-l"></div><div class="in-s">MUSEUM OF ME</div></div>
+<div class="app">
+ <div class="hd"><button class="ib" id="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f1d1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="ttl"><b id="tB">私人博物馆</b><i id="tI">MUSEUM OF ME</i></div><div style="width:38px"></div></div>
+ <div class="sc" id="sc"><section class="v on" id="v-lobby"></section><section class="v" id="v-hall"></section><section class="v" id="v-ex"></section><section class="v" id="v-new"></section></div>
+</div>
+<div class="toast" id="toast"></div>
+<input type="file" id="file" accept="image/*" style="display:none">
+<script>
+(function(){
+var LS=localStorage;
+function $(s){return document.querySelector(s)}
+function g(k){return LS.getItem(k)||''}
+function J(k,d){try{var v=JSON.parse(LS.getItem(k));return v==null?d:v}catch(e){return d}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(t,ms){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},ms||1900)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function pad(n,l){n=String(n);while(n.length<(l||2))n='0'+n;return n}
+function today(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+(function(){function end(){$('#intro').classList.add('out');setTimeout(function(){$('#intro').style.display='none'},950)}var k=setTimeout(end,3900);$('#intro').onclick=function(){clearTimeout(k);end()}})();
+
+var WALLS=[['#efe9df','#1f1d1b','暖白'],['#2b2a28','#efe9df','炭灰'],['#6e2f2a','#f5e9e2','勃艮第'],['#2f4a43','#eef1ea','墨绿'],['#c9b79a','#26211b','亚麻'],['#27344a','#eceff4','午夜蓝'],['#d8c7c2','#2b2220','藕粉']];
+var FR=['','g','w'];
+function me(){var n=g('st_name')||'我',a=g('st_av');try{var cid=g('me_cur');if(cid){var mi=J('me_ids',[]).filter(function(x){return x.id===cid})[0];if(mi){n=mi.name||n;a=mi.img||a}}}catch(e){}return{name:n,img:a}}
+function chars(){var R=[],seen={};
+ try{if(parent!==window&&parent.ctRows)parent.ctRows().forEach(function(r){if(r&&r.name&&!seen[r.name]){seen[r.name]=1;R.push({name:r.name,img:r.img||'',desc:'',key:r.k})}})}catch(e){}
+ J('wx_extra',[]).forEach(function(c){if(!c||!c.id)return;var nm=g('t_wrx'+c.id+'n')||c.name;var d=c.desc||c.persona||c.setting||'';if(seen[nm]){R.forEach(function(x){if(x.name===nm){x.desc=x.desc||d;if(x.key==null)x.key='x'+c.id}});return}seen[nm]=1;R.push({name:nm,img:c.img||'',desc:d,key:'x'+c.id})});
+ return R}
+function chatOf(c){if(!c||c.key==null)return[];var L=null;try{if(parent.mmMsgs)L=parent.mmMsgs(c.key)}catch(e){}if(!L)L=J('chat_'+c.key,[]);return L||[]}
+var CH=chars();
+function avH(p){return'<div class="av">'+(p&&p.img?'<img src="'+esc(p.img)+'">':esc(((p&&p.name)||'?').slice(0,1)))+'</div>'}
+
+/* data */
+function db(){var d=J('mu_data',null);if(!d){d={seq:0,halls:[{id:'h1',name:'文字馆',sub:'那些想留住的句子',wall:0,fr:0},{id:'h2',name:'物品馆',sub:'有温度的小东西',wall:4,fr:2},{id:'h3',name:'故事馆',sub:'说给以后的自己听',wall:1,fr:1}],items:[]};save(d)}return d}
+function save(d){try{LS.setItem('mu_data',JSON.stringify(d));return true}catch(e){toast('存储空间满了，图片可以少放几张',2600);return false}}
+function hallOf(d,id){return d.halls.filter(function(h){return h.id===id})[0]}
+function itemOf(d,id){return d.items.filter(function(x){return x.id===id})[0]}
+var TY={text:'文字',object:'物品',story:'故事'};
+
+/* API */
+function cfg(){var u=g('st_api_url').trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,''),k=g('st_api_key').trim();return u&&k?{u:u,k:k,m:g('st_api_model').trim()||'gpt-4o-mini'}:null}
+function ai(content,json){var c=cfg();if(!c)return Promise.reject(new Error('先在「设置 › 聊天 API」填好地址、Key 和模型'));
+ return fetch(c.u+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.k},body:JSON.stringify({model:c.m,temperature:.85,messages:[{role:'system',content:json?'只输出合法 JSON，不要解释。':'只输出正文，不要加引号或说明。'},{role:'user',content:content}]})})
+ .then(function(r){return r.ok?r.json():r.text().then(function(){throw new Error('API 出错（'+r.status+'）')})})
+ .then(function(j){var t=String(j.choices[0].message.content||'').replace(/```(json)?/gi,'').trim();if(!json)return t.replace(/^["“]|["”]$/g,'');var a=t.indexOf('{'),b=t.lastIndexOf('}');return JSON.parse(t.slice(a,b+1))})}
+
+/* nav */
+var V='lobby',ST=[];
+function go(v,arg,noPush){if(!noPush)ST.push([V,CUR]);V=v;CUR=arg;document.querySelectorAll('.v').forEach(function(e){e.classList.remove('on')});var el=$('#v-'+v);el.classList.add('on');R[v](el,arg);$('#sc').scrollTop=0}
+var CUR=null;
+$('#back').onclick=function(){if(ST.length){var p=ST.pop();go(p[0],p[1],1)}else{try{parent.closeMuseum&&parent.closeMuseum()}catch(e){}}};
+function head(a,b){$('#tB').textContent=a;$('#tI').textContent=b}
+var R={};
+
+function frameH(x,h,small){var f=FR[(h&&h.fr)||0];return'<div class="frm '+f+'">'+(x.img?'<div class="im" style="background-image:url(\''+x.img+'\')"></div>':'<div class="tx'+(small||String(x.text||'').length>80?' s':'')+'">'+esc(String(x.text||x.desc||x.title).slice(0,small?70:160))+'</div>')+'</div>'}
+function thumb(x){return x.img?'<span style="background-image:url(\''+x.img+'\')"></span>':'<span class="t">'+esc(String(x.text||x.title).slice(0,14))+'</span>'}
+function cno(x){return'MM-'+String(x.date||today()).slice(0,4)+'-'+pad(x.no,3)}
+
+R.lobby=function(el){head('私人博物馆','MUSEUM OF ME');var d=db(),m=me();var rv=0;d.items.forEach(function(x){rv+=(x.reviews||[]).length});
+ var h='<div class="lob"><div class="eb">EST. '+(d.items.length?String(d.items.reduce(function(a,x){return x.date<a?x.date:a},'9999')).slice(0,4):new Date().getFullYear())+' · PERMANENT COLLECTION</div><h1>'+esc(m.name)+'<br>的私人博物馆</h1><p>收着那些说过的话、留下的东西和发生过的故事。每一件都有自己的展签，也欢迎 TA 们来看展留言。</p><div class="st"><div><b>'+d.halls.length+'</b><i>个展厅</i></div><div><b>'+d.items.length+'</b><i>件展品</i></div><div><b>'+rv+'</b><i>条观展留言</i></div></div></div>';
+ h+='<div class="sec"><b>展厅<small>GALLERIES</small></b><button id="nh">＋ 新展厅</button></div>';
+ h+=d.halls.map(function(hl,i){var w=WALLS[hl.wall||0],its=d.items.filter(function(x){return x.hall===hl.id}).slice(-3);return'<button class="hall" data-h="'+hl.id+'" style="background:'+w[0]+';color:'+w[1]+'"><div class="lt"></div><div class="no">GALLERY '+pad(i+1)+'</div><div class="fr">'+(its.length?its.map(function(x,j){var s=j===1?'width:56px;height:70px':'width:46px;height:58px';return thumb(x).replace('<span','<span style="'+s+'"').replace('" style="background','; background')}).join(''):'<span class="t" style="width:46px;height:58px;opacity:.6">虚位以待</span>')+'</div><h3>'+esc(hl.name)+'</h3><em>'+esc(hl.sub||'')+'</em><span class="ct">'+d.items.filter(function(x){return x.hall===hl.id}).length+' 件</span></button>'}).join('');
+ h+='<div id="nhf"></div>';
+ var latest=d.items.slice().sort(function(a,b){return(b.ct||0)-(a.ct||0)}).slice(0,4);
+ if(latest.length)h+='<div class="sec"><b>最新入藏<small>NEW ACQUISITIONS</small></b></div><div class="lst" style="margin-top:0">'+latest.map(rowH).join('')+'</div>';
+ h+='<button class="addb" id="add">收藏一件新展品</button>';
+ el.innerHTML=h;
+ el.onclick=function(e){var b;if(b=e.target.closest('[data-h]'))return go('hall',b.dataset.h);if(b=e.target.closest('[data-x]'))return go('ex',b.dataset.x)};
+ $('#add').onclick=function(){go('new',{hall:(d.halls[0]||{}).id})};
+ $('#nh').onclick=function(){var f=$('#nhf');if(f.innerHTML){f.innerHTML='';return}f.innerHTML='<div class="fl" style="margin-top:4px"><label>展厅名称</label><input id="nhN" placeholder="如：那年夏天、我们的信"></div><div class="fl"><label>一句导语</label><input id="nhS" placeholder="写在展厅入口的一句话"></div><button class="addb" id="nhOk" style="margin-top:14px">开馆</button>';$('#nhN').focus();
+  $('#nhOk').onclick=function(){var n=$('#nhN').value.trim();if(!n)return toast('给展厅起个名字');var d=db();var id='h'+uid();d.halls.push({id:id,name:n,sub:$('#nhS').value.trim(),wall:d.halls.length%WALLS.length,fr:0});save(d);go('hall',id)}}};
+function rowH(x){var d=db(),h=hallOf(d,x.hall);return'<button class="row" data-x="'+x.id+'"><div class="th" style="'+(x.img?'background-image:url(\''+x.img+'\')':'')+'">'+(x.img?'':esc(String(x.text||x.title).slice(0,12)))+'</div><div style="min-width:0"><b>'+esc(x.title)+'</b><i>'+TY[x.type]+(h?' · '+esc(h.name):'')+((x.reviews||[]).length?' · '+x.reviews.length+' 条留言':'')+'</i></div><span class="n">No.'+pad(x.no,3)+'</span></button>'}
+
+R.hall=function(el,id){var d=db(),hl=hallOf(d,id);if(!hl)return go('lobby',null,1);head(hl.name,'GALLERY');var w=WALLS[hl.wall||0];var its=d.items.filter(function(x){return x.hall===id});
+ var h='<div class="hv-h" style="background:'+w[0]+';color:'+w[1]+'"><div class="lt"></div><div class="eb" style="color:inherit;opacity:.6">GALLERY · '+its.length+' WORKS</div><h2 contenteditable="true" data-ed="name">'+esc(hl.name)+'</h2><p contenteditable="true" data-ed="sub">'+esc(hl.sub||'轻点这里写一句展厅导语')+'</p><div class="sw"><span>墙面</span>'+WALLS.map(function(x,i){return'<button data-w="'+i+'" class="'+(i===(hl.wall||0)?'on':'')+'" style="background:'+x[0]+'"></button>'}).join('')+'</div><div class="sw"><span>画框</span>'+['#2a2622','#b89a63','#f7f5f0'].map(function(c,i){return'<button data-f="'+i+'" class="'+(i===(hl.fr||0)?'on':'')+'" style="background:'+c+'"></button>'}).join('')+'</div>';
+ h+=its.length?'<div class="wallr">'+its.map(function(x){return'<button class="pc" data-x="'+x.id+'">'+frameH(x,hl)+'<div class="plq"><b>'+esc(x.title)+'</b><i>No.'+pad(x.no,3)+' · '+TY[x.type]+(x.date?' · '+esc(x.date.slice(0,4)):'')+'</i></div></button>'}).join('')+'<div style="flex:none;width:1px"></div></div>':'<div class="empty" style="color:inherit;opacity:.6;position:relative">这个展厅还空着<br>放进第一件展品吧</div>';
+ h+='</div>';
+ if(its.length)h+='<div class="lst">'+its.map(rowH).join('')+'</div>';
+ h+='<button class="addb" id="add">在这里添加展品</button>'+(d.halls.length>1?'<button class="ghost" id="dh">'+(its.length?'闭馆（展品会移到第一个展厅）':'闭馆')+'</button>':'');
+ el.innerHTML=h;
+ el.onfocusout=function(e){var s=e.target.closest('[data-ed]');if(!s)return;var d=db(),hl=hallOf(d,id),v=s.textContent.trim();if(s.dataset.ed==='name'&&!v)return;if(s.dataset.ed==='sub'&&v==='轻点这里写一句展厅导语')return;hl[s.dataset.ed]=v;save(d);head(hl.name,'GALLERY')};
+ el.onclick=function(e){var b;if(b=e.target.closest('[data-x]'))return go('ex',b.dataset.x);
+  if(b=e.target.closest('[data-w]')){var d=db();hallOf(d,id).wall=+b.dataset.w;save(d);return R.hall(el,id)}
+  if(b=e.target.closest('[data-f]')){var d2=db();hallOf(d2,id).fr=+b.dataset.f;save(d2);return R.hall(el,id)}};
+ $('#add').onclick=function(){go('new',{hall:id})};
+ var dh=$('#dh');if(dh)dh.onclick=function(){if(!dh._c){dh._c=1;dh.textContent='再点一次确认闭馆';dh.style.color='#a2463a';return}var d=db();d.halls=d.halls.filter(function(x){return x.id!==id});d.items.forEach(function(x){if(x.hall===id)x.hall=d.halls[0].id});save(d);ST=[];go('lobby',null,1)}};
+
+R.ex=function(el,id){var d=db(),x=itemOf(d,id);if(!x)return go('lobby',null,1);var hl=hallOf(d,x.hall)||{};head('No.'+pad(x.no,3),'EXHIBIT');var w=WALLS[hl.wall||0];
+ var h='<div class="ex-st" style="background:'+w[0]+'">'+'<div class="frm '+FR[hl.fr||0]+'">'+(x.img?'<div class="im"><img src="'+x.img+'"></div>':'<div class="tx" contenteditable="true" data-ed="text">'+esc(x.text||x.title)+'</div>')+'</div></div>';
+ h+='<div class="lab"><div class="cn">'+cno(x)+' · '+esc(hl.name||'')+'</div><h2 contenteditable="true" data-ed="title">'+esc(x.title)+'</h2><dl class="meta"><dt>类别</dt><dd>'+TY[x.type]+'</dd><dt>年代</dt><dd contenteditable="true" data-ed="date">'+esc(x.date||'—')+'</dd><dt>来源</dt><dd contenteditable="true" data-ed="origin">'+esc(x.origin||'—')+'</dd>'+(x.from?'<dt>出处</dt><dd>'+esc(x.from)+'</dd>':'')+'</dl></div>';
+ if(x.img&&x.text)h+='<div class="cur"><div class="sec" style="margin-top:22px"><b>原文<small>TEXT</small></b></div><p contenteditable="true" data-ed="text">'+esc(x.text)+'</p></div>';
+ h+='<div class="cur"><div class="sec" style="margin-top:26px"><b>展品介绍<small>CURATOR’S NOTE</small></b><button id="wr">'+(x.desc?'AI 重写':'AI 撰写')+'</button></div><p contenteditable="true" data-ed="desc" data-ph="轻点这里写下它的故事：从哪里来，为什么想留下它。">'+esc(x.desc||'')+'</p></div>';
+ h+='<div class="sec"><b>观展留言<small>GUESTBOOK</small></b></div>';
+ h+='<div class="gb">'+((x.reviews||[]).length?x.reviews.map(function(r,i){var c=CH.filter(function(z){return z.name===r.name})[0]||{name:r.name};return'<div class="rv">'+avH(c)+'<div class="bd"><div class="nm"><b>'+esc(r.name)+'</b><span>'+esc(r.date)+'</span></div><p>'+esc(r.text)+'</p><button class="x" data-rd="'+i+'">删除</button></div></div>'}).join(''):'<div class="empty" style="padding:14px 0">还没有人来看过这件展品</div>')+'</div>';
+ if(CH.length){h+='<div class="chs" style="margin-top:16px">'+CH.map(function(c,i){return'<button data-c="'+i+'" class="'+(i===(R._ci||0)?'on':'')+'">'+avH(c)+esc(c.name)+'</button>'}).join('')+'</div><button class="inv" id="inv">请 TA 来看这件展品</button>'}
+ else h+='<div class="empty">通讯录里还没有角色</div>';
+ h+='<div class="fl"><label>移到展厅</label><div class="hs">'+d.halls.map(function(z){return'<button data-mv="'+z.id+'" class="'+(z.id===x.hall?'on':'')+'">'+esc(z.name)+'</button>'}).join('')+'</div></div>';
+ h+='<button class="del" id="del">撤展</button>';
+ el.innerHTML=h;
+ el.onfocusout=function(e){var s=e.target.closest('[data-ed]');if(!s)return;var d=db(),x=itemOf(d,id),v=s.textContent.trim();if(v==='—')v='';if(s.dataset.ed==='title'&&!v)return;x[s.dataset.ed]=v;save(d)};
+ el.onclick=function(e){var b;
+  if(b=e.target.closest('[data-c]')){R._ci=+b.dataset.c;el.querySelectorAll('[data-c]').forEach(function(z){z.classList.toggle('on',z===b)});return}
+  if(b=e.target.closest('[data-mv]')){var d=db();itemOf(d,id).hall=b.dataset.mv;save(d);return R.ex(el,id)}
+  if(b=e.target.closest('[data-rd]')){var d2=db();itemOf(d2,id).reviews.splice(+b.dataset.rd,1);save(d2);return R.ex(el,id)}};
+ $('#wr').onclick=function(){var b=this,d=db(),x=itemOf(d,id);b.innerHTML='<span class="ld"><i></i><i></i><i></i></span>';
+  ai('你是一位克制、有文学感的博物馆策展人，为一件私人藏品撰写展签介绍。\n藏品类别：'+TY[x.type]+'\n名称：'+x.title+'\n年代：'+(x.date||'未知')+'\n来源：'+(x.origin||'未知')+(x.from?'\n出处：'+x.from:'')+(x.text?'\n原文/内容：'+x.text.slice(0,600):'')+(x.desc?'\n主人写的备注：'+x.desc.slice(0,600):'')+'\n\n写 120~180 字的展品介绍，像真正美术馆的展签：先描述它本身，再讲它为什么值得被收藏。只用已知信息，不编造具体人名地名和情节，用第三人称称呼主人为「藏家」。')
+  .then(function(t){var d=db();itemOf(d,id).desc=t;save(d);R.ex(el,id)}).catch(function(e){toast(e.message,2600);b.textContent='再试一次'})};
+ var inv=$('#inv');if(inv)inv.onclick=function(){var c=CH[R._ci||0],d=db(),x=itemOf(d,id),m=me();if(!c)return;inv.disabled=true;inv.innerHTML='<span class="ld"><i></i><i></i><i></i></span>　'+esc(c.name)+' 正在看';
+  var ch=chatOf(c).slice(-16).map(function(z){return(z[0]===1?m.name:c.name)+'：'+String(z[1]).slice(0,60)}).join('\n');
+  ai('你是「'+c.name+'」。'+(c.desc?'你的人设：'+c.desc.slice(0,800):'')+'\n'+m.name+' 有一个私人博物馆，带你来看其中一件展品：\n类别：'+TY[x.type]+'\n名称：'+x.title+(x.date?'\n年代：'+x.date:'')+(x.origin?'\n来源：'+x.origin:'')+(x.text?'\n内容：'+x.text.slice(0,500):'')+(x.desc?'\n展签介绍：'+x.desc.slice(0,500):'')+(x.img?'\n（这件展品配有一张照片）':'')+((x.reviews||[]).length?'\n已有留言：'+x.reviews.map(function(r){return r.name+'：'+r.text}).join(' / ').slice(0,400):'')+(ch?'\n你们最近的聊天：\n'+ch:'')+'\n\n用你自己的口吻和性格，在观展留言簿上写一段留言，40~100 字。要对这件展品本身有具体的感受或联想，可以自然地对 '+m.name+' 说话，不要旁白、动作描写和引号。')
+  .then(function(t){var d=db(),x=itemOf(d,id);x.reviews=x.reviews||[];x.reviews.push({name:c.name,text:t,date:today()});save(d);R.ex(el,id)}).catch(function(e){toast(e.message,2600);inv.disabled=false;inv.textContent='再试一次'})};
+ var dl=$('#del');dl.onclick=function(){if(!dl._c){dl._c=1;dl.textContent='再点一次确认撤展';return}var d=db();d.items=d.items.filter(function(z){return z.id!==id});save(d);$('#back').onclick()}};
+
+R['new']=function(el,o){head('入藏登记','NEW ACQUISITION');var d=db();var F={type:'text',hall:o.hall||(d.halls[0]||{}).id,img:'',from:''};
+ function draw(){var h='<div class="eb" style="margin-top:12px">ACCESSION · No.'+pad(d.seq+1,3)+'</div><div class="seg">'+['text','object','story'].map(function(t){return'<button data-t="'+t+'" class="'+(F.type===t?'on':'')+'">'+TY[t]+'</button>'}).join('')+'</div>';
+  h+='<div class="fl"><label>展品名称</label><input id="fT" placeholder="'+(F.type==='text'?'如：那句晚安':F.type==='object'?'如：第一张电影票根':'如：迷路的那个下午')+'" value="'+esc(F.title||'')+'"></div>';
+  if(F.type==='text'){h+='<div class="fl"><label>收藏的文字</label><textarea id="fX" placeholder="把想留住的句子写在这里">'+esc(F.text||'')+'</textarea>'+(CH.length?'<button class="mini" id="fromC">从聊天里收藏</button><div id="pk"></div>':'')+'</div>'}
+  if(F.type!=='text'||1){h+='<div class="fl"><label>'+(F.type==='object'?'展品照片':'配图（可不放）')+'</label><button class="upl" id="up" style="'+(F.img?'background-image:url(\''+F.img+'\');color:transparent':'')+'">'+(F.img?'·':'轻点上传照片')+'</button></div>'}
+  if(F.type==='story')h+='<div class="fl"><label>故事正文</label><textarea id="fX" placeholder="把那件事慢慢写下来" style="min-height:160px">'+esc(F.text||'')+'</textarea></div>';
+  h+='<div class="fl"><label>'+(F.type==='story'?'发生的时间':'年代 / 日期')+'</label><input id="fD" placeholder="如：2026-10-21 或 2019 年夏天" value="'+esc(F.date||'')+'"></div>';
+  h+='<div class="fl"><label>来源</label><input id="fO" placeholder="'+(F.type==='object'?'如：外婆送的、旧货市场淘来的':'如：他说的、某本书里读到的')+'" value="'+esc(F.origin||'')+'"></div>';
+  h+='<div class="fl"><label>你想说的（会作为展品介绍）</label><textarea id="fN" placeholder="它为什么重要？可以留空，之后让 AI 写展签">'+esc(F.desc||'')+'</textarea></div>';
+  h+='<div class="fl"><label>放进展厅</label><div class="hs">'+d.halls.map(function(z){return'<button data-hl="'+z.id+'" class="'+(z.id===F.hall?'on':'')+'">'+esc(z.name)+'</button>'}).join('')+'</div></div>';
+  h+='<button class="addb" id="ok" style="margin-top:28px">入藏</button>';el.innerHTML=h;
+  el.oninput=function(){keep()};
+  el.onclick=function(e){var b;if(b=e.target.closest('[data-t]')){keep();F.type=b.dataset.t;draw()}if(b=e.target.closest('[data-hl]')){F.hall=b.dataset.hl;el.querySelectorAll('[data-hl]').forEach(function(z){z.classList.toggle('on',z===b)})}
+   if(b=e.target.closest('[data-pm]')){var p=PM[+b.dataset.pm];F.text=p.t;F.from=p.from;F.date=F.date||p.date;F.origin=F.origin||p.who+' 说的';draw()}
+   if(b=e.target.closest('[data-pc]')){pickC(+b.dataset.pc)}};
+  $('#up').onclick=function(){$('#file').click()};
+  var fc=$('#fromC');if(fc)fc.onclick=function(){var pk=$('#pk');if(pk.innerHTML){pk.innerHTML='';return}pk.innerHTML='<div class="chs" style="margin-top:10px">'+CH.map(function(c,i){return'<button data-pc="'+i+'">'+avH(c)+esc(c.name)+'</button>'}).join('')+'</div><div id="pl"></div>'};
+  $('#ok').onclick=function(){keep();if(!F.title)return toast('给展品起个名字');if(F.type==='object'&&!F.img&&!F.desc)return toast('放一张照片或写几句介绍吧');if(F.type!=='object'&&!F.text&&!F.img)return toast('写下要收藏的内容');var d=db();d.seq=(d.seq||0)+1;var x={id:uid(),no:d.seq,ct:Date.now(),type:F.type,title:F.title,text:F.text||'',img:F.img,date:F.date||today(),origin:F.origin||'',from:F.from||'',desc:F.desc||'',hall:F.hall,reviews:[]};d.items.push(x);if(!save(d))return;toast('已入藏 No.'+pad(x.no,3));go('ex',x.id,1)}}
+ var PM=[];
+ function pickC(i){var c=CH[i],m=me();var L=chatOf(c);PM=L.slice(-80).reverse().filter(function(z){return z&&z[1]&&String(z[1]).length>1}).map(function(z){return{t:String(z[1]),who:z[0]===1?m.name:c.name,date:String(z[2]||'').slice(0,10),from:'与 '+c.name+' 的聊天'}});
+  el.querySelectorAll('[data-pc]').forEach(function(z){z.classList.toggle('on',+z.dataset.pc===i)});
+  $('#pl').innerHTML=PM.length?'<div class="pick">'+PM.map(function(p,j){return'<button data-pm="'+j+'"><i>'+esc(p.who)+' · '+esc(p.date)+'</i>'+esc(p.t.slice(0,120))+'</button>'}).join('')+'</div>':'<div class="mu" style="font-size:12px;margin-top:8px">还没有聊天记录</div>'}
+ function keep(){var q=function(s){var e=$(s);return e?e.value.trim():undefined};var v;if((v=q('#fT'))!==undefined)F.title=v;if((v=q('#fX'))!==undefined)F.text=v;if((v=q('#fD'))!==undefined)F.date=v;if((v=q('#fO'))!==undefined)F.origin=v;if((v=q('#fN'))!==undefined)F.desc=v}
+ $('#file').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var mx=900,s=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);keep();F.img=c.toDataURL('image/jpeg',.8);draw()};im.src=r.result};r.readAsDataURL(f)};
+ draw()};
+
+go('lobby',null,1);ST=[];
+})();
+</script>
+</body>
+</html>
