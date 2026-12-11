@@ -267,7 +267,7 @@ html,body{height:100%;min-height:100vh;overflow:hidden;font-family:-apple-system
 <div id="tip">长按图标、照片、文字或空白处，就能换成自己的 ♡</div>
 <input type="file" id="fi" accept="image/*" style="display:none">
 <script>
-var VER='20261211n';
+var VER='20261211o';
 (function(){var R=document.documentElement.style;var pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;bottom:0;left:0;width:1px;visibility:hidden;pointer-events:none';document.documentElement.appendChild(pr);function sz(){var w=window.innerWidth,h=Math.max(window.innerHeight,pr.offsetHeight||0,document.documentElement.clientHeight||0);R.setProperty('--H',h+'px');var u=w/390,v=h/844;R.setProperty('--u',u+'px');R.setProperty('--v',v+'px');R.setProperty('--s',Math.min(u,v)+'px')}sz();window.addEventListener('resize',sz);window.addEventListener('orientationchange',function(){setTimeout(sz,300)})})();
 function upd(){try{fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var v=(h.match(/var VER='([^']+)'/)||[])[1];if(!v||v===VER)return;var k='upd_'+v,n=+(sessionStorage.getItem(k)||0);if(n>=2)return;sessionStorage.setItem(k,n+1);location.replace(location.pathname+'?v='+v)}).catch(function(){})}catch(e){}}
 upd();setInterval(upd,300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)upd()});
@@ -372,7 +372,7 @@ function meAct(e){var p=meP(),v;if(e.target.closest('#men')){v=prompt('名字',p
  if(e.target.closest('.mid')){v=prompt('ID',p.id);if(v&&v.trim()){p.id=v.trim().slice(0,20);meSave(p);renderMe()}return}
  if(e.target.closest('#mesig')){v=prompt('个性签名',p.sig);if(v!==null){p.sig=v.trim().slice(0,30);meSave(p);renderMe()}return}
  var st=e.target.closest('.mst a');if(st){var i=+st.dataset.s;if(!i)return goTab('mo');v=prompt('改成多少？',p.st[i-1]);if(v!==null&&v.trim()){p.st[i-1]=v.trim().slice(0,8);meSave(p);renderMe()}return}
- var md=e.target.closest('.med');if(md){var k=md.dataset.k,ml=meL(),o=ml[k]||{};v=prompt('「'+(o.n||k)+'」\n1 改名字\n2 换图标'+(k==='存储空间'?'\n3 看用了多少空间':'')+'\n4 恢复原样','1');if(v==='1'){var nn=prompt('新名字',o.n||k);if(nn&&nn.trim()){o.n=nn.trim().slice(0,8);ml[k]=o;put('me_l',JSON.stringify(ml));renderMe()}}else if(v==='2')pick(200,function(d){o.i=d;ml[k]=o;if(put('me_l',JSON.stringify(ml)))renderMe()});else if(v==='4'){delete ml[k];put('me_l',JSON.stringify(ml));renderMe()}else if(v==='3')meStore();return}
+ if(e.target.closest('.med'))return;
  if(e.target.closest('#meset')){v=prompt('设置\n1 换顶部背景图\n2 换小贴纸\n3 换朋友圈封面\n4 换我的头像\n5 「我的」恢复默认\n6 备份全部内容\n7 从备份恢复','1');if(v==='6')return bkOut();if(v==='7')return bkIn();if(v==='1')pick(1000,function(d){if(put('me_bg',d))renderMe()});else if(v==='2')pick(400,function(d){if(put('me_stk',d))renderMe()});else if(v==='3')pick(1000,function(d){put('mo_cv',d)});else if(v==='4')pick(300,function(d){put('mo_av',d)});else if(v==='5'&&confirm('名字、签名、图标、背景都恢复默认？')){['me_p','me_l','me_bg','me_stk'].forEach(function(k){put(k,null)});renderMe()}return}
  if(e.target.closest('#mescan,#meqr'))return alert('名片：'+p.n+'\nID：'+p.id);
  if(e.target.closest('#mestk'))return pick(400,function(d){if(put('me_stk',d))renderMe()});
