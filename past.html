@@ -32,14 +32,14 @@ input,textarea{font:inherit;color:inherit;-webkit-user-select:text;user-select:t
 #sOpen{background:transparent}
 .op{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .wheel{position:relative;width:min(78vw,330px);aspect-ratio:1;transition:transform 1.4s cubic-bezier(.6,0,.2,1),opacity 1.2s}
-.wheel svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wheel>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .r1{stroke:var(--gold);stroke-width:.6;fill:none;stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 2.6s cubic-bezier(.6,0,.2,1) .3s forwards}
 .r2{stroke:#d8c08a55;stroke-width:.4;fill:none;stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 2.6s cubic-bezier(.6,0,.2,1) .8s forwards}
 .r3{stroke:#d8c08a33;stroke-width:.4;fill:none;stroke-dasharray:2 4;opacity:0;animation:fo 1.5s 1.8s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes fo{to{opacity:1}}
-.spinA{transform-origin:50% 50%;animation:rot 60s linear infinite}
-.spinB{transform-origin:50% 50%;animation:rot 90s linear infinite reverse}
+.spinA{transform-box:fill-box;transform-origin:center;animation:rot 60s linear infinite}
+.spinB{transform-box:fill-box;transform-origin:center;animation:rot 90s linear infinite reverse}
 @keyframes rot{to{transform:rotate(360deg)}}
 .zhi text{font-family:var(--serif);font-size:7px;fill:var(--gold);opacity:0;animation:fo .8s forwards}
 .tick{stroke:#d8c08a66;stroke-width:.4;opacity:0;animation:fo 1s 2.2s forwards}
@@ -47,8 +47,9 @@ input,textarea{font:inherit;color:inherit;-webkit-user-select:text;user-select:t
 background:radial-gradient(circle at 38% 34%,#fffaf0 0%,#efe4c8 35%,#c9b88f 70%,#8f7e58 100%);box-shadow:0 0 60px #f3e6c255,0 0 140px #d8c08a33;animation:mo 2.4s cubic-bezier(.2,.8,.2,1) 1.6s forwards}
 .moon:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 62% 60%,#0000 0 28%,#7d6b4818 40%,#0000 55%),radial-gradient(circle at 30% 66%,#7d6b4822 0 8%,#0000 12%),radial-gradient(circle at 66% 30%,#7d6b481c 0 6%,#0000 10%)}
 @keyframes mo{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-.thread{position:absolute;left:50%;top:50%;width:160%;height:2px;transform:translate(-50%,-50%) rotate(-14deg);pointer-events:none}
-.thread path{stroke:var(--red);stroke-width:1.2;fill:none;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.2s cubic-bezier(.6,0,.2,1) 3.1s forwards;filter:drop-shadow(0 0 4px #c2453a)}
+.thread{position:absolute;left:-30%;right:-30%;top:50%;height:1.5px;transform:rotate(-14deg);pointer-events:none}
+.thread i{display:block;height:100%;background:linear-gradient(90deg,transparent,#c2453a 18%,#e0655a 50%,#c2453a 82%,transparent);box-shadow:0 0 6px #c2453a;transform:scaleX(0);transform-origin:0 50%;animation:th 2.2s cubic-bezier(.6,0,.2,1) 3.1s forwards}
+@keyframes th{to{transform:scaleX(1)}}
 .ttl{margin-top:44px;display:flex;gap:18px;font-family:var(--serif);font-size:38px;font-weight:600;letter-spacing:0}
 .ttl span{opacity:0;filter:blur(12px);transform:translateY(8px);animation:ch 1.4s cubic-bezier(.2,.8,.2,1) forwards;background:linear-gradient(180deg,#fff8e6,#d8c08a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ttl i{width:1px;background:linear-gradient(transparent,var(--gold),transparent);opacity:0;animation:fo 1s 4.2s forwards}
@@ -205,7 +206,7 @@ background:linear-gradient(180deg,#efe5cf,#e7dbc0 50%,#e2d4b6);box-shadow:0 30px
         <g class="spinB"><circle class="r2" r="70"/><circle class="r2" r="66" style="stroke-dasharray:1 5;stroke-dashoffset:0;opacity:.6"/></g>
       </svg>
       <div class="moon"></div>
-      <svg class="thread" viewBox="0 0 600 2" preserveAspectRatio="none"><path d="M0 1 L600 1"/></svg>
+      <div class="thread"><i></i></div>
     </div>
     <div class="ttl" id="ttl"><span style="animation-delay:3.4s">前</span><span style="animation-delay:3.65s">世</span><i></i><span style="animation-delay:3.95s">今</span><span style="animation-delay:4.2s">生</span></div>
     <div class="verse">三生石上旧精魂</div>
