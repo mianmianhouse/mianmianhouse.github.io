@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#161816">
+<title>未结档案</title>
+<style>
+:root{--desk:#161816;--desk2:#1d201d;--mn:#d8c9a5;--mn2:#cbb98f;--pap:#ece4d0;--ink:#221f1a;--mu:#857c6a;--mu2:#7d8279;--ln:rgba(216,201,165,.12);--rd:#b3362c;--serif:"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif;--tw:"American Typewriter","Courier New",Courier,monospace}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--desk)}
+body{color:var(--mn);font-family:-apple-system,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased;font-size:15px}
+button,input,textarea{font:inherit;color:inherit;background:none;border:0;outline:0}
+input,textarea{-webkit-user-select:text;user-select:text}
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:#0d0e0d;display:flex;align-items:center;justify-content:center;transition:opacity .9s;overflow:hidden}
+#intro.out{opacity:0;pointer-events:none}
+.ifd{width:230px;height:300px;position:relative;background:var(--mn);border-radius:2px 8px 2px 2px;box-shadow:0 30px 60px rgba(0,0,0,.6);transform:translateY(40px) rotate(-3deg);opacity:0;animation:fin .9s cubic-bezier(.2,.8,.2,1) .2s forwards;padding:34px 22px;color:var(--ink)}
+.ifd:before{content:"";position:absolute;left:0;top:-14px;width:90px;height:16px;background:var(--mn);border-radius:4px 4px 0 0}
+@keyframes fin{to{transform:none;opacity:1}}
+.ifd .tp{font-family:var(--tw);font-size:11px;letter-spacing:2px;color:#5b5240;white-space:nowrap;overflow:hidden;width:0;animation:ty 1.2s steps(22) 1s forwards}
+@keyframes ty{to{width:100%}}
+.ifd h1{font-family:var(--serif);font-size:34px;letter-spacing:8px;margin-top:40px;opacity:0;animation:fu .7s ease 2s forwards}
+.ifd .en{font-family:var(--tw);font-size:12px;letter-spacing:5px;margin-top:8px;color:#5b5240;opacity:0;animation:fu .7s ease 2.2s forwards}
+.ifd .stp{position:absolute;right:16px;bottom:36px;font-family:var(--tw);font-weight:700;color:var(--rd);border:3px solid var(--rd);padding:4px 10px;letter-spacing:3px;font-size:15px;transform:scale(2.4) rotate(-14deg);opacity:0;animation:sp .35s cubic-bezier(.2,1.6,.4,1) 2.7s forwards}
+@keyframes sp{to{transform:rotate(-14deg);opacity:.85}}
+@keyframes fu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* shell */
+.app{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.hd{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;flex:none}
+.ib{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ln);background:var(--desk2)}
+.ttl{text-align:center;min-width:0}
+.ttl b{display:block;font-family:var(--serif);font-weight:600;font-size:16px;letter-spacing:5px;text-indent:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
+.ttl i{display:block;font-style:normal;font-family:var(--tw);font-size:9px;letter-spacing:3px;color:var(--mu);margin-top:2px}
+.ap{min-width:38px;height:38px;border-radius:19px;border:1px solid var(--ln);display:flex;align-items:center;justify-content:center;padding:0 10px;font-family:var(--tw);font-size:12px;gap:4px;background:var(--desk2)}
+.ap b{color:var(--mn);font-weight:700}
+.ap.low b{color:var(--rd)}
+.sc{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 18px calc(52px + env(safe-area-inset-bottom))}
+.v{display:none;animation:fi .35s ease}.v.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.mu{color:var(--mu)}
+.tw{font-family:var(--tw)}
+.eb{font-family:var(--tw);font-size:10px;letter-spacing:3px;color:var(--mu)}
+/* desk */
+.badge{display:flex;align-items:center;gap:16px;padding:20px 0 4px}
+.badge .sh{width:62px;height:70px;flex:none;position:relative}
+.badge .sh svg{width:100%;height:100%}
+.badge b{display:block;font-family:var(--serif);font-size:21px;letter-spacing:3px}
+.badge i{display:block;font-style:normal;font-family:var(--tw);font-size:11px;color:var(--mu);margin-top:4px;letter-spacing:1px}
+.xp{height:3px;background:rgba(216,201,165,.1);margin-top:14px;position:relative}
+.xp:after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--mn)}
+.new{margin-top:22px;background:var(--mn);color:var(--ink);border-radius:2px 8px 2px 2px;padding:22px 20px 20px;position:relative;box-shadow:0 20px 40px -20px rgba(0,0,0,.7)}
+.new:before{content:"";position:absolute;left:0;top:-12px;width:96px;height:14px;background:var(--mn);border-radius:4px 4px 0 0}
+.new .eb{color:#6d6250}
+.new h2{font-family:var(--serif);font-size:22px;letter-spacing:3px;margin-top:6px}
+.fl{margin-top:18px}
+.fl label{display:block;font-family:var(--tw);font-size:10.5px;letter-spacing:2px;color:#6d6250;margin-bottom:8px}
+.cp{display:flex;flex-wrap:wrap;gap:7px}
+.cp button{height:32px;padding:0 12px;border:1px solid rgba(34,31,26,.25);border-radius:2px;font-size:13px;font-family:var(--serif);color:#3a3428}
+.cp button.on{background:var(--ink);color:var(--mn);border-color:var(--ink)}
+.cp button.lk{opacity:.4}
+.cp .av{width:24px;height:24px;font-size:10px;margin-right:6px;display:inline-grid;vertical-align:middle}
+.cp button.pc{display:inline-flex;align-items:center;padding-left:4px}
+.btn{width:100%;height:50px;margin-top:20px;background:var(--ink);color:var(--mn);border-radius:2px;font-family:var(--serif);letter-spacing:5px;text-indent:5px;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn[disabled]{opacity:.6}
+.btn.l{background:var(--mn);color:var(--ink)}
+.btn.o{background:none;border:1px solid var(--ln);color:var(--mn)}
+.btn.r{background:var(--rd);color:#f5ece0}
+.note{font-size:11.5px;color:#6d6250;margin-top:10px;text-align:center;line-height:1.6}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:34px 0 14px}
+.sec b{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:3px}
+.sec b small{font-family:var(--tw);font-weight:400;font-size:10px;letter-spacing:2px;color:var(--mu);margin-left:8px}
+.fd{display:block;width:100%;text-align:left;margin-top:16px;background:var(--mn2);color:var(--ink);border-radius:2px 6px 2px 2px;padding:16px 16px 14px;position:relative;box-shadow:0 14px 26px -16px rgba(0,0,0,.8)}
+.fd:before{content:"";position:absolute;left:0;top:-9px;width:70px;height:10px;background:var(--mn2);border-radius:3px 3px 0 0}
+.fd .cd{font-family:var(--tw);font-size:10.5px;letter-spacing:2px;color:#5f5643}
+.fd b{display:block;font-family:var(--serif);font-size:17px;margin-top:5px;letter-spacing:1px}
+.fd em{display:block;font-style:normal;font-size:12px;color:#5f5643;margin-top:4px;font-family:var(--serif)}
+.fd .st{position:absolute;right:14px;top:16px;font-family:var(--tw);font-weight:700;font-size:11px;letter-spacing:2px;padding:2px 7px;border:2px solid currentColor;transform:rotate(-8deg)}
+.empty{text-align:center;color:var(--mu);font-family:var(--serif);font-size:13.5px;line-height:1.9;padding:22px 10px}
+/* case tabs */
+.tabs{display:flex;position:sticky;top:-4px;z-index:5;background:var(--desk);margin:0 -18px;padding:6px 18px 0;border-bottom:1px solid var(--ln)}
+.tabs button{flex:1;height:40px;font-family:var(--serif);font-size:13.5px;letter-spacing:2px;color:var(--mu);position:relative}
+.tabs button.on{color:var(--mn)}
+.tabs button.on:after{content:"";position:absolute;left:28%;right:28%;bottom:-1px;height:2px;background:var(--mn)}
+.tabs button i{position:absolute;top:6px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--rd)}
+.pp{background:var(--pap);color:var(--ink);padding:22px 20px;margin-top:18px;border-radius:1px;position:relative;box-shadow:0 18px 30px -18px rgba(0,0,0,.8)}
+.pp .cd{font-family:var(--tw);font-size:10.5px;letter-spacing:2px;color:#6d6250}
+.pp h2{font-family:var(--serif);font-size:22px;letter-spacing:2px;margin-top:6px;line-height:1.4}
+.pp .meta{font-family:var(--tw);font-size:11.5px;color:#4b4436;margin-top:10px;line-height:1.8}
+.pp p{font-family:var(--serif);font-size:14.5px;line-height:2;margin-top:12px;white-space:pre-wrap}
+.pp .cf{position:absolute;right:14px;top:16px;font-family:var(--tw);font-weight:700;color:var(--rd);border:2px solid var(--rd);padding:2px 8px;font-size:10px;letter-spacing:2px;transform:rotate(8deg);opacity:.8}
+.vic{display:flex;gap:12px;margin-top:16px;padding-top:14px;border-top:1px dashed rgba(34,31,26,.25);font-family:var(--serif);font-size:13.5px;line-height:1.75}
+.vic b{flex:none;font-family:var(--tw);font-size:10.5px;letter-spacing:2px;color:var(--rd);padding-top:3px}
+.scn{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--ln)}
+.scn .ic{width:40px;height:40px;flex:none;border:1px solid var(--ln);display:grid;place-items:center;font-family:var(--tw);font-size:12px;color:var(--mu)}
+.scn .tx{flex:1;min-width:0}
+.scn b{display:block;font-family:var(--serif);font-size:15px}
+.scn i{display:block;font-style:normal;font-size:12px;color:var(--mu);margin-top:3px;line-height:1.6}
+.scn button{flex:none;height:32px;padding:0 12px;border:1px solid var(--mn);border-radius:2px;font-size:12px;font-family:var(--serif)}
+.scn button[disabled]{border-color:var(--ln);color:var(--mu)}
+/* people */
+.graph{background:var(--desk2);margin:16px -18px 0;position:relative;background-image:radial-gradient(rgba(216,201,165,.06) 1px,transparent 1px);background-size:16px 16px}
+.graph svg{display:block;width:100%}
+.prs{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--ln);width:100%;text-align:left;align-items:flex-start}
+.prs .ph{width:52px;height:64px;flex:none;background:var(--pap);color:var(--ink);display:grid;place-items:center;font-family:var(--serif);font-size:20px;position:relative;box-shadow:0 6px 12px -6px rgba(0,0,0,.6)}
+.prs .ph:after{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--rd);transform:translateX(-50%);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.prs .tx{flex:1;min-width:0}
+.prs b{font-family:var(--serif);font-size:15.5px}
+.prs b small{font-family:var(--tw);font-size:11px;color:var(--mu);font-weight:400;margin-left:6px}
+.prs i{display:block;font-style:normal;font-size:12px;color:#b5a888;margin-top:4px;font-family:var(--serif)}
+.prs p{font-size:12.5px;color:var(--mu);margin-top:5px;line-height:1.65;font-family:var(--serif)}
+.prs .q{flex:none;font-size:11px;font-family:var(--tw);color:var(--mn);border:1px solid var(--ln);padding:4px 8px;margin-top:4px}
+/* clues */
+.cl{background:var(--pap);color:var(--ink);padding:16px 16px 14px;margin-top:14px;position:relative;border-radius:1px;box-shadow:0 14px 26px -16px rgba(0,0,0,.8)}
+.cl:before{content:"";position:absolute;left:50%;top:-6px;width:54px;height:14px;transform:translateX(-50%) rotate(-2deg);background:rgba(216,201,165,.6)}
+.cl .tg{font-family:var(--tw);font-size:10.5px;letter-spacing:2px;color:var(--rd)}
+.cl b{display:block;font-family:var(--serif);font-size:16px;margin-top:4px}
+.cl p{font-family:var(--serif);font-size:13.5px;line-height:1.85;margin-top:6px;color:#3b352a}
+.cl .src{font-family:var(--tw);font-size:10.5px;color:#7a6f5a;margin-top:8px}
+.cl.n:after{content:"NEW";position:absolute;right:12px;top:14px;font-family:var(--tw);font-size:10px;font-weight:700;color:var(--rd);letter-spacing:2px}
+.lock{margin-top:14px;border:1px dashed var(--ln);padding:14px;text-align:center;font-family:var(--tw);font-size:12px;color:var(--mu);letter-spacing:1px}
+/* statements */
+.stm{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--ln);width:100%;text-align:left}
+.stm .w{flex:none;width:52px;font-family:var(--serif);font-size:12.5px;color:var(--mu);padding-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stm p{flex:1;font-family:var(--serif);font-size:14px;line-height:1.8}
+.stm .f{flex:none;font-family:var(--tw);font-size:10px;letter-spacing:1px;color:var(--mu);border:1px solid var(--ln);padding:2px 6px;height:20px;margin-top:2px}
+.stm.on p{color:#e9c2b8}
+.stm.on .f{color:var(--rd);border-color:var(--rd)}
+.an{margin-top:16px;padding:16px;border-left:2px solid var(--mn);background:var(--desk2)}
+.an .who{display:flex;align-items:center;gap:8px;font-size:12.5px;font-family:var(--serif)}
+.an p{font-family:var(--serif);font-size:14px;line-height:1.9;margin-top:8px;color:#e2d7bd;white-space:pre-wrap}
+.av{width:30px;height:30px;border-radius:50%;overflow:hidden;background:#3a3c37;display:grid;place-items:center;font-family:var(--serif);flex:none;font-size:12px;color:var(--mn)}
+.av img{width:100%;height:100%;object-fit:cover}
+/* interrogation */
+.ir-h{display:flex;gap:14px;align-items:center;padding:14px 0 12px;border-bottom:1px solid var(--ln)}
+.ir-h .ph{width:46px;height:56px;background:var(--pap);color:var(--ink);display:grid;place-items:center;font-family:var(--serif);font-size:18px}
+.ir-h b{font-family:var(--serif);font-size:17px}
+.ir-h i{display:block;font-style:normal;font-size:12px;color:var(--mu);margin-top:3px;font-family:var(--serif)}
+.msg{margin-top:14px;max-width:86%;font-family:var(--serif);font-size:14.5px;line-height:1.8;padding:10px 13px;border-radius:2px}
+.msg.u{margin-left:auto;background:var(--mn);color:var(--ink)}
+.msg.s{background:var(--desk2);border:1px solid var(--ln)}
+.msg .tn{display:block;font-family:var(--tw);font-size:10px;letter-spacing:1px;color:var(--mu);margin-bottom:3px}
+.msg .ev{display:block;font-family:var(--tw);font-size:10.5px;margin-bottom:4px;color:#7a2a22}
+.irb{position:sticky;bottom:0;margin:18px -18px 0;background:var(--desk);padding:10px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--ln)}
+.evs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:8px}
+.evs::-webkit-scrollbar{display:none}
+.evs button{flex:none;height:28px;padding:0 10px;border:1px solid var(--ln);font-size:11.5px;font-family:var(--serif);color:var(--mu);border-radius:2px}
+.evs button.on{border-color:var(--rd);color:#f0c9c0}
+.irb .r{display:flex;gap:8px}
+.irb input{flex:1;height:42px;border-bottom:1px solid rgba(216,201,165,.25);font-family:var(--serif);font-size:14.5px}
+.irb input::placeholder{color:#5f6058}
+.irb .sd{flex:none;height:42px;padding:0 16px;background:var(--mn);color:var(--ink);border-radius:2px;font-size:13px}
+/* verdict */
+.vd{text-align:center;padding:30px 0 0}
+.vd .gr{font-family:var(--tw);font-size:76px;font-weight:700;line-height:1;color:var(--rd)}
+.vd h2{font-family:var(--serif);font-size:25px;letter-spacing:4px;margin-top:14px}
+.vd .stp{display:inline-block;margin-top:14px;font-family:var(--tw);font-weight:700;font-size:13px;letter-spacing:3px;padding:4px 12px;border:2px solid currentColor;transform:rotate(-4deg)}
+.ld{display:inline-flex;gap:4px}.ld i{width:5px;height:5px;border-radius:50%;background:currentColor;animation:lp 1.2s infinite}.ld i:nth-child(2){animation-delay:.2s}.ld i:nth-child(3){animation-delay:.4s}
+@keyframes lp{50%{opacity:.25}}
+.fx textarea{width:100%;min-height:90px;border-bottom:1px solid rgba(216,201,165,.25);padding:8px 0;font-family:var(--serif);font-size:14.5px;line-height:1.8;resize:none}
+.fx textarea::placeholder{color:#5f6058}
+.fx label{display:block;font-family:var(--tw);font-size:10.5px;letter-spacing:2px;color:var(--mu);margin:22px 0 10px}
+.dk .cp button{border-color:var(--ln);color:#c8bb9b}
+.dk .cp button.on{background:var(--mn);color:var(--ink);border-color:var(--mn)}
+.toast{position:fixed;left:50%;top:44%;transform:translate(-50%,6px);background:rgba(216,201,165,.96);color:var(--ink);font-size:13px;padding:9px 16px;border-radius:4px;opacity:0;pointer-events:none;transition:all .22s;z-index:120;max-width:82vw;text-align:center;line-height:1.5}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="intro"><div class="ifd"><div class="tp">CASE FILE · UNSOLVED · 00</div><h1>未结档案</h1><div class="en">COLD CASE</div><div class="stp">OPEN</div></div></div>
+<div class="app">
+ <div class="hd"><button class="ib" id="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d8c9a5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="ttl"><b id="tB">未结档案</b><i id="tI">COLD CASE ROOM</i></div><div id="hr" style="min-width:38px;display:flex;justify-content:flex-end"></div></div>
+ <div class="sc" id="sc"><section class="v on" id="v-desk"></section><section class="v" id="v-case"></section><section class="v" id="v-ir"></section></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+var LS=localStorage;
+function $(s){return document.querySelector(s)}
+function g(k){return LS.getItem(k)||''}
+function J(k,d){try{var v=JSON.parse(LS.getItem(k));return v==null?d:v}catch(e){return d}}
+function S(k,v){try{LS.setItem(k,JSON.stringify(v))}catch(e){toast('存储空间满了')}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(t,ms){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},ms||2000)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function LD(t){return'<span class="ld"><i></i><i></i><i></i></span>'+(t?'　'+t:'')}
+(function(){function end(){$('#intro').classList.add('out');setTimeout(function(){$('#intro').style.display='none'},950)}var k=setTimeout(end,3800);$('#intro').onclick=function(){clearTimeout(k);end()}})();
+
+/* people */
+function me(){var n=g('st_name')||'我',a=g('st_av');try{var cid=g('me_cur');if(cid){var mi=J('me_ids',[]).filter(function(x){return x.id===cid})[0];if(mi){n=mi.name||n;a=mi.img||a}}}catch(e){}return{name:n,img:a}}
+function chars(){var R=[],seen={};
+ try{if(parent!==window&&parent.ctRows)parent.ctRows().forEach(function(r){if(r&&r.name&&!seen[r.name]){seen[r.name]=1;R.push({name:r.name,img:r.img||'',desc:''})}})}catch(e){}
+ J('wx_extra',[]).forEach(function(c){if(!c||!c.id)return;var nm=g('t_wrx'+c.id+'n')||c.name;var d=c.desc||c.persona||c.setting||'';if(seen[nm]){R.forEach(function(x){if(x.name===nm)x.desc=x.desc||d});return}seen[nm]=1;R.push({name:nm,img:c.img||'',desc:d})});
+ return R}
+var CH=chars();
+function avH(p){return'<div class="av">'+(p&&p.img?'<img src="'+esc(p.img)+'">':esc(((p&&p.name)||'?').slice(0,1)))+'</div>'}
+
+/* api */
+function cfg(){var u=g('st_api_url').trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,''),k=g('st_api_key').trim();return u&&k?{u:u,k:k,m:g('st_api_model').trim()||'gpt-4o-mini'}:null}
+function ai(content,temp){var c=cfg();if(!c)return Promise.reject(new Error('先在「设置 › 聊天 API」填好地址、Key 和模型'));
+ return fetch(c.u+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.k},body:JSON.stringify({model:c.m,temperature:temp||.9,messages:[{role:'system',content:'你是推理游戏的主持人兼编剧，逻辑严密。只输出合法 JSON，不要解释，不要代码块。'},{role:'user',content:content}]})})
+ .then(function(r){return r.ok?r.json():r.text().then(function(){throw new Error('API 出错（'+r.status+'）')})})
+ .then(function(j){var t=String(j.choices[0].message.content||'').replace(/```(json)?/gi,'').trim();var a=t.indexOf('{'),b=t.lastIndexOf('}');try{return JSON.parse(t.slice(a,b+1))}catch(e){throw new Error('档案格式出错了，再试一次')}})}
+
+/* data */
+var CASES=J('ca_cases',[]),PROF=J('ca_prof',{xp:0,solved:0,closed:0});
+function saveAll(){S('ca_cases',CASES);S('ca_prof',PROF)}
+var RANK=[[0,'见习侦探','PROBATIONER'],[1,'探员','DETECTIVE'],[3,'资深探员','SENIOR DETECTIVE'],[6,'首席侦探','CHIEF INSPECTOR'],[10,'传奇','LEGEND']];
+function rank(){var r=RANK[0],nx=null;RANK.forEach(function(x,i){if(PROF.solved>=x[0]){r=x;nx=RANK[i+1]||null}});return{r:r,nx:nx}}
+var DIF=[['入门',20,0,'4 名嫌疑人，线索直接'],['进阶',16,1,'5 名嫌疑人，有误导线索'],['疑难',13,3,'5~6 名嫌疑人，有反转']];
+var TYPE=['随机','密室','凶杀','失踪','盗窃','诈骗','旧案重启','民国','都市传说'];
+var opt={dif:0,type:0,partner:-1};
+var CUR=null,TAB='brief',IR=null,V='desk';
+function cur(){return CASES.filter(function(c){return c.id===CUR})[0]}
+function P(c,id){return c.people.filter(function(p){return p.id===id})[0]}
+function C(c,id){return c.clues.filter(function(x){return x.id===id})[0]}
+function head(a,b){$('#tB').textContent=a;$('#tI').textContent=b}
+function apH(){var c=cur();if(!c||V==='desk'){$('#hr').innerHTML='';return}$('#hr').innerHTML='<div class="ap'+(c.ap<=3?' low':'')+'">行动 <b>'+c.ap+'</b></div>'}
+function go(v){V=v;document.querySelectorAll('.v').forEach(function(e){e.classList.remove('on')});var el=$('#v-'+v);el.classList.add('on');R[v](el);apH();if(v!=='ir')$('#sc').scrollTop=0}
+$('#back').onclick=function(){if(V==='ir')go('case');else if(V==='case')go('desk');else{try{parent.closeCase&&parent.closeCase()}catch(e){}}};
+var R={};
+function spend(c,n){if(c.ap<(n||1)){toast('行动次数用完了，去结案吧');return false}c.ap-=(n||1);saveAll();apH();return true}
+
+/* desk */
+R.desk=function(el){head('未结档案','COLD CASE ROOM');var rk=rank(),m=me();var pct=rk.nx?Math.min(100,(PROF.solved-rk.r[0])/(rk.nx[0]-rk.r[0])*100):100;
+ var h='<div class="badge"><div class="sh"><svg viewBox="0 0 62 70"><path d="M31 2l26 9v22c0 17-11 29-26 35C16 62 5 50 5 33V11z" fill="none" stroke="#d8c9a5" stroke-width="1.5"/><path d="M31 10l19 6.5v16c0 12-8 21-19 26-11-5-19-14-19-26v-16z" fill="rgba(216,201,165,.08)" stroke="#d8c9a5" stroke-opacity=".4"/><text x="31" y="40" text-anchor="middle" font-family="Courier New" font-size="13" fill="#d8c9a5" font-weight="700">'+PROF.solved+'</text></svg></div><div style="flex:1"><b>'+esc(rk.r[1])+' · '+esc(m.name)+'</b><i>'+rk.r[2]+' · 破案 '+PROF.solved+' / 结案 '+PROF.closed+'</i><div class="xp" style="--w:'+pct+'%"></div><i style="margin-top:6px">'+(rk.nx?'再破 '+(rk.nx[0]-PROF.solved)+' 案晋升「'+rk.nx[1]+'」':'已达最高级别')+'</i></div></div>';
+ h+='<div class="new"><div class="eb">REQUEST NEW FILE</div><h2>调取一份新档案</h2>';
+ h+='<div class="fl"><label>难度</label><div class="cp">'+DIF.map(function(d,i){var lk=PROF.solved<d[2];return'<button data-o="dif" data-i="'+i+'" class="'+(opt.dif===i?'on':'')+(lk?' lk':'')+'" '+(lk?'data-lk="破 '+d[2]+' 案后解锁"':'')+'>'+d[0]+(lk?' 🔒':'')+'</button>'}).join('')+'</div><div class="note" style="text-align:left;margin-top:8px">'+DIF[opt.dif][3]+' · '+DIF[opt.dif][1]+' 次行动</div></div>';
+ h+='<div class="fl"><label>案件类型</label><div class="cp">'+TYPE.map(function(t,i){return'<button data-o="type" data-i="'+i+'" class="'+(opt.type===i?'on':'')+'">'+t+'</button>'}).join('')+'</div></div>';
+ if(CH.length)h+='<div class="fl"><label>调查搭档</label><div class="cp"><button data-o="partner" data-i="-1" class="'+(opt.partner<0?'on':'')+'">独自调查</button>'+CH.map(function(c,i){return'<button class="pc '+(opt.partner===i?'on':'')+'" data-o="partner" data-i="'+i+'">'+avH(c)+esc(c.name)+'</button>'}).join('')+'</div></div>';
+ h+='<button class="btn" id="gen">开启档案</button><div class="note">'+(cfg()?'每次都是全新的案件，真相在开档时就已写定':'需要先在「设置 › 聊天 API」填好地址、Key 和模型')+'</div></div>';
+ var on=CASES.filter(function(c){return!c.verdict}),done=CASES.filter(function(c){return c.verdict});
+ if(on.length)h+='<div class="sec"><b>调查中<small>ACTIVE</small></b></div>'+on.slice().reverse().map(fdH).join('');
+ h+='<div class="sec"><b>档案柜<small>ARCHIVE</small></b></div>'+(done.length?done.slice().reverse().map(fdH).join(''):'<div class="empty">还没有结案的档案</div>');
+ el.innerHTML=h;
+ el.onclick=function(e){var b;if(b=e.target.closest('[data-o]')){if(b.dataset.lk)return toast(b.dataset.lk);opt[b.dataset.o]=+b.dataset.i;R.desk(el);return}
+  if(b=e.target.closest('[data-cs]')){CUR=b.dataset.cs;TAB=cur().verdict?'end':'brief';go('case')}};
+ $('#gen').onclick=gen};
+function fdH(c){var vd=c.verdict;return'<button class="fd" data-cs="'+c.id+'"><div class="cd">'+esc(c.code)+' · '+esc(DIF[c.dif][0])+'</div><b>'+esc(c.title)+'</b><em>'+esc(vd?vd.ending:c.place+' · 剩余行动 '+c.ap)+'</em><span class="st" style="color:'+(vd?(vd.ok?'#2f5e3a':'#b3362c'):'#5f5643')+'">'+(vd?(vd.ok?'SOLVED':'CLOSED'):'OPEN')+'</span></button>'}
+
+function gen(){var b=$('#gen');b.disabled=true;b.innerHTML=LD('正在调取档案');var d=DIF[opt.dif],n=opt.dif===0?4:opt.dif===1?5:6;
+ ai('设计一个原创中文推理案件，供玩家在手机上调查。\n类型：'+(opt.type?TYPE[opt.type]:'随机，不落俗套')+'\n难度：'+d[0]+'（'+d[3]+'）\n随机种子：'+Math.random().toString(36).slice(2,8)+'\n要求：\n1. 真相唯一且可以通过线索和证词推理出来，凶手不能是最可疑的人那么简单'+(opt.dif>0?'，加入 1~2 条误导线索':'')+(opt.dif>1?'，加入一个反转':'')+'。\n2. 嫌疑人 '+n+' 人，每人都有动机和秘密，非凶手的人也会因自己的秘密撒谎。\n3. 4 个可搜查的地点，线索 9~11 条：大部分放在地点里，另有 2~3 条只能通过审问特定人物得到（scene 写成 "ask:人物id"）。\n4. 不要血腥描写。\n返回 JSON：{"title":"案件名 10 字内","type":"类型","place":"时代与地点","date":"案发时间","brief":"案件简报，客观，220 字左右","victim":{"name":"","desc":"身份与死因/失踪情况 60 字"},"scenes":[{"id":"s1","name":"","desc":"30 字"}],"people":[{"id":"p1","name":"","age":数字,"role":"身份","rel":"与受害人的关系","first":"第一次问话时的证词，第一人称 60 字","alibi":"自称的不在场证明","secret":"隐藏的秘密","lie":"会在什么事情上说谎"}],"links":[{"a":"p1","b":"p2","r":"关系，4 字内"}],"clues":[{"id":"c1","scene":"s1 或 ask:p2","name":"","desc":"线索描述 60 字","fake":false}],"truth":{"culprit":"凶手 id","motive":"","method":"","timeline":"关键时间线 100 字","key":["最关键的 2~3 个线索 id"],"twist":"反转或容易误判的地方"}}',1)
+ .then(function(r){if(!r.people||!r.truth)throw new Error('档案不完整，再试一次');var p=opt.partner>=0?CH[opt.partner]:null;
+  var c={id:uid(),ct:Date.now(),code:'NO.'+String(new Date().getFullYear()).slice(2)+'-'+String(CASES.length+1).padStart(3,'0'),dif:opt.dif,ap:d[1],ap0:d[1],title:r.title,type:r.type,place:r.place,date:r.date,brief:r.brief,victim:r.victim||{},scenes:r.scenes||[],people:r.people,links:r.links||[],clues:(r.clues||[]).map(function(x){x.got=0;return x}),truth:r.truth,found:[],stm:[],flags:[],talks:{},notes:[],partner:p?{name:p.name,img:p.img,desc:p.desc}:null,searched:{}};
+  c.people.forEach(function(x){c.stm.push({id:uid(),who:x.id,t:x.first,init:1})});
+  CASES.push(c);saveAll();CUR=c.id;TAB='brief';go('case')})
+ .catch(function(e){toast(e.message,2600);b.disabled=false;b.textContent='开启档案'})}
+
+/* case */
+R['case']=function(el){var c=cur();if(!c)return go('desk');head(c.title,c.code);
+ var newC=c.found.filter(function(id){return!C(c,id).seen}).length;
+ var tabs=[['brief','简报'],['ppl','人物'],['clue','线索'],['stm','证词'],['end','结案']];
+ var h='<div class="tabs">'+tabs.map(function(t){return'<button data-tab="'+t[0]+'" class="'+(TAB===t[0]?'on':'')+'">'+t[1]+(t[0]==='clue'&&newC?'<i></i>':'')+'</button>'}).join('')+'</div><div id="tb"></div>';
+ el.innerHTML=h;el.querySelector('.tabs').onclick=function(e){var b=e.target.closest('[data-tab]');if(!b)return;TAB=b.dataset.tab;R['case'](el);$('#sc').scrollTop=0};
+ T[TAB]($('#tb'),c)};
+var T={};
+T.brief=function(el,c){var h='<div class="pp"><div class="cd">'+esc(c.code)+' · '+esc(c.type)+'</div><span class="cf">CONFIDENTIAL</span><h2>'+esc(c.title)+'</h2><div class="meta">地点　'+esc(c.place)+'<br>时间　'+esc(c.date)+'</div><p>'+esc(c.brief)+'</p><div class="vic"><b>VICTIM</b><div><strong>'+esc(c.victim.name)+'</strong>　'+esc(c.victim.desc)+'</div></div></div>';
+ h+='<div class="sec"><b>现场搜查<small>SEARCH</small></b><span class="eb">1 次行动</span></div>'+c.scenes.map(function(s,i){var all=c.clues.filter(function(x){return x.scene===s.id}),got=all.filter(function(x){return x.got}).length,done=got>=all.length;return'<div class="scn"><div class="ic">'+String.fromCharCode(65+i)+'</div><div class="tx"><b>'+esc(s.name)+'</b><i>'+esc(s.desc)+(all.length?' · 已找到 '+got+'/'+all.length:'')+'</i></div><button data-sr="'+s.id+'" '+(done||c.verdict?'disabled':'')+'>'+(done?'已搜尽':'搜查')+'</button></div>'}).join('');
+ if(c.partner)h+='<div class="sec"><b>搭档<small>PARTNER</small></b></div><div class="an"><div class="who">'+avH(c.partner)+esc(c.partner.name)+'<span class="mu tw" style="font-size:10.5px;margin-left:auto">ON CASE</span></div><p>'+esc(c.pnote||'我在。你先去现场看看，有发现了随时叫我。')+'</p></div>';
+ el.innerHTML=h;
+ el.onclick=function(e){var b=e.target.closest('[data-sr]');if(!b)return;var s=b.dataset.sr,list=c.clues.filter(function(x){return x.scene===s&&!x.got});if(!list.length)return;if(!spend(c))return;var x=list[0];x.got=1;c.found.push(x.id);saveAll();toast('找到线索：'+x.name);T.brief(el,c);R['case']($('#v-case'))}};
+T.ppl=function(el,c){var h='<div class="graph">'+graph(c)+'</div>';
+ h+='<div class="sec"><b>人物档案<small>PERSONS</small></b><span class="eb">每问 1 次行动</span></div>'+c.people.map(function(p){var n=(c.talks[p.id]||[]).filter(function(m){return m.u}).length;return'<button class="prs" data-ir="'+p.id+'"><div class="ph">'+esc(p.name.slice(0,1))+'</div><div class="tx"><b>'+esc(p.name)+'<small>'+esc(p.age||'')+' 岁</small></b><i>'+esc(p.role)+' · '+esc(p.rel)+'</i><p>不在场证明：'+esc(p.alibi)+'</p></div><span class="q">'+(n?'已问 '+n:'审问')+'</span></button>'}).join('');
+ el.innerHTML=h;el.onclick=function(e){var b=e.target.closest('[data-ir]');if(b){IR=b.dataset.ir;go('ir')}}};
+function graph(c){var W=360,H=320,cx=W/2,cy=H/2,r=118,ps=c.people,pos={};ps.forEach(function(p,i){var a=-Math.PI/2+i*2*Math.PI/ps.length;pos[p.id]=[cx+r*Math.cos(a),cy+r*Math.sin(a)]});
+ var s='<svg viewBox="0 0 '+W+' '+H+'">';
+ function ln(a,b,t,dash){var x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;return'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="#b3362c" stroke-width="1.2" '+(dash?'stroke-dasharray="3 4" stroke-opacity=".5"':'stroke-opacity=".85"')+'/>'+(t?'<rect x="'+(x-t.length*6-5)+'" y="'+(y-8)+'" width="'+(t.length*12+10)+'" height="16" fill="#1d201d"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="10.5" fill="#cbb98f" font-family="PingFang SC">'+esc(t)+'</text>':'')}
+ ps.forEach(function(p){s+=ln([cx,cy],pos[p.id],'',1)});
+ c.links.forEach(function(l){if(pos[l.a]&&pos[l.b])s+=ln(pos[l.a],pos[l.b],String(l.r||'').slice(0,5))});
+ s+='<circle cx="'+cx+'" cy="'+cy+'" r="26" fill="#ece4d0"/><text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" font-size="13" fill="#221f1a" font-family="Songti SC,serif">'+esc(String(c.victim.name||'').slice(0,3))+'</text><text x="'+cx+'" y="'+(cy+42)+'" text-anchor="middle" font-size="9" fill="#b3362c" font-family="Courier New" letter-spacing="2">VICTIM</text>';
+ ps.forEach(function(p){var q=pos[p.id];s+='<g data-ir="'+p.id+'"><rect x="'+(q[0]-30)+'" y="'+(q[1]-20)+'" width="60" height="40" fill="#d8c9a5" rx="1"/><circle cx="'+q[0]+'" cy="'+(q[1]-20)+'" r="4" fill="#b3362c"/><text x="'+q[0]+'" y="'+(q[1]-2)+'" text-anchor="middle" font-size="12.5" fill="#221f1a" font-family="Songti SC,serif">'+esc(p.name.slice(0,4))+'</text><text x="'+q[0]+'" y="'+(q[1]+13)+'" text-anchor="middle" font-size="9" fill="#5f5643" font-family="PingFang SC">'+esc(String(p.rel||'').slice(0,6))+'</text></g>'});
+ return s+'</svg>'}
+T.clue=function(el,c){var h='';if(!c.found.length)h='<div class="empty">还没有找到线索<br>去简报页搜查现场，或者审问相关人物</div>';
+ else h=c.found.slice().reverse().map(function(id){var x=C(c,id),src=String(x.scene).indexOf('ask:')===0?'审问 '+(P(c,x.scene.slice(4))||{}).name+' 时获得':'搜查「'+((c.scenes.filter(function(s){return s.id===x.scene})[0]||{}).name||'')+'」获得';var n=!x.seen;x.seen=1;return'<div class="cl'+(n?' n':'')+'"><div class="tg">EVIDENCE '+esc(id.toUpperCase())+'</div><b>'+esc(x.name)+'</b><p>'+esc(x.desc)+'</p><div class="src">'+esc(src)+'</div></div>'}).join('');
+ var left=c.clues.length-c.found.length;if(left)h+='<div class="lock">还有 '+left+' 条线索未被发现</div>';
+ if(c.partner&&c.found.length)h+=partnerBox(c,'clue');
+ el.innerHTML=h;saveAll();bindPartner(el,c,'clue')};
+T.stm=function(el,c){var h='<div class="note" style="color:var(--mu);text-align:left;margin-top:16px">轻点一句证词，标记为「存疑」。</div>';
+ h+=c.people.map(function(p){var L=c.stm.filter(function(s){return s.who===p.id});if(!L.length)return'';return'<div class="sec" style="margin:24px 0 4px"><b style="font-size:15px">'+esc(p.name)+'<small>'+esc(p.role)+'</small></b></div>'+L.map(function(s){var f=c.flags.indexOf(s.id)>=0;return'<button class="stm'+(f?' on':'')+'" data-fl="'+s.id+'"><span class="w">'+(s.init?'初次':'追问')+'</span><p>'+esc(s.t)+'</p><span class="f">'+(f?'存疑':'标记')+'</span></button>'}).join('')}).join('');
+ h+=(c.notes||[]).map(function(n){return'<div class="an"><div class="who">'+avH(n.who==='me'?me():c.partner)+esc(n.who==='me'?'分析':c.partner.name)+'<span class="mu tw" style="font-size:10.5px;margin-left:auto">NOTE</span></div><p>'+esc(n.t)+'</p></div>'}).join('');
+ h+=partnerBox(c,'stm');
+ el.innerHTML=h;
+ el.onclick=function(e){var b=e.target.closest('[data-fl]');if(!b)return;var i=c.flags.indexOf(b.dataset.fl);if(i>=0)c.flags.splice(i,1);else c.flags.push(b.dataset.fl);saveAll();var on=i<0;b.classList.toggle('on',on);b.querySelector('.f').textContent=on?'存疑':'标记'};
+ bindPartner(el,c,'stm')};
+function partnerBox(c,k){if(c.verdict)return'';return'<button class="btn o" id="pa_'+k+'" style="margin-top:22px">'+(c.partner?'请 '+esc(c.partner.name)+' 分析证词与线索':'分析证词矛盾')+'<span class="mu tw" style="font-size:11px;letter-spacing:1px;margin-left:6px">· 1 次行动</span></button>'}
+function known(c){return'案件：'+c.title+'（'+c.place+'，'+c.date+'）\n简报：'+c.brief+'\n受害人：'+c.victim.name+'，'+c.victim.desc+'\n人物：'+c.people.map(function(p){return p.name+'('+p.role+'，'+p.rel+'，不在场证明：'+p.alibi+')'}).join('；')+'\n已找到的线索：'+(c.found.map(function(id){var x=C(c,id);return x.name+'：'+x.desc}).join('；')||'无')+'\n证词：'+c.stm.map(function(s){return(P(c,s.who)||{}).name+'：'+s.t+(c.flags.indexOf(s.id)>=0?'【玩家标记存疑】':'')}).join('\n')}
+function bindPartner(el,c,k){var b=$('#pa_'+k);if(!b)return;b.onclick=function(){if(!cfg())return toast('先在「设置 › 聊天 API」填好 API',2400);if(!spend(c))return;b.disabled=true;b.innerHTML=LD(c.partner?c.partner.name+' 在翻卷宗':'分析中');var p=c.partner,m=me();
+ ai((p?'你是「'+p.name+'」，正在和 '+m.name+' 一起调查案件。'+(p.desc?'你的人设：'+p.desc.slice(0,600):'')+'用你自己的口吻和性格说话，自然地对 '+m.name+' 说。':'你是一位冷静的刑侦分析员。')+'\n你只知道下面这些信息（不知道真相）：\n'+known(c)+'\n\n分析证词之间、证词与线索之间的矛盾，指出 1~2 个最值得追问的人或方向，可以有自己的猜测但不能断言。不要编造没出现的线索。返回 JSON：{"text":"150 字左右"}')
+ .then(function(r){c.notes=c.notes||[];c.notes.push({who:p?'p':'me',t:r.text});if(p)c.pnote=r.text;saveAll();TAB='stm';R['case']($('#v-case'));setTimeout(function(){$('#sc').scrollTop=$('#sc').scrollHeight},50)})
+ .catch(function(e){c.ap++;saveAll();apH();toast(e.message,2600);b.disabled=false;b.textContent='再试一次'})}}
+
+/* interrogation */
+var EV=null;
+R.ir=function(el){var c=cur(),p=P(c,IR);if(!p)return go('case');head('审问 · '+p.name,'INTERROGATION');var L=c.talks[p.id]||[];
+ var h='<div class="ir-h"><div class="ph">'+esc(p.name.slice(0,1))+'</div><div><b>'+esc(p.name)+'</b><i>'+esc(p.age||'')+' 岁 · '+esc(p.role)+' · '+esc(p.rel)+'</i></div></div>';
+ h+='<div class="msg s"><span class="tn">初次问话</span>'+esc(p.first)+'</div>';
+ h+=L.map(function(m){return m.u?'<div class="msg u">'+(m.ev?'<span class="ev">出示：'+esc(m.ev)+'</span>':'')+esc(m.t)+'</div>':'<div class="msg s">'+(m.tone?'<span class="tn">'+esc(m.tone)+'</span>':'')+esc(m.t)+'</div>'}).join('');
+ h+='<div id="irw"></div>';
+ if(!c.verdict)h+='<div class="irb">'+(c.found.length?'<div class="evs">'+c.found.map(function(id){return'<button data-ev="'+id+'" class="'+(EV===id?'on':'')+'">'+esc(C(c,id).name)+'</button>'}).join('')+'</div>':'')+'<div class="r"><input id="irI" placeholder="'+(EV?'出示证据，并追问…':'问 TA 一个问题')+'"><button class="sd" id="irS">提问</button></div></div>';
+ el.innerHTML=h;var sc=$('#sc');requestAnimationFrame(function(){sc.scrollTop=sc.scrollHeight});
+ el.onclick=function(e){var b=e.target.closest('[data-ev]');if(!b)return;EV=EV===b.dataset.ev?null:b.dataset.ev;el.querySelectorAll('[data-ev]').forEach(function(z){z.classList.toggle('on',z.dataset.ev===EV)});$('#irI').placeholder=EV?'出示证据，并追问…':'问 TA 一个问题'};
+ var s=$('#irS');if(s)s.onclick=ask;var ii=$('#irI');if(ii)ii.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();ask()}}};
+function ask(){var c=cur(),p=P(c,IR),q=$('#irI').value.trim();if(!q)return toast('写下你的问题');if(!cfg())return toast('先在「设置 › 聊天 API」填好 API',2400);if(!spend(c))return;
+ var ev=EV?C(c,EV):null;c.talks[p.id]=c.talks[p.id]||[];var L=c.talks[p.id];L.push({u:1,t:q,ev:ev?ev.name:''});EV=null;saveAll();R.ir($('#v-ir'));$('#irw').innerHTML='<div class="msg s"><span class="ld"><i></i><i></i><i></i></span></div>';$('#sc').scrollTop=$('#sc').scrollHeight;
+ var hidden=c.clues.filter(function(x){return x.scene==='ask:'+p.id&&!x.got});
+ ai('推理游戏中，你扮演嫌疑人「'+p.name+'」（'+p.age+' 岁，'+p.role+'，与受害人'+c.victim.name+'的关系：'+p.rel+'）。\n案件：'+c.title+'，'+c.place+'，'+c.date+'。'+c.brief.slice(0,300)+'\n你的不在场证明：'+p.alibi+'\n你的秘密：'+p.secret+'\n你会说谎的地方：'+p.lie+'\n【只有你和主持人知道的真相】凶手是 '+(P(c,c.truth.culprit)||{}).name+'；手法：'+c.truth.method+'；时间线：'+c.truth.timeline+'\n'+(c.truth.culprit===p.id?'你就是凶手，要尽力掩饰，但被关键证据逼问时会露出破绽。':'你不是凶手，但会为了保护自己的秘密而隐瞒或说谎；被证据戳穿时可能吐露部分实情。')+'\n'+(hidden.length?'只有被问到相关内容时才会透露的线索：'+hidden.map(function(x){return x.id+'「'+x.name+'」：'+x.desc}).join('；')+'\n':'')+'\n之前的问答：\n'+L.slice(0,-1).slice(-10).map(function(m){return(m.u?'侦探：':'你：')+(m.ev?'[出示 '+m.ev+'] ':'')+m.t}).join('\n')+'\n\n侦探现在'+(ev?'出示了证据「'+ev.name+'」（'+ev.desc+'），并':'')+'问：'+q+'\n\n用符合人物性格的口吻回答，60~120 字，只说话不写动作旁白。不要主动承认真相。返回 JSON：{"reply":"","tone":"神态，4 字内，如 镇定 / 眼神躲闪 / 突然激动","reveal":"如果这次回答透露了上面的某条隐藏线索，写它的 id，否则 null","point":"这次回答里值得记录的证词要点，30 字内，第一人称"}',.85)
+ .then(function(r){var c=cur();var L=c.talks[p.id];L.push({t:r.reply,tone:r.tone});if(r.point)c.stm.push({id:uid(),who:p.id,t:r.point});var x=r.reveal&&C(c,r.reveal);if(x&&!x.got&&x.scene==='ask:'+p.id){x.got=1;c.found.push(x.id);toast('获得新线索：'+x.name,2400)}saveAll();if(V==='ir')R.ir($('#v-ir'))})
+ .catch(function(e){var c=cur();c.talks[p.id].pop();c.ap++;saveAll();apH();toast(e.message,2600);if(V==='ir')R.ir($('#v-ir'))})}
+
+/* verdict */
+var ACC={who:null,ev:[]};
+T.end=function(el,c){if(c.verdict)return verdictH(el,c);
+ var h='<div class="pp" style="margin-top:20px"><div class="cd">FINAL REPORT</div><h2>结案报告</h2><p style="font-size:13.5px;color:#4b4436">指认凶手、写下推理，再附上最多 3 条关键证据。提交后档案即封存，真相会被揭开。</p></div>';
+ h+='<div class="fx dk"><label>凶手是</label><div class="cp">'+c.people.map(function(p){return'<button data-who="'+p.id+'" class="'+(ACC.who===p.id?'on':'')+'">'+esc(p.name)+'</button>'}).join('')+'</div>';
+ h+='<label>动机与手法</label><textarea id="why" placeholder="他/她为什么这么做，又是怎么做到的？">'+esc(ACC.why||'')+'</textarea>';
+ h+='<label>关键证据（最多 3 条）</label>'+(c.found.length?'<div class="cp">'+c.found.map(function(id){return'<button data-ke="'+id+'" class="'+(ACC.ev.indexOf(id)>=0?'on':'')+'">'+esc(C(c,id).name)+'</button>'}).join('')+'</div>':'<div class="mu" style="font-size:12.5px">还没有找到任何证据</div>')+'</div>';
+ h+='<button class="btn r" id="sub" style="margin-top:30px">提交结案报告</button>'+(c.ap>0?'<div class="note" style="color:var(--mu)">还剩 '+c.ap+' 次行动，可以再查查</div>':'');
+ el.innerHTML=h;
+ el.onclick=function(e){var b;if(b=e.target.closest('[data-who]')){ACC.who=b.dataset.who;el.querySelectorAll('[data-who]').forEach(function(z){z.classList.toggle('on',z===b)})}
+  if(b=e.target.closest('[data-ke]')){var id=b.dataset.ke,i=ACC.ev.indexOf(id);if(i>=0)ACC.ev.splice(i,1);else{if(ACC.ev.length>=3)return toast('最多 3 条');ACC.ev.push(id)}b.classList.toggle('on',i<0)}};
+ $('#why').oninput=function(){ACC.why=this.value};
+ $('#sub').onclick=function(){var why=$('#why').value.trim();if(!ACC.who)return toast('先指认凶手');if(!why)return toast('写下你的推理');if(!cfg())return toast('先在「设置 › 聊天 API」填好 API',2400);
+  var b=this;if(!b._c){b._c=1;b.textContent='确认提交？提交后无法修改';return}b.disabled=true;b.innerHTML=LD('档案封存中');
+  var ok=ACC.who===c.truth.culprit,hit=ACC.ev.filter(function(id){return(c.truth.key||[]).indexOf(id)>=0}).length;
+  var tier=ok?(hit>=2||(hit>=1&&(c.truth.key||[]).length<=2)?['S','完美破案',1]:hit>=1?['A','真相大白',1]:['B','证据不足',1]):['F','冤案',0];
+  var accN=(P(c,ACC.who)||{}).name;
+  ai('推理游戏结案判定。\n案件：'+c.title+'，'+c.place+'\n真相：凶手 '+(P(c,c.truth.culprit)||{}).name+'；动机：'+c.truth.motive+'；手法：'+c.truth.method+'；时间线：'+c.truth.timeline+'；反转：'+(c.truth.twist||'无')+'\n关键线索：'+(c.truth.key||[]).map(function(id){var x=C(c,id);return x?x.name:id}).join('、')+'\n玩家指认：'+accN+'\n玩家推理：'+why+'\n玩家提交的证据：'+ACC.ev.map(function(id){return C(c,id).name}).join('、')+'\n系统判定等级：'+tier[0]+'（'+tier[1]+'）\n'+(c.partner?'玩家的搭档是 '+c.partner.name+'，请在结局里给 TA 一句符合人设的话。':'')+'\n\n返回 JSON：{"ending":"结局标题 10 字内","story":"结局叙述，第二人称，写出指认之后发生的事（'+(tier[2]?'凶手的反应与认罪':'无辜者被冤枉、真凶的下落')+'），200 字左右","truth":"真相复盘：完整讲清案件经过，并指出玩家推理中对和错的地方，250 字左右","partner":"搭档的一句话，可为空"}',.8)
+  .then(function(r){c.verdict={grade:tier[0],label:tier[1],ok:tier[2],acc:ACC.who,ending:r.ending,story:r.story,truth:r.truth,partner:r.partner||''};PROF.closed++;if(tier[2])PROF.solved++;ACC={who:null,ev:[]};saveAll();R['case']($('#v-case'))})
+  .catch(function(e){toast(e.message,2600);b.disabled=false;b._c=0;b.textContent='提交结案报告'})}};
+function verdictH(el,c){var v=c.verdict,cu=P(c,c.truth.culprit)||{};var col=v.ok?'#8fb592':'#d0675b';
+ var h='<div class="vd"><div class="eb">VERDICT</div><div class="gr" style="color:'+col+'">'+esc(v.grade)+'</div><h2>'+esc(v.ending)+'</h2><span class="stp" style="color:'+col+'">'+(v.ok?'CASE SOLVED':'MISCARRIAGE')+' · '+esc(v.label)+'</span></div>';
+ h+='<div class="pp"><div class="cd">EPILOGUE</div><p style="margin-top:6px">'+esc(v.story)+'</p></div>';
+ if(v.partner&&c.partner)h+='<div class="an">'+'<div class="who">'+avH(c.partner)+esc(c.partner.name)+'</div><p>'+esc(v.partner)+'</p></div>';
+ h+='<div class="pp"><div class="cd">THE TRUTH</div><span class="cf">DECLASSIFIED</span><h2 style="font-size:19px">真凶：'+esc(cu.name)+'</h2><div class="meta">动机　'+esc(c.truth.motive)+'<br>手法　'+esc(c.truth.method)+'</div><p>'+esc(v.truth)+'</p></div>';
+ h+='<div class="sec"><b>每个人的秘密<small>SECRETS</small></b></div>'+c.people.map(function(p){return'<div class="prs" style="cursor:default"><div class="ph">'+esc(p.name.slice(0,1))+'</div><div class="tx"><b>'+esc(p.name)+(p.id===c.truth.culprit?'<small style="color:#d0675b">凶手</small>':'')+'</b><p>'+esc(p.secret)+'</p></div></div>'}).join('');
+ var miss=c.clues.filter(function(x){return!x.got});if(miss.length)h+='<div class="sec"><b>未发现的线索<small>MISSED</small></b></div>'+miss.map(function(x){return'<div class="cl" style="opacity:.75"><div class="tg">'+esc(x.id.toUpperCase())+(x.fake?' · 误导':'')+'</div><b>'+esc(x.name)+'</b><p>'+esc(x.desc)+'</p></div>'}).join('');
+ h+='<button class="btn l" id="nw" style="margin-top:30px">调取下一份档案</button><button class="btn o" id="dl" style="margin-top:10px">销毁这份档案</button>';
+ el.innerHTML=h;$('#nw').onclick=function(){go('desk')};var d=$('#dl');d.onclick=function(){if(!d._c){d._c=1;d.textContent='再点一次确认销毁';return}CASES=CASES.filter(function(x){return x.id!==c.id});saveAll();go('desk')}}
+
+go('desk');
+})();
+</script>
+</body>
+</html>
