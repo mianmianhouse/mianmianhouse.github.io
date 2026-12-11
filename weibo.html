@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff"><title>微博</title>
+<style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{-webkit-font-smoothing:antialiased;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif}
+button,input,textarea{font:inherit;color:inherit;background:none;border:0;outline:0;-webkit-appearance:none}
+input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
+img{display:block}
+.av{display:inline-grid;place-items:center;border-radius:50%;overflow:hidden;background:#e9e7e3;flex:none;width:32px;height:32px;vertical-align:middle}
+.av img{width:100%;height:100%;object-fit:cover}
+.av b{font-weight:500;font-size:13px;color:#77736b}
+.ld{display:inline-flex;gap:4px;vertical-align:middle}.ld i{width:5px;height:5px;border-radius:50%;background:currentColor;animation:lp 1.2s infinite}.ld i:nth-child(2){animation-delay:.2s}.ld i:nth-child(3){animation-delay:.4s}
+@keyframes lp{50%{opacity:.2}}
+#toast{position:fixed;left:50%;top:46%;transform:translate(-50%,6px);background:rgba(20,20,20,.92);color:#fff;font-size:13px;padding:9px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:all .22s;z-index:999;max-width:80vw;text-align:center;line-height:1.5}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;animation:shin .32s cubic-bezier(.2,.8,.2,1)}
+.sheet.on{display:flex}
+@keyframes shin{from{transform:translateY(24px);opacity:0}}
+.scr{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pb{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+
+:root{--ink:#121212;--mu:#9b9893;--ln:#efedea;--ac:#e8772e;--lk:#2f5f9e;--scr:"Snell Roundhand","Savoye LET","Brush Script MT",cursive;--serif:"Songti SC","Noto Serif CJK SC",Georgia,serif}
+body{background:#fff;color:var(--ink);font-size:15px}
+.main{position:fixed;inset:0;display:flex;flex-direction:column}
+.top{padding-top:env(safe-area-inset-top);flex:none;border-bottom:1px solid var(--ln)}
+.bar{height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+.ib{width:36px;height:36px;display:grid;place-items:center}
+.wm{font-family:var(--scr);font-size:31px;font-weight:700;line-height:1}
+.wm i{font-style:normal;color:var(--ac)}
+.tabs{display:flex;gap:24px;padding:0 18px;height:38px;align-items:center}
+.tabs button{font-size:14.5px;color:var(--mu);height:38px;position:relative}
+.tabs button.on{color:var(--ink);font-weight:600}
+.tabs button.on:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink)}
+#fd{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.po{padding:16px 16px 4px;border-bottom:1px solid var(--ln)}
+.ph{display:flex;align-items:center;gap:10px}
+.ph .av{width:40px;height:40px}
+.ph .tx{flex:1;min-width:0}
+.ph b{font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:4px}
+.ph b svg{flex:none}
+.ph i{display:block;font-style:normal;font-size:11.5px;color:var(--mu);margin-top:2px}
+.ph .fo{font-size:12px;height:28px;padding:0 12px;border:1px solid var(--ln);border-radius:14px}
+.ph .fo.on{color:var(--mu)}
+.tt{font-size:15px;line-height:1.75;margin-top:10px;white-space:pre-wrap;word-break:break-word}
+.tt a{color:var(--lk)}
+.pics{display:grid;gap:3px;margin-top:10px;border-radius:8px;overflow:hidden}
+.pics.n1{grid-template-columns:1fr;max-width:78%}
+.pics.n2,.pics.n4{grid-template-columns:1fr 1fr}
+.pics.n3,.pics.n5,.pics.n6{grid-template-columns:1fr 1fr 1fr}
+.pics img{width:100%;aspect-ratio:1;object-fit:cover;background:#f4f3f0}
+.pics.n1 img{aspect-ratio:auto;max-height:340px}
+.rp{margin-top:10px;background:#f7f6f4;border-radius:8px;padding:12px}
+.rp .tt{margin-top:0;font-size:14px;color:#3a3835}
+.rp .tt b{color:var(--lk);font-weight:500}
+.act{display:flex;justify-content:space-between;padding:12px 6px 10px;color:#5d5a55;font-size:12.5px}
+.act button{display:flex;align-items:center;gap:5px;min-width:60px}
+.act button.on{color:var(--ac)}
+.act button.on svg{fill:var(--ac);stroke:var(--ac)}
+.hot{padding:4px 0}
+.hi{display:flex;align-items:center;gap:14px;padding:13px 18px;width:100%;text-align:left;border-bottom:1px solid var(--ln)}
+.hi .rk{width:22px;font-family:var(--serif);font-size:17px;color:#bbb7b0;text-align:center;flex:none}
+.hi .rk.t{color:var(--ac)}
+.hi .tx{flex:1;min-width:0}
+.hi b{font-size:15px;font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hi i{font-style:normal;font-size:11.5px;color:var(--mu)}
+.hi em{font-style:normal;font-size:10.5px;padding:1px 5px;border-radius:3px;color:#fff;flex:none}
+.hhd{padding:22px 18px 10px;display:flex;align-items:flex-end;justify-content:space-between}
+.hhd b{font-family:var(--scr);font-size:30px;font-weight:700;line-height:1}
+.hhd span{font-size:11.5px;color:var(--mu)}
+.rf{font-size:12px;color:var(--mu);height:30px;padding:0 14px;border:1px solid var(--ln);border-radius:15px}
+.ctr{display:flex;justify-content:center;padding:14px 0}
+.empty{text-align:center;color:var(--mu);font-size:13px;line-height:1.9;padding:60px 20px}
+.empty b{display:block;font-family:var(--scr);font-size:34px;color:var(--ink);margin-bottom:6px;font-weight:700}
+.fab{position:fixed;right:18px;bottom:calc(24px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;background:var(--ink);display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);z-index:10}
+/* profile */
+.bn{height:150px;background:linear-gradient(135deg,#efe4d6,#dfe6ec);position:relative;background-size:cover;background-position:center}
+.bn button{position:absolute;right:12px;bottom:10px;font-size:11px;color:#fff;background:rgba(0,0,0,.3);padding:3px 9px;border-radius:10px}
+.pf{padding:0 18px 16px;border-bottom:8px solid #f7f6f4}
+.pf .av{width:78px;height:78px;margin-top:-39px;border:3px solid #fff}
+.pf h2{font-size:20px;margin-top:10px;font-weight:600}
+.pf .bio{font-size:13.5px;color:#55524d;margin-top:6px;line-height:1.6;min-height:20px}
+.pf .bio:empty:before{content:"点击填写简介";color:#c3bfb8}
+.pf .st{display:flex;gap:22px;margin-top:12px;font-size:12.5px;color:var(--mu)}
+.pf .st b{color:var(--ink);font-size:15px;margin-right:3px}
+/* sheets */
+.sh{background:#fff}
+.sh .hd{display:flex;align-items:center;gap:8px;height:52px;padding:0 10px;margin-top:env(safe-area-inset-top);border-bottom:1px solid var(--ln);flex:none}
+.sh .hd b{flex:1;text-align:center;font-size:15.5px;font-weight:600;margin-right:36px}
+.cmt{padding:14px 16px 0}
+.cmt .h{font-size:13px;color:var(--mu);margin-bottom:4px}
+.cm{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--ln)}
+.cm .av{width:32px;height:32px}
+.cm .tx{flex:1;min-width:0}
+.cm .nm{font-size:12.5px;color:var(--lk)}
+.cm p{font-size:14.5px;line-height:1.65;margin-top:3px}
+.cm .tm{font-size:11px;color:#bdb9b2;margin-top:4px}
+.cm .sub{background:#f7f6f4;border-radius:6px;padding:8px 10px;margin-top:8px;font-size:13.5px;line-height:1.65}
+.cm .sub b{color:var(--lk);font-weight:500}
+.more{display:block;margin:16px auto;font-size:12.5px;color:var(--lk)}
+.ib2{flex:none;border-top:1px solid var(--ln);display:flex;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff}
+.ib2 input{flex:1;height:38px;background:#f6f5f3;border-radius:19px;padding:0 14px;font-size:14px}
+.ib2 button{height:38px;padding:0 16px;border-radius:19px;background:var(--ink);color:#fff;font-size:13px}
+.cpw{padding:14px 18px}
+.cpw textarea{width:100%;min-height:180px;font-size:16px;line-height:1.8;resize:none}
+.cpw ::placeholder{color:#bdb9b2}
+.ims{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 18px}
+.ims>*{aspect-ratio:1;border-radius:6px;overflow:hidden;position:relative;background:#f6f5f3}
+.ims img{width:100%;height:100%;object-fit:cover}
+.ims .x{position:absolute;right:4px;top:4px;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:11px;display:grid;place-items:center}
+.ims .ad{display:grid;place-items:center;color:#b5b1aa;border:1px dashed #ddd9d2;background:#fff}
+.pub{height:32px;padding:0 18px;border-radius:16px;background:var(--ac);color:#fff;font-size:14px}
+.tip{font-size:12px;color:var(--mu);padding:14px 18px;line-height:1.7}
+</style></head><body>
+<div class="main">
+ <div class="top"><div class="bar"><button class="ib" id="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="wm">weibo<i>.</i></div><span class="ib"></span></div>
+ <div class="tabs" id="tabs"><button data-t="rec" class="on">推荐</button><button data-t="fo">关注</button><button data-t="hot">热搜</button><button data-t="me">我</button></div></div>
+ <div class="scr" id="sc"><div id="fd"></div></div>
+</div>
+<button class="fab" id="fab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg></button>
+<div class="sheet sh" id="dt"></div>
+<div class="sheet sh" id="cp"></div>
+<script>var LS=localStorage;
+function $(s){return document.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function g(k){return LS.getItem(k)||''}
+function J(k,d){try{var v=JSON.parse(LS.getItem(k));return v==null?d:v}catch(e){return d}}
+function S(k,v){try{LS.setItem(k,JSON.stringify(v));return true}catch(e){toast('存储空间满了，删掉一些图片试试');return false}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(t,ms){var e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},ms||2000)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function LD(t){return'<span class="ld"><i></i><i></i><i></i></span>'+(t?' '+t:'')}
+function me(){var n=g('st_name')||'我',a=g('st_av');try{var cid=g('me_cur');if(cid){var mi=J('me_ids',[]).filter(function(x){return x.id===cid})[0];if(mi){n=mi.name||n;a=mi.img||a}}}catch(e){}return{name:n,img:a}}
+function chars(){var R=[],seen={};
+ try{if(parent!==window&&parent.ctRows)parent.ctRows().forEach(function(r){if(r&&r.name&&!seen[r.name]){seen[r.name]=1;R.push({name:r.name,img:r.img||'',desc:''})}})}catch(e){}
+ J('wx_extra',[]).forEach(function(c){if(!c||!c.id)return;var nm=g('t_wrx'+c.id+'n')||c.name;var d=c.desc||c.persona||c.setting||'';if(seen[nm]){R.forEach(function(x){if(x.name===nm)x.desc=x.desc||d});return}seen[nm]=1;R.push({name:nm,img:c.img||'',desc:d})});
+ return R}
+function avH(p,cls){return'<span class="av'+(cls?' '+cls:'')+'">'+(p&&p.img?'<img src="'+esc(p.img)+'">':'<b>'+esc(((p&&p.name)||'?').slice(0,1))+'</b>')+'</span>'}
+function cfg(){var u=g('st_api_url').trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,''),k=g('st_api_key').trim();return u&&k?{u:u,k:k,m:g('st_api_model').trim()||'gpt-4o-mini'}:null}
+function aiRaw(messages,temp){var c=cfg();if(!c)return Promise.reject(new Error('先在「设置 › 聊天 API」填好地址、Key 和模型'));
+ return fetch(c.u+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.k},body:JSON.stringify({model:c.m,temperature:temp==null?.9:temp,messages:messages})})
+ .then(function(r){return r.ok?r.json():r.text().then(function(t){var m=t;try{var j=JSON.parse(t);m=(j.error&&(j.error.message||j.error))||t}catch(e){}throw new Error('API 出错（'+r.status+'）'+String(m).slice(0,80))})})
+ .then(function(j){return String(j.choices[0].message.content||'')})}
+function ai(content,temp){return aiRaw([{role:'system',content:'你是内容生成器。只输出合法 JSON，不要解释，不要代码块。'},{role:'user',content:content}],temp).then(function(t){t=t.replace(/```(json)?/gi,'').trim();var a=t.search(/[\[{]/),b=Math.max(t.lastIndexOf('}'),t.lastIndexOf(']'));try{return JSON.parse(t.slice(a,b+1))}catch(e){throw new Error('生成的格式出错了，再试一次')}})}
+function pickImg(max,cb,multi){var i=document.createElement('input');i.type='file';i.accept='image/*';if(multi)i.multiple=true;i.onchange=function(){var fs=[].slice.call(i.files||[]);var out=[];var n=0;if(!fs.length)return;fs.forEach(function(f,k){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);out[k]=c.toDataURL('image/jpeg',.78);if(++n===fs.length)cb(multi?out:out[0])};im.onerror=function(){if(++n===fs.length)cb(multi?out.filter(Boolean):out[0])};im.src=r.result};r.readAsDataURL(f)})};i.click()}
+function ago(t){var d=(Date.now()-t)/1000;if(d<60)return'刚刚';if(d<3600)return Math.floor(d/60)+' 分钟前';if(d<86400)return Math.floor(d/3600)+' 小时前';if(d<86400*7)return Math.floor(d/86400)+' 天前';var x=new Date(t);return(x.getMonth()+1)+'-'+x.getDate()}
+function num(n){n=+n||0;return n>=10000?(n/10000).toFixed(1).replace(/\.0$/,'')+'万':String(n)}
+function persona(c){return c&&c.desc?'人设：'+String(c.desc).slice(0,500):''}
+function goBack(){try{parent.closeApp&&parent.closeApp()}catch(e){}}
+
+(function(){
+var CH=chars(),ME=me();
+var V='<svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e8a33d"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var IC={rp:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l3 3-3 3"/><path d="M4 11V9a3 3 0 0 1 3-3h13"/><path d="M7 21l-3-3 3-3"/><path d="M20 13v2a3 3 0 0 1-3 3H4"/></svg>',cm:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',lk:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>'};
+var D=J('wbo_data',null);
+if(!D){D={rec:[],fo:[],mine:[],hot:[],topic:{},bio:'',fans:Math.floor(Math.random()*500)+30,bn:''};
+ [['人间观察员','今天地铁上一个小朋友一直在小声给他妈妈讲恐龙的名字，讲到第十一个的时候他妈妈睡着了，他就改成讲给我听。\n\n现在我知道了霸王龙其实跑不快。',8342,'v'],['夜航船','#今天你被什么治愈了#\n楼下早餐店老板记住了我不要葱。就这么一件小事，开心了一上午。',2310,''],['北方有雪','下班路上看到今年第一场雪，站在路灯下看了很久。\n\n二十几岁好像总在等什么，但这一刻什么都不想等了。',5520,''],['今天也要早睡','说出来你们可能不信，我已经连续三天十一点前睡觉了。\n\n第四天的我正在发微博。',12040,'v'],['柠檬不酸','推荐一个冷门习惯：每周给自己写一张明信片，寄到自己家。\n收到的时候，就像收到了过去的自己寄来的问候。',3088,'']].forEach(function(s,i){D.rec.push({id:uid(),a:{name:s[0],v:s[3]},text:s[1],imgs:[],likes:s[2],rps:Math.round(s[2]*.12),cms:Math.round(s[2]*.08),cm:[],t:Date.now()-(i+1)*36e5*3})});
+ D.hot=[['冬天的第一杯奶茶',4820311,'热'],['原来大家都有过这种时刻',3912004,'新'],['二十几岁的焦虑是什么',3109932,''],['猫咪为什么喜欢纸箱',2788410,''],['今年最好看的一场雪',2510333,'热'],['下班后的两小时',2033017,''],['一个人生活的小确幸',1820045,''],['你多久没给家里打电话了',1608822,'爆'],['把日子过成诗',1320490,''],['年终总结怎么写',1103928,'']].map(function(h){return{t:h[0],n:h[1],tag:h[2]}});save()}
+function save(){D.rec=D.rec.slice(0,60);D.fo=D.fo.slice(0,40);S('wbo_data',D)}
+var TAB='rec',TOP=null;
+$('#back').onclick=goBack;
+$('#tabs').onclick=function(e){var b=e.target.closest('[data-t]');if(!b)return;TAB=b.dataset.t;TOP=null;$$('#tabs button').forEach(function(x){x.classList.toggle('on',x===b)});render();$('#sc').scrollTop=0};
+$('#fab').onclick=function(){compose()};
+function all(){var L=D.mine.concat(D.fo,D.rec);Object.keys(D.topic).forEach(function(k){L=L.concat(D.topic[k])});return L}
+function find(id){return all().filter(function(p){return p.id===id})[0]}
+function link(t){return esc(t).replace(/#([^#\n]{1,30})#/g,'<a>#$1#</a>').replace(/@([\u4e00-\u9fa5\w]{1,12})/g,'<a>@$1</a>')}
+function picsH(L){if(!L||!L.length)return'';return'<div class="pics n'+Math.min(L.length,6)+'">'+L.slice(0,9).map(function(s){return'<img src="'+s+'">'}).join('')+'</div>'}
+function postH(p){var a=p.mine?ME:p.a;var rp=p.rp?find(p.rp):null;
+ return'<div class="po" data-p="'+p.id+'"><div class="ph">'+avH(a)+'<div class="tx"><b>'+esc(a.name)+(p.a&&p.a.v?V:'')+'</b><i>'+ago(p.t)+(p.src?' · '+esc(p.src):'')+'</i></div>'+(p.mine||p.a.ch?'':'<button class="fo" data-fo="'+p.id+'">+ 关注</button>')+'</div><div class="tt">'+link(p.text)+'</div>'+picsH(p.imgs)+
+ (p.rp?'<div class="rp" data-p="'+p.rp+'">'+(rp?'<div class="tt"><b>@'+esc((rp.mine?ME:rp.a).name)+'</b>：'+link(rp.text)+'</div>'+picsH(rp.imgs):'<div class="tt" style="color:#aaa">原微博已删除</div>')+'</div>':'')+
+ '<div class="act"><button data-rp="'+p.id+'">'+IC.rp+(p.rps?num(p.rps):'转发')+'</button><button data-cm="'+p.id+'">'+IC.cm+(p.cms||p.cm.length?num(Math.max(p.cms||0,p.cm.length)):'评论')+'</button><button data-lk="'+p.id+'" class="'+(p.liked?'on':'')+'">'+IC.lk+(p.likes?num(p.likes):'赞')+'</button></div></div>'}
+function render(){var f=$('#fd'),h='';$('#fab').style.display=TAB==='hot'&&!TOP?'none':'';
+ if(TOP){var L=D.topic[TOP]||[];h='<div class="hhd"><b style="font-family:inherit;font-size:20px;font-weight:600">#'+esc(TOP)+'#</b><button class="rf" id="tb">‹ 热搜</button></div><div class="ctr" style="padding-top:0"><button class="rf" id="rf">'+(L.length?'刷新更多讨论':'看看大家在聊什么')+'</button></div>'+L.map(postH).join('');f.innerHTML=h;$('#tb').onclick=function(){TOP=null;render()};$('#rf').onclick=function(){genTopic(this)};if(!L.length&&cfg())genTopic($('#rf'));return}
+ if(TAB==='rec'){h='<div class="ctr"><button class="rf" id="rf">刷新</button></div>'+D.rec.map(postH).join('')}
+ else if(TAB==='fo'){h='<div class="ctr"><button class="rf" id="rf">'+(CH.length?'看看 TA 们发了什么':'通讯录里还没有角色')+'</button></div>'+(D.fo.length?D.fo.map(postH).join(''):'<div class="empty"><b>following</b>关注的人还没有新微博</div>')}
+ else if(TAB==='hot'){h='<div class="hhd"><b>trending</b><button class="rf" id="rf">刷新热搜</button></div><div class="hot">'+D.hot.map(function(x,i){var c={'热':'#f08a3c','新':'#e8b04a','爆':'#d9473a'}[x.tag];return'<button class="hi" data-tp="'+esc(x.t)+'"><span class="rk'+(i<3?' t':'')+'">'+(i+1)+'</span><span class="tx"><b>'+esc(x.t)+'</b><i>'+num(x.n)+'</i></span>'+(c?'<em style="background:'+c+'">'+x.tag+'</em>':'')+'</button>'}).join('')+'</div>'}
+ else{var got=D.mine.reduce(function(s,p){return s+p.likes},0);h='<div class="bn" id="bn" style="'+(D.bn?'background-image:url('+D.bn+')':'')+'"><button id="bnb">更换封面</button></div><div class="pf">'+avH(ME)+'<h2>'+esc(ME.name)+'</h2><div class="bio" contenteditable="true" id="bio">'+esc(D.bio)+'</div><div class="st"><span><b>'+CH.length+'</b>关注</span><span><b>'+num(D.fans)+'</b>粉丝</span><span><b>'+num(got)+'</b>获赞</span></div></div>'+(D.mine.length?D.mine.map(postH).join(''):'<div class="empty">还没有发过微博</div>')}
+ f.innerHTML=h;var rf=$('#rf');if(rf)rf.onclick=function(){TAB==='rec'?genRec(rf):TAB==='fo'?genFo(rf):genHot(rf)};
+ var bio=$('#bio');if(bio)bio.onblur=function(){D.bio=bio.textContent.trim();save()};
+ var bnb=$('#bnb');if(bnb)bnb.onclick=function(){pickImg(900,function(s){D.bn=s;save();render()})}}
+$('#fd').onclick=function(e){var b;
+ if(b=e.target.closest('[data-tp]')){TOP=b.dataset.tp;render();$('#sc').scrollTop=0;return}
+ if(b=e.target.closest('[data-lk]')){var p=find(b.dataset.lk);p.liked=!p.liked;p.likes+=p.liked?1:-1;save();b.classList.toggle('on',p.liked);b.innerHTML=IC.lk+(p.likes?num(p.likes):'赞');return}
+ if(b=e.target.closest('[data-fo]')){b.classList.toggle('on');b.textContent=b.classList.contains('on')?'已关注':'+ 关注';return}
+ if(b=e.target.closest('[data-rp]'))return compose(b.dataset.rp);
+ if(b=e.target.closest('[data-cm]'))return open(b.dataset.cm);
+ if(b=e.target.closest('.rp[data-p]'))return open(b.dataset.p);
+ if(b=e.target.closest('.po[data-p]')){if(e.target.closest('img'))return;open(b.dataset.p)}};
+function mk(a,x){var lk=+x.likes||Math.floor(Math.random()*2000);return{id:uid(),a:a,text:x.text,imgs:[],likes:lk,rps:+x.reposts||Math.round(lk*.1),cms:Math.round(lk*.06),cm:(x.comments||[]).map(function(c){return{id:uid(),name:c.name,text:c.text,t:Date.now()-Math.floor(Math.random()*5e6)}}),src:x.src||'',t:Date.now()-Math.floor(Math.random()*36e5*6)}}
+var NO='先在「设置 › 聊天 API」填好 API';
+function busy(b,t){b.disabled=true;b.innerHTML=LD(t||'')}
+function fail(b,t){return function(e){toast(e.message,2600);b.disabled=false;b.textContent=t||'再试一次'}}
+var FMT='[{"author":"网名","v":true或false,"text":"微博正文 40~180 字，可带 #话题# 和 emoji","likes":数字,"reposts":数字,"src":"来自 iPhone 客户端 之类，可空","comments":[{"name":"","text":""}]}]，每条 2 条评论';
+function genRec(b){if(!cfg())return toast(NO,2400);busy(b);ai('生成 6 条风格各异的微博，作者是不同的普通网友或博主，内容有日常吐槽、感悟、段子、见闻、追星、美食等，真实有梗，不要营销腔。返回 JSON 数组：'+FMT,1).then(function(r){(Array.isArray(r)?r:[]).reverse().forEach(function(x){D.rec.unshift(mk({name:x.author,v:x.v?'v':''},x))});save();render()}).catch(fail(b,'刷新'))}
+function genFo(b){if(!CH.length)return toast('先在微信里添加角色');if(!cfg())return toast(NO,2400);busy(b);var pick=CH.slice().sort(function(){return Math.random()-.5}).slice(0,3);
+ ai('下面这些角色各发一条微博，要符合各自人设、身份、说话方式和此刻的生活状态：\n'+pick.map(function(c,i){return(i+1)+'. '+c.name+'。'+persona(c)}).join('\n')+'\n他们和用户「'+ME.name+'」关系亲近，可以偶尔隐晦地提到，不要每条都提。返回 JSON 数组（顺序与角色一致）：'+FMT,1)
+ .then(function(r){(Array.isArray(r)?r:[]).forEach(function(x,i){var c=pick[i];if(c)D.fo.unshift(mk({name:c.name,img:c.img,ch:1},x))});save();render()}).catch(fail(b,'看看 TA 们发了什么'))}
+function genHot(b){if(!cfg())return toast(NO,2400);busy(b);ai('生成 12 条此刻的微博热搜词条，有社会、生活、情感、娱乐、搞笑等，像真实热搜但不要涉及真实明星的负面八卦。返回 JSON 数组：[{"t":"词条 15 字内","n":热度数字(10万~500万),"tag":"热/新/爆 或空"}]，按热度降序',1).then(function(r){if(Array.isArray(r)&&r.length){D.hot=r;save()}render()}).catch(fail(b,'刷新热搜'))}
+function genTopic(b){if(!cfg())return toast(NO,2400);busy(b);var tp=TOP;ai('微博热搜话题 #'+tp+'# 下，生成 6 条不同网友的微博讨论，观点和语气各不相同，有人认真、有人玩梗，正文里带上 #'+tp+'#。返回 JSON 数组：'+FMT,1).then(function(r){D.topic[tp]=(D.topic[tp]||[]);(Array.isArray(r)?r:[]).forEach(function(x){D.topic[tp].unshift(mk({name:x.author,v:x.v?'v':''},x))});var ks=Object.keys(D.topic);if(ks.length>8)delete D.topic[ks[0]];save();if(TOP===tp)render()}).catch(fail(b,'刷新更多讨论'))}
+
+/* detail */
+var CUR=null;
+function open(id){var p=find(id);if(!p)return;CUR=p;var el=$('#dt');
+ el.innerHTML='<div class="hd"><button class="ib" id="dx"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><b>微博正文</b></div><div class="scr"><div id="dp"></div><div class="cmt" id="cmt"></div></div><div class="ib2"><input id="ci" placeholder="写评论…"><button id="cs">发送</button></div>';
+ el.classList.add('on');$('#dp').innerHTML=postH(p);drawCm();
+ $('#dx').onclick=function(){el.classList.remove('on');render()};
+ $('#dp').onclick=function(e){var b;if(b=e.target.closest('[data-lk]')){p.liked=!p.liked;p.likes+=p.liked?1:-1;save();$('#dp').innerHTML=postH(p)}else if(b=e.target.closest('[data-rp]')){compose(p.id)}else if(b=e.target.closest('[data-cm]')){$('#ci').focus()}};
+ $('#cs').onclick=function(){var t=$('#ci').value.trim();if(!t)return;$('#ci').value='';sendCm(t)};$('#ci').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();$('#cs').onclick()}}}
+function drawCm(){var p=CUR;$('#cmt').innerHTML='<div class="h">评论 '+p.cm.length+'</div>'+p.cm.map(function(c){var cc=CH.filter(function(x){return x.name===c.name})[0];return'<div class="cm">'+avH({name:c.name,img:c.img||(cc&&cc.img)||(c.name===ME.name?ME.img:'')})+'<div class="tx"><div class="nm">'+esc(c.name)+'</div><p>'+link(c.text)+'</p><div class="tm">'+ago(c.t)+'</div>'+((c.rep||[]).length?'<div class="sub">'+c.rep.map(function(r){return'<div><b>'+esc(r.name)+'</b>：'+esc(r.text)+'</div>'}).join('')+'</div>':'')+'</div></div>'}).join('')+(p.mine?'':'<button class="more" id="mc">查看更多评论</button>');
+ var mc=$('#mc');if(mc)mc.onclick=function(){if(!cfg())return toast(NO,2400);mc.innerHTML=LD();var a=p.a;
+  ai('微博（作者 '+a.name+'）：'+p.text+'\n再生成 6 条网友评论，语气多样，有梗，其中 1~2 条带作者回复。返回 JSON 数组：[{"name":"","text":"","reply":"作者回复或空"}]',1).then(function(r){(Array.isArray(r)?r:[]).forEach(function(x){p.cm.push({id:uid(),name:x.name,text:x.text,t:Date.now()-Math.floor(Math.random()*4e6),rep:x.reply?[{name:a.name,text:x.reply}]:[]})});save();drawCm()}).catch(function(e){toast(e.message);mc.textContent='查看更多评论'})}}
+function sendCm(t){var p=CUR,c={id:uid(),name:ME.name,img:ME.img,text:t,t:Date.now(),rep:[]};p.cm.unshift(c);save();drawCm();if(!cfg())return;
+ var lst=p.mine?CH.slice().sort(function(){return Math.random()-.5}).slice(0,2):[p.a];if(!lst.length)return;
+ ai('微博（作者 '+(p.mine?ME.name:p.a.name)+'）：'+p.text+'\n用户「'+ME.name+'」评论：'+t+'\n让下面的人回复这条评论，每条 40 字内，符合身份与人设：\n'+lst.map(function(x){var cc=CH.filter(function(y){return y.name===x.name})[0];return'- '+x.name+(cc?'（'+persona(cc)+'，和用户很熟）':'（作者）')}).join('\n')+'\n返回 JSON 数组：[{"name":"","text":""}]',.95).then(function(r){(Array.isArray(r)?r:[]).forEach(function(x){c.rep.push({name:x.name,text:x.text})});save();if(CUR===p)drawCm()}).catch(function(){})}
+
+/* compose */
+var DR=null;
+function compose(rp){DR={imgs:[],rp:rp||null};var o=rp?find(rp):null,el=$('#cp');
+ el.innerHTML='<div class="hd" style="justify-content:space-between"><button class="ib" id="cx"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b style="flex:none;margin:0">'+(rp?'转发微博':'发微博')+'</b><button class="pub" id="pub">发送</button></div><div class="scr"><div class="cpw"><textarea id="tx" placeholder="'+(rp?'说说你的想法…':'分享新鲜事…')+'"></textarea></div>'+(o?'<div style="padding:0 18px"><div class="rp"><div class="tt"><b>@'+esc((o.mine?ME:o.a).name)+'</b>：'+link(o.text)+'</div></div></div>':'<div class="ims" id="ims"></div>')+'<div class="tip pb">发出后，网友和通讯录里的角色会来互动。</div></div>';
+ el.classList.add('on');if(!o)drawIms();setTimeout(function(){$('#tx').focus()},80);
+ $('#cx').onclick=function(){el.classList.remove('on')};$('#pub').onclick=publish}
+function drawIms(){var el=$('#ims');el.innerHTML=DR.imgs.map(function(s,i){return'<div><img src="'+s+'"><span class="x" data-x="'+i+'">✕</span></div>'}).join('')+(DR.imgs.length<9?'<button class="ad" id="ad"><svg width="26" height="26" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>':'');
+ var a=$('#ad');if(a)a.onclick=function(){pickImg(900,function(L){DR.imgs=DR.imgs.concat(L).slice(0,9);drawIms()},true)};el.onclick=function(e){var x=e.target.closest('[data-x]');if(x){DR.imgs.splice(+x.dataset.x,1);drawIms()}}}
+function publish(){var t=$('#tx').value.trim();if(!t&&!DR.imgs.length&&!DR.rp)return toast('写点什么吧');if(!t&&DR.rp)t='转发微博';
+ var p={id:uid(),mine:1,a:{name:ME.name},text:t,imgs:DR.imgs,rp:DR.rp,likes:0,rps:0,cms:0,cm:[],t:Date.now(),src:'来自 绵绵屋'};
+ if(DR.rp){var o=find(DR.rp);if(o){o.rps=(o.rps||0)+1}}
+ D.mine.unshift(p);if(!S('wbo_data',D)){D.mine.shift();return}$('#cp').classList.remove('on');$('#dt').classList.remove('on');TAB='me';TOP=null;$$('#tabs button').forEach(function(x){x.classList.toggle('on',x.dataset.t==='me')});render();toast('发送成功');
+ if(!cfg())return;var o2=DR.rp?find(DR.rp):null;var chs=CH.slice().sort(function(){return Math.random()-.5}).slice(0,3);
+ ai('用户「'+ME.name+'」发了一条微博：'+t+(p.imgs.length?'（配图 '+p.imgs.length+' 张）':'')+(o2?'\n这是转发，原微博（'+(o2.mine?ME:o2.a).name+'）：'+o2.text:'')+'\n生成：3 条路人网友评论；下面这些熟人角色各一条评论，符合人设与和用户的关系：\n'+chs.map(function(c){return'- '+c.name+'（'+persona(c)+'）'}).join('\n')+'\n返回 JSON：{"likes":数字,"reposts":数字,"fans":新增粉丝,"comments":[{"name":"","text":""}]}',1)
+ .then(function(r){p.likes=+r.likes||Math.floor(Math.random()*60);p.rps=+r.reposts||0;D.fans+=+r.fans||0;(r.comments||[]).forEach(function(x,i){p.cm.push({id:uid(),name:x.name,text:x.text,t:Date.now()+i,rep:[]})});p.cms=p.cm.length;save();if(TAB==='me')render();toast('你的微博有了新的评论')}).catch(function(){})}
+render();
+})();
+</script></body></html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000"><title>抖音</title>
+<style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{-webkit-font-smoothing:antialiased;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif}
+button,input,textarea{font:inherit;color:inherit;background:none;border:0;outline:0;-webkit-appearance:none}
+input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
+img{display:block}
+.av{display:inline-grid;place-items:center;border-radius:50%;overflow:hidden;background:#e9e7e3;flex:none;width:32px;height:32px;vertical-align:middle}
+.av img{width:100%;height:100%;object-fit:cover}
+.av b{font-weight:500;font-size:13px;color:#77736b}
+.ld{display:inline-flex;gap:4px;vertical-align:middle}.ld i{width:5px;height:5px;border-radius:50%;background:currentColor;animation:lp 1.2s infinite}.ld i:nth-child(2){animation-delay:.2s}.ld i:nth-child(3){animation-delay:.4s}
+@keyframes lp{50%{opacity:.2}}
+#toast{position:fixed;left:50%;top:46%;transform:translate(-50%,6px);background:rgba(20,20,20,.92);color:#fff;font-size:13px;padding:9px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:all .22s;z-index:999;max-width:80vw;text-align:center;line-height:1.5}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;animation:shin .32s cubic-bezier(.2,.8,.2,1)}
+.sheet.on{display:flex}
+@keyframes shin{from{transform:translateY(24px);opacity:0}}
+.scr{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pb{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+
+:root{--mu:rgba(255,255,255,.55);--ln:rgba(255,255,255,.1);--ac:#ff3b5c;--scr:"Snell Roundhand","Savoye LET","Brush Script MT",cursive;--serif:"Songti SC","Noto Serif CJK SC",Georgia,serif}
+body{background:#000;color:#fff;font-size:15px}
+.top{position:fixed;left:0;right:0;top:0;z-index:20;padding-top:env(safe-area-inset-top);background:linear-gradient(rgba(0,0,0,.55),transparent)}
+.bar{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+.ib{width:38px;height:38px;display:grid;place-items:center}
+.wm{font-family:var(--scr);font-size:30px;font-weight:700;line-height:1}
+.feed{position:fixed;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.sl{height:100%;height:100dvh;scroll-snap-align:start;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.sl .bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.sl .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.75))}
+.sl .big{position:absolute;left:28px;right:80px;top:30%;font-family:var(--serif);font-size:30px;line-height:1.4;letter-spacing:1px;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+.sl .big small{display:block;font-family:-apple-system,sans-serif;font-size:11px;letter-spacing:4px;opacity:.6;margin-bottom:14px}
+.info{position:relative;padding:0 90px calc(34px + env(safe-area-inset-bottom)) 18px}
+.info b{font-size:16px;font-weight:600}
+.info p{font-size:14px;line-height:1.6;margin-top:8px;opacity:.92;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.info .tg{font-size:13.5px;margin-top:4px;opacity:.85}
+.info .rv{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:12.5px;background:rgba(255,255,255,.12);padding:6px 12px 6px 6px;border-radius:20px;max-width:100%}
+.info .rv .av{width:22px;height:22px}
+.info .rv span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.watch{margin-top:16px;height:44px;padding:0 22px;border-radius:22px;background:#fff;color:#000;font-size:14px;font-weight:600;letter-spacing:1px}
+.rail{position:absolute;right:10px;bottom:calc(40px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:20px;z-index:2}
+.rail button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px}
+.rail .av{width:46px;height:46px;border:1.5px solid #fff}
+.rail .on svg{fill:var(--ac);stroke:var(--ac)}
+.stars{color:#ffd66b;letter-spacing:1px}
+.empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px}
+.empty .ring{width:110px;height:110px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;position:relative}
+.empty .ring:before{content:"";position:absolute;inset:14px;border-radius:50%;border:1px solid rgba(255,255,255,.18)}
+.empty h2{font-family:var(--scr);font-size:40px;margin-top:26px;font-weight:700}
+.empty p{font-size:13.5px;color:var(--mu);line-height:1.9;margin-top:10px}
+.fab{position:fixed;right:16px;top:calc(env(safe-area-inset-top) + 7px);z-index:21}
+/* sheet */
+.sh{background:#0b0b0b}
+.sh .hd{display:flex;align-items:center;height:52px;padding:0 10px;margin-top:env(safe-area-inset-top);flex:none}
+.sh .hd b{flex:1;text-align:center;font-size:16px;font-weight:600;margin-right:38px}
+.fx{padding:6px 18px}
+.fx label{display:block;font-size:12px;color:var(--mu);margin:22px 0 10px;letter-spacing:1px}
+.fx textarea{width:100%;min-height:110px;background:#161616;border-radius:14px;padding:14px;font-size:14.5px;line-height:1.7;resize:none}
+.fx ::placeholder{color:rgba(255,255,255,.3)}
+.pick{display:flex;gap:10px}
+.pick button{flex:1;height:44px;border-radius:12px;background:#161616;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:6px}
+.pick button.on{background:#fff;color:#000}
+.who{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.who::-webkit-scrollbar{display:none}
+.who button{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:var(--mu);width:56px}
+.who .av{width:48px;height:48px}
+.who button.on{color:#fff}
+.who button.on .av{box-shadow:0 0 0 2px #0b0b0b,0 0 0 3.5px #fff}
+.prev{margin-top:14px;background:#161616;border-radius:14px;padding:14px;font-size:13px;line-height:1.7;color:rgba(255,255,255,.8)}
+.prev b{color:#fff}
+.vprev{margin-top:12px;border-radius:12px;overflow:hidden;background:#161616}
+.vprev video{width:100%;max-height:240px;display:block}
+.go{display:block;width:100%;height:52px;border-radius:26px;background:#fff;color:#000;font-size:15px;font-weight:600;margin-top:26px;letter-spacing:1px}
+.go[disabled]{opacity:.5}
+.tip{font-size:11.5px;color:rgba(255,255,255,.4);line-height:1.7;margin-top:10px}
+.tgl{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:13px;color:rgba(255,255,255,.8)}
+.tgl i{width:44px;height:26px;border-radius:13px;background:#2a2a2a;position:relative;transition:.2s}
+.tgl i:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.tgl.on i{background:var(--ac)}.tgl.on i:after{left:21px}
+/* room */
+#rm{background:#000}
+.pl{flex:none;background:#000;position:relative;margin-top:env(safe-area-inset-top)}
+.pl .x{position:absolute;left:8px;top:8px;z-index:3;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center}
+.pl iframe{width:100%;height:46vh;border:0;display:block;background:#000}
+.pl video{width:100%;max-height:46vh;display:block;background:#000}
+.pl .cv{height:34vh;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;background-size:cover;background-position:center;position:relative}
+.pl .cv:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.pl .cv *{position:relative;z-index:1}
+.pl .cv b{font-family:var(--serif);font-size:21px;line-height:1.45}
+.pl .cv a{display:inline-flex;align-self:flex-start;margin-top:14px;height:36px;padding:0 16px;border-radius:18px;background:#fff;color:#000;font-size:13px;align-items:center;text-decoration:none;font-weight:600}
+.rh{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--ln);flex:none}
+.rh .av{width:30px;height:30px}
+.rh div{flex:1;font-size:13px;color:var(--mu)}
+.rh div b{color:#fff;font-weight:600}
+.rh button{height:30px;padding:0 12px;border-radius:15px;border:1px solid rgba(255,255,255,.25);font-size:12px}
+#st{padding:10px 16px 16px}
+.ms{display:flex;gap:9px;margin-top:12px;animation:shin .35s}
+.ms .av{width:28px;height:28px}
+.ms p{font-size:14px;line-height:1.65;background:#1a1a1a;border-radius:4px 16px 16px 16px;padding:8px 12px;max-width:80%}
+.ms .at{display:block;font-size:10px;color:rgba(255,255,255,.4);margin-bottom:2px;letter-spacing:1px}
+.ms.u{flex-direction:row-reverse}
+.ms.u p{background:#fff;color:#000;border-radius:16px 4px 16px 16px}
+.rc{margin-top:16px;border-radius:18px;padding:20px;background:linear-gradient(150deg,#1e1e1e,#121212);border:1px solid var(--ln);animation:shin .4s}
+.rc .h{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mu);letter-spacing:2px}
+.rc .s{font-size:26px;color:#ffd66b;margin-top:12px;letter-spacing:4px}
+.rc h3{font-family:var(--serif);font-size:20px;margin-top:8px;line-height:1.5;font-weight:500}
+.rc .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.rc .tags span{font-size:11.5px;padding:3px 10px;border-radius:11px;border:1px solid rgba(255,255,255,.2)}
+.rc p{font-size:13.5px;line-height:1.8;margin-top:12px;color:rgba(255,255,255,.8)}
+.ib3{flex:none;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--ln);background:#000}
+.ib3 input{flex:1;height:40px;background:#161616;border-radius:20px;padding:0 16px;font-size:14px}
+.ib3 button{height:40px;padding:0 14px;border-radius:20px;font-size:13px;background:#161616}
+.ib3 .sd{background:#fff;color:#000;font-weight:600}
+.del{display:block;margin:26px auto 0;font-size:12px;color:rgba(255,255,255,.35)}
+</style></head><body>
+<div class="top"><div class="bar"><button class="ib" id="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="wm">watch together</div><button class="ib" id="add"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
+<div class="feed" id="feed"></div>
+<div class="sheet sh" id="sh"></div>
+<div class="sheet" id="rm"></div>
+<script>var LS=localStorage;
+function $(s){return document.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function g(k){return LS.getItem(k)||''}
+function J(k,d){try{var v=JSON.parse(LS.getItem(k));return v==null?d:v}catch(e){return d}}
+function S(k,v){try{LS.setItem(k,JSON.stringify(v));return true}catch(e){toast('存储空间满了，删掉一些图片试试');return false}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(t,ms){var e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},ms||2000)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function LD(t){return'<span class="ld"><i></i><i></i><i></i></span>'+(t?' '+t:'')}
+function me(){var n=g('st_name')||'我',a=g('st_av');try{var cid=g('me_cur');if(cid){var mi=J('me_ids',[]).filter(function(x){return x.id===cid})[0];if(mi){n=mi.name||n;a=mi.img||a}}}catch(e){}return{name:n,img:a}}
+function chars(){var R=[],seen={};
+ try{if(parent!==window&&parent.ctRows)parent.ctRows().forEach(function(r){if(r&&r.name&&!seen[r.name]){seen[r.name]=1;R.push({name:r.name,img:r.img||'',desc:''})}})}catch(e){}
+ J('wx_extra',[]).forEach(function(c){if(!c||!c.id)return;var nm=g('t_wrx'+c.id+'n')||c.name;var d=c.desc||c.persona||c.setting||'';if(seen[nm]){R.forEach(function(x){if(x.name===nm)x.desc=x.desc||d});return}seen[nm]=1;R.push({name:nm,img:c.img||'',desc:d})});
+ return R}
+function avH(p,cls){return'<span class="av'+(cls?' '+cls:'')+'">'+(p&&p.img?'<img src="'+esc(p.img)+'">':'<b>'+esc(((p&&p.name)||'?').slice(0,1))+'</b>')+'</span>'}
+function cfg(){var u=g('st_api_url').trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,''),k=g('st_api_key').trim();return u&&k?{u:u,k:k,m:g('st_api_model').trim()||'gpt-4o-mini'}:null}
+function aiRaw(messages,temp){var c=cfg();if(!c)return Promise.reject(new Error('先在「设置 › 聊天 API」填好地址、Key 和模型'));
+ return fetch(c.u+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.k},body:JSON.stringify({model:c.m,temperature:temp==null?.9:temp,messages:messages})})
+ .then(function(r){return r.ok?r.json():r.text().then(function(t){var m=t;try{var j=JSON.parse(t);m=(j.error&&(j.error.message||j.error))||t}catch(e){}throw new Error('API 出错（'+r.status+'）'+String(m).slice(0,80))})})
+ .then(function(j){return String(j.choices[0].message.content||'')})}
+function ai(content,temp){return aiRaw([{role:'system',content:'你是内容生成器。只输出合法 JSON，不要解释，不要代码块。'},{role:'user',content:content}],temp).then(function(t){t=t.replace(/```(json)?/gi,'').trim();var a=t.search(/[\[{]/),b=Math.max(t.lastIndexOf('}'),t.lastIndexOf(']'));try{return JSON.parse(t.slice(a,b+1))}catch(e){throw new Error('生成的格式出错了，再试一次')}})}
+function pickImg(max,cb,multi){var i=document.createElement('input');i.type='file';i.accept='image/*';if(multi)i.multiple=true;i.onchange=function(){var fs=[].slice.call(i.files||[]);var out=[];var n=0;if(!fs.length)return;fs.forEach(function(f,k){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);out[k]=c.toDataURL('image/jpeg',.78);if(++n===fs.length)cb(multi?out:out[0])};im.onerror=function(){if(++n===fs.length)cb(multi?out.filter(Boolean):out[0])};im.src=r.result};r.readAsDataURL(f)})};i.click()}
+function ago(t){var d=(Date.now()-t)/1000;if(d<60)return'刚刚';if(d<3600)return Math.floor(d/60)+' 分钟前';if(d<86400)return Math.floor(d/3600)+' 小时前';if(d<86400*7)return Math.floor(d/86400)+' 天前';var x=new Date(t);return(x.getMonth()+1)+'-'+x.getDate()}
+function num(n){n=+n||0;return n>=10000?(n/10000).toFixed(1).replace(/\.0$/,'')+'万':String(n)}
+function persona(c){return c&&c.desc?'人设：'+String(c.desc).slice(0,500):''}
+function goBack(){try{parent.closeApp&&parent.closeApp()}catch(e){}}
+
+(function(){
+var CH=chars(),ME=me();
+var L=J('dy_items',[]);var BLOB={};
+function save(){L=L.slice(0,50);S('dy_items',L)}
+function chBy(n){return CH.filter(function(c){return c.name===n})[0]||{name:n}}
+var GR=[['#2b1f3a','#5e3b54'],['#14283a','#3b6f86'],['#3a2a1f','#8c5b3b'],['#1f2b25','#4f7a63'],['#2a1a1a','#7a3b3b'],['#1a1f2e','#5a5f8a']];
+function grad(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;var g=GR[h%GR.length];return'linear-gradient(160deg,'+g[0]+','+g[1]+')'}
+$('#back').onclick=goBack;$('#add').onclick=share;
+var HEART='<svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="1"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+var CMT='<svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M4 5h16v11H9l-5 4z"/></svg>';
+function feed(){var f=$('#feed');
+ if(!L.length){f.innerHTML='<div class="sl"><div class="empty"><div class="ring"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><h2>watch together</h2><p>把在抖音刷到的视频分享进来<br>和 TA 一起看，听听 TA 怎么说</p><button class="watch" id="e1">分享一个视频</button></div></div>';$('#e1').onclick=share;return}
+ f.innerHTML=L.map(function(it){var c=it.ch?chBy(it.ch):null;var r=it.rating;return'<div class="sl" data-i="'+it.id+'"><div class="bg" style="background-image:'+(it.thumb?'url('+it.thumb+')':grad(it.title||it.id))+'"></div>'+(it.thumb?'':'<div class="big"><small>'+(it.local?'MY VIDEO':'DOUYIN')+'</small>'+esc((it.title||'一个视频').slice(0,40))+'</div>')+
+  '<div class="rail">'+(c?'<button data-w="'+it.id+'">'+avH(c)+'</button>':'')+'<button data-lk="'+it.id+'" class="'+(it.liked?'on':'')+'">'+HEART+'<span>'+(it.liked?'喜欢':'赞')+'</span></button><button data-w="'+it.id+'">'+CMT+'<span>'+(it.chat||[]).length+'</span></button>'+(r?'<button data-w="'+it.id+'"><span class="stars" style="font-size:16px">★</span><span>'+r.stars+'.0</span></button>':'')+'</div>'+
+  '<div class="info">'+(it.author?'<b>@'+esc(it.author)+'</b>':'<b>@'+esc(it.local?ME.name:'抖音')+'</b>')+'<p>'+esc(it.title||'')+'</p>'+(it.tags&&it.tags.length?'<div class="tg">'+it.tags.map(function(t){return'#'+esc(t)}).join(' ')+'</div>':'')+(r&&c?'<div class="rv">'+avH(c)+'<span>'+esc(c.name)+'：'+esc(r.verdict)+'</span></div>':'')+'<div><button class="watch" data-w="'+it.id+'">'+(it.chat&&it.chat.length?'继续一起看':'和 '+(c?esc(c.name):'TA')+' 一起看')+'</button></div></div></div>'}).join('')}
+$('#feed').onclick=function(e){var b;if(b=e.target.closest('[data-lk]')){var it=get(b.dataset.lk);it.liked=!it.liked;save();b.classList.toggle('on',it.liked);b.querySelector('span').textContent=it.liked?'喜欢':'赞';return}if(b=e.target.closest('[data-w]'))room(b.dataset.w)};
+function get(id){return L.filter(function(x){return x.id===id})[0]}
+function parse(t){var o={raw:t};var u=t.match(/https?:\/\/[^\s，。、\u4e00-\u9fa5]+/);o.url=u?u[0].replace(/[)）\]】]+$/,''):'';var v=t.match(/(?:video\/|modal_id=|vid=)(\d{8,})/);o.vid=v?v[1]:'';var a=t.match(/【(.+?)的作品】/);o.author=a?a[1]:'';
+ var tags=[];t.replace(/#\s*([^\s#@]+)/g,function(_,x){tags.push(x.replace(/[，。,.!！]+$/,''))});o.tags=tags.slice(0,6);
+ var s=t.replace(o.url,'').replace(/^[\s\S]*?(复制打开抖音|打开抖音)[，,]?\s*(看看)?/,'').replace(/【.+?的作品】/,'').replace(/#\s*[^\s#@]+/g,'').replace(/(复制此链接|长按复制|打开Dou音|打开抖音)[\s\S]*$/,'').replace(/[A-Za-z0-9]{1,3}[:：]\/?\s*$/,'').replace(/@\S+/g,'').replace(/\s+/g,' ').trim();
+ s=s.replace(/^[\d.\s\/:@A-Za-z]{2,14}(?=[\u4e00-\u9fa5])/,'').trim();o.title=s.slice(0,80);return o}
+/* share */
+function share(){var mode='link',file=null,ci=0,vis=true;var el=$('#sh');
+ el.innerHTML='<div class="hd"><button class="ib" id="sx"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>分享视频</b></div><div class="scr pb"><div class="fx"><div class="pick" id="pk"><button data-m="link" class="on">抖音分享口令</button><button data-m="file">相册里的视频</button></div><div id="md"></div><label>想跟 TA 说的（选填）</label><textarea id="ds" style="min-height:80px" placeholder="比如：这个视频里的小猫好像你，或者简单说说画面里发生了什么，TA 会看得更懂"></textarea><label>和谁一起看</label>'+(CH.length?'<div class="who" id="who">'+CH.map(function(c,i){return'<button data-c="'+i+'" class="'+(i?'':'on')+'">'+avH(c)+'<span>'+esc(c.name.slice(0,5))+'</span></button>'}).join('')+'</div>':'<div class="tip">通讯录里还没有角色，先去微信里添加</div>')+'<button class="go" id="go"'+(CH.length?'':' disabled')+'>和 TA 一起看</button></div></div>';
+ el.classList.add('on');$('#sx').onclick=function(){el.classList.remove('on')};
+ function md(){var m=$('#md');if(mode==='link'){m.innerHTML='<label>粘贴抖音里「分享 › 复制链接」得到的内容</label><textarea id="lk" placeholder="7.43 复制打开抖音，看看【xxx的作品】…… https://v.douyin.com/……"></textarea><div id="pv"></div><div class="tip">v.douyin.com 短链接只能跳回抖音播放。想在这里直接播，把链接在浏览器里打开，再复制 douyin.com/video/ 开头的地址粘进来。</div>';var lk=$('#lk');lk.oninput=function(){var o=parse(lk.value);$('#pv').innerHTML=lk.value.trim()?'<div class="prev">'+(o.author?'<b>@'+esc(o.author)+'</b><br>':'')+esc(o.title||'没识别到标题，可以在下面说说视频内容')+(o.tags.length?'<br>'+o.tags.map(function(t){return'#'+esc(t)}).join(' '):'')+'</div>':''}}
+  else{m.innerHTML='<label>选一个手机里的视频</label><div class="pick"><button id="fp">'+(file?'重新选择':'选择视频')+'</button></div><div id="vp"></div><div class="tgl'+(vis?' on':'')+'" id="vs"><span>让 TA 看到画面（需要模型支持识图）</span><i></i></div><div class="tip">视频只在这次打开时能播放，不会存进手机，会保存一张封面。</div>';
+   $('#fp').onclick=function(){var i=document.createElement('input');i.type='file';i.accept='video/*';i.onchange=function(){file=i.files[0];if(!file)return;var u=URL.createObjectURL(file);$('#vp').innerHTML='<div class="vprev"><video src="'+u+'" playsinline controls muted></video></div>';$('#fp').textContent='重新选择'};i.click()};
+   $('#vs').onclick=function(){vis=!vis;this.classList.toggle('on',vis)}}}
+ md();
+ $('#pk').onclick=function(e){var b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;$$('#pk button').forEach(function(x){x.classList.toggle('on',x===b)});md()};
+ var w=$('#who');if(w)w.onclick=function(e){var b=e.target.closest('[data-c]');if(!b)return;ci=+b.dataset.c;$$('#who button').forEach(function(x){x.classList.toggle('on',x===b)})};
+ $('#go').onclick=function(){var ds=$('#ds').value.trim(),it={id:uid(),t:Date.now(),ch:CH[ci].name,desc:ds,chat:[]};
+  if(mode==='link'){var raw=($('#lk')||{}).value||'';if(!raw.trim())return toast('先粘贴分享内容');var o=parse(raw);it.url=o.url;it.vid=o.vid;it.author=o.author;it.title=o.title;it.tags=o.tags;if(!it.url&&!it.title)return toast('没识别到视频链接');finish(it)}
+  else{if(!file)return toast('先选一个视频');it.local=1;it.title=file.name.replace(/\.[^.]+$/,'');var u=URL.createObjectURL(file);BLOB[it.id]=u;var b=this;b.disabled=true;b.innerHTML=LD('读取视频');frames(u,vis?3:1).then(function(fr){it.thumb=fr[0]||'';if(vis)it._fr=fr;finish(it)}).catch(function(){finish(it)})}};
+ function finish(it){L.unshift(it);var fr=it._fr;delete it._fr;save();el.classList.remove('on');feed();$('#feed').scrollTop=0;room(it.id,fr)}}
+function frames(u,n){return new Promise(function(res,rej){var v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=u;var out=[],k=0,to=setTimeout(function(){res(out)},9000);
+ v.onloadeddata=function(){var d=v.duration||1;var pts=n===1?[Math.min(1,d*.2)]:[d*.15,d*.5,d*.85];function next(){if(k>=pts.length){clearTimeout(to);return res(out)}v.currentTime=pts[k]}v.onseeked=function(){try{var s=Math.min(1,480/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=v.videoWidth*s;c.height=v.videoHeight*s;c.getContext('2d').drawImage(v,0,0,c.width,c.height);out.push(c.toDataURL('image/jpeg',.7))}catch(e){}k++;next()};next()};v.onerror=function(){clearTimeout(to);rej()}})}
+/* room */
+var CUR=null;
+function room(id,fr){var it=get(id);if(!it)return;CUR=it;var c=chBy(it.ch),el=$('#rm');
+ var pl=it.local&&BLOB[it.id]?'<video src="'+BLOB[it.id]+'" playsinline controls autoplay></video>':it.vid?'<iframe src="https://open.douyin.com/player/video?vid='+it.vid+'&autoplay=0" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="unsafe-url"></iframe>':'<div class="cv" style="background-image:'+(it.thumb?'url('+it.thumb+')':grad(it.title||it.id))+'"><b>'+esc(it.title||'一个视频')+'</b>'+(it.url?'<a href="'+esc(it.url)+'" target="_blank" rel="noopener">在抖音里播放 ↗</a>':it.local?'<span style="font-size:12px;opacity:.6;margin-top:10px">重新打开后视频需要再选一次，聊天记录都在</span>':'')+'</div>';
+ el.innerHTML='<div class="pl"><button class="x" id="rx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button>'+pl+'</div><div class="rh">'+avH(c)+'<div><b>'+esc(c.name)+'</b> 和你一起看</div><button id="rt">'+(it.rating?'重新评价':'让 TA 评价')+'</button></div><div class="scr" id="rs"><div id="st"></div><button class="del" id="dl">删除这个视频</button></div><div class="ib3"><input id="ri" placeholder="和 TA 聊聊这个视频…"><button class="sd" id="rsd">发送</button></div>';
+ el.classList.add('on');draw();
+ $('#rx').onclick=function(){el.classList.remove('on');el.innerHTML='';feed()};
+ $('#rt').onclick=rate;$('#rsd').onclick=send;$('#ri').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();send()}};
+ $('#dl').onclick=function(){if(!this._c){this._c=1;this.textContent='再点一次确认删除';return}L=L.filter(function(x){return x.id!==it.id});save();el.classList.remove('on');el.innerHTML='';feed()};
+ if(!it.chat.length)react(fr)}
+function draw(){var it=CUR,c=chBy(it.ch);$('#st').innerHTML=it.chat.map(function(m){return m.r?rcH(m.r,c):'<div class="ms'+(m.u?' u':'')+'">'+avH(m.u?ME:c)+'<p>'+(m.at?'<span class="at">'+esc(m.at)+'</span>':'')+esc(m.t)+'</p></div>'}).join('');var s=$('#rs');s.scrollTop=s.scrollHeight}
+function rcH(r,c){return'<div class="rc"><div class="h">'+avH(c)+esc(c.name)+' 的评价</div><div class="s">'+'★★★★★'.slice(0,r.stars)+'<span style="opacity:.2">'+'★★★★★'.slice(r.stars)+'</span></div><h3>'+esc(r.verdict)+'</h3>'+(r.tags&&r.tags.length?'<div class="tags">'+r.tags.map(function(t){return'<span>'+esc(t)+'</span>'}).join('')+'</div>':'')+'<p>'+esc(r.text)+'</p></div>'}
+function ctx(it){return'视频信息：'+(it.local?'用户手机里的视频「'+it.title+'」':'抖音视频')+(it.author?'，作者 @'+it.author:'')+(it.title&&!it.local?'，标题/文案：'+it.title:'')+(it.tags&&it.tags.length?'，话题：'+it.tags.join('、'):'')+(it.desc?'\n用户分享时说：'+it.desc:'')}
+function sys(c){return'你是「'+c.name+'」。'+persona(c)+'\n你正和「'+ME.name+'」一起看 TA 分享的短视频，像坐在 TA 旁边一样自然地聊，符合你的性格和你们的关系。只说话，不写动作描写。你只知道视频文案、TA 的描述'+(1?'和（如果有）几张截图':'')+'，不要编造看不到的具体细节，可以合理猜测。'}
+function react(fr){var it=CUR,c=chBy(it.ch);if(!cfg()){it.chat.push({t:'（先在「设置 › 聊天 API」填好 API，我就能陪你看了）'});save();draw();return}
+ $('#st').innerHTML='<div class="ms">'+avH(c)+'<p>'+LD()+'</p></div>';
+ var q=ctx(it)+'\n\n边看边说 4 句即时反应，分别在开头、中间、高潮、看完时，每句 10~35 字，口语化。返回 JSON：{"lines":[{"at":"开头","text":""}]}';
+ var content=fr&&fr.length?[{type:'text',text:q+'\n（附上视频的几张截图）'}].concat(fr.map(function(u){return{type:'image_url',image_url:{url:u}}})):q;
+ function run(ct){return aiRaw([{role:'system',content:sys(c)+'\n只输出合法 JSON。'},{role:'user',content:ct}],.95)}
+ run(content).catch(function(e){if(fr&&fr.length)return run(q);throw e}).then(function(t){t=t.replace(/```(json)?/gi,'');var r=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));var ls=r.lines||[];var k=0;(function nx(){if(CUR!==it)return;if(k>=ls.length){save();return}it.chat.push({at:ls[k].at,t:ls[k].text});k++;save();draw();setTimeout(nx,1400)})()})
+ .catch(function(e){it.chat.push({t:'（没连上：'+e.message+'）'});draw()})}
+function send(){var it=CUR,c=chBy(it.ch),i=$('#ri'),t=i.value.trim();if(!t)return;i.value='';it.chat.push({u:1,t:t});save();draw();if(!cfg())return;
+ $('#st').insertAdjacentHTML('beforeend','<div class="ms" id="wt">'+avH(c)+'<p>'+LD()+'</p></div>');$('#rs').scrollTop=$('#rs').scrollHeight;
+ var hist=it.chat.filter(function(m){return!m.r}).slice(-14).map(function(m){return{role:m.u?'user':'assistant',content:m.t}});
+ aiRaw([{role:'system',content:sys(c)+'\n'+ctx(it)+'\n每次回复 1~3 句，像微信聊天。'}].concat(hist),.95).then(function(r){var w=$('#wt');if(w)w.remove();r.split(/\n+/).map(function(x){return x.trim()}).filter(Boolean).slice(0,3).forEach(function(x){it.chat.push({t:x})});save();if(CUR===it)draw()}).catch(function(e){var w=$('#wt');if(w)w.remove();toast(e.message)})}
+function rate(){var it=CUR,c=chBy(it.ch);if(!cfg())return toast('先在「设置 › 聊天 API」填好 API',2400);var b=$('#rt');b.innerHTML=LD();
+ ai(sys(c)+'\n'+ctx(it)+'\n你们刚才的聊天：'+it.chat.filter(function(m){return!m.r}).slice(-10).map(function(m){return(m.u?ME.name:c.name)+'：'+m.t}).join('\n')+'\n\n以你的口吻给这个视频打分评价。返回 JSON：{"stars":1到5的整数,"verdict":"一句话评价 15 字内","tags":["3 个短标签"],"text":"更完整的评价 60~100 字，可以对 '+ME.name+' 说"}',.9)
+ .then(function(r){r.stars=Math.max(1,Math.min(5,Math.round(+r.stars||4)));it.rating=r;it.chat.push({r:r});save();draw();b.textContent='重新评价'}).catch(function(e){toast(e.message);b.textContent='让 TA 评价'})}
+feed();
+})();
+</script></body></html>
