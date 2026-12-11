@@ -113,6 +113,8 @@ body.ready .mzop{display:none}
 .mzrow{display:flex;gap:10px;margin-top:14px}
 .mzbtn{flex:1;height:44px;border-radius:22px;font-size:14px;letter-spacing:2px;background:#ffffff12;border:1px solid #ffffff1c}
 .mzbtn.pri{background:linear-gradient(135deg,#b9a0ff,#7b56e0);border:0;box-shadow:0 8px 20px #7b56e055}
+.mzta{width:100%;height:38vh;resize:none;border-radius:16px;padding:12px 14px;background:#ffffff0c;border:1px solid #d9c8ff33;outline:0;font-size:14px;line-height:1.7;color:#efe8ff}
+.mzpsb{margin-top:12px;height:42px;border-radius:21px;font-size:13px;letter-spacing:2px;border:1px dashed #d9c8ff55;color:#e6dcff}
 .mztoast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));z-index:40;transform:translate(-50%,-10px);padding:10px 18px;border-radius:20px;background:#2a1a48f2;border:1px solid #d9c8ff44;font-size:13px;opacity:0;pointer-events:none;transition:all .3s;max-width:86vw;text-align:center}
 .mztoast.on{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -188,16 +190,17 @@ body.ready .mzop{display:none}
   <div class="mzbot">
     <div class="mzq" id="lastQ"></div>
     <div class="mzsg" id="sugg"></div>
-    <div class="mzbar"><input id="inp" placeholder="魔镜魔镜，告诉我……" maxlength="200" enterkeyhint="send"><button class="mzsend" id="send"><svg viewBox="0 0 24 24" fill="#2a1260"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg></button></div>
+    <div class="mzbar"><input id="inp" placeholder="对镜子说点什么……" maxlength="200" enterkeyhint="send"><button class="mzsend" id="send"><svg viewBox="0 0 24 24" fill="#2a1260"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg></button></div>
   </div>
 </div>
 
 <canvas id="burst"></canvas>
-<div class="mzop" id="op"><div class="mzinc" id="inc">魔镜魔镜 · 请苏醒</div><h1>镜语</h1><p>乌木为框 · 白雪为光</p><b>轻触镜面 · 唤醒</b></div>
+<div class="mzop" id="op"><div class="mzinc" id="inc">魔镜魔镜 · 请苏醒</div><h1>镜语</h1><p>镜中之人 · 有问必答</p><b>轻触镜面 · 唤醒</b></div>
 <div class="mzflash" id="flash"></div>
 
 <div class="mzmask" id="mask"></div>
-<div class="mzsheet" id="shPick"><h3>谁住进镜中</h3><div class="mzsub">选一位角色，TA 将以自己的灵魂回答你</div><div class="mzlist" id="pickL"></div></div>
+<div class="mzsheet" id="shPick"><h3>谁住进镜中</h3><div class="mzsub">选一位角色，TA 将以自己的灵魂回答你</div><div class="mzlist" id="pickL"></div><button class="mzpsb" id="psB">编辑当前角色的人设</button></div>
+<div class="mzsheet" id="shPs"><h3 id="psT">TA 的人设</h3><div class="mzsub">镜中的 TA 会完全照这份人设说话</div><textarea id="psIn" class="mzta" placeholder="性格、身份、说话方式、和你的关系……"></textarea><div class="mzrow"><button class="mzbtn" data-close>取消</button><button class="mzbtn pri" id="psY">保存</button></div></div>
 <div class="mzsheet" id="shLog"><h3>镜中旧语</h3><div class="mzsub" id="logSub"></div><div class="mzlog" id="logL"></div><div class="mzrow"><button class="mzbtn" id="logClr">抹去镜痕</button><button class="mzbtn pri" data-close>合上</button></div></div>
 <div class="mzsheet" id="shAsk"><h3 id="askT"></h3><div class="mzsub" id="askP" style="margin-bottom:4px"></div><div class="mzrow"><button class="mzbtn" data-close>再想想</button><button class="mzbtn pri" id="askY"></button></div></div>
 <div class="mztoast" id="toast"></div>
@@ -251,11 +254,11 @@ function renderChip(){var ch=$('#chip'),old=ch.querySelector('img,.mzav');var el
 function hk(){return 'mirror_log_'+(cur.id||'spirit')}
 function log(){return J(hk(),[])}
 function saveLog(L){try{LS.setItem(hk(),JSON.stringify(L.slice(-40)))}catch(e){}}
-var SUG=['谁是世界上最美的人？','我今天的运气如何？','TA 心里有我吗？','我该不该去做那件事？','我的未来会怎样？','你在镜子里寂寞吗？'];
+var SUG=['你在想什么？','谁是世界上最美的人？','我今天的运气如何？','TA 心里有我吗？','我该不该去做那件事？','我的未来会怎样？','你喜欢我吗？'];
 function renderSug(){var s=$('#sugg');s.innerHTML='';SUG.forEach(function(q){var b=document.createElement('button');b.textContent=q;b.onclick=function(){$('#inp').value=q;ask()};s.appendChild(b)})}
 function showLast(){var L=log(),last=null,lq='';for(var k=L.length-1;k>=0;k--){if(L[k].r==='a'&&!last){last=L[k];if(k>0)lq=L[k-1].t;break}}
  $('#lastQ').textContent=lq?'你问：'+lq:'';
- if(last){setMood(last.mood);reveal(last.t,true)}else{setMood('mystic');var hi=cur.id?'我是'+nm(cur)+'。\n此刻，我住在镜中。\n你想问什么？':'我是镜中之灵，\n见过千年的雪与玫瑰。\n问吧，我只说真话。';reveal(hi,true)}}
+ if(last){setMood(last.mood);reveal(last.t,true)}else{setMood('mystic');var hi=cur.id?nm(cur)+'\n出现在镜中\n\n说点什么吧':'镜子醒了\n\n想问什么，就问吧';reveal(hi,true)}}
 
 /* ---------- reveal text ---------- */
 function reveal(t,quick){var box=$('#mtx'),d=box.firstElementChild;d.innerHTML='';$('#mir').classList.add('has');var chars_=Array.from(String(t));var step=quick?18:Math.max(22,Math.min(55,2600/chars_.length));
@@ -263,10 +266,14 @@ function reveal(t,quick){var box=$('#mtx'),d=box.firstElementChild;d.innerHTML='
 
 /* ---------- api ---------- */
 function apiCfg(){var u=g('st_api_url').trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,''),k=g('st_api_key').trim();return u&&k?{u:u,k:k,m:g('st_api_model').trim()||'gpt-4o-mini'}:null}
-function sysPrompt(){var me=g('st_name')||'';
- var base='这是一个白雪公主童话风格的魔镜游戏。你是挂在古老城堡里的那面魔镜：乌木为框、白银为饰，镜中有雾、有星、有雪。你只说真话，语言优美、带着童话与预言的味道，有画面感（雪、苹果、玫瑰、月光、森林、烛火、星辰这类意象可以自然点缀，但别堆砌）。根据问题认真作答：问运势就给具体的指引，问感情就说清你看到的，问选择就给出倾向和理由，闲聊就像一个有灵魂的存在那样回应。不要说自己是AI，不要说“我无法预知”。'+(me?'提问的人叫「'+me+'」。':'');
- if(cur.id)base+='\n\n此刻住进镜中的灵魂是「'+nm(cur)+'」。请完全用 TA 的性格、口吻、说话习惯来回答，像 TA 本人被封进了魔镜里，但依然保有魔镜能看见真相与未来的能力。TA 的人设如下：\n'+String(cur.desc||'（无详细人设，按名字自行感受）').slice(0,6000);
- return base+'\n\n只输出一个 JSON 对象，不要代码块，不要其他文字：{"mood":"mystic/warm/love/cold/dark/joy 之一，匹配回答的情绪","text":"你的回答，40-120字，可用\\n换行"}'}
+function psOf(c){return c.id?(g('mirror_ps_'+c.id)||c.desc||''):''}
+function sysPrompt(){var me=g('st_name')||'';var base;
+ if(cur.id){var ps=psOf(cur).slice(0,7000);
+  base='你现在就是「'+nm(cur)+'」本人。这是一个角色扮演游戏：对方对着一面魔镜说话，镜子里映出的是你，你借着镜子和 TA 对话。\n最重要的规则：完全按照你的人设来回答——性格、身份、口吻、说话习惯、口头禅、对对方的态度、你们之间的关系，都以人设为准。人设里你是什么样的人，就怎么说话；不要变成童话角色，不要用白雪公主、王后、苹果、城堡这类童话腔，除非人设本身就是这样。魔镜只是一个让你“能看见更多”的小设定：问到运势、未来、心事时，你可以用你自己的方式给出判断，但语气必须是你自己的。\n认真回应问题本身，具体、有内容，不要敷衍，不要说自己是AI或模型，不要跳出角色。'+(me?'\n对方叫「'+me+'」。':'')+'\n\n【你的人设】\n'+(ps||'（暂无详细人设，请根据名字「'+nm(cur)+'」自然发挥一个鲜明的性格）');
+ }else{
+  base='你是一面会说话的魔镜，名叫「镜灵」。你说话真诚、聪明、略带神秘和温柔，像一个看透很多事的老朋友。认真回答对方的问题本身：问运势就给具体建议，问感情就说出你的判断，问选择就给出倾向和理由，闲聊就自然地聊。不要讲童话故事，不要大段描写意象，可以偶尔带一点点镜子的俏皮感。不要说自己是AI，不要说“我无法预知”。'+(me?'对方叫「'+me+'」。':'');
+ }
+ return base+'\n\n只输出一个 JSON 对象，不要代码块，不要其他文字：{"mood":"mystic/warm/love/cold/dark/joy 之一，匹配这句回答的情绪","text":"你的回答，30-150字，可用\\n换行"}'}
 function parse(t){t=String(t||'').replace(/```json|```/g,'');var a=t.indexOf('{'),b=t.lastIndexOf('}');if(a>=0&&b>a){try{var o=JSON.parse(t.slice(a,b+1));if(o.text)return o}catch(e){}}return{mood:'mystic',text:t.trim()}}
 
 /* ---------- offline oracle ---------- */
@@ -283,14 +290,13 @@ function oracle(q){var who=cur.id?nm(cur):'';var me=g('st_name')||'你';
 
 /* ---------- ask ---------- */
 var busy=false;
-function ask(){var q=$('#inp').value.trim();if(!q||busy)return;$('#inp').value='';$('#inp').blur();busy=true;$('#send').disabled=true;
+function ask(){var q=$('#inp').value.trim();if(!q||busy)return;if(!apiCfg()){confirmBox('魔镜还没连通','回答由你在「设置 › 聊天 API」里填的模型生成。先去填好地址、Key 和模型。','去设置',function(){try{parent.closeMirror&&parent.closeMirror();parent.openSt&&parent.openSt()}catch(e){}});return}$('#inp').value='';$('#inp').blur();busy=true;$('#send').disabled=true;
  var L=log();L.push({r:'q',t:q});saveLog(L);$('#lastQ').textContent='你问：'+q;
  var m=$('#mir');m.classList.add('think');m.classList.remove('has');$('#mtx').firstElementChild.innerHTML='';spin=6;$('.mzimg').style.filter='saturate(1.4) brightness(1.25) blur(1.5px)';
  var tS=Date.now(),cfg=apiCfg(),P;
- if(cfg){var hist=L.slice(-12,-1).map(function(x){return{role:x.r==='q'?'user':'assistant',content:x.r==='q'?x.t:JSON.stringify({mood:x.mood||'mystic',text:x.t})}});
+ {var hist=L.slice(-12,-1).map(function(x){return{role:x.r==='q'?'user':'assistant',content:x.r==='q'?x.t:JSON.stringify({mood:x.mood||'mystic',text:x.t})}});
   P=fetch(cfg.u+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+cfg.k},body:JSON.stringify({model:cfg.m,messages:[{role:'system',content:sysPrompt()}].concat(hist,[{role:'user',content:q}]),temperature:.95})})
   .then(function(r){return r.ok?r.json():r.text().then(function(t){throw new Error('魔镜连线失败（'+r.status+'）')})}).then(function(j){return parse(j.choices[0].message.content)})}
- else P=Promise.resolve(oracle(q));
  P.then(function(o){return new Promise(function(ok){setTimeout(function(){ok(o)},Math.max(0,2200-(Date.now()-tS)))})})
  .then(function(o){done(o)}).catch(function(e){done(null,e)})}
 function done(o,err){var m=$('#mir');m.classList.remove('think');spin=1;$('.mzimg').style.filter='';busy=false;$('#send').disabled=false;
@@ -307,9 +313,11 @@ function closeSheet(){if(openSh)openSh.classList.remove('on');openSh=null;$('#ma
 $('#mask').onclick=closeSheet;[].forEach.call(document.querySelectorAll('[data-close]'),function(b){b.onclick=closeSheet});
 function confirmBox(t,p,y,cb){$('#askT').textContent=t;$('#askP').textContent=p;$('#askY').textContent=y;$('#askY').onclick=function(){closeSheet();cb()};sheet('shAsk')}
 $('#chip').onclick=function(){var w=$('#pickL');w.innerHTML='';[SPIRIT].concat(chars()).forEach(function(c){var b=document.createElement('button');b.className='mzpk'+((c.id||'')===(cur.id||'')?' cur':'');b.innerHTML='<div class="mzpa"></div><span></span>';var a=b.firstChild;if(c.img){var im=document.createElement('img');im.src=c.img;a.appendChild(im)}else a.appendChild(document.createElement('i'));b.querySelector('span').textContent=c.id?nm(c):'镜灵（本尊）';
-  b.onclick=function(){cur=c;LS.setItem('mirror_char',c.id||'');renderChip();closeSheet();swap()};w.appendChild(b)});
+  b.onclick=function(){cur=c;LS.setItem('mirror_char',c.id||'');renderChip();closeSheet();swap();if(c.id&&!psOf(c).trim())setTimeout(function(){editPs();toast('先给 TA 写几句人设，回答会更像 TA')},1400)};w.appendChild(b)});
  if(!chars().length){var e=document.createElement('div');e.className='mzempty';e.textContent='通讯录里还没有角色。\n去抽卡机抽一张、导入微信，TA 就能住进镜中。';e.style.whiteSpace='pre-line';w.appendChild(e)}
  sheet('shPick')};
+function editPs(){if(!cur.id){toast('镜灵是魔镜本尊，不用人设');return}$('#psT').textContent=nm(cur)+' 的人设';$('#psIn').value=psOf(cur);sheet('shPs')}
+$('#psB').onclick=editPs;$('#psY').onclick=function(){try{LS.setItem('mirror_ps_'+cur.id,$('#psIn').value.trim())}catch(e){toast('存储满了');return}closeSheet();toast('已保存，镜中的 TA 会照这个说话')};
 function swap(){var m=$('#mir');m.classList.add('think');spin=8;$('#mtx').firstElementChild.innerHTML='';setTimeout(function(){m.classList.remove('think');spin=1;$('#flash').classList.remove('on');void $('#flash').offsetWidth;$('#flash').classList.add('on');burst(50,'255,240,220');showLast()},1200)}
 $('#logB').onclick=function(){var L=log(),w=$('#logL');w.innerHTML='';$('#logSub').textContent=(cur.id?nm(cur):'镜灵')+' · '+Math.ceil(L.length/2)+' 次问答';
  if(!L.length){var e=document.createElement('div');e.className='mzempty';e.textContent='镜面还很干净，去问第一个问题吧';w.appendChild(e)}
