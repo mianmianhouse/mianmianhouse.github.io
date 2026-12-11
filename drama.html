@@ -275,6 +275,9 @@ textarea.in::placeholder,input::placeholder{color:#5f5d5a}
 .rin input{flex:1;height:40px;border-radius:20px;background:var(--c2);padding:0 14px;font-size:14px;color:#fff}
 .rin button{height:40px;padding:0 16px;border-radius:20px;background:var(--rd);color:#fff;font-size:13px}
 .del{display:block;margin:24px auto 0;font-size:12px;color:#6d6b68;height:36px}
+.po .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.po.hi:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.78) 100%);z-index:1}
+.po.hi>span{z-index:2}.po.hi .wmk{display:none}.po.hi .sub{opacity:.85}
 </style></head><body>
 <div class="main">
  <div class="top"><div class="bar"><button class="ib" id="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2f0ed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="wm"><span class="lg">果</span><b id="tt">红果短剧</b></div><button class="coin" id="cn"></button></div></div>
@@ -383,8 +386,8 @@ function coinH(){$('#cn').innerHTML=COIN+num(W.coins)}
 $('#cn').onclick=function(){openPay('coin')};
 
 /* ---------- poster ---------- */
-function poster(d,cls){var p=d.pal||MPAL[hs(d.id)%MPAL.length],v=d.v==null?hs(d.id)%3:d.v;var t=String(d.t||'');
- return'<div class="po v'+v+(cls?' '+cls:'')+'" style="background:'+p[0]+'"><span class="wmk" style="color:'+p[1]+'">'+esc(t.replace(/[，,\s]/g,'').slice(0,1))+'</span>'+(d.my?'<span class="me">主演是你</span>':'<span class="ex">红果独家</span>')+'<span class="bar2" style="background:'+p[1]+'"></span><span class="tt">'+esc(t)+'</span><span class="sub" style="color:'+p[1]+'">'+esc(d.my?(d.cat||'')+' · 互动剧':(d.lead||[]).join(' × '))+'</span><span class="ep">'+(d.my?'已拍 '+d.eps.length+' 集':'全 '+d.n+' 集')+'</span></div>'}
+function poster(d,cls){var p=d.pal||MPAL[hs(d.id)%MPAL.length],v=d.v==null?hs(d.id)%3:d.v;var t=String(d.t||'');var IM=!d.my&&/^d[1-8]$/.test(d.id);if(IM)v=2;
+ return'<div class="po v'+v+(IM?' hi':'')+(cls?' '+cls:'')+'" style="background:'+p[0]+'">'+(IM?'<img class="pimg" src="img/dr_'+d.id+'.jpg" loading="lazy" alt="">':'')+'<span class="wmk" style="color:'+p[1]+'">'+esc(t.replace(/[，,\s]/g,'').slice(0,1))+'</span>'+(d.my?'<span class="me">主演是你</span>':'<span class="ex">红果独家</span>')+'<span class="bar2" style="background:'+p[1]+'"></span><span class="tt">'+esc(t)+'</span><span class="sub" style="color:'+p[1]+'">'+esc(d.my?(d.cat||'')+' · 互动剧':(d.lead||[]).join(' × '))+'</span><span class="ep">'+(d.my?'已拍 '+d.eps.length+' 集':'全 '+d.n+' 集')+'</span></div>'}
 
 /* ---------- demo interactive (no API) ---------- */
 function DEMO(){var c=RC()||{name:'TA'},u=ME.name;return{id:'demo',my:1,demo:1,t:'雨夜，你借我一把伞',cat:'甜宠',ch:c.name,logline:'加班到深夜的你，在公司楼下撞见了躲雨的'+c.name+'。一把伞，两个人，一段说不清的开始。',pal:['#14161b','#e8342e'],v:1,
