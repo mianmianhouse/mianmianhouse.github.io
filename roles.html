@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>角色与身份</title>
+<style>
+:root{--serif:"Songti SC","STSong",Georgia,serif;--ink:#222;--mut:#8a8a8a;--line:#ececec;--g:#07c160;--pk:#e98aa0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#f7f6f4}
+body{font-family:var(--serif);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input,textarea{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
+.rlapp{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.rlhd{display:flex;align-items:center;height:52px;padding:0 10px;gap:8px}
+.rlib{width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
+.rlib:active{background:#0000000a}
+.rlseg{flex:1;display:flex;justify-content:center}
+.rlseg>div{position:relative;display:flex;padding:3px;border-radius:20px;background:#ececea}
+.rlseg button{position:relative;z-index:1;height:32px;padding:0 20px;font-size:14px;letter-spacing:2px;color:#777;transition:color .25s}
+.rlseg button.on{color:#222}
+.rlseg i{position:absolute;top:3px;bottom:3px;left:3px;border-radius:16px;background:#fff;box-shadow:0 2px 8px #0000001a;transition:transform .3s cubic-bezier(.3,.9,.3,1),width .3s}
+.rlbd{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 16px calc(30px + env(safe-area-inset-bottom))}
+.rlpg{display:none;animation:rlin .3s ease}.rlpg.on{display:block}
+@keyframes rlin{from{opacity:0;transform:translateY(8px)}}
+.rlnew{display:flex;align-items:center;gap:14px;width:100%;padding:18px;border-radius:22px;background:linear-gradient(135deg,#fff,#fff7f5);border:1.5px dashed #e9c3cb;text-align:left;margin-bottom:18px}
+.rlnew:active{transform:scale(.98)}
+.rlnew .pl{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f6b9c6,#e98aa0);box-shadow:0 6px 14px #e98aa055}
+.rlnew b{display:block;font-size:16px;letter-spacing:2px}
+.rlnew small{display:block;margin-top:4px;font-size:12px;color:var(--mut)}
+.rlsec{display:flex;align-items:baseline;justify-content:space-between;margin:20px 4px 10px}
+.rlsec b{font-size:15px;letter-spacing:3px}
+.rlsec em{font-style:normal;font-size:11px;color:var(--mut);letter-spacing:1px}
+.rlsec button{font-size:12px;color:var(--pk);letter-spacing:1px}
+.rlls{border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 2px 12px #0000000a}
+.rlit{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+.rlit:last-child{border:0}
+.rlit:active{background:#fafafa}
+.rlav{width:46px;height:46px;flex:none;border-radius:50%;object-fit:cover;background:#eee}
+.rlav.ph{display:grid;place-items:center;font-size:18px;color:#fff;background:linear-gradient(135deg,#c9c3bd,#a8a19a)}
+.rltx{flex:1;min-width:0}
+.rltx b{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600}
+.rltx b u{text-decoration:none;font-size:10px;font-weight:400;padding:1px 6px;border-radius:8px;background:#f2f2f2;color:#888;letter-spacing:1px}
+.rltx b u.m{background:#f3eaff;color:#8a63c9}.rltx b u.a{background:#e8f7ee;color:#1aa55a}
+.rltx p{margin:4px 0 0;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rltx p span{font-family:-apple-system,sans-serif;letter-spacing:.5px}
+.rlar{color:#c8c8c8;font-size:18px}
+.rluse{flex:none;height:28px;padding:0 12px;border-radius:14px;font-size:12px;letter-spacing:1px;border:1px solid #ddd;color:#666}
+.rluse.on{border-color:var(--g);background:var(--g);color:#fff}
+.rlempty{padding:26px 10px;text-align:center;font-size:12px;color:#aaa;letter-spacing:1px;line-height:1.8}
+.rlme{display:flex;align-items:center;gap:14px;padding:18px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#3a3a3a,#1e1e1e);box-shadow:0 10px 24px #0000002a;position:relative;overflow:hidden}
+.rlme:after{content:"";position:absolute;right:-30px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(#ffffff22,transparent 70%)}
+.rlme .rlav{width:56px;height:56px;border:2px solid #ffffff55}
+.rlme small{display:block;font-size:10px;letter-spacing:3px;color:#ffffff99}
+.rlme b{display:block;margin-top:4px;font-size:19px;letter-spacing:2px}
+.rlme p{margin:4px 0 0;font-size:12px;color:#ffffffaa;font-family:-apple-system,sans-serif}
+.rltip{margin:10px 6px 0;font-size:11px;color:#aaa;line-height:1.7}
+/* editor */
+.rled{position:fixed;inset:0;z-index:10;background:#f7f6f4;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);transform:translateX(100%);transition:transform .35s cubic-bezier(.25,.9,.3,1)}
+.rled.on{transform:none}
+.rled .rlhd b{flex:1;text-align:center;font-size:16px;letter-spacing:3px}
+.rlsave{height:34px;padding:0 16px;border-radius:17px;background:var(--g);color:#fff;font-size:14px;letter-spacing:2px}
+.rlsave:disabled{opacity:.4}
+.rlava{display:block;position:relative;width:96px;height:96px;margin:10px auto 6px;border-radius:50%}
+.rlava img,.rlava .rlav{width:96px;height:96px;font-size:34px}
+.rlava i{position:absolute;right:0;bottom:2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 2px 8px #0002}
+.rlhint{text-align:center;font-size:11px;color:#aaa;margin-bottom:14px}
+.rlfs{border-radius:20px;background:#fff;padding:2px 16px;box-shadow:0 2px 12px #0000000a;margin-bottom:14px}
+.rlf{display:flex;align-items:center;gap:10px;min-height:54px;border-bottom:1px solid var(--line)}
+.rlf:last-child{border:0}
+.rlf label{width:64px;flex:none;font-size:14px;color:#555;letter-spacing:1px}
+.rlf input{flex:1;min-width:0;height:44px;border:0;outline:0;background:none;font-size:15px}
+.rlf input.ph{font-family:-apple-system,sans-serif;letter-spacing:1px}
+.rlf input::placeholder,.rlta::placeholder{color:#c4c4c4}
+.rlrnd{flex:none;display:flex;align-items:center;gap:4px;height:30px;padding:0 12px;border-radius:15px;font-size:12px;letter-spacing:1px;color:#fff;background:linear-gradient(135deg,#9a8cff,#e98aa0);box-shadow:0 4px 10px #b48cdc44}
+.rlrnd.bz{opacity:.6;pointer-events:none}
+.rlrnd.bz svg{animation:rlsp 1s linear infinite}
+@keyframes rlsp{to{transform:rotate(360deg)}}
+.rlblk{padding:14px 0}
+.rlblk label{display:flex;justify-content:space-between;font-size:14px;color:#555;letter-spacing:1px}
+.rlblk label em{font-style:normal;font-size:11px;color:#bbb}
+.rlta{display:block;width:100%;margin-top:8px;min-height:120px;border:0;outline:0;resize:none;font-size:14px;line-height:1.75;background:#faf9f7;border-radius:12px;padding:10px 12px}
+.rlta.s{min-height:64px}
+.rlkind{display:flex;gap:10px;margin:0 0 14px}
+.rlkind button{flex:1;padding:12px;border-radius:16px;background:#fff;border:1.5px solid transparent;text-align:left;box-shadow:0 2px 10px #0000000a}
+.rlkind button b{display:block;font-size:14px;letter-spacing:2px}
+.rlkind button small{display:block;margin-top:3px;font-size:11px;color:var(--mut)}
+.rlkind button.on{border-color:var(--g)}
+.rldel{display:block;width:100%;height:48px;border-radius:16px;background:#fff;color:#e0484f;font-size:15px;letter-spacing:2px;box-shadow:0 2px 10px #0000000a}
+/* sheet + toast */
+.rlmask{position:fixed;inset:0;z-index:20;background:#0004;opacity:0;pointer-events:none;transition:opacity .25s}
+.rlmask.on{opacity:1;pointer-events:auto}
+.rlsh{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:21;border-radius:24px;background:#fff;padding:22px 18px 14px;text-align:center;transform:translateY(130%);transition:transform .32s cubic-bezier(.25,.9,.3,1)}
+.rlsh.on{transform:none}
+.rlsh h3{margin:0;font-size:17px;letter-spacing:2px}
+.rlsh p{margin:8px 0 16px;font-size:13px;color:#777;line-height:1.6}
+.rlsh .rw{display:flex;gap:10px}
+.rlsh .rw button{flex:1;height:44px;border-radius:14px;background:#f2f2f2;font-size:15px}
+.rlsh .rw button.y{background:#e0484f;color:#fff}
+.rlsh .rw button.y.g{background:var(--g)}
+.rltoast{position:fixed;left:50%;top:calc(60px + env(safe-area-inset-top));z-index:30;transform:translate(-50%,-8px);padding:10px 18px;border-radius:18px;background:#222e;color:#fff;font-size:13px;opacity:0;pointer-events:none;transition:all .25s;max-width:86vw;text-align:center}
+.rltoast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="rlapp">
+  <div class="rlhd">
+    <button class="rlib" id="back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="rlseg"><div><i id="segI"></i><button class="on" data-tab="c">角色</button><button data-tab="u">我的身份</button></div></div>
+    <span class="rlib"></span>
+  </div>
+  <div class="rlbd">
+    <div class="rlpg on" id="pgC">
+      <button class="rlnew" id="newC"><span class="pl"><svg width="22" height="22" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span><b>创建角色</b><small>头像、名字、人设、电话，建好就出现在通讯录</small></span></button>
+      <div class="rlsec"><b>我的角色</b><em id="cN"></em></div>
+      <div class="rlls" id="cList"></div>
+    </div>
+    <div class="rlpg" id="pgU">
+      <div class="rlme" id="meCard"></div>
+      <div class="rltip">正在使用的身份会被角色认识：镜语等 AI 功能里，对方会把你当作这个人。</div>
+      <div class="rlsec"><b>小号</b><button data-new="alt">＋ 新建小号</button></div>
+      <div class="rlls" id="altList"></div>
+      <div class="rlsec"><b>面具</b><button data-new="mask">＋ 新建面具</button></div>
+      <div class="rlls" id="maskList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="rled" id="ed">
+  <div class="rlhd"><button class="rlib" id="edBack"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><b id="edT">创建角色</b><button class="rlsave" id="edSave">保存</button></div>
+  <div class="rlbd">
+    <div class="rlkind" id="kindRow"><button data-k="alt"><b>小号</b><small>另一个账号，有自己的号码</small></button><button data-k="mask"><b>面具</b><small>扮演的身份，带着人设聊天</small></button></div>
+    <button class="rlava" id="edAv"><span class="rlav ph" id="edAvI">＋</span><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></button>
+    <div class="rlhint">点头像从相册选择</div>
+    <div class="rlfs">
+      <div class="rlf"><label>名字</label><input id="fN" maxlength="20" placeholder="必填"></div>
+      <div class="rlf" id="rowId"><label>微信号</label><input id="fId" maxlength="20" placeholder="可不填" class="ph"></div>
+      <div class="rlf"><label>电话</label><input id="fP" maxlength="24" placeholder="手动填写，或点随机" class="ph" inputmode="tel"><button class="rlrnd" id="rnd"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>随机</button></div>
+    </div>
+    <div class="rlfs">
+      <div class="rlblk"><label>人设 <em id="dN">0</em></label><textarea class="rlta" id="fD" placeholder="性格、身份、说话方式、和你的关系……"></textarea></div>
+      <div class="rlblk" id="rowG"><label>开场白 <em>第一次打开聊天时 TA 说的话</em></label><textarea class="rlta s" id="fG" placeholder="可不填"></textarea></div>
+    </div>
+    <button class="rldel" id="edDel">删除</button>
+  </div>
+</div>
+
+<div class="rlmask" id="mask"></div>
+<div class="rlsh" id="sh"><h3 id="shT"></h3><p id="shP"></p><div class="rw"><button id="shN">取消</button><button class="y" id="shY"></button></div></div>
+<div class="rltoast" id="toast"></div>
+<input type="file" id="fi" accept="image/*" style="display:none">
+
+<script>
+(function(){
+var LS=localStorage;function $(s){return document.querySelector(s)}
+function g(k){return LS.getItem(k)||''}
+function J(k,d){try{return JSON.parse(LS.getItem(k))||d}catch(e){return d}}
+function put(k,v){try{LS.setItem(k,JSON.stringify(v));return true}catch(e){toast('存储空间满了，换张小一点的头像试试');return false}}
+function toast(t,ms){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},ms||2400)}
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function av(img,name){return img?'<img class="rlav" src="'+esc(img)+'">':'<span class="rlav ph">'+esc((name||'?').slice(0,1))+'</span>'}
+var sheetCb=null;
+function ask(t,p,y,cb,green){$('#shT').textContent=t;$('#shP').textContent=p;$('#shY').textContent=y;$('#shY').classList.toggle('g',!!green);sheetCb=cb;$('#sh').classList.add('on');$('#mask').classList.add('on')}
+function shClose(){$('#sh').classList.remove('on');$('#mask').classList.remove('on')}
+$('#shN').onclick=shClose;$('#mask').onclick=shClose;$('#shY').onclick=function(){shClose();if(sheetCb)sheetCb()};
+function sync(){try{parent.renderX&&parent.renderX();parent.renderCt&&parent.renderCt()}catch(e){}}
+
+/* ---------- tabs ---------- */
+function tab(t){[].forEach.call(document.querySelectorAll('[data-tab]'),function(b){b.classList.toggle('on',b.dataset.tab===t)});$('#pgC').classList.toggle('on',t==='c');$('#pgU').classList.toggle('on',t==='u');var b=document.querySelector('[data-tab="'+t+'"]');$('#segI').style.width=b.offsetWidth+'px';$('#segI').style.transform='translateX('+(b.offsetLeft-3)+'px)'}
+[].forEach.call(document.querySelectorAll('[data-tab]'),function(b){b.onclick=function(){tab(b.dataset.tab)}});
+
+/* ---------- data ---------- */
+function chars(){return J('wx_extra',[])}
+function ids(){return J('me_ids',[])}
+function meP(){var p=J('me_p',null)||{};var im=g('mo_av');try{if(!im&&parent.myAv)im=parent.myAv()}catch(e){}return{n:p.n||'兔屿',id:p.id||'100427',img:im}}
+function fmtP(p){return p||''}
+
+/* ---------- render ---------- */
+function renderC(){var L=chars(),w=$('#cList');w.innerHTML='';$('#cN').textContent=L.length?L.length+' 位':'';
+ if(!L.length){w.innerHTML='<div class="rlempty">还没有自己创建的角色<br>点上面的「创建角色」开始吧</div>';return}
+ L.slice().reverse().forEach(function(c){var b=document.createElement('button');b.className='rlit';var nm=g('t_wrx'+c.id+'n')||c.name;
+  b.innerHTML=av(c.img,nm)+'<div class="rltx"><b>'+esc(nm)+'</b><p>'+(c.phone?'<span>☏ '+esc(c.phone)+'</span>　':'')+esc((c.desc||'暂无人设').replace(/\s+/g,' ').slice(0,40))+'</p></div><span class="rlar">›</span>';
+  b.onclick=function(){openEd('char',c)};w.appendChild(b)})}
+function renderU(){var L=ids(),cur=g('me_cur'),c=L.filter(function(x){return x.id===cur})[0];
+ var me=c||{name:meP().n,img:meP().img,phone:g('me_phone'),type:'main'};
+ $('#meCard').innerHTML=av(me.img,me.name)+'<div style="position:relative;z-index:1;min-width:0"><small>正在使用 · '+(me.type==='alt'?'小号':me.type==='mask'?'面具':'大号')+'</small><b>'+esc(me.name)+'</b><p>'+(me.phone?'☏ '+esc(me.phone):(me.type==='main'?'点下方「大号」可切回':''))+'</p></div>';
+ ['alt','mask'].forEach(function(t){var w=$('#'+t+'List'),A=L.filter(function(x){return x.type===t});w.innerHTML='';
+  if(t==='alt'){var mb=document.createElement('div');mb.className='rlit';mb.innerHTML=av(meP().img,meP().n)+'<div class="rltx"><b>'+esc(meP().n)+' <u>大号</u></b><p><span>微信号 '+esc(meP().id)+'</span></p></div><button class="rluse'+(!c?' on':'')+'">'+(!c?'使用中':'使用')+'</button>';mb.querySelector('.rluse').onclick=function(){LS.removeItem('me_cur');renderU();toast('已切回大号')};w.appendChild(mb)}
+  if(!A.length&&t==='mask'){w.innerHTML='<div class="rlempty">戴上面具，换一个身份去聊天</div>';return}
+  A.forEach(function(x){var d=document.createElement('div');d.className='rlit';var on=x.id===cur;
+   d.innerHTML=av(x.img,x.name)+'<div class="rltx"><b>'+esc(x.name)+' <u class="'+(t==='mask'?'m':'a')+'">'+(t==='mask'?'面具':'小号')+'</u></b><p>'+(x.phone?'<span>☏ '+esc(x.phone)+'</span>　':'')+esc((x.desc||'').replace(/\s+/g,' ').slice(0,30))+'</p></div><button class="rluse'+(on?' on':'')+'">'+(on?'使用中':'使用')+'</button>';
+   d.querySelector('.rltx').onclick=function(){openEd(t,x)};d.querySelector('.rlav').onclick=function(){openEd(t,x)};
+   d.querySelector('.rluse').onclick=function(){LS.setItem('me_cur',x.id);renderU();toast('已切换为「'+x.name+'」')};w.appendChild(d)})})}
+
+/* ---------- editor ---------- */
+var E=null,edImg='';
+function openEd(kind,obj){E={kind:kind,obj:obj||null};edImg=obj&&obj.img||'';
+ $('#edT').textContent=(obj?'编辑':'创建')+(kind==='char'?'角色':kind==='alt'?'小号':'面具');
+ $('#kindRow').style.display=kind==='char'?'none':'flex';[].forEach.call(document.querySelectorAll('#kindRow button'),function(b){b.classList.toggle('on',b.dataset.k===kind)});
+ $('#rowId').style.display=kind==='alt'?'flex':'none';$('#rowG').style.display=kind==='char'?'block':'none';
+ $('#fN').value=obj?(kind==='char'?(g('t_wrx'+obj.id+'n')||obj.name):obj.name):'';$('#fId').value=obj&&obj.wxid||'';$('#fP').value=obj&&obj.phone||'';$('#fD').value=obj&&obj.desc||'';$('#fG').value=obj&&obj.greet||'';
+ $('#fD').placeholder=kind==='char'?'性格、身份、说话方式、和你的关系……':'这个身份的你：名字背后的设定、性格、和角色们的关系……';
+ $('#edDel').style.display=obj?'block':'none';drawAv();dn();$('#ed').classList.add('on')}
+[].forEach.call(document.querySelectorAll('#kindRow button'),function(b){b.onclick=function(){if(!E)return;E.kind=b.dataset.k;openEd(E.kind,E.obj)}});
+function drawAv(){var w=$('#edAvI');if(edImg){var im=document.createElement('img');im.className='rlav';im.id='edAvI';im.src=edImg;w.replaceWith(im)}else{var s=document.createElement('span');s.className='rlav ph';s.id='edAvI';s.textContent=($('#fN').value||'＋').slice(0,1);w.replaceWith(s)}}
+function dn(){$('#dN').textContent=$('#fD').value.length+' 字'}
+$('#fD').oninput=dn;$('#fN').oninput=function(){if(!edImg)drawAv()};
+function closeEd(){$('#ed').classList.remove('on');E=null;[].forEach.call(document.querySelectorAll('input,textarea'),function(i){i.blur()})}
+$('#edBack').onclick=closeEd;
+$('#edAv').onclick=function(){var f=$('#fi');f.value='';f.onchange=function(){var file=f.files[0];if(!file)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var m=320,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);edImg=c.toDataURL('image/jpeg',.85);drawAv()};im.src=r.result};r.readAsDataURL(file)};f.click()};
+$('#edSave').onclick=function(){if(!E)return;var n=$('#fN').value.trim();if(!n){toast('先起个名字');$('#fN').focus();return}
+ var o=E.obj?JSON.parse(JSON.stringify(E.obj)):{id:uid()};o.name=n.slice(0,20);o.img=edImg;o.phone=$('#fP').value.trim();o.desc=$('#fD').value.trim();
+ if(E.kind==='char'){o.greet=$('#fG').value.trim();var L=chars(),k=L.findIndex(function(x){return x.id===o.id});if(k>=0)L[k]=Object.assign(L[k],o);else L.push(o);if(!put('wx_extra',L))return;LS.removeItem('t_wrx'+o.id+'n');sync();renderC();closeEd();toast(k>=0?'已保存':'「'+o.name+'」已加入通讯录')}
+ else{o.type=E.kind;o.wxid=E.kind==='alt'?$('#fId').value.trim():'';var I=ids(),j=I.findIndex(function(x){return x.id===o.id});if(j>=0)I[j]=o;else I.push(o);if(!put('me_ids',I))return;renderU();closeEd();
+  if(j<0)ask('现在就用「'+o.name+'」吗？','切换后，角色会把你当作这个身份。','切换',function(){LS.setItem('me_cur',o.id);renderU();toast('已切换')},true);else toast('已保存')}};
+$('#edDel').onclick=function(){if(!E||!E.obj)return;var o=E.obj,kind=E.kind;
+ ask('删除「'+o.name+'」？',kind==='char'?'TA 会从通讯录消失，聊天记录也一起删除。':'这个身份会被删除。','删除',function(){
+  if(kind==='char'){put('wx_extra',chars().filter(function(x){return x.id!==o.id}));['chat_x'+o.id,'t_wrx'+o.id+'n','mirror_log_'+o.id,'mirror_ps_'+o.id].forEach(function(k){LS.removeItem(k)});sync();renderC()}
+  else{put('me_ids',ids().filter(function(x){return x.id!==o.id}));if(g('me_cur')===o.id)LS.removeItem('me_cur');renderU()}
+  closeEd();toast('已删除')})};
+
+/* ---------- phone via API ---------- */
+function apiCfg(){var u=g('st_api_url').trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,''),k=g('st_api_key').trim();return u&&k?{u:u,k:k,m:g('st_api_model').trim()||'gpt-4o-mini'}:null}
+$('#rnd').onclick=function(){var cfg=apiCfg();if(!cfg){ask('还没填聊天 API','随机号码由你在「设置 › 聊天 API」里填的模型生成。也可以直接手动填写。','去设置',function(){try{parent.closeRoles&&parent.closeRoles();parent.openSt&&parent.openSt()}catch(e){}},true);return}
+ var b=$('#rnd');b.classList.add('bz');var n=$('#fN').value.trim()||'未命名',d=$('#fD').value.trim().slice(0,1500),who=E&&E.kind==='char'?'角色':'用户的'+(E&&E.kind==='alt'?'小号':'面具身份');
+ fetch(cfg.u+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+cfg.k},body:JSON.stringify({model:cfg.m,temperature:1.1,messages:[{role:'system',content:'你为虚构人物生成一个虚构的电话号码。根据人设判断其所在国家或地区，生成该地区格式的号码（中国大陆默认 11 位手机号，按 3-4-4 用空格分隔，如 138 2047 6391；其他地区带区号，如 +81 90 1234 5678）。号码要随机、不要 1234 5678 这类明显假号。只输出 JSON：{"phone":"号码"}'},{role:'user',content:who+'名字：'+n+(d?'\n人设：'+d:'')+'\n随机种子：'+Math.random().toString(36).slice(2,8)}]})})
+ .then(function(r){if(!r.ok)throw new Error('API 出错（'+r.status+'）');return r.json()})
+ .then(function(j){var t=String(j.choices[0].message.content||''),p='';try{var a=t.indexOf('{'),z=t.lastIndexOf('}');p=JSON.parse(t.slice(a,z+1)).phone}catch(e){var m=t.match(/\+?[\d][\d\s-]{6,}\d/);p=m?m[0]:''}
+  if(!p)throw new Error('没拿到号码，再点一次');$('#fP').value=String(p).trim().slice(0,24);toast('☏ '+$('#fP').value)})
+ .catch(function(e){toast(e.message||'生成失败',3200)}).then(function(){b.classList.remove('bz')})};
+
+/* ---------- boot ---------- */
+[].forEach.call(document.querySelectorAll('[data-new]'),function(b){b.onclick=function(){openEd(b.dataset.new,null)}});
+$('#newC').onclick=function(){openEd('char',null)};
+$('#back').onclick=function(){if($('#ed').classList.contains('on'))return closeEd();try{if(parent!==window&&parent.closeRoles)return parent.closeRoles()}catch(e){}history.back()};
+renderC();renderU();
+var q=location.search;if(/tab=u/.test(q))tab('u');else tab('c');
+setTimeout(function(){tab(/tab=u/.test(q)?'u':'c')},60);
+if(/new=1/.test(q))openEd('char',null);
+})();
+</script>
+</body>
+</html>

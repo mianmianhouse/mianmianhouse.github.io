@@ -267,11 +267,11 @@ function reveal(t,quick){var box=$('#mtx'),d=box.firstElementChild;d.innerHTML='
 /* ---------- api ---------- */
 function apiCfg(){var u=g('st_api_url').trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,''),k=g('st_api_key').trim();return u&&k?{u:u,k:k,m:g('st_api_model').trim()||'gpt-4o-mini'}:null}
 function psOf(c){return c.id?(g('mirror_ps_'+c.id)||c.desc||''):''}
-function sysPrompt(){var me=g('st_name')||'';var base;
+function sysPrompt(){var me=g('st_name')||'',meD='';try{var cid=g('me_cur');if(cid){var mi=J('me_ids',[]).filter(function(x){return x.id===cid})[0];if(mi){me=mi.name;meD=(mi.type==='mask'?'（这是对方戴着的面具身份）':'（这是对方的小号）')+(mi.desc?'对方这个身份的设定：'+mi.desc.slice(0,1500):'')}}}catch(e){}var base;
  if(cur.id){var ps=psOf(cur).slice(0,7000);
-  base='你现在就是「'+nm(cur)+'」本人。这是一个角色扮演游戏：对方对着一面魔镜说话，镜子里映出的是你，你借着镜子和 TA 对话。\n最重要的规则：完全按照你的人设来回答——性格、身份、口吻、说话习惯、口头禅、对对方的态度、你们之间的关系，都以人设为准。人设里你是什么样的人，就怎么说话；不要变成童话角色，不要用白雪公主、王后、苹果、城堡这类童话腔，除非人设本身就是这样。魔镜只是一个让你“能看见更多”的小设定：问到运势、未来、心事时，你可以用你自己的方式给出判断，但语气必须是你自己的。\n认真回应问题本身，具体、有内容，不要敷衍，不要说自己是AI或模型，不要跳出角色。'+(me?'\n对方叫「'+me+'」。':'')+'\n\n【你的人设】\n'+(ps||'（暂无详细人设，请根据名字「'+nm(cur)+'」自然发挥一个鲜明的性格）');
+  base='你现在就是「'+nm(cur)+'」本人。这是一个角色扮演游戏：对方对着一面魔镜说话，镜子里映出的是你，你借着镜子和 TA 对话。\n最重要的规则：完全按照你的人设来回答——性格、身份、口吻、说话习惯、口头禅、对对方的态度、你们之间的关系，都以人设为准。人设里你是什么样的人，就怎么说话；不要变成童话角色，不要用白雪公主、王后、苹果、城堡这类童话腔，除非人设本身就是这样。魔镜只是一个让你“能看见更多”的小设定：问到运势、未来、心事时，你可以用你自己的方式给出判断，但语气必须是你自己的。\n认真回应问题本身，具体、有内容，不要敷衍，不要说自己是AI或模型，不要跳出角色。'+(me?'\n对方叫「'+me+'」。'+meD:'')+'\n\n【你的人设】\n'+(ps||'（暂无详细人设，请根据名字「'+nm(cur)+'」自然发挥一个鲜明的性格）');
  }else{
-  base='你是一面会说话的魔镜，名叫「镜灵」。你说话真诚、聪明、略带神秘和温柔，像一个看透很多事的老朋友。认真回答对方的问题本身：问运势就给具体建议，问感情就说出你的判断，问选择就给出倾向和理由，闲聊就自然地聊。不要讲童话故事，不要大段描写意象，可以偶尔带一点点镜子的俏皮感。不要说自己是AI，不要说“我无法预知”。'+(me?'对方叫「'+me+'」。':'');
+  base='你是一面会说话的魔镜，名叫「镜灵」。你说话真诚、聪明、略带神秘和温柔，像一个看透很多事的老朋友。认真回答对方的问题本身：问运势就给具体建议，问感情就说出你的判断，问选择就给出倾向和理由，闲聊就自然地聊。不要讲童话故事，不要大段描写意象，可以偶尔带一点点镜子的俏皮感。不要说自己是AI，不要说“我无法预知”。'+(me?'对方叫「'+me+'」。'+meD:'');
  }
  return base+'\n\n只输出一个 JSON 对象，不要代码块，不要其他文字：{"mood":"mystic/warm/love/cold/dark/joy 之一，匹配这句回答的情绪","text":"你的回答，30-150字，可用\\n换行"}'}
 function parse(t){t=String(t||'').replace(/```json|```/g,'');var a=t.indexOf('{'),b=t.lastIndexOf('}');if(a>=0&&b>a){try{var o=JSON.parse(t.slice(a,b+1));if(o.text)return o}catch(e){}}return{mood:'mystic',text:t.trim()}}
