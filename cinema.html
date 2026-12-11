@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d0c0b">
+<title>电影俱乐部</title>
+<style>
+:root{--bg:#0d0c0b;--c1:#151311;--c2:#1c1916;--ln:rgba(232,214,180,.10);--tx:#efe7da;--mu:#8d8478;--au:#c9a96e;--au2:#e6cf9f;--rd:#b0503f;--serif:"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif;--en:"Didot","Bodoni 72",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--tx);font-family:-apple-system,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased;font-size:15px}
+button,input,textarea,select{font:inherit;color:inherit;background:none;border:0;outline:0}
+input,textarea{-webkit-user-select:text;user-select:text}
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:90;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(4) infinite}
+@keyframes gr{25%{transform:translate(3%,-2%)}50%{transform:translate(-2%,3%)}75%{transform:translate(2%,2%)}}
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;overflow:hidden;transition:opacity .8s ease}
+#intro.out{opacity:0;pointer-events:none}
+.beam{position:absolute;top:-10%;left:50%;width:160vw;height:120%;transform:translateX(-50%);background:conic-gradient(from 180deg at 50% 0%,transparent 168deg,rgba(255,236,200,.10) 176deg,rgba(255,240,210,.18) 180deg,rgba(255,236,200,.10) 184deg,transparent 192deg);opacity:0;animation:bm 2.8s ease forwards}
+@keyframes bm{20%{opacity:1}100%{opacity:.8}}
+.dust{position:absolute;inset:0}
+.dust i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff3d6;opacity:0;animation:du 4s ease-in-out infinite}
+@keyframes du{30%{opacity:.7}100%{opacity:0;transform:translate(14px,-40px)}}
+.cd{position:relative;width:150px;height:150px;border-radius:50%;border:1px solid rgba(230,207,159,.5);display:grid;place-items:center;animation:cdo 2.4s ease forwards}
+.cd:before,.cd:after{content:"";position:absolute;background:rgba(230,207,159,.35)}
+.cd:before{left:50%;top:-30px;bottom:-30px;width:1px}
+.cd:after{top:50%;left:-30px;right:-30px;height:1px}
+.cd .sw{position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(230,207,159,.25) var(--p,0deg),transparent 0);animation:sw .8s linear 3}
+@property --p{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes sw{to{--p:360deg}}
+.cd b{font-family:var(--en);font-size:64px;font-weight:400;color:var(--au2);position:relative}
+@keyframes cdo{85%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.3)}}
+.logo{position:absolute;text-align:center;opacity:0;animation:lg 1.6s ease 2.3s forwards}
+.logo b{display:block;font-family:var(--en);font-weight:400;font-size:40px;letter-spacing:10px;color:var(--au2);text-indent:10px}
+.logo i{display:block;font-style:normal;font-family:var(--serif);font-size:13px;letter-spacing:12px;color:var(--mu);margin-top:12px;text-indent:12px}
+.logo s{display:block;width:0;height:1px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--au),transparent);animation:ln 1.2s ease 2.8s forwards;text-decoration:none}
+@keyframes lg{from{opacity:0;letter-spacing:20px;filter:blur(6px)}to{opacity:1;filter:none}}
+@keyframes ln{to{width:180px}}
+/* shell */
+.app{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.hd{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;flex:none}
+.ib{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ln)}
+.ib:active{background:rgba(255,255,255,.05)}
+.ttl{text-align:center;min-width:0}
+.ttl b{display:block;font-family:var(--en);font-weight:400;font-size:17px;letter-spacing:4px;color:var(--au2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl i{display:block;font-style:normal;font-size:10px;letter-spacing:3px;color:var(--mu);margin-top:2px}
+.sc{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 16px calc(46px + env(safe-area-inset-bottom))}
+.v{display:none;animation:fi .35s ease}
+.v.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.card{background:var(--c1);border:1px solid var(--ln);border-radius:18px}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:28px 2px 12px}
+.sec b{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:2px}
+.sec span,.sec button{font-family:var(--en);font-style:italic;font-size:12px;color:var(--mu)}
+.mu{color:var(--mu)}
+.btn{height:44px;border-radius:14px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:var(--serif);letter-spacing:2px;font-size:14px}
+.btn.g{background:linear-gradient(180deg,#d8bd85,#b8945a);color:#1a140c;font-weight:600}
+.btn.o{border:1px solid rgba(201,169,110,.45);color:var(--au2)}
+.btn.q{background:var(--c2);color:var(--tx)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.5}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.tag{display:inline-block;font-size:11px;padding:3px 8px;border-radius:6px;border:1px solid var(--ln);color:#bfb4a4;margin:0 4px 4px 0}
+/* who */
+.who{display:flex;align-items:center;gap:12px;padding:6px 2px 4px}
+.av{width:40px;height:40px;border-radius:50%;overflow:hidden;background:#2a2520;display:grid;place-items:center;font-family:var(--serif);color:var(--au2);flex:none;border:1px solid rgba(201,169,110,.35)}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.s{width:28px;height:28px;font-size:12px}
+.who .tx{flex:1;min-width:0}
+.who .tx b{font-family:var(--serif);font-size:16px;letter-spacing:1px}
+.who .tx i{display:block;font-style:normal;font-size:12px;color:var(--mu);margin-top:3px}
+.chs{display:none;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chs.on{display:flex}
+.chs::-webkit-scrollbar{display:none}
+.chs button{flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 4px;border-radius:18px;border:1px solid var(--ln);font-size:13px}
+.chs button.on{border-color:var(--au);color:var(--au2)}
+.stats{display:flex;margin-top:16px}
+.stats div{flex:1;text-align:center;padding:12px 0;border-right:1px solid var(--ln)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-family:var(--en);font-size:26px;font-weight:400;color:var(--au2)}
+.stats i{font-style:normal;font-size:11px;color:var(--mu);letter-spacing:1px}
+/* hero rec */
+.hero{position:relative;margin-top:16px;border-radius:22px;overflow:hidden;padding:22px 20px 20px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--c1);border:1px solid var(--ln)}
+.hero .ps{position:absolute;inset:0;opacity:.9}
+.hero .ps:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,11,.1),rgba(13,12,11,.92) 72%)}
+.hero>*{position:relative}
+.hero small{font-size:10px;letter-spacing:4px;color:var(--au)}
+.hero h2{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:2px;margin-top:8px}
+.hero h3{font-family:var(--en);font-style:italic;font-weight:400;font-size:13px;color:#bfb4a4;margin-top:3px}
+.hero p{font-family:var(--serif);font-size:13px;line-height:1.75;color:#d9cfc0;margin-top:12px}
+.hero .why{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:12.5px;line-height:1.6;color:#cbbfae}
+.hero .row{margin-top:16px}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.tl{border-radius:16px;padding:14px 10px 12px;background:var(--c1);border:1px solid var(--ln);text-align:left;min-height:86px;display:flex;flex-direction:column;justify-content:space-between}
+.tl:active{background:var(--c2)}
+.tl svg{opacity:.9}
+.tl b{font-family:var(--serif);font-size:14px;letter-spacing:1px;font-weight:600}
+.tl i{display:block;font-style:normal;font-family:var(--en);font-size:10px;color:var(--mu);letter-spacing:1px;margin-top:2px}
+.fx{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.fx button{border-radius:14px;padding:12px 4px;background:transparent;border:1px solid var(--ln);font-size:12px;font-family:var(--serif);letter-spacing:1px;color:#d9cfc0}
+.fx button em{display:block;font-style:normal;font-size:18px;margin-bottom:4px;color:var(--au)}
+/* poster */
+.pst{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:2/3;background:#211d19;display:flex;flex-direction:column;justify-content:space-between;padding:10px 9px;border:1px solid rgba(232,214,180,.08)}
+.pst .yr{font-family:var(--en);font-size:10px;letter-spacing:2px;opacity:.75}
+.pst .nm{font-family:var(--serif);font-weight:700;font-size:15px;line-height:1.25;letter-spacing:1px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.pst .on{font-family:var(--en);font-style:italic;font-size:9px;opacity:.75;margin-top:3px;line-height:1.3}
+.pst .sc2{position:absolute;top:8px;right:8px;font-family:var(--en);font-size:12px;color:var(--au2)}
+.hs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.hs::-webkit-scrollbar{display:none}
+.hs .fm{flex:none;width:104px}
+.fm{text-align:left}
+.fm p{font-size:12px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm small{display:block;font-size:10.5px;color:var(--mu);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px}
+.empty{text-align:center;color:var(--mu);font-size:13px;padding:26px 10px;line-height:1.8;font-family:var(--serif)}
+/* library */
+.srch{display:flex;align-items:center;gap:8px;height:44px;border-radius:14px;background:var(--c1);border:1px solid var(--ln);padding:0 8px 0 14px}
+.srch input{flex:1;height:100%;font-size:14px}
+.srch input::placeholder{color:#6a6258}
+.srch select{font-size:12px;color:var(--mu);height:30px;-webkit-appearance:none;padding:0 6px}
+.srch button{height:32px;padding:0 12px;border-radius:10px;background:var(--au);color:#1a140c;font-size:13px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:12px -16px 14px;padding:0 16px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;height:30px;padding:0 13px;border-radius:15px;border:1px solid var(--ln);font-size:12px;color:#bfb4a4}
+.chips button.on{border-color:var(--au);color:#1a140c;background:var(--au)}
+/* detail */
+.dt-top{display:flex;gap:14px}
+.dt-top .pst{width:118px;flex:none}
+.dt-top h2{font-family:var(--serif);font-size:22px;letter-spacing:1px;line-height:1.3}
+.dt-top h3{font-family:var(--en);font-style:italic;font-weight:400;font-size:13px;color:#bfb4a4;margin:4px 0 10px}
+.kv{font-size:12.5px;line-height:1.85;color:#cbbfae}
+.kv em{font-style:normal;color:var(--mu);margin-right:6px}
+.score{display:flex;align-items:baseline;gap:6px;margin-top:6px}
+.score b{font-family:var(--en);font-size:30px;font-weight:400;color:var(--au2)}
+.score span{font-size:11px;color:var(--mu)}
+.syn{font-family:var(--serif);font-size:14px;line-height:1.9;color:#d9cfc0;margin-top:18px}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.acts button{border-radius:14px;padding:12px 0 10px;border:1px solid var(--ln);font-size:11.5px;color:#cbbfae}
+.acts button svg{display:block;margin:0 auto 6px}
+.acts button.on{color:var(--au2);border-color:rgba(201,169,110,.5)}
+.plat{display:flex;flex-wrap:wrap;gap:8px}
+.plat a{height:34px;padding:0 14px;border-radius:10px;border:1px solid var(--ln);display:inline-flex;align-items:center;font-size:12.5px;color:var(--tx);text-decoration:none}
+.plat a.tr{border-color:rgba(201,169,110,.45);color:var(--au2)}
+.note{font-size:11px;color:var(--mu);margin-top:8px;line-height:1.6}
+/* sheet */
+.mask{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.62);display:none}
+.mask.on{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:#171512;border-top:1px solid var(--ln);border-radius:22px 22px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);max-height:86vh;overflow-y:auto}
+.sheet.on{transform:none}
+.sheet .gb{width:36px;height:4px;border-radius:2px;background:rgba(255,255,255,.14);margin:0 auto 14px}
+.sheet h4{font-family:var(--serif);font-size:17px;letter-spacing:2px;margin-bottom:14px}
+.inv{display:flex;gap:12px;align-items:flex-start;margin:6px 0 16px}
+.bubble{background:var(--c2);border:1px solid var(--ln);border-radius:4px 16px 16px 16px;padding:12px 14px;font-family:var(--serif);font-size:14px;line-height:1.8;flex:1}
+.dec{font-size:11px;letter-spacing:2px;color:var(--au);margin-bottom:4px;font-family:-apple-system,"PingFang SC",sans-serif}
+.alt{margin-top:12px;padding:12px;border-radius:12px;border:1px dashed rgba(201,169,110,.4);font-size:13px;line-height:1.6}
+.ld{display:inline-flex;gap:4px}
+.ld i{width:5px;height:5px;border-radius:50%;background:var(--au);animation:lp 1.2s infinite}
+.ld i:nth-child(2){animation-delay:.2s}.ld i:nth-child(3){animation-delay:.4s}
+@keyframes lp{50%{opacity:.25}}
+/* room */
+.scr{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#2a241d,#0a0908 70%);border:1px solid rgba(201,169,110,.2);box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 80px rgba(201,169,110,.06)}
+.scr .cap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px}
+.scr .cap b{font-family:var(--serif);font-size:22px;letter-spacing:4px}
+.scr .cap i{font-style:normal;font-family:var(--en);font-size:30px;color:var(--au2);margin-top:10px;letter-spacing:2px}
+.scr .cap small{font-size:11px;color:var(--mu);margin-top:6px;letter-spacing:2px}
+.dm{position:absolute;left:100%;white-space:nowrap;font-size:13px;color:#fff;text-shadow:0 1px 3px #000;animation:dmv 9s linear forwards;pointer-events:none}
+.dm.c{color:var(--au2)}
+@keyframes dmv{to{transform:translateX(calc(-100vw - 100%))}}
+.prog{margin-top:14px}
+.prog input[type=range]{width:100%;-webkit-appearance:none;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--au) var(--v,0%),rgba(255,255,255,.12) 0)}
+.prog input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--au2);box-shadow:0 0 0 4px rgba(201,169,110,.2)}
+.prog .tm{display:flex;justify-content:space-between;font-family:var(--en);font-size:12px;color:var(--mu);margin-top:6px}
+.ctl{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:8px}
+.ctl button{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ln)}
+.ctl .pp{width:58px;height:58px;background:var(--au2);border:0}
+.sts{display:flex;gap:8px;margin-top:14px}
+.sts div{flex:1;display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;background:var(--c1);border:1px solid var(--ln);font-size:12px;min-width:0}
+.sts div span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sts .dot{width:7px;height:7px;border-radius:50%;background:#6d665c;flex:none}
+.sts .dot.on{background:#7fb08a;box-shadow:0 0 0 3px rgba(127,176,138,.18)}
+.tgl{display:flex;gap:8px;margin-top:10px}
+.tgl button{flex:1;height:34px;border-radius:10px;border:1px solid var(--ln);font-size:12px;color:#bfb4a4}
+.tgl button.on{border-color:rgba(201,169,110,.5);color:var(--au2)}
+.chat{margin-top:14px;padding:12px;min-height:180px;max-height:42vh;overflow-y:auto}
+.msg{display:flex;gap:8px;margin-bottom:12px;align-items:flex-start}
+.msg.u{flex-direction:row-reverse}
+.msg .bb{max-width:78%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.65;background:var(--c2)}
+.msg.u .bb{background:#3a2f20;color:#f3e6cc}
+.msg .t{font-family:var(--en);font-size:10px;color:var(--mu);margin-top:3px}
+.inp{display:flex;gap:8px;margin-top:10px}
+.inp input{flex:1;height:44px;border-radius:14px;background:var(--c1);border:1px solid var(--ln);padding:0 14px;font-size:14px}
+.inp button{width:44px;height:44px;border-radius:14px;background:var(--au);display:grid;place-items:center}
+/* journal */
+.jr{padding:16px;margin-bottom:12px}
+.jr .hd2{display:flex;justify-content:space-between;align-items:baseline}
+.jr .hd2 b{font-family:var(--serif);font-size:18px;letter-spacing:1px}
+.jr .hd2 span{font-family:var(--en);font-size:12px;color:var(--mu)}
+.jr h6{font-size:10px;letter-spacing:3px;color:var(--au);margin:16px 0 8px;font-weight:500}
+.jr .kv2{font-size:13px;line-height:1.85;color:#d9cfc0}
+.jr .kv2 em{font-style:normal;color:var(--mu);margin-right:8px}
+[contenteditable]{-webkit-user-select:text;user-select:text;outline:0;border-radius:4px}
+[contenteditable]:focus{background:rgba(201,169,110,.08);box-shadow:0 0 0 1px rgba(201,169,110,.3)}
+.jr p.ess{font-family:var(--serif);font-size:14px;line-height:1.9;color:#e4dacb}
+.jr .ops{display:flex;gap:8px;margin-top:16px}
+.jr .ops button{flex:1;height:34px;border-radius:10px;border:1px solid var(--ln);font-size:12px;color:#bfb4a4}
+.stars{display:inline-flex;gap:3px;font-size:17px;color:#4a433b}
+.stars b{font-weight:400;cursor:pointer}
+.stars b.on{color:var(--au2)}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-size:11px;letter-spacing:2px;color:var(--mu);margin-bottom:6px}
+.fld input,.fld textarea{width:100%;border-radius:12px;background:var(--c2);border:1px solid var(--ln);padding:11px 12px;font-size:14px;line-height:1.6}
+.fld textarea{min-height:84px;resize:none}
+.yn{display:flex;gap:8px}
+.yn button{flex:1;height:38px;border-radius:10px;border:1px solid var(--ln);font-size:13px}
+.yn button.on{border-color:var(--au);color:var(--au2)}
+/* lists */
+.ls{display:flex;gap:12px;align-items:center;padding:12px;margin-bottom:10px}
+.ls .cv{width:54px;height:54px;border-radius:12px;flex:none;display:grid;place-items:center;font-family:var(--serif);font-size:20px;color:rgba(255,255,255,.85)}
+.ls .tx{flex:1;min-width:0}
+.ls .tx b{font-family:var(--serif);font-size:15px;letter-spacing:1px}
+.ls .tx i{display:block;font-style:normal;font-size:11.5px;color:var(--mu);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ls .mv{display:flex;flex-direction:column;gap:2px}
+.ls .mv button{width:28px;height:22px;color:var(--mu);font-size:11px}
+.shr{font-size:10px;color:var(--au);border:1px solid rgba(201,169,110,.4);border-radius:5px;padding:1px 5px;margin-left:6px;vertical-align:2px;letter-spacing:1px}
+.cvs{display:flex;gap:8px;flex-wrap:wrap}
+.cvs button{width:34px;height:34px;border-radius:10px}
+.cvs button.on{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--au)}
+.li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln)}
+.li .pst{width:44px;padding:4px;border-radius:6px}
+.li .pst .nm{font-size:8px}.li .pst .yr,.li .pst .on{display:none}
+.li .tx{flex:1;min-width:0}
+.li .tx b{font-size:14px;font-weight:500}
+.li .tx i{display:block;font-style:normal;font-size:11.5px;color:var(--mu);margin-top:2px}
+.li .x{color:var(--mu);font-size:12px;padding:6px}
+/* film roll */
+.roll{position:relative;background:#050505;border-radius:6px;padding:16px 10px;margin-bottom:14px}
+.roll:before,.roll:after{content:"";position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,transparent 0 6px,#d9cfc0 6px 14px,transparent 14px 20px);opacity:.18;border-radius:2px}
+.roll:before{top:3px}.roll:after{bottom:3px}
+.roll .fr{border:1px solid #2a2520;border-radius:3px;padding:14px;background:linear-gradient(180deg,#14110e,#0e0c0a)}
+.roll .fr b{font-family:var(--serif);font-size:16px;letter-spacing:2px}
+.roll .fr .no{float:right;font-family:var(--en);font-size:11px;color:var(--au)}
+.roll .fr p{font-size:12.5px;line-height:1.75;color:#cbbfae;margin-top:8px}
+.roll .fr q{display:block;font-family:var(--serif);font-size:13px;color:var(--au2);margin-top:8px;line-height:1.7}
+/* report */
+.rp{padding:20px 18px;margin-bottom:12px}
+.rp h6{font-size:10px;letter-spacing:3px;color:var(--au);font-weight:500}
+.rp .big{font-family:var(--en);font-size:54px;color:var(--au2);line-height:1.1;margin-top:6px}
+.rp p{font-family:var(--serif);font-size:14px;line-height:1.8;color:#d9cfc0;margin-top:6px}
+.bar2{display:flex;align-items:center;gap:8px;font-size:12px;margin-top:8px}
+.bar2 span{width:64px;color:#bfb4a4}
+.bar2 i{height:6px;border-radius:3px;background:linear-gradient(90deg,#b8945a,#e6cf9f)}
+.bar2 em{font-style:normal;font-family:var(--en);color:var(--mu)}
+/* debate / post */
+.db{padding:16px;margin-bottom:12px}
+.db .q{font-family:var(--serif);font-size:16px;line-height:1.7;letter-spacing:1px}
+.db .who2{font-size:11px;letter-spacing:2px;color:var(--au);margin:14px 0 4px}
+.db p{font-size:13.5px;line-height:1.8;color:#d9cfc0}
+.pt{padding:16px;margin-bottom:12px}
+.pt .h{display:flex;align-items:center;gap:10px}
+.pt .h b{font-size:14px}.pt .h i{display:block;font-style:normal;font-size:11px;color:var(--mu)}
+.pt .fc{display:flex;gap:10px;align-items:center;margin-top:12px;padding:10px;border-radius:12px;background:var(--c2)}
+.pt .fc .pst{width:38px;padding:3px;border-radius:5px}.pt .fc .pst *{display:none}
+.pt .fc b{font-size:13.5px;font-family:var(--serif)}.pt .fc i{display:block;font-style:normal;font-size:11px;color:var(--mu)}
+.pt p{font-family:var(--serif);font-size:14px;line-height:1.85;margin-top:10px}
+.pt .ft{display:flex;gap:16px;margin-top:12px;font-size:12px;color:var(--mu)}
+.pt .ft button.on{color:var(--rd)}
+.cm{margin-top:10px;padding-top:10px;border-top:1px solid var(--ln);font-size:13px;line-height:1.7}
+.cm div{margin-bottom:4px}.cm b{color:var(--au2);font-weight:500}
+.sch{display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:10px}
+.sch .tm2{font-family:var(--en);font-size:22px;color:var(--au2);width:62px;flex:none}
+.sch .tx{flex:1}.sch .tx b{font-family:var(--serif);font-size:15px}.sch .tx i{display:block;font-style:normal;font-size:11.5px;color:var(--mu);margin-top:2px}
+.live{display:inline-block;font-size:10px;letter-spacing:2px;color:#1a140c;background:var(--au2);border-radius:4px;padding:1px 6px;margin-left:6px}
+.taste{padding:16px;margin-top:12px}
+.taste .tx{font-size:13px;line-height:1.85;color:#d9cfc0}
+.taste .tx em{font-style:normal;color:var(--mu);margin-right:6px}
+.toast{position:fixed;left:50%;top:44%;transform:translate(-50%,6px);background:rgba(239,231,218,.95);color:#1a140c;font-size:13px;padding:9px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:all .22s;z-index:120;max-width:82vw;text-align:center;line-height:1.5}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div id="intro"><div class="beam"></div><div class="dust" id="dust"></div><div class="cd" id="cd"><div class="sw"></div><b id="cdn">3</b></div><div class="logo"><b>CINÉ CLUB</b><i>电影俱乐部</i><s></s></div></div>
+<div class="app">
+  <div class="hd"><button class="ib" id="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e6cf9f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="ttl"><b id="ttlB">CINÉ CLUB</b><i id="ttlI">电 影 俱 乐 部</i></div><button class="ib" id="swB"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e6cf9f" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18.5 14.4c1.8.8 3 2.6 3 5.6"/></svg></button></div>
+  <div class="sc" id="sc">
+    <section class="v" id="v-home"></section>
+    <section class="v" id="v-lib"></section>
+    <section class="v" id="v-film"></section>
+    <section class="v" id="v-room"></section>
+    <section class="v" id="v-lists"></section>
+    <section class="v" id="v-list"></section>
+    <section class="v" id="v-jr"></section>
+    <section class="v" id="v-roll"></section>
+    <section class="v" id="v-report"></section>
+    <section class="v" id="v-debate"></section>
+    <section class="v" id="v-mid"></section>
+    <section class="v" id="v-comm"></section>
+  </div>
+</div>
+<div class="mask" id="mask"></div>
+<div class="sheet" id="sheet"><div class="gb"></div><div id="sheetC"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+var LS=localStorage;
+function $(s){return document.querySelector(s)}
+function g(k){return LS.getItem(k)||''}
+function J(k,d){try{var v=JSON.parse(LS.getItem(k));return v==null?d:v}catch(e){return d}}
+function S(k,v){try{LS.setItem(k,JSON.stringify(v));return true}catch(e){toast('存储空间满了');return false}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(t,ms){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},ms||1900)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function pad(n){return(n<10?'0':'')+n}
+function today(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function fmtT(s){s=Math.max(0,Math.floor(s));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':'+pad(m):m)+':'+pad(x)}
+function hm(){var d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())}
+
+/* ---------- intro ---------- */
+(function(){var d=$('#dust');for(var i=0;i<40;i++){var e=document.createElement('i');e.style.left=(35+Math.random()*30)+'%';e.style.top=(Math.random()*90)+'%';e.style.animationDelay=(Math.random()*4)+'s';d.appendChild(e)}
+ var n=3,t=setInterval(function(){n--;if(n>0)$('#cdn').textContent=n;else clearInterval(t)},800);
+ function end(){$('#intro').classList.add('out');setTimeout(function(){$('#intro').style.display='none'},900)}
+ var k=setTimeout(end,4300);$('#intro').onclick=function(){clearTimeout(k);end()}})();
+
+/* ---------- seed films ---------- */
+var CATS=['爱情电影','悬疑推理','犯罪电影','恐怖惊悚','青春校园','治愈生活','文艺电影','科幻电影','动画电影','纪录片','经典老片','独立电影'];
+function sf(t,o,y,d,a,gn,rt,r,s){return{id:(t+y),t:t,o:o,y:y,d:d,a:a,g:gn,rt:rt,r:r,rs:'豆瓣',s:s}}
+var SEED=[
+sf('霸王别姬','Farewell My Concubine',1993,'陈凯歌',['张国荣','张丰毅','巩俐'],['文艺电影','经典老片'],171,9.6,'程蝶衣与段小楼自幼在戏班结为师兄弟，半个世纪的时代洪流里，人戏不分的一生。'),
+sf('肖申克的救赎','The Shawshank Redemption',1994,'弗兰克·德拉邦特',['蒂姆·罗宾斯','摩根·弗里曼'],['犯罪电影','经典老片'],142,9.7,'银行家安迪被误判入狱，在肖申克监狱里，他用二十年守住了一件叫希望的东西。'),
+sf('花样年华','In the Mood for Love',2000,'王家卫',['梁朝伟','张曼玉'],['爱情电影','文艺电影'],98,8.8,'1962 年的香港，两户比邻而居的人发现各自的伴侣有了秘密，于是他们也有了秘密。'),
+sf('情书','Love Letter',1995,'岩井俊二',['中山美穗','丰川悦司'],['爱情电影','青春校园'],117,8.9,'博子寄出一封写给已故恋人的信，却收到了回信——来自一个与他同名同姓的女孩。'),
+sf('千与千寻','千と千尋の神隠し',2001,'宫崎骏',['柊瑠美','入野自由'],['动画电影'],125,9.4,'十岁的千寻误入神灵的世界，为了救回变成猪的父母，在汤屋里开始工作。'),
+sf('寻梦环游记','Coco',2017,'李·昂克里奇',['安东尼·冈萨雷斯','盖尔·加西亚·贝纳尔'],['动画电影','治愈生活'],105,9.1,'热爱音乐的男孩米格在亡灵节误入亡灵世界，寻找家族被遗忘的往事。'),
+sf('盗梦空间','Inception',2010,'克里斯托弗·诺兰',['莱昂纳多·迪卡普里奥','约瑟夫·高登-莱维特'],['科幻电影','悬疑推理'],148,9.4,'能潜入他人梦境窃取秘密的柯布，接下了一个相反的任务：在梦里植入一个念头。'),
+sf('星际穿越','Interstellar',2014,'克里斯托弗·诺兰',['马修·麦康纳','安妮·海瑟薇'],['科幻电影'],169,9.4,'地球濒临荒芜，前宇航员库珀穿过虫洞，为人类寻找新的家园，也离女儿越来越远。'),
+sf('看不见的客人','Contratiempo',2016,'奥里奥尔·保罗',['马里奥·卡萨斯','安娜·瓦格纳'],['悬疑推理','犯罪电影'],106,8.8,'商人艾德里安在密室中醒来，情人已死。距离出庭只剩三小时，律师要他说出全部真相。'),
+sf('消失的爱人','Gone Girl',2014,'大卫·芬奇',['本·阿弗莱克','罗莎蒙德·派克'],['悬疑推理','犯罪电影'],149,8.7,'结婚五周年那天，艾米失踪了。所有线索，都慢慢指向她的丈夫。'),
+sf('七宗罪','Se7en',1995,'大卫·芬奇',['布拉德·皮特','摩根·弗里曼'],['犯罪电影','悬疑推理'],127,8.8,'即将退休的老警探与新搭档，追查一个以七宗罪为蓝本作案的连环杀手。'),
+sf('杀人回忆','살인의 추억',2003,'奉俊昊',['宋康昊','金相庆'],['犯罪电影','悬疑推理'],132,8.9,'1986 年韩国乡下接连发生命案，两个风格迥异的警探陷入一场无解的追凶。'),
+sf('寄生虫','기생충',2019,'奉俊昊',['宋康昊','李善均','赵汝贞'],['犯罪电影','文艺电影'],132,8.8,'住在半地下室的一家人，一个接一个走进了山上豪宅的生活。'),
+sf('闪灵','The Shining',1980,'斯坦利·库布里克',['杰克·尼科尔森','谢莉·杜瓦尔'],['恐怖惊悚','经典老片'],146,8.3,'作家杰克带着妻儿去看管冬季封山的远望酒店，大雪落下，酒店开始醒来。'),
+sf('招魂','The Conjuring',2013,'温子仁',['维拉·法米加','帕特里克·威尔森'],['恐怖惊悚'],112,8.0,'灵异调查员沃伦夫妇，来到一户刚搬进乡间老宅、怪事不断的人家。'),
+sf('怦然心动','Flipped',2010,'罗伯·莱纳',['玛德琳·卡罗尔','卡兰·麦克奥利菲'],['青春校园','爱情电影'],90,9.1,'朱莉从二年级起就喜欢上了新搬来的布莱斯，他却一直在躲她。'),
+sf('那些年，我们一起追的女孩','You Are the Apple of My Eye',2011,'九把刀',['柯震东','陈妍希'],['青春校园','爱情电影'],110,8.1,'彰化的高中教室里，调皮的柯景腾和优等生沈佳宜，一段迟到多年的告白。'),
+sf('小森林 夏秋篇','リトル・フォレスト 夏・秋',2014,'森淳一',['桥本爱'],['治愈生活','文艺电影'],111,9.0,'市子离开城市回到山里的小森，种地、做饭、在四季里一个人慢慢生活。'),
+sf('小偷家族','万引き家族',2018,'是枝裕和',['中川雅也','安藤樱','树木希林'],['文艺电影','治愈生活'],121,8.7,'靠顺手牵羊过日子的一家人，在寒冬里捡回一个无人认领的小女孩。'),
+sf('一一','Yi Yi',2000,'杨德昌',['吴念真','李凯莉','张洋洋'],['文艺电影','经典老片'],173,9.0,'从一场婚礼到一场葬礼，台北一个中产家庭里，每个人都在重新看自己的人生。'),
+sf('海边的曼彻斯特','Manchester by the Sea',2016,'肯尼斯·罗纳根',['卡西·阿弗莱克','米歇尔·威廉姆斯'],['文艺电影','独立电影'],137,8.6,'哥哥去世后，李被迫回到故乡，成为侄子的监护人，也重新面对他无法原谅的过去。'),
+sf('爱在黎明破晓前','Before Sunrise',1995,'理查德·林克莱特',['伊桑·霍克','朱莉·德尔佩'],['爱情电影','独立电影'],101,8.8,'火车上偶遇的两个年轻人，决定一起在维也纳走到天亮。'),
+sf('请以你的名字呼唤我','Call Me by Your Name',2017,'卢卡·瓜达尼诺',['提莫西·查拉梅','艾米·汉莫'],['爱情电影','文艺电影'],132,8.9,'1983 年意大利北部的夏天，十七岁的艾利奥遇见了来家中做客的学者奥利弗。'),
+sf('罗马假日','Roman Holiday',1953,'威廉·惠勒',['奥黛丽·赫本','格利高里·派克'],['爱情电影','经典老片'],118,9.1,'厌倦了宫廷礼节的公主偷偷溜出使馆，和一位记者度过了罗马的一天。'),
+sf('银翼杀手2049','Blade Runner 2049',2017,'丹尼斯·维伦纽瓦',['瑞恩·高斯林','哈里森·福特'],['科幻电影'],164,8.3,'复制人警探 K 发现了一个足以颠覆社会秩序的秘密，循线找到失踪三十年的前任银翼杀手。'),
+sf('机器人总动员','WALL·E',2008,'安德鲁·斯坦顿',['本·贝尔特'],['动画电影','科幻电影'],98,9.3,'七百年后的地球只剩一个清理垃圾的小机器人瓦力，直到一艘飞船带来了伊娃。'),
+sf('海洋','Océans',2009,'雅克·贝汉',['皮尔斯·布鲁斯南（旁白）'],['纪录片'],104,9.1,'历时多年、跨越五十多个拍摄地，贴近记录海洋里的生命。'),
+sf('徒手攀岩','Free Solo',2018,'金国威 / 伊丽莎白·柴·瓦沙瑞莉',['亚历克斯·霍诺德'],['纪录片'],100,9.0,'攀岩者亚历克斯准备在没有任何保护的情况下，徒手登上 900 多米高的酋长岩。'),
+sf('布达佩斯大饭店','The Grand Budapest Hotel',2014,'韦斯·安德森',['拉尔夫·费因斯','托尼·雷沃罗利'],['文艺电影','独立电影'],99,8.9,'传奇礼宾员古斯塔夫和他的门童，卷入一幅名画与一桩遗产的追逐。'),
+sf('楚门的世界','The Truman Show',1998,'彼得·威尔',['金·凯瑞','劳拉·琳妮'],['科幻电影','经典老片'],103,9.4,'楚门过着平凡的小镇生活，直到他开始怀疑身边的一切都太过完美。')];
+var FILMS=J('mc_films',{});SEED.forEach(function(f){if(!FILMS[f.id])FILMS[f.id]=f});
+function saveFilms(){S('mc_films',FILMS)}
+function addFilm(f){if(!f||!f.t)return null;f.y=parseInt(f.y)||'';f.id=f.id||(f.t+f.y);if(!Array.isArray(f.a))f.a=String(f.a||'').split(/[、,，\/]/).filter(Boolean);if(!Array.isArray(f.g))f.g=String(f.g||'').split(/[、,，\/]/).filter(Boolean);f.rt=parseInt(f.rt)||0;f.r=parseFloat(f.r)||'';f.rs=f.rs||'豆瓣';if(!FILMS[f.id])FILMS[f.id]=f;else{['s','o','d','rt','r'].forEach(function(k){if(!FILMS[f.id][k]&&f[k])FILMS[f.id][k]=f[k]})}saveFilms();return FILMS[f.id]}
+var PAL=[['#3b1f1a','#b0503f'],['#14232b','#4f7a8a'],['#1f2418','#6f8355'],['#2b2214','#c9a96e'],['#26182a','#7d5a8c'],['#1a1a1d','#6d6d78'],['#2c1c12','#a8683f'],['#122220','#4c8a7c']];
+function hsh(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)}
+function pstH(f,big){var p=PAL[hsh(f.id)%PAL.length],k=hsh(f.t)%3;var bg=k===0?'linear-gradient(160deg,'+p[1]+' 0%,'+p[0]+' 70%)':k===1?'radial-gradient(120% 80% at 80% 10%,'+p[1]+','+p[0]+' 65%)':'linear-gradient(200deg,'+p[0]+' 30%,'+p[1]+' 130%)';
+ return'<div class="pst" style="background:'+bg+'">'+(f.r?'<span class="sc2">'+f.r+'</span>':'')+'<span class="yr">'+esc(f.y)+'</span><div><div class="nm"'+(big?' style="font-size:19px"':'')+'>'+esc(f.t)+'</div><div class="on">'+esc(f.o||'')+'</div></div></div>'}
+function fmH(f,sub){return'<button class="fm" data-film="'+esc(f.id)+'">'+pstH(f)+'<p>'+esc(f.t)+'</p><small>'+esc(sub||((f.g||[])[0]||'')+' · '+f.y)+'</small></button>'}
+
+/* ---------- people ---------- */
+function me(){var n=g('st_name')||'我',a=g('st_av'),d='';try{var cid=g('me_cur');if(cid){var mi=J('me_ids',[]).filter(function(x){return x.id===cid})[0];if(mi){n=mi.name||n;a=mi.img||a;d=mi.desc||''}}}catch(e){}return{name:n,img:a,desc:d}}
+function chars(){var R=[],seen={};try{if(parent!==window&&parent.ctRows)parent.ctRows().forEach(function(r){if(r&&r.name&&!seen[r.name]){seen[r.name]=1;R.push({name:r.name,img:r.img||'',desc:r.desc||r.persona||''})}})}catch(e){}
+ J('wx_extra',[]).forEach(function(c){if(!c||!c.name)return;var d=c.desc||c.persona||c.setting||'';if(seen[c.name]){R.forEach(function(x){if(x.name===c.name&&!x.desc)x.desc=d});return}seen[c.name]=1;R.push({name:c.name,img:c.img||'',desc:d})});if(!R.length)R.push({name:'TA',img:'',desc:''});return R}
+var CH=chars(),cur=CH.filter(function(c){return c.name===g('mc_cur')})[0]||CH[0];
+function avH(p,s){return'<div class="av'+(s?' s':'')+'">'+(p.img?'<img src="'+esc(p.img)+'">':esc((p.name||'?').slice(0,1)))+'</div>'}
+function K(x){return'mc_'+x+'_'+cur.name}
+
+/* ---------- per-char data ---------- */
+var DEFL=[['想和 TA 一起看的电影','#7d5a8c'],['TA 推荐给我的电影','#4f7a8a'],['我的私人收藏','#b0503f'],['已经看完的电影','#6d6d78'],['想要二刷的电影','#a8683f'],['周末观影计划','#6f8355'],['恐怖电影挑战','#3b1f1a'],['经典电影收藏','#c9a96e']];
+function lists(){var L=J(K('lists'),null);if(!L){L=DEFL.map(function(d,i){return{id:'d'+i,name:d[0].replace('TA',cur.name),cover:d[1],desc:'',shared:i<2||i===5,items:[]}});S(K('lists'),L)}return L}
+function saveLists(L){S(K('lists'),L)}
+function listById(id){return lists().filter(function(l){return l.id===id})[0]}
+function addTo(lid,fid,silent){var L=lists(),l=L.filter(function(x){return x.id===lid})[0];if(!l)return;if(l.items.indexOf(fid)<0){l.items.unshift(fid);saveLists(L);if(!silent)toast('已加入「'+l.name+'」')}else if(!silent)toast('已经在「'+l.name+'」里了')}
+function logs(){return J(K('logs'),[])}
+function taste(){return J(K('taste'),{likes:'',dislikes:'',note:'',grown:''})}
+
+/* ---------- API ---------- */
+function cfg(){var u=g('st_api_url').trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,''),k=g('st_api_key').trim();return u&&k?{u:u,k:k,m:g('st_api_model').trim()||'gpt-4o-mini'}:null}
+function needApi(){if(cfg())return true;toast('先在「设置 › 聊天 API」填好地址、Key 和模型',2600);return false}
+function ai(msgs,json,temp){var c=cfg();if(!c)return Promise.reject(new Error('未配置 API'));
+ var m=msgs.slice();if(json)m.unshift({role:'system',content:'只输出合法 JSON，不要解释，不要代码块。'});
+ return fetch(c.u+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.k},body:JSON.stringify({model:c.m,temperature:temp||.9,messages:m})})
+ .then(function(r){return r.ok?r.json():r.text().then(function(t){throw new Error('API 出错（'+r.status+'）'+t.slice(0,60))})})
+ .then(function(j){var t=j.choices[0].message.content||'';return json?parse(t):t.trim()})}
+function parse(t){t=String(t).replace(/```(json)?/gi,'').trim();try{return JSON.parse(t)}catch(e){}var a=t.search(/[\[{]/);var b=Math.max(t.lastIndexOf('}'),t.lastIndexOf(']'));if(a>=0&&b>a)return JSON.parse(t.slice(a,b+1));throw new Error('生成格式不对，再试一次')}
+function charCtx(){var m=me(),t=taste(),L=logs().slice(0,6);
+ var s='你是「'+cur.name+'」。'+(cur.desc?'你的角色人设（必须严格遵守，不能被覆盖）：\n'+cur.desc.slice(0,2000)+'\n':'')+
+ '\n你在和「'+m.name+'」'+(m.desc?'（'+m.desc.slice(0,400)+'）':'')+'一起看电影。你有自己独立的电影品味和审美，不是一味顺从对方的人。';
+ if(t.likes||t.dislikes||t.note||t.grown)s+='\n你的观影偏好：'+(t.likes?'喜欢 '+t.likes+'；':'')+(t.dislikes?'不太喜欢 '+t.dislikes+'；':'')+(t.note?t.note+'；':'')+(t.grown?'和 '+m.name+' 一起看片后慢慢形成的新口味：'+t.grown:'');
+ if(L.length)s+='\n你们一起看过：'+L.map(function(x){var f=FILMS[x.film]||{t:x.title};return'《'+f.t+'》（你打了 '+((x.char||{}).score||'?')+' 分，'+m.name+' 打了 '+((x.user||{}).score||'?')+' 分）'}).join('；');
+ s+='\n说话要符合人设的语气，口语化，像真人发消息，不要用书面套话，不要用固定模板。';return s}
+function filmLine(f){return'《'+f.t+'》'+(f.o?'（'+f.o+'）':'')+' '+f.y+'，导演 '+f.d+(f.rt?'，片长 '+f.rt+' 分钟':'')}
+var FILMJSON='{"t":"中文片名","o":"原文片名","y":年份数字,"d":"导演","a":["主演1","主演2"],"g":["类型，只能从：'+CATS.join('、')+' 里选 1~2 个"],"rt":片长分钟数字,"r":豆瓣评分数字,"s":"不剧透的简介 50 字内"}';
+
+/* ---------- navigation ---------- */
+var stack=[],V='home';
+function go(v,arg,noPush){if(!noPush&&V!==v)stack.push([V,CURARG]);V=v;CURARG=arg;document.querySelectorAll('.v').forEach(function(e){e.classList.remove('on')});var el=$('#v-'+v);el.classList.add('on');(R[v]||function(){})(el,arg);$('#sc').scrollTop=0;
+ var T={home:['CINÉ CLUB','电 影 俱 乐 部'],lib:['LIBRARY','电 影 片 库'],film:['FILM','电 影 详 情'],room:['DUO CINEMA','双 人 影 院'],lists:['MY LISTS','我 的 片 单'],list:['MY LISTS','片 单'],jr:['JOURNAL','观 影 手 账'],roll:['FILM ROLL','记 忆 胶 卷'],report:['ANNUAL','年 度 报 告'],debate:['DEBATE','电 影 辩 论'],mid:['MIDNIGHT','午 夜 影 院'],comm:['COMMUNITY','电 影 社 区']}[v];$('#ttlB').textContent=T[0];$('#ttlI').textContent=T[1]}
+var CURARG=null;
+function back(){if($('#sheet').classList.contains('on'))return closeSheet();var p=stack.pop();if(p)go(p[0],p[1],true);else{try{parent.closeCinema&&parent.closeCinema()}catch(e){}}}
+$('#back').onclick=back;
+document.addEventListener('click',function(e){var f=e.target.closest('[data-film]');if(f&&!e.target.closest('[data-x]')){go('film',f.dataset.film);return}var n=e.target.closest('[data-go]');if(n)go(n.dataset.go,n.dataset.arg)});
+function openSheet(h){$('#sheetC').innerHTML=h;$('#mask').classList.add('on');$('#sheet').classList.add('on');$('#sheet').scrollTop=0}
+function closeSheet(){$('#mask').classList.remove('on');$('#sheet').classList.remove('on')}
+$('#mask').onclick=closeSheet;
+$('#swB').onclick=function(){var c=$('#chs');if(!c){go('home');return}c.classList.toggle('on')};
+var R={};
+
+/* ---------- HOME ---------- */
+var IC={
+lib:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M3 15h18M7 5v4M12 5v4M17 5v4M7 15v4M12 15v4M17 15v4"/></svg>',
+room:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.4"><rect x="3" y="4" width="18" height="11" rx="1.5"/><path d="M8 20c0-2 1.8-3 4-3s4 1 4 3"/><circle cx="7" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/></svg>',
+list:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.4" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>',
+jr:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.4"><path d="M5 3h11l3 3v15H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>',
+comm:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.4"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>',
+rec:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.4"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg>'};
+R.home=function(el){var m=me(),L=logs(),ls=lists(),want=0;ls.forEach(function(l){if(/想|计划|二刷/.test(l.name))want+=l.items.length});
+ var rec=J(K('rec'),null);var cr=J(K('charrecs'),[]);var recent=L.slice(0,8);
+ var h='<div class="who">'+avH(m)+'<div style="margin-left:-18px">'+avH(cur)+'</div><div class="tx"><b>'+esc(m.name)+' & '+esc(cur.name)+'</b><i>'+(L.length?'一起看过 '+L.length+' 部电影':'还没有一起看过电影')+'</i></div></div>';
+ h+='<div class="chs" id="chs">'+CH.map(function(c){return'<button data-c="'+esc(c.name)+'" class="'+(c.name===cur.name?'on':'')+'">'+avH(c,1)+esc(c.name)+'</button>'}).join('')+'</div>';
+ h+='<div class="stats card"><div><b>'+L.length+'</b><i>共同观影</i></div><div><b>'+want+'</b><i>待看</i></div><div><b>'+Math.round(L.reduce(function(s,x){return s+(x.dur||0)},0)/60)+'</b><i>小时同框</i></div></div>';
+ // hero
+ var rf=rec&&rec.date===today()&&FILMS[rec.film];
+ if(rf){h+='<div class="hero"><div class="ps" style="'+pstBg(rf)+'"></div><small>TODAY · 今日推荐</small><h2>'+esc(rf.t)+'</h2><h3>'+esc(rf.o||'')+' · '+rf.y+'</h3><div class="why">'+avH(cur,1)+'<span>'+esc(rec.why)+'</span></div><div class="row"><button class="btn g" data-invite="'+esc(rf.id)+'">邀请 '+esc(cur.name)+'</button><button class="btn o" data-film="'+esc(rf.id)+'">看详情</button></div></div>'}
+ else h+='<div class="hero"><div class="ps" style="background:radial-gradient(120% 90% at 80% 0%,#4a3a26,#0d0c0b 70%)"></div><small>TODAY · 今日推荐</small><h2>今晚看什么？</h2><p>根据你们俩的口味，让 '+esc(cur.name)+' 挑一部今天想和你看的电影。</p><div class="row"><button class="btn g" id="genRec">让 '+esc(cur.name)+' 推荐</button></div></div>';
+ h+='<div class="tiles"><button class="tl" data-go="lib">'+IC.lib+'<div><b>电影片库</b><i>LIBRARY</i></div></button><button class="tl" id="tRoom">'+IC.room+'<div><b>双人影院</b><i>DUO CINEMA</i></div></button><button class="tl" data-go="lists">'+IC.list+'<div><b>我的片单</b><i>MY LISTS</i></div></button><button class="tl" data-go="jr">'+IC.jr+'<div><b>观影手账</b><i>JOURNAL</i></div></button><button class="tl" data-go="comm">'+IC.comm+'<div><b>电影社区</b><i>COMMUNITY</i></div></button><button class="tl" id="tRec2">'+IC.rec+'<div><b>换个推荐</b><i>TODAY</i></div></button></div>';
+ h+='<div class="fx"><button id="fBlind"><em>?</em>电影盲盒</button><button data-go="mid"><em>☾</em>午夜影院</button><button data-go="roll"><em>▤</em>记忆胶卷</button><button data-go="report"><em>✦</em>年度报告</button></div><div class="fx" style="grid-template-columns:1fr 1fr"><button data-go="debate" style="padding:12px"><em style="display:inline;margin:0 6px 0 0">⚖</em>电影辩论</button><button id="fTaste" style="padding:12px"><em style="display:inline;margin:0 6px 0 0">◎</em>'+esc(cur.name)+' 的口味</button></div>';
+ var room=J(K('room'),null);if(room&&room.film&&FILMS[room.film])h+='<div class="sec"><b>放映中</b><span>NOW SHOWING</span></div><button class="card" id="resume" style="display:flex;gap:12px;align-items:center;padding:12px;width:100%;text-align:left"><div style="width:44px">'+pstH(FILMS[room.film])+'</div><div style="flex:1"><b style="font-family:var(--serif)">'+esc(FILMS[room.film].t)+'</b><div class="mu" style="font-size:12px;margin-top:4px">停在 '+fmtT(room.pos)+' · 回到影厅</div></div></button>';
+ h+='<div class="sec"><b>最近一起看的</b><span>RECENT</span></div>'+(recent.length?'<div class="hs">'+recent.map(function(x){var f=FILMS[x.film];return f?fmH(f,x.date.slice(5)+' · '+cur.name+' '+((x.char||{}).score||'-')+' 分'):''}).join('')+'</div>':'<div class="empty">还没有一起看过电影<br>挑一部，邀请 '+esc(cur.name)+' 吧</div>');
+ h+='<div class="sec"><b>'+esc(cur.name)+' 推荐给你</b><span>FROM '+esc(cur.name).toUpperCase()+'</span></div>'+(cr.length?'<div class="hs">'+cr.slice(0,10).map(function(x){var f=FILMS[x.film];return f?fmH(f,x.why):''}).join('')+'</div>':'<div class="empty">'+esc(cur.name)+' 还没推荐过电影</div>');
+ if(L[0]){var x=L[0],f=FILMS[x.film]||{t:x.title};h+='<div class="sec"><b>最近一次观影</b><button data-go="jr">全部手账</button></div><div class="card jr" data-go="jr"><div class="hd2"><b>'+esc(f.t)+'</b><span>'+x.date+'</span></div><p class="ess" style="margin-top:10px">'+esc(((x.char||{}).thought||'').slice(0,90))+'…</p></div>'}
+ el.innerHTML=h;
+ var c=$('#chs');c.onclick=function(e){var b=e.target.closest('[data-c]');if(!b)return;cur=CH.filter(function(x){return x.name===b.dataset.c})[0]||cur;LS.setItem('mc_cur',cur.name);go('home',null,true)};
+ var gr=$('#genRec');if(gr)gr.onclick=genRec;$('#tRec2').onclick=genRec;$('#tRoom').onclick=function(){var r=J(K('room'),null);if(r&&r.film)go('room');else{go('lib');toast('先挑一部电影，再邀请 '+cur.name)}};
+ var rs=$('#resume');if(rs)rs.onclick=function(){go('room')};$('#fBlind').onclick=blind;$('#fTaste').onclick=tasteSheet;
+ el.querySelectorAll('[data-invite]').forEach(function(b){b.onclick=function(){invite(b.dataset.invite)}})};
+function pstBg(f){var p=PAL[hsh(f.id)%PAL.length];return'background:radial-gradient(120% 90% at 80% 0%,'+p[1]+','+p[0]+' 55%,#0d0c0b)'}
+function genRec(){if(!needApi())return;var b=this;b.disabled=true;var o=b.innerHTML;b.innerHTML='<span class="ld"><i></i><i></i><i></i></span>';var m=me();
+ var u=J('mc_utaste','');
+ ai([{role:'system',content:charCtx()},{role:'user',content:'今天是 '+today()+'。请以'+cur.name+'的身份，从真实存在的电影里推荐一部今天想和'+m.name+'一起看的。可以偏向你自己的口味，也可以照顾对方'+(u?'（'+m.name+'的喜好：'+u+'）':'')+'。不要推荐你们已经看过的。返回 JSON：{"film":'+FILMJSON+',"why":"用你的口吻说为什么想和 TA 看这部，40 字内，不剧透"}'}],true,1)
+ .then(function(r){var f=addFilm(r.film);if(!f)throw new Error('没生成出来');S(K('rec'),{date:today(),film:f.id,why:r.why||''});var cr=J(K('charrecs'),[]);cr=cr.filter(function(x){return x.film!==f.id});cr.unshift({film:f.id,why:r.why||'',date:today()});S(K('charrecs'),cr.slice(0,40));var L=lists();var l=L.filter(function(x){return x.id==='d1'})[0];if(l&&l.items.indexOf(f.id)<0){l.items.unshift(f.id);saveLists(L)}go('home',null,true)})
+ .catch(function(e){toast(e.message,2600);b.disabled=false;b.innerHTML=o})}
+
+/* ---------- taste ---------- */
+function tasteSheet(){var t=taste(),u=J('mc_utaste','');
+ openSheet('<h4>'+esc(cur.name)+' 的观影口味</h4><div class="note" style="margin:-6px 0 14px">口味来自角色人设，会随你们一起看片慢慢变丰富，但不会覆盖原始人设。</div><div class="fld"><label>TA 喜欢</label><input id="tl" value="'+esc(t.likes)+'" placeholder="如：悬疑、反转、北欧冷色调"></div><div class="fld"><label>TA 不太喜欢</label><input id="td" value="'+esc(t.dislikes)+'" placeholder="如：甜腻的爱情片"></div><div class="fld"><label>TA 的审美备注</label><textarea id="tn" placeholder="如：在意摄影和配乐，讨厌强行煽情">'+esc(t.note)+'</textarea></div>'+(t.grown?'<div class="fld"><label>一起看片后长出来的新口味</label><textarea id="tg">'+esc(t.grown)+'</textarea></div>':'')+'<div class="fld"><label>你的喜好（给 TA 参考）</label><input id="tu" value="'+esc(u)+'" placeholder="如：爱情、治愈、宫崎骏"></div><div class="row"><button class="btn o" id="tAuto">从人设生成</button><button class="btn g" id="tSave">保存</button></div>');
+ $('#tSave').onclick=function(){var t2=taste();t2.likes=$('#tl').value.trim();t2.dislikes=$('#td').value.trim();t2.note=$('#tn').value.trim();if($('#tg'))t2.grown=$('#tg').value.trim();S(K('taste'),t2);S('mc_utaste',$('#tu').value.trim());closeSheet();toast('记住了')};
+ $('#tAuto').onclick=function(){if(!needApi())return;var b=this;b.disabled=true;b.innerHTML='<span class="ld"><i></i><i></i><i></i></span>';
+  ai([{role:'system',content:charCtx()},{role:'user',content:'根据你的人设，推断你独立的电影口味。返回 JSON：{"likes":"喜欢的类型/导演/风格，30 字内","dislikes":"不喜欢的，20 字内","note":"你的审美特点，40 字内"}'}],true,.8).then(function(r){$('#tl').value=r.likes||'';$('#td').value=r.dislikes||'';$('#tn').value=r.note||''}).catch(function(e){toast(e.message)}).then(function(){b.disabled=false;b.textContent='从人设生成'})}}
+
+/* ---------- LIBRARY ---------- */
+var libCat='',libRes=null,libQ='',libBy='all';
+R.lib=function(el){var h='<div class="srch"><select id="lBy"><option value="all">全部</option><option value="t">片名</option><option value="d">导演</option><option value="a">演员</option><option value="y">年份</option><option value="g">类型</option></select><input id="lQ" placeholder="搜索电影、导演、演员、年份" value="'+esc(libQ)+'"><button id="lGo">搜索</button></div><div class="chips" id="lCats"><button data-k="" class="'+(libCat?'':'on')+'">全部</button>'+CATS.map(function(c){return'<button data-k="'+c+'" class="'+(c===libCat?'on':'')+'">'+c.replace('电影','')+'</button>'}).join('')+'</div><div id="lRes"></div>';
+ el.innerHTML=h;$('#lBy').value=libBy;renderLib();
+ $('#lCats').onclick=function(e){var b=e.target.closest('[data-k]');if(!b)return;libCat=b.dataset.k;libRes=null;libQ='';$('#lQ').value='';el.querySelectorAll('#lCats button').forEach(function(x){x.classList.toggle('on',x===b)});renderLib()};
+ $('#lGo').onclick=search;$('#lQ').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();search()}};$('#lBy').onchange=function(){libBy=this.value}};
+function localMatch(f,q,by){q=q.toLowerCase();function has(v){return String(v||'').toLowerCase().indexOf(q)>=0}
+ if(by==='t')return has(f.t)||has(f.o);if(by==='d')return has(f.d);if(by==='a')return(f.a||[]).some(has);if(by==='y')return String(f.y)===q;if(by==='g')return(f.g||[]).some(has);return has(f.t)||has(f.o)||has(f.d)||(f.a||[]).some(has)||String(f.y)===q||(f.g||[]).some(has)}
+function renderLib(){var box=$('#lRes');if(!box)return;var arr;
+ if(libRes)arr=libRes.map(function(id){return FILMS[id]}).filter(Boolean);
+ else{arr=Object.keys(FILMS).map(function(k){return FILMS[k]});if(libCat)arr=arr.filter(function(f){return(f.g||[]).indexOf(libCat)>=0});if(libQ)arr=arr.filter(function(f){return localMatch(f,libQ,libBy)});arr.sort(function(a,b){return(b.r||0)-(a.r||0)})}
+ var h=arr.length?'<div class="grid3">'+arr.map(function(f){return fmH(f)}).join('')+'</div>':'<div class="empty">片库里暂时没有</div>';
+ if(libCat||libQ)h+='<button class="btn o" id="lMore" style="width:100%;margin-top:18px">让 AI 再找一批'+(libQ?'「'+esc(libQ)+'」':esc(libCat))+'</button>';
+ box.innerHTML=h;var m=$('#lMore');if(m)m.onclick=moreFilms}
+function search(){libQ=$('#lQ').value.trim();libBy=$('#lBy').value;libRes=null;renderLib();if(libQ&&!$('#lRes .fm'))moreFilms()}
+function moreFilms(){if(!needApi())return;var b=$('#lMore'),box=$('#lRes');if(b){b.disabled=true;b.innerHTML='<span class="ld"><i></i><i></i><i></i></span>'}else box.innerHTML='<div class="empty"><span class="ld"><i></i><i></i><i></i></span></div>';
+ var have=Object.keys(FILMS).map(function(k){return FILMS[k].t}).join('、');var byN={all:'',t:'片名',d:'导演',a:'演员',y:'年份',g:'类型'}[libBy];
+ var q=libQ?('搜索'+(byN?'（按'+byN+'）':'')+'：'+libQ):('类型：'+libCat);
+ ai([{role:'user',content:'你是电影资料库。'+q+'。列出 9 部真实存在、信息准确的电影（不要编造，拿不准的字段留空）'+(libQ?'':'，避开这些已有的：'+have.slice(0,600))+'。返回 JSON 数组，每项：'+FILMJSON}],true,.5)
+ .then(function(r){if(!Array.isArray(r))r=r.films||r.list||[];var ids=r.map(addFilm).filter(Boolean).map(function(f){return f.id});if(!ids.length)throw new Error('没找到');if(libQ)libRes=ids;renderLib()}).catch(function(e){toast(e.message,2600);renderLib()})}
+
+/* ---------- FILM DETAIL ---------- */
+var PLAT=[['腾讯视频','https://v.qq.com/x/search/?q='],['爱奇艺','https://so.iqiyi.com/so/q_'],['优酷','https://so.youku.com/search_video/q_'],['芒果TV','https://so.mgtv.com/so?k='],['哔哩哔哩','https://search.bilibili.com/all?keyword=']];
+R.film=function(el,id){var f=FILMS[id];if(!f){el.innerHTML='<div class="empty">找不到这部电影</div>';return}var L=lists(),fav=L[2].items.indexOf(id)>=0,want=L[0].items.indexOf(id)>=0;
+ var seen=logs().filter(function(x){return x.film===id}).length;
+ var h='<div class="dt-top">'+pstH(f,1)+'<div style="flex:1;min-width:0"><h2>'+esc(f.t)+'</h2><h3>'+esc(f.o||'')+'</h3><div class="kv"><div><em>年份</em>'+esc(f.y)+'</div><div><em>导演</em>'+esc(f.d||'—')+'</div><div><em>片长</em>'+(f.rt?f.rt+' 分钟':'—')+'</div></div>'+(f.r?'<div class="score"><b>'+f.r+'</b><span>'+esc(f.rs||'豆瓣')+'参考分</span></div>':'')+'</div></div>';
+ h+='<div style="margin-top:14px">'+(f.g||[]).map(function(x){return'<span class="tag">'+esc(x)+'</span>'}).join('')+'</div><div class="kv" style="margin-top:6px"><em>主演</em>'+esc((f.a||[]).join(' / ')||'—')+'</div>';
+ h+='<p class="syn">'+esc(f.s||'暂无简介')+'</p>';
+ h+='<div class="acts"><button id="aFav" class="'+(fav?'on':'')+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="'+(fav?'#c9a96e':'none')+'" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>收藏</button><button id="aWant" class="'+(want?'on':'')+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>待看</button><button id="aList"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 6h10M4 12h10M4 18h6M18 14v6M15 17h6"/></svg>加入片单</button><button id="aShare"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg>分享</button></div>';
+ h+='<button class="btn g" style="width:100%;margin-top:14px;height:50px" id="aInv">邀请 '+esc(cur.name)+' 一起看'+(seen?'（二刷）':'')+'</button>';
+ var q=encodeURIComponent(f.t);
+ h+='<div class="sec"><b>预告片</b><span>TRAILER</span></div><div class="plat"><a class="tr" target="_blank" href="https://search.bilibili.com/all?keyword='+encodeURIComponent(f.t+' 预告片')+'">哔哩哔哩 · 预告片</a><a class="tr" target="_blank" href="https://www.youtube.com/results?search_query='+encodeURIComponent((f.o||f.t)+' trailer')+'">YouTube · Trailer</a></div>';
+ h+='<div class="sec"><b>正版播放</b><span>WATCH</span></div><div class="plat">'+PLAT.map(function(p){return'<a target="_blank" href="'+p[1]+q+'">'+p[0]+'</a>'}).join('')+'</div><div class="note">在各平台搜索这部电影，版权以平台实际上架为准。评分为参考分，以平台实时为准。</div>';
+ el.innerHTML=h;
+ $('#aFav').onclick=function(){toggleIn('d2',id);R.film(el,id)};$('#aWant').onclick=function(){toggleIn('d0',id);R.film(el,id)};$('#aList').onclick=function(){pickList(id)};$('#aInv').onclick=function(){invite(id)};
+ $('#aShare').onclick=function(){var t='《'+f.t+'》'+f.y+' · '+f.d+(f.r?' · 豆瓣 '+f.r:'')+'\n'+(f.s||'');if(navigator.share)navigator.share({title:f.t,text:t}).catch(function(){});else{copy(t);toast('电影卡片已复制')}}};
+function toggleIn(lid,fid){var L=lists(),l=L.filter(function(x){return x.id===lid})[0];var i=l.items.indexOf(fid);if(i>=0){l.items.splice(i,1);toast('已从「'+l.name+'」移除')}else{l.items.unshift(fid);toast('已加入「'+l.name+'」')}saveLists(L)}
+function pickList(fid){var L=lists();openSheet('<h4>加入片单</h4>'+L.map(function(l){var on=l.items.indexOf(fid)>=0;return'<button class="card ls" style="width:100%;text-align:left" data-pl="'+l.id+'"><div class="cv" style="background:'+l.cover+'">'+esc(l.name.slice(0,1))+'</div><div class="tx"><b>'+esc(l.name)+'</b><i>'+l.items.length+' 部</i></div><span style="color:var(--au2)">'+(on?'✓':'')+'</span></button>'}).join(''));
+ $('#sheetC').onclick=function(e){var b=e.target.closest('[data-pl]');if(!b)return;toggleIn(b.dataset.pl,fid);pickList(fid)}}
+function copy(t){try{navigator.clipboard.writeText(t)}catch(e){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}}
+
+/* ---------- INVITE ---------- */
+function invite(fid,blindMode){var f=FILMS[fid];if(!f)return;if(!needApi())return;var m=me();
+ openSheet('<h4>邀请 '+esc(cur.name)+'</h4><div class="inv">'+avH(cur)+'<div class="bubble" id="ivB"><span class="ld"><i></i><i></i><i></i></span></div></div><div id="ivA"></div>');
+ var seen=logs().filter(function(x){return x.film===fid}).length;
+ ai([{role:'system',content:charCtx()},{role:'user',content:m.name+'发来邀请：'+(blindMode?'（这是电影盲盒抽中的挑战片）':'')+'「要不要一起看'+filmLine(f)+'？」'+(seen?'（你们看过这部，这是二刷邀请）':'')+'\n现在是 '+hm()+'。请完全按你的性格、口味和此刻状态决定怎么回应，可以接受、拒绝、提议换一部你更想看的、或约改天，不要总是同意。返回 JSON：{"decision":"accept|decline|suggest|later","reply":"你回复的话，口语，60 字内，不剧透","alt":'+FILMJSON+'（仅 decision 为 suggest 时给出，其余为 null）,"when":"约改天时的时间，如 周六晚上（仅 later 时）"}'}],true,1)
+ .then(function(r){var d=r.decision||'accept';var lab={accept:'接受了邀请',decline:'婉拒了',suggest:'想换一部',later:'约了改天'}[d]||'';$('#ivB').innerHTML='<div class="dec">'+lab+'</div>'+esc(r.reply||'');
+  var a='',alt=null;if(d==='suggest'&&r.alt){alt=addFilm(r.alt);if(alt){a+='<div class="alt"><div class="mu" style="font-size:11px;letter-spacing:2px;margin-bottom:6px">'+esc(cur.name)+' 想看</div><b style="font-family:var(--serif);font-size:16px">《'+esc(alt.t)+'》</b> <span class="mu">'+alt.y+' · '+esc(alt.d)+'</span></div>';var cr=J(K('charrecs'),[]);cr.unshift({film:alt.id,why:'邀请时提议换这部',date:today()});S(K('charrecs'),cr.slice(0,40))}}
+  a+='<div class="row" style="margin-top:16px">';
+  if(d==='accept')a+='<button class="btn g" id="ivGo">进入影厅</button>';
+  if(d==='suggest'&&alt)a+='<button class="btn g" id="ivAlt">就看 TA 选的</button><button class="btn o" id="ivGo">坚持原片</button>';
+  if(d==='later')a+='<button class="btn g" id="ivLater">约在'+esc(r.when||'改天')+'</button><button class="btn o" id="ivGo">就现在</button>';
+  if(d==='decline')a+='<button class="btn o" id="ivAgain">再求求 TA</button><button class="btn q" id="ivClose">算了</button>';
+  a+='</div>';$('#ivA').innerHTML=a;
+  var e;if(e=$('#ivGo'))e.onclick=function(){startRoom(fid,r.reply,blindMode)};if(e=$('#ivAlt'))e.onclick=function(){startRoom(alt.id,r.reply,blindMode)};
+  if(e=$('#ivLater'))e.onclick=function(){var sc=J(K('sched'),[]);sc.push({id:uid(),theme:'约好的电影',when:r.when||'改天',film:fid,free:1});S(K('sched'),sc);addTo('d5',fid,1);closeSheet();toast('记在午夜影院和周末计划里了')};
+  if(e=$('#ivAgain'))e.onclick=function(){invite(fid,blindMode)};if(e=$('#ivClose'))e.onclick=closeSheet})
+ .catch(function(e){$('#ivB').textContent=e.message})}
+
+/* ---------- ROOM ---------- */
+var tick=null,autoBusy=false;
+function room(){return J(K('room'),null)}
+function saveRoom(r){S(K('room'),r)}
+function pos(r){return r.playing?r.pos+(Date.now()-r.at)/1000:r.pos}
+function startRoom(fid,firstLine,blindMode){var r={film:fid,pos:0,playing:false,at:0,chat:[],spoil:false,dm:true,start:Date.now(),lastAuto:0,blind:!!blindMode,watched:0};if(firstLine)r.chat.push({w:'c',t:firstLine,p:0});saveRoom(r);closeSheet();go('room');setTimeout(function(){autoSay('pre')},600)}
+R.room=function(el){var r=room();if(!r||!FILMS[r.film]){el.innerHTML='<div class="empty">影厅还空着<br>先去片库挑一部，邀请 '+esc(cur.name)+'</div><button class="btn g" style="width:100%" data-go="lib">去片库</button>';return}
+ var f=FILMS[r.film],m=me(),q=encodeURIComponent(f.t),dur=(f.rt||120)*60;
+ var h='<div class="scr" id="scr"><div class="cap"><b>'+esc(f.t)+'</b><i id="rT">'+fmtT(pos(r))+'</i><small id="rS">'+(r.playing?'NOW PLAYING':'PAUSED')+'</small></div></div>';
+ h+='<div class="prog"><input type="range" id="rR" min="0" max="'+dur+'" step="1" value="'+Math.floor(pos(r))+'"><div class="tm"><span id="rC">'+fmtT(pos(r))+'</span><span>'+fmtT(dur)+'</span></div></div>';
+ h+='<div class="ctl"><button id="rB"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e6cf9f" stroke-width="1.6" stroke-linecap="round"><path d="M11 7l-5 5 5 5M18 7l-5 5 5 5"/></svg></button><button class="pp" id="rP"></button><button id="rF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e6cf9f" stroke-width="1.6" stroke-linecap="round"><path d="M13 7l5 5-5 5M6 7l5 5-5 5"/></svg></button></div>';
+ h+='<div class="note" style="text-align:center">在正版平台播放，这里的进度跟着你同步，'+esc(cur.name)+' 按进度陪你看</div>';
+ h+='<div class="plat" style="justify-content:center;margin-top:10px">'+PLAT.map(function(p){return'<a target="_blank" href="'+p[1]+q+'">'+p[0]+'</a>'}).join('')+'</div>';
+ h+='<div class="sts"><div><span class="dot on" id="dU"></span><span>'+esc(m.name)+' · <b id="sU">'+(r.playing?'观看中':'已暂停')+'</b></span></div><div><span class="dot on" id="dC"></span><span>'+esc(cur.name)+' · <b id="sC">'+(r.playing?'观看中':'在等你')+'</b></span></div></div>';
+ h+='<div class="tgl"><button id="tDm" class="'+(r.dm?'on':'')+'">弹幕 '+(r.dm?'开':'关')+'</button><button id="tSp" class="'+(r.spoil?'on':'')+'">'+(r.spoil?'允许剧透':'禁止剧透')+'</button></div>';
+ h+='<div class="card chat" id="chat"></div><div class="inp"><input id="rI" placeholder="和 '+esc(cur.name)+' 聊剧情…"><button id="rSend"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a140c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>';
+ h+='<div class="row" style="margin-top:14px"><button class="btn q" id="rExit">退出房间</button><button class="btn o" id="rEnd">观影结束</button></div>';
+ el.innerHTML=h;renderChat();setPP();
+ $('#rP').onclick=function(){var r=room();if(r.playing){r.pos=pos(r);r.playing=false}else{r.playing=true;r.at=Date.now()}saveRoom(r);setPP()};
+ function seek(d){var r=room();r.pos=Math.max(0,Math.min(dur,pos(r)+d));r.at=Date.now();saveRoom(r);upd()}
+ $('#rB').onclick=function(){seek(-30)};$('#rF').onclick=function(){seek(30)};
+ $('#rR').oninput=function(){var r=room();r.pos=+this.value;r.at=Date.now();saveRoom(r);upd()};
+ $('#tDm').onclick=function(){var r=room();r.dm=!r.dm;saveRoom(r);this.classList.toggle('on',r.dm);this.textContent='弹幕 '+(r.dm?'开':'关')};
+ $('#tSp').onclick=function(){var r=room();r.spoil=!r.spoil;saveRoom(r);this.classList.toggle('on',r.spoil);this.textContent=r.spoil?'允许剧透':'禁止剧透'};
+ $('#rSend').onclick=sendChat;$('#rI').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();sendChat()}};
+ $('#rExit').onclick=function(){var r=room();r.pos=pos(r);r.playing=false;saveRoom(r);go('home');toast('进度已保存，随时回来')};
+ $('#rEnd').onclick=endFilm;
+ clearInterval(tick);tick=setInterval(function(){if(V!=='room'){return}upd();var r=room();if(!r)return;var p=pos(r);if(r.playing&&p>=dur){r.pos=dur;r.playing=false;saveRoom(r);setPP();autoSay('end');return}
+  if(r.playing&&!autoBusy&&p-(r.lastAuto||0)>=(r.gap||420)){r.lastAuto=p;r.gap=300+Math.floor(Math.random()*300);saveRoom(r);autoSay('mid')}},1000)};
+function upd(){var r=room();if(!r||!$('#rT'))return;var f=FILMS[r.film],dur=(f.rt||120)*60,p=Math.min(dur,pos(r));$('#rT').textContent=fmtT(p);$('#rC').textContent=fmtT(p);var rr=$('#rR');if(document.activeElement!==rr)rr.value=Math.floor(p);rr.style.setProperty('--v',(p/dur*100)+'%')}
+function setPP(){var r=room();if(!r)return;$('#rP').innerHTML=r.playing?'<svg width="20" height="20" viewBox="0 0 24 24" fill="#1a140c"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" fill="#1a140c"><path d="M8 5v14l11-7z"/></svg>';
+ $('#rS').textContent=r.playing?'NOW PLAYING':'PAUSED';$('#sU').textContent=r.playing?'观看中':'已暂停';$('#sC').textContent=r.playing?'观看中':'在等你';upd()}
+function renderChat(){var r=room(),c=$('#chat');if(!c)return;var m=me();
+ c.innerHTML=r.chat.length?r.chat.map(function(x){return'<div class="msg '+(x.w==='u'?'u':'')+'">'+avH(x.w==='u'?m:cur,1)+'<div><div class="bb">'+esc(x.t)+'</div><div class="t" style="'+(x.w==='u'?'text-align:right':'')+'">'+fmtT(x.p||0)+'</div></div></div>'}).join(''):'<div class="empty" style="padding:30px 0">开场前，聊点什么吧</div>';c.scrollTop=c.scrollHeight}
+function danmaku(t,isC){var r=room();if(!r||!r.dm)return;var s=$('#scr');if(!s)return;var e=document.createElement('div');e.className='dm'+(isC?' c':'');e.textContent=t;e.style.top=(8+Math.random()*60)+'%';s.appendChild(e);setTimeout(function(){e.remove()},9200)}
+function roomPrompt(r){var f=FILMS[r.film],p=pos(r);return charCtx()+'\n\n你们正在一起看'+filmLine(f)+'。当前播放进度 '+fmtT(p)+'（约第 '+Math.floor(p/60)+' 分钟）。请依据这部真实电影在这个时间点附近的真实剧情来反应，'+(r.spoil?'对方允许剧透。':'严禁提及这个时间点之后才发生的情节、反转或结局，不能剧透。')+'像坐在旁边一起看的人一样说话，简短自然，一次 1~2 句。'}
+function hist(r){return r.chat.slice(-14).map(function(x){return{role:x.w==='u'?'user':'assistant',content:'['+fmtT(x.p||0)+'] '+x.t}})}
+function sendChat(){var i=$('#rI'),t=i.value.trim();if(!t||!needApi())return;var r=room();var p=pos(r);r.chat.push({w:'u',t:t,p:p});saveRoom(r);i.value='';renderChat();danmaku(t);
+ var c=$('#chat');c.insertAdjacentHTML('beforeend','<div class="msg" id="typ">'+avH(cur,1)+'<div class="bb"><span class="ld"><i></i><i></i><i></i></span></div></div>');c.scrollTop=c.scrollHeight;
+ ai([{role:'system',content:roomPrompt(r)}].concat(hist(r)),false,.95).then(function(a){a=a.replace(/^\[[\d:]+\]\s*/,'');var r2=room();r2.chat.push({w:'c',t:a,p:pos(r2)});saveRoom(r2);renderChat();danmaku(a,1)}).catch(function(e){var x=$('#typ');if(x)x.remove();toast(e.message)})}
+function autoSay(kind){var r=room();if(!r||!cfg())return;autoBusy=true;var cue={pre:'电影还没开始，说说你对这部片的期待或猜测（不剧透）。',mid:'不用等对方说话，根据此刻的剧情自然地冒一句：可以是猜测、对人物的看法、惊讶、感动、或者对漏洞的吐槽，挑最符合此刻剧情和你性格的一种。',end:'电影放完了，主动聊聊结局和你的感受。'}[kind];
+ ai([{role:'system',content:roomPrompt(r)}].concat(hist(r),[{role:'user',content:'（系统提示，不是对方说的话）'+cue}]),false,1).then(function(a){a=a.replace(/^\[[\d:]+\]\s*/,'');var r2=room();if(!r2)return;r2.chat.push({w:'c',t:a,p:pos(r2)});saveRoom(r2);renderChat();danmaku(a,1)}).catch(function(){}).then(function(){autoBusy=false})}
+
+/* ---------- END & JOURNAL ---------- */
+var ux={score:0,rewatch:null};
+function starRow(n){var h='';for(var i=1;i<=5;i++)h+='<b data-s="'+i+'" class="'+(i<=n?'on':'')+'">★</b>';return h}
+function endFilm(){var r=room();if(!r)return;var f=FILMS[r.film];r.pos=pos(r);r.playing=false;saveRoom(r);ux={score:0,rewatch:null};
+ openSheet('<h4>写下你的观影记录</h4><div class="note" style="margin:-6px 0 14px">《'+esc(f.t)+'》 · '+esc(cur.name)+' 会独立写 TA 的那份</div><div class="fld"><label>你的评分</label><span class="stars" id="uS" style="font-size:26px">'+starRow(0)+'</span></div><div class="fld"><label>喜欢的角色</label><input id="uF"></div><div class="fld"><label>印象最深的片段</label><input id="uM"></div><div class="fld"><label>观后感</label><textarea id="uT"></textarea></div><div class="fld"><label>愿意二刷吗</label><div class="yn" id="uY"><button data-y="1">愿意</button><button data-y="0">不了</button></div></div><button class="btn g" style="width:100%" id="uGo">生成观影手账</button>');
+ $('#uS').onclick=function(e){var b=e.target.closest('[data-s]');if(!b)return;ux.score=+b.dataset.s;this.innerHTML=starRow(ux.score)};
+ $('#uY').onclick=function(e){var b=e.target.closest('[data-y]');if(!b)return;ux.rewatch=b.dataset.y==='1';this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)})};
+ $('#uGo').onclick=function(){if(!needApi())return;var b=this;b.disabled=true;b.innerHTML='<span class="ld"><i></i><i></i><i></i></span>　'+esc(cur.name)+' 正在写…';
+  var u={score:ux.score*2||'',fav:$('#uF').value.trim(),scene:$('#uM').value.trim(),thought:$('#uT').value.trim(),rewatch:ux.rewatch};var m=me();
+  var talk=r.chat.slice(-30).map(function(x){return(x.w==='u'?m.name:cur.name)+'['+fmtT(x.p)+']：'+x.t}).join('\n');
+  ai([{role:'system',content:charCtx()},{role:'user',content:'你们刚一起看完'+filmLine(f)+'。\n'+m.name+'的记录：评分 '+(u.score||'未打')+'/10，喜欢的角色 '+(u.fav||'未填')+'，印象最深 '+(u.scene||'未填')+'，观后感 '+(u.thought||'未填')+'，'+(u.rewatch==null?'':u.rewatch?'愿意二刷':'不想二刷')+'。\n观影时的聊天：\n'+(talk||'（没怎么聊）')+'\n\n请以你自己的品味独立评价（可以和对方意见不同），返回 JSON：{"char":{"score":你的 10 分制评分数字,"fav":"你最喜欢的角色","scene":"你印象最深的情节","review":"你对电影的评价 40 字内","thought":"你的观后感，第一人称，120 字内，像写给自己的手账","rewatch":true/false},"both":{"same":"你们相同的观点 40 字内","diff":"你们不同的观点 40 字内","talk":["从聊天里挑 1~3 句有趣的对话原文，格式 名字：内容"],"rewatch":"你们是否会一起二刷，一句话"},"grown":"这次观影后你口味上的一点新变化，15 字内，可为空"}'}],true,.9)
+  .then(function(res){var c=res.char||{},bo=res.both||{};var dur=Math.round(Math.max(r.pos,(Date.now()-r.start)/1000)/60);
+   var lg={id:uid(),film:f.id,title:f.t,date:today(),dur:dur,who:[m.name,cur.name],genre:(f.g||[]).join('、'),user:u,char:c,both:bo,blind:r.blind};var L=logs();L.unshift(lg);S(K('logs'),L);
+   if(res.grown){var t=taste();var gw=(t.grown?t.grown.split('；'):[]);gw.push(res.grown);t.grown=gw.slice(-6).join('；');S(K('taste'),t)}
+   addTo('d3',f.id,1);if(u.rewatch||c.rewatch)addTo('d4',f.id,1);if(r.blind){var bl=J(K('blind'),[]);bl.unshift({film:f.id,date:today()});S(K('blind'),bl)}
+   LS.removeItem(K('room'));clearInterval(tick);closeSheet();stack=[];go('jr',lg.id,true);stack=[['home',null]];toast('胶卷 +1')})
+  .catch(function(e){toast(e.message,2600);b.disabled=false;b.textContent='生成观影手账'})}}
+function jrH(x){var f=FILMS[x.film]||{t:x.title,id:''},u=x.user||{},c=x.char||{},b=x.both||{};
+ function ed(path,v){return'<span contenteditable="true" data-ed="'+path+'">'+esc(v||'')+'</span>'}
+ return'<div class="card jr" data-jid="'+x.id+'"><div class="hd2"><b>'+esc(f.t)+'</b><span>'+x.date+'</span></div><div class="kv2" style="margin-top:6px"><em>时长</em>'+x.dur+' 分钟　<em>类型</em>'+esc(x.genre||'')+'<br><em>参与</em>'+esc((x.who||[]).join(' & '))+(x.blind?'　<span class="live">盲盒挑战</span>':'')+'</div>'+
+ '<h6>'+esc((x.who||[])[0]||'我')+' 的记录</h6><div class="kv2"><em>评分</em>'+ed('user.score',u.score)+' / 10<br><em>喜欢的角色</em>'+ed('user.fav',u.fav)+'<br><em>印象最深</em>'+ed('user.scene',u.scene)+'</div><p class="ess" style="margin-top:6px">'+ed('user.thought',u.thought)+'</p>'+
+ '<h6>'+esc(cur.name)+' 的记录</h6><div class="kv2"><em>评分</em>'+ed('char.score',c.score)+' / 10<br><em>最喜欢的角色</em>'+ed('char.fav',c.fav)+'<br><em>印象最深</em>'+ed('char.scene',c.scene)+'<br><em>评价</em>'+ed('char.review',c.review)+'</div><p class="ess" style="margin-top:6px">'+ed('char.thought',c.thought)+'</p>'+
+ '<h6>我们</h6><div class="kv2"><em>相同</em>'+ed('both.same',b.same)+'<br><em>不同</em>'+ed('both.diff',b.diff)+'<br><em>二刷</em>'+ed('both.rewatch',b.rewatch)+'</div>'+((b.talk||[]).length?'<div class="kv2" style="margin-top:8px">'+b.talk.map(function(t){return'<div style="color:var(--au2);font-family:var(--serif)">「'+esc(t)+'」</div>'}).join('')+'</div>':'')+
+ '<div class="ops"><button data-jx="exp">导出</button><button data-jx="debate">就这部辩论</button><button data-jx="del">删除</button></div></div>'}
+R.jr=function(el,focus){var L=logs();el.innerHTML=L.length?'<div class="note" style="margin:0 2px 12px">轻点文字可以直接修改</div>'+L.map(jrH).join(''):'<div class="empty">还没有观影手账<br>每次一起看完电影，会自动生成一份</div>';
+ if(focus){var t=el.querySelector('[data-jid="'+focus+'"]');if(t)setTimeout(function(){t.scrollIntoView({behavior:'smooth'})},80)}
+ el.onfocusout=function(e){var s=e.target.closest('[data-ed]');if(!s)return;var id=s.closest('[data-jid]').dataset.jid,L=logs(),x=L.filter(function(y){return y.id===id})[0];if(!x)return;var p=s.dataset.ed.split('.');x[p[0]]=x[p[0]]||{};x[p[0]][p[1]]=s.textContent.trim();S(K('logs'),L)};
+ el.onclick=function(e){var b=e.target.closest('[data-jx]');if(!b)return;var id=b.closest('[data-jid]').dataset.jid,L=logs(),x=L.filter(function(y){return y.id===id})[0];if(!x)return;
+  if(b.dataset.jx==='del'){if(b.dataset.c){S(K('logs'),L.filter(function(y){return y.id!==id}));R.jr(el)}else{b.dataset.c=1;b.textContent='再点一次删除';b.style.color='var(--rd)'}}
+  if(b.dataset.jx==='exp')exportJr([x]);if(b.dataset.jx==='debate')go('debate',x.film)}};
+function exportJr(arr){var m=me();var t=arr.map(function(x){var f=FILMS[x.film]||{t:x.title},u=x.user||{},c=x.char||{},b=x.both||{};return'《'+f.t+'》 '+x.date+'\n时长 '+x.dur+' 分钟 · '+(x.genre||'')+' · '+(x.who||[]).join(' & ')+'\n\n【'+m.name+'】'+(u.score||'-')+'/10\n喜欢的角色：'+(u.fav||'')+'\n印象最深：'+(u.scene||'')+'\n'+(u.thought||'')+'\n\n【'+cur.name+'】'+(c.score||'-')+'/10\n最喜欢的角色：'+(c.fav||'')+'\n印象最深：'+(c.scene||'')+'\n评价：'+(c.review||'')+'\n'+(c.thought||'')+'\n\n【我们】\n相同：'+(b.same||'')+'\n不同：'+(b.diff||'')+'\n'+((b.talk||[]).join('\n'))+'\n二刷：'+(b.rewatch||'')}).join('\n\n————————\n\n');
+ if(navigator.share)navigator.share({title:'观影手账',text:t}).catch(function(){copy(t);toast('已复制')});else{copy(t);toast('手账已复制，可粘贴保存')}}
+
+/* ---------- LISTS ---------- */
+var COV=['#7d5a8c','#4f7a8a','#b0503f','#6d6d78','#a8683f','#6f8355','#3b1f1a','#c9a96e','#2b3a55','#8a4a5c'];
+R.lists=function(el){var L=lists();el.innerHTML=L.map(function(l,i){return'<div class="card ls"><div class="cv" style="background:linear-gradient(150deg,'+l.cover+',#0d0c0b 140%)" data-go="list" data-arg="'+l.id+'">'+esc(l.name.slice(0,1))+'</div><div class="tx" data-go="list" data-arg="'+l.id+'"><b>'+esc(l.name)+'</b>'+(l.shared?'<span class="shr">共享</span>':'')+'<i>'+l.items.length+' 部'+(l.desc?' · '+esc(l.desc):'')+'</i></div><div class="mv"><button data-mv="'+i+'" data-d="-1">▲</button><button data-mv="'+i+'" data-d="1">▼</button></div></div>'}).join('')+'<button class="btn o" style="width:100%;margin-top:6px" id="nl">新建片单</button>';
+ el.onclick=function(e){var b=e.target.closest('[data-mv]');if(!b)return;var L=lists(),i=+b.dataset.mv,j=i+(+b.dataset.d);if(j<0||j>=L.length)return;var t=L[i];L[i]=L[j];L[j]=t;saveLists(L);R.lists(el)};
+ $('#nl').onclick=function(){listEdit(null)}};
+function listEdit(id){var L=lists(),l=id?L.filter(function(x){return x.id===id})[0]:{name:'',desc:'',cover:COV[0],shared:false};var cv=l.cover,sh=l.shared;
+ openSheet('<h4>'+(id?'编辑片单':'新建片单')+'</h4><div class="fld"><label>名称</label><input id="lN" value="'+esc(l.name)+'"></div><div class="fld"><label>描述</label><input id="lD" value="'+esc(l.desc)+'"></div><div class="fld"><label>封面</label><div class="cvs" id="lC">'+COV.map(function(c){return'<button data-c="'+c+'" class="'+(c===cv?'on':'')+'" style="background:'+c+'"></button>'}).join('')+'</div></div><div class="fld"><label>和 '+esc(cur.name)+' 共享</label><div class="yn" id="lS"><button data-y="1" class="'+(sh?'on':'')+'">共享</button><button data-y="0" class="'+(sh?'':'on')+'">仅自己</button></div></div><div class="row">'+(id?'<button class="btn q" id="lDel">删除</button>':'')+'<button class="btn g" id="lOk">保存</button></div>');
+ $('#lC').onclick=function(e){var b=e.target.closest('[data-c]');if(!b)return;cv=b.dataset.c;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)})};
+ $('#lS').onclick=function(e){var b=e.target.closest('[data-y]');if(!b)return;sh=b.dataset.y==='1';this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)})};
+ $('#lOk').onclick=function(){var n=$('#lN').value.trim();if(!n)return toast('起个名字');var L=lists();if(id){var x=L.filter(function(y){return y.id===id})[0];x.name=n;x.desc=$('#lD').value.trim();x.cover=cv;x.shared=sh}else L.push({id:uid(),name:n,desc:$('#lD').value.trim(),cover:cv,shared:sh,items:[]});saveLists(L);closeSheet();go(V,CURARG,true)};
+ var d=$('#lDel');if(d)d.onclick=function(){if(!d.dataset.c){d.dataset.c=1;d.textContent='确认删除';d.style.color='var(--rd)';return}saveLists(lists().filter(function(y){return y.id!==id}));closeSheet();back()}}
+R.list=function(el,id){var l=listById(id);if(!l){el.innerHTML='';return}
+ var h='<div style="display:flex;gap:14px;align-items:center;margin-bottom:16px"><div class="cv" style="width:70px;height:70px;border-radius:16px;background:linear-gradient(150deg,'+l.cover+',#0d0c0b 140%);display:grid;place-items:center;font-family:var(--serif);font-size:26px">'+esc(l.name.slice(0,1))+'</div><div style="flex:1"><b style="font-family:var(--serif);font-size:19px">'+esc(l.name)+'</b>'+(l.shared?'<span class="shr">共享</span>':'')+'<div class="mu" style="font-size:12px;margin-top:4px">'+l.items.length+' 部'+(l.desc?' · '+esc(l.desc):'')+'</div></div><button class="ib" id="lE"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e6cf9f" stroke-width="1.6"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>';
+ h+=l.items.length?l.items.map(function(fid,i){var f=FILMS[fid];if(!f)return'';return'<div class="li" data-film="'+esc(fid)+'">'+pstH(f)+'<div class="tx"><b>'+esc(f.t)+'</b><i>'+f.y+' · '+esc(f.d)+'</i></div><button class="x" data-x="up" data-i="'+i+'">▲</button><button class="x" data-x="rm" data-i="'+i+'">移除</button></div>'}).join(''):'<div class="empty">这个片单还是空的</div>';
+ if(l.shared)h+='<button class="btn o" style="width:100%;margin-top:16px" id="lAsk">请 '+esc(cur.name)+' 往里加一部</button>';
+ el.innerHTML=h;$('#lE').onclick=function(){listEdit(id)};
+ el.onclick=function(e){var b=e.target.closest('[data-x]');if(!b)return;e.stopPropagation();var L=lists(),x=L.filter(function(y){return y.id===id})[0],i=+b.dataset.i;if(b.dataset.x==='rm')x.items.splice(i,1);if(b.dataset.x==='up'&&i>0){var t=x.items[i];x.items[i]=x.items[i-1];x.items[i-1]=t}saveLists(L);R.list(el,id)};
+ var a=$('#lAsk');if(a)a.onclick=function(){if(!needApi())return;a.disabled=true;a.innerHTML='<span class="ld"><i></i><i></i><i></i></span>';var names=l.items.map(function(k){return FILMS[k]&&FILMS[k].t}).filter(Boolean).join('、');
+  ai([{role:'system',content:charCtx()},{role:'user',content:'这是你们共同维护的片单「'+l.name+'」'+(l.desc?'（'+l.desc+'）':'')+'，里面已有：'+(names||'空')+'。按你的口味往里加一部真实电影。返回 JSON：{"film":'+FILMJSON+',"why":"你加它的理由，口语，30 字内"}'}],true,1)
+  .then(function(r){var f=addFilm(r.film);if(!f)throw new Error('没加上');addTo(id,f.id,1);var cr=J(K('charrecs'),[]);cr.unshift({film:f.id,why:r.why||'',date:today()});S(K('charrecs'),cr.slice(0,40));R.list(el,id);toast(cur.name+'：'+(r.why||'加了一部'),3200)}).catch(function(e){toast(e.message);a.disabled=false;a.textContent='请 '+cur.name+' 往里加一部'})}};
+
+/* ---------- BLIND BOX ---------- */
+function blind(){if(!needApi())return;var m=me(),seen=logs().map(function(x){return(FILMS[x.film]||{}).t}).filter(Boolean).join('、');
+ openSheet('<h4>电影盲盒</h4><div style="text-align:center;padding:24px 0"><div style="width:120px;height:120px;margin:0 auto;border-radius:20px;background:linear-gradient(150deg,#3a2f20,#0d0c0b);border:1px solid rgba(201,169,110,.4);display:grid;place-items:center;font-family:var(--en);font-size:54px;color:var(--au2);animation:bob 1s ease-in-out infinite" id="bx">?</div><div class="mu" style="margin-top:14px;font-size:12px;letter-spacing:2px">正在抽取…</div></div><style>@keyframes bob{50%{transform:rotate(6deg) scale(1.04)}}</style>');
+ ai([{role:'user',content:'随机抽一部真实存在、值得一看但不那么大众的电影，作为'+m.name+'和'+cur.name+'的观影挑战。避开：'+(seen||'无')+'。随机性要强，类型不限。返回 JSON：{"film":'+FILMJSON+',"challenge":"一句挑战说明，如：全程不许看手机 / 看完各自猜导演想说什么，20 字内"}'}],true,1.1)
+ .then(function(r){var f=addFilm(r.film);if(!f)throw new Error('抽空了');$('#sheetC').innerHTML='<h4>电影盲盒</h4><div style="display:flex;gap:14px;margin-bottom:14px"><div style="width:100px;flex:none">'+pstH(f)+'</div><div><b style="font-family:var(--serif);font-size:19px">'+esc(f.t)+'</b><div class="mu" style="font-size:12px;margin:4px 0 8px">'+f.y+' · '+esc(f.d)+'</div><div style="font-size:13px;line-height:1.7;color:#d9cfc0">'+esc(f.s||'')+'</div></div></div><div class="alt">挑战：'+esc(r.challenge||'一起看完它')+'</div><div class="row" style="margin-top:16px"><button class="btn g" id="bOk">接受挑战</button><button class="btn o" id="bRe">再抽一次</button></div>';
+  $('#bOk').onclick=function(){invite(f.id,true)};$('#bRe').onclick=blind}).catch(function(e){closeSheet();toast(e.message)})}
+
+/* ---------- MIDNIGHT ---------- */
+var THEMES=['午夜悬疑场','周末爱情场','恐怖电影专场','经典电影回顾','动画治愈场','科幻深夜场'];
+R.mid=function(el){var sc=J(K('sched'),[]);var now=new Date();
+ function due(s){if(!s.at)return false;var t=new Date(s.at);return t<=now&&now-t<6*3600e3}
+ var h='<div class="note" style="margin:0 2px 14px">定好场次，到点打开电影俱乐部就能直接开场（网页没法在后台推送提醒）。</div>';
+ h+=sc.length?sc.map(function(s){var f=s.film&&FILMS[s.film];var t=s.at?new Date(s.at):null;return'<div class="card sch"><div class="tm2">'+(t?pad(t.getHours())+':'+pad(t.getMinutes()):'—')+'</div><div class="tx"><b>'+esc(s.theme)+(due(s)?'<span class="live">开场</span>':'')+'</b><i>'+(t?(t.getMonth()+1)+'月'+t.getDate()+'日':esc(s.when||''))+(f?' · 《'+esc(f.t)+'》':' · 到时再选片')+'</i></div>'+(f?'<button class="btn g" style="height:34px;padding:0 12px;font-size:12px" data-sgo="'+esc(f.id)+'">开场</button>':'<button class="btn o" style="height:34px;padding:0 12px;font-size:12px" data-spick="'+s.id+'">选片</button>')+'<button class="x mu" style="padding:6px;font-size:12px" data-sdel="'+s.id+'">✕</button></div>'}).join(''):'<div class="empty">还没有场次</div>';
+ h+='<div class="sec"><b>新建场次</b><span>NEW SESSION</span></div><div class="chips" id="mT" style="margin-top:0">'+THEMES.map(function(t,i){return'<button data-t="'+t+'" class="'+(i?'':'on')+'">'+t+'</button>'}).join('')+'</div><div class="fld"><label>时间</label><input type="datetime-local" id="mW" style="color-scheme:dark"></div><button class="btn g" style="width:100%" id="mAdd">定下这一场</button>';
+ el.innerHTML=h;var th=THEMES[0];var d=new Date();d.setHours(23,30,0,0);$('#mW').value=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T23:30';
+ $('#mT').onclick=function(e){var b=e.target.closest('[data-t]');if(!b)return;th=b.dataset.t;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)})};
+ $('#mAdd').onclick=function(){var w=$('#mW').value;if(!w)return toast('选个时间');var sc=J(K('sched'),[]);sc.push({id:uid(),theme:th,at:w});sc.sort(function(a,b){return String(a.at||'').localeCompare(String(b.at||''))});S(K('sched'),sc);R.mid(el)};
+ el.onclick=function(e){var b;if(b=e.target.closest('[data-sdel]')){S(K('sched'),J(K('sched'),[]).filter(function(s){return s.id!==b.dataset.sdel}));R.mid(el)}
+  if(b=e.target.closest('[data-sgo]'))invite(b.dataset.sgo);
+  if(b=e.target.closest('[data-spick]'))pickForSession(b.dataset.spick,el)}};
+function pickForSession(sid,el){if(!needApi())return;var sc=J(K('sched'),[]),s=sc.filter(function(x){return x.id===sid})[0];if(!s)return;toast(cur.name+' 正在选片…');
+ ai([{role:'system',content:charCtx()},{role:'user',content:'你们约了一场「'+s.theme+'」。按这个主题和你的口味，挑一部真实电影。返回 JSON：{"film":'+FILMJSON+',"why":"20 字内"}'}],true,1).then(function(r){var f=addFilm(r.film);var sc=J(K('sched'),[]);sc.forEach(function(x){if(x.id===sid)x.film=f.id});S(K('sched'),sc);R.mid(el);toast(cur.name+'：'+(r.why||''),3000)}).catch(function(e){toast(e.message)})}
+
+/* ---------- ROLL ---------- */
+R.roll=function(el){var L=logs();var m=me();el.innerHTML=L.length?L.map(function(x,i){var f=FILMS[x.film]||{t:x.title},b=x.both||{};return'<div class="roll"><div class="fr" data-go="jr" data-arg="'+x.id+'"><span class="no">No.'+pad(L.length-i)+'</span><b>'+esc(f.t)+'</b><div class="mu" style="font-size:11px;margin-top:3px;font-family:var(--en)">'+x.date+'</div><p>'+esc(m.name)+' '+((x.user||{}).score||'-')+' 分 · '+esc(cur.name)+' '+((x.char||{}).score||'-')+' 分<br>'+esc((x.char||{}).review||'')+'</p>'+((b.talk||[])[0]?'<q>「'+esc(b.talk[0])+'」</q>':'')+'</div></div>'}).join(''):'<div class="empty">胶卷还是空的<br>每看完一部，就多一格</div>'};
+
+/* ---------- REPORT ---------- */
+R.report=function(el){var y=new Date().getFullYear(),L=logs().filter(function(x){return String(x.date).slice(0,4)==String(y)}),m=me();
+ if(!L.length){el.innerHTML='<div class="empty">'+y+' 年还没有共同观影<br>看完第一部，报告就会开始生长</div>';return}
+ var gc={},dc={},tot=0,best=null,diffs=[],us=0,cs=0,un=0,cn=0;
+ L.forEach(function(x){var f=FILMS[x.film]||{};(f.g||[]).forEach(function(k){gc[k]=(gc[k]||0)+1});if(f.d)dc[f.d]=(dc[f.d]||0)+1;tot+=x.dur||0;var a=parseFloat((x.user||{}).score),b=parseFloat((x.char||{}).score);if(a){us+=a;un++}if(b){cs+=b;cn++}var avg=((a||0)+(b||0))/((a?1:0)+(b?1:0)||1);if(!best||avg>best.v)best={x:x,v:avg};if(a&&b)diffs.push({x:x,d:Math.abs(a-b)})});
+ function top(o){return Object.keys(o).sort(function(a,b){return o[b]-o[a]})}
+ var G=top(gc),D=top(dc),mx=gc[G[0]]||1;diffs.sort(function(a,b){return b.d-a.d});
+ var h='<div class="card rp"><h6>'+y+' · 一起看了</h6><div class="big">'+L.length+'<span style="font-size:16px;color:var(--mu)"> 部</span></div><p>共 '+Math.floor(tot/60)+' 小时 '+(tot%60)+' 分钟，坐在同一块屏幕前。</p></div>';
+ h+='<div class="card rp"><h6>最常看的类型</h6>'+G.slice(0,5).map(function(k){return'<div class="bar2"><span>'+esc(k.replace('电影',''))+'</span><i style="width:'+(gc[k]/mx*60)+'%"></i><em>'+gc[k]+'</em></div>'}).join('')+'</div>';
+ if(D[0])h+='<div class="card rp"><h6>最常看的导演</h6><p style="font-size:20px;margin-top:8px">'+esc(D[0])+'</p><p class="mu" style="font-size:12px">'+dc[D[0]]+' 部'+(D[1]?' · 其次是 '+esc(D[1]):'')+'</p></div>';
+ h+='<div class="card rp"><h6>口味差异</h6><p>'+esc(m.name)+' 平均打 '+(un?(us/un).toFixed(1):'-')+' 分，'+esc(cur.name)+' 平均打 '+(cn?(cs/cn).toFixed(1):'-')+' 分。</p>'+(diffs[0]&&diffs[0].d>0?'<p>分歧最大的是《'+esc((FILMS[diffs[0].x.film]||{t:diffs[0].x.title}).t)+'》：'+esc(m.name)+' '+diffs[0].x.user.score+' 分，'+esc(cur.name)+' '+diffs[0].x.char.score+' 分。</p>':'')+'</div>';
+ var bf=FILMS[best.x.film]||{t:best.x.title};h+='<div class="card rp"><h6>年度最高分</h6><p style="font-size:20px;margin-top:8px">《'+esc(bf.t)+'》</p><p class="mu" style="font-size:12px">两人平均 '+best.v.toFixed(1)+' 分</p></div>';
+ var mem=J(K('memo_'+y),null);h+='<div class="card rp"><h6>年度最难忘</h6><div id="rMem">'+(mem?'<p style="font-size:18px;margin-top:8px">《'+esc(mem.t)+'》</p><p>'+esc(mem.why)+'</p>':'<p class="mu" style="font-size:13px">让 '+esc(cur.name)+' 回顾这一年，选出 TA 心里最难忘的那一部。</p>')+'</div><button class="btn o" style="width:100%;margin-top:12px" id="rGen">'+(mem?'重新回顾':'让 '+esc(cur.name)+' 选')+'</button></div>';
+ el.innerHTML=h;
+ $('#rGen').onclick=function(){if(!needApi())return;var b=this;b.disabled=true;b.innerHTML='<span class="ld"><i></i><i></i><i></i></span>';
+  ai([{role:'system',content:charCtx()},{role:'user',content:y+' 年你们一起看过：\n'+L.map(function(x){return'《'+(FILMS[x.film]||{t:x.title}).t+'》'+x.date+'，你的观后感：'+((x.char||{}).thought||'').slice(0,80)}).join('\n')+'\n选出你心里年度最难忘的一部，返回 JSON：{"t":"片名","why":"用你的口吻说为什么，60 字内"}'}],true,.9).then(function(r){S(K('memo_'+y),r);R.report(el)}).catch(function(e){toast(e.message);b.disabled=false;b.textContent='再试一次'})}};
+
+/* ---------- DEBATE ---------- */
+R.debate=function(el,fid){var D=J(K('debate'),[]);var L=logs();
+ var h='<div class="card db"><div class="mu" style="font-size:11px;letter-spacing:2px;margin-bottom:10px">新辩题</div><div class="chips" id="dF" style="margin:0 0 12px"><button data-f="" class="'+(fid?'':'on')+'">随机</button>'+L.slice(0,12).map(function(x){var f=FILMS[x.film];return f?'<button data-f="'+esc(f.id)+'" class="'+(fid===f.id?'on':'')+'">《'+esc(f.t)+'》</button>':''}).join('')+'</div><button class="btn g" style="width:100%" id="dNew">出一道辩题</button></div><div id="dCur"></div>';
+ h+=D.length?D.map(function(d){var f=FILMS[d.film];return'<div class="card db"><div class="mu" style="font-size:11px;letter-spacing:1px">'+d.date+(f?' · 《'+esc(f.t)+'》':'')+'</div><div class="q" style="margin-top:6px">'+esc(d.q)+'</div>'+(d.u?'<div class="who2">'+esc(me().name)+'</div><p>'+esc(d.u)+'</p>':'')+(d.c?'<div class="who2">'+esc(cur.name)+'</div><p>'+esc(d.c)+'</p>':'')+'<div class="ops" style="display:flex;justify-content:flex-end;margin-top:8px"><button class="mu" style="font-size:12px" data-dd="'+d.id+'">删除</button></div></div>'}).join(''):'';
+ el.innerHTML=h;var sel=fid||'';
+ $('#dF').onclick=function(e){var b=e.target.closest('[data-f]');if(!b)return;sel=b.dataset.f;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)})};
+ el.onclick=function(e){var b=e.target.closest('[data-dd]');if(!b)return;S(K('debate'),J(K('debate'),[]).filter(function(d){return d.id!==b.dataset.dd}));R.debate(el,sel)};
+ $('#dNew').onclick=function(){if(!needApi())return;var b=this;b.disabled=true;b.innerHTML='<span class="ld"><i></i><i></i><i></i></span>';var f=sel&&FILMS[sel];
+  ai([{role:'user',content:'出一道有争议、能引发讨论的电影辩题'+(f?'，关于'+filmLine(f)+'（双方都看过，可以涉及剧情）':'，关于一部经典的真实电影或电影本身的话题')+'。例如：主角的选择是否正确？结局是否合理？换一种结局会怎样？返回 JSON：{"q":"辩题，30 字内"'+(f?'':',"film":'+FILMJSON+'或 null')+'}'}],true,1.1)
+  .then(function(r){var ff=f||(r.film?addFilm(r.film):null);showDebate({id:uid(),q:r.q,film:ff?ff.id:'',date:today()},el)}).catch(function(e){toast(e.message)}).then(function(){b.disabled=false;b.textContent='出一道辩题'})}};
+function showDebate(d,el){$('#dCur').innerHTML='<div class="card db"><div class="q">'+esc(d.q)+'</div><div class="fld" style="margin-top:14px"><label>你的观点</label><textarea id="dU"></textarea></div><button class="btn g" style="width:100%" id="dGo">亮出观点，听 '+esc(cur.name)+' 怎么说</button></div>';
+ $('#dGo').onclick=function(){var u=$('#dU').value.trim();if(!u)return toast('先写下你的观点');var b=this;b.disabled=true;b.innerHTML='<span class="ld"><i></i><i></i><i></i></span>';var f=FILMS[d.film];
+  ai([{role:'system',content:charCtx()},{role:'user',content:'电影辩论'+(f?'（'+filmLine(f)+'）':'')+'。辩题：'+d.q+'\n'+me().name+'的观点：'+u+'\n请给出你自己独立的立场，可以赞同也可以反驳，要有理有据，符合你的性格，口语，120 字内。'}],false,1).then(function(c){d.u=u;d.c=c;var D=J(K('debate'),[]);D.unshift(d);S(K('debate'),D);R.debate(el,d.film)}).catch(function(e){toast(e.message);b.disabled=false;b.textContent='再试一次'})}}
+
+/* ---------- COMMUNITY ---------- */
+R.comm=function(el){var P=J('mc_posts',[]),m=me();
+ var h='<div class="card" style="padding:14px"><div class="fld" style="margin-bottom:10px"><input id="pF" placeholder="关于哪部电影（片名）"></div><div class="fld" style="margin-bottom:10px"><textarea id="pT" placeholder="写影评、推荐或想讨论的话题…" style="min-height:70px"></textarea></div><div style="display:flex;align-items:center;justify-content:space-between"><span class="stars" id="pS" style="font-size:20px">'+starRow(0)+'</span><button class="btn g" style="height:36px;font-size:13px" id="pGo">发布</button></div></div>';
+ h+='<div class="note" style="margin:12px 2px">动态保存在这台手机上，'+esc(cur.name)+' 等通讯录里的角色会来评论。和所有绵绵屋用户互通需要服务器，暂未开启。</div>';
+ h+=P.length?P.map(function(p){var f=FILMS[p.film];return'<div class="card pt" data-pid="'+p.id+'"><div class="h">'+avH(m,1)+'<div><b>'+esc(p.by||m.name)+'</b><i>'+p.date+'</i></div></div>'+(f?'<div class="fc" data-film="'+esc(f.id)+'">'+pstH(f)+'<div><b>《'+esc(f.t)+'》</b><i>'+f.y+' · '+esc(f.d)+(p.score?' · 评分 '+p.score*2:'')+'</i></div></div>':'')+'<p>'+esc(p.text)+'</p><div class="ft"><button data-pl class="'+(p.liked?'on':'')+'">♥ '+(p.likes||0)+'</button><button data-pc>评论 '+(p.comments||[]).length+'</button><button data-pr>请角色来评论</button><button data-pd style="margin-left:auto">删除</button></div>'+((p.comments||[]).length?'<div class="cm">'+p.comments.map(function(c){return'<div><b>'+esc(c.who)+'</b>：'+esc(c.text)+'</div>'}).join('')+'</div>':'')+'</div>'}).join(''):'<div class="empty">还没有动态</div>';
+ el.innerHTML=h;var sc=0;$('#pS').onclick=function(e){var b=e.target.closest('[data-s]');if(!b)return;sc=+b.dataset.s;this.innerHTML=starRow(sc)};
+ $('#pGo').onclick=function(){var t=$('#pT').value.trim(),fn=$('#pF').value.trim();if(!t)return toast('写点什么');var f=null;if(fn){var ks=Object.keys(FILMS);for(var i=0;i<ks.length;i++){if(FILMS[ks[i]].t===fn||FILMS[ks[i]].t.indexOf(fn)>=0){f=FILMS[ks[i]];break}}if(!f)f=addFilm({t:fn,y:'',d:'',a:[],g:[],s:''})}
+  var P=J('mc_posts',[]);var p={id:uid(),by:m.name,film:f?f.id:'',text:t,score:sc,date:today(),likes:0,comments:[]};P.unshift(p);S('mc_posts',P);R.comm(el);if(cfg())charComment(p.id,el,cur)};
+ el.onclick=function(e){var card=e.target.closest('[data-pid]');if(!card)return;var id=card.dataset.pid,P=J('mc_posts',[]),p=P.filter(function(x){return x.id===id})[0];if(!p)return;var b;
+  if(e.target.closest('[data-pl]')){p.liked=!p.liked;p.likes=(p.likes||0)+(p.liked?1:-1);S('mc_posts',P);R.comm(el)}
+  if(e.target.closest('[data-pc]')){if(card.querySelector('.inp'))return;card.insertAdjacentHTML('beforeend','<div class="inp"><input placeholder="写评论…"><button data-cs><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a140c" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>');var ip=card.querySelector('.inp input');ip.focus();ip.onkeydown=function(ev){if(ev.key==='Enter'){ev.preventDefault();card.querySelector('[data-cs]').click()}};return}
+  if(e.target.closest('[data-cs]')){var t=card.querySelector('.inp input').value.trim();if(!t)return;p.comments.push({who:m.name,text:t});S('mc_posts',P);R.comm(el);if(cfg())charComment(id,el,cur,t);return}
+  if(e.target.closest('[data-pr]')){if(!needApi())return;var others=CH.filter(function(c){return!(p.comments||[]).some(function(x){return x.who===c.name})});var who=others[Math.floor(Math.random()*others.length)]||CH[Math.floor(Math.random()*CH.length)];charComment(id,el,who)}
+  if(b=e.target.closest('[data-pd]')){if(!b.dataset.c){b.dataset.c=1;b.textContent='确认删除';b.style.color='var(--rd)';return}S('mc_posts',P.filter(function(x){return x.id!==id}));R.comm(el)}}};
+function charComment(pid,el,who,reply){var P=J('mc_posts',[]),p=P.filter(function(x){return x.id===pid})[0];if(!p)return;var f=FILMS[p.film],saved=cur;cur=who;var ctx=charCtx();cur=saved;toast(who.name+' 正在评论…');
+ ai([{role:'system',content:ctx},{role:'user',content:me().name+'在电影社区发了一条动态'+(f?'，关于'+filmLine(f):'')+(p.score?'，打了 '+p.score*2+' 分':'')+'：「'+p.text+'」'+(p.comments.length?'\n已有评论：'+p.comments.map(function(c){return c.who+'：'+c.text}).join(' / '):'')+(reply?'\n'+me().name+'刚评论：'+reply:'')+'\n以你的身份和品味写一条评论，可以认同也可以有不同看法，口语，40 字内，只输出评论内容。'}],false,1).then(function(t){var P=J('mc_posts',[]);var q=P.filter(function(x){return x.id===pid})[0];if(!q)return;q.comments.push({who:who.name,text:t.replace(/^["「]|["」]$/g,'')});q.likes=(q.likes||0)+1;S('mc_posts',P);if(V==='comm')R.comm(el)}).catch(function(e){toast(e.message)})}
+
+/* ---------- init ---------- */
+if(CH.length<2)$('#swB').style.visibility='hidden';
+go('home',null,true);
+})();
+</script>
+</body>
+</html>
