@@ -562,7 +562,8 @@ input,textarea,select,button{font-family:var(--f)}
 #cc iframe,#pp iframe,#mr iframe,#zh iframe,#pw iframe,#hm iframe,#cn iframe,#ar iframe,#mu iframe,#lf iframe,#cs iframe,#ga iframe,#gc iframe,#rl iframe{width:100%;height:100%;border:0;display:block}
 #mmpk{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);z-index:99;display:flex;gap:4px;background:rgba(28,28,30,.9);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);padding:5px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-family:var(--f)}#mmpk button{height:36px;padding:0 15px;border-radius:99px;border:0;font:500 15px var(--f);background:transparent;color:#fff}#mmpk button.k{background:var(--blue);color:#fff}
 
-/* ===== white springboard + Apple widgets (20261212r) ===== */
+/* ===== white springboard + Apple widgets (20261212s) ===== */
+.ly .wg.w2,.ly .wg.w4{height:calc(var(--u)*162);align-self:center}
 #wp,#wp.img{background:#fff!important}
 #sbs{display:none}
 #sb{color:#000}#sb svg [fill="#333"]{fill:#000}#sb svg [fill="#bbb"]{fill:rgba(0,0,0,.25)}#sb svg [stroke="#999"]{stroke:rgba(0,0,0,.35)}#sb svg [fill="#999"]{fill:rgba(0,0,0,.35)}
@@ -613,7 +614,7 @@ input,textarea,select,button{font-family:var(--f)}
 <div id="wp"></div>
 <div id="sc">
 <div class="pg"><div class="in"><div class="ly">
-<div class="wg w4 aw-wx" id="awx"><div class="wxt"><div><b id="wxc">上海</b><svg class="loc" viewBox="0 0 12 12"><path d="M11 1 1 5.3l4.6 1.1L6.7 11z" fill="#fff"/></svg><div class="wxn" id="wxn">--°</div></div><div class="wxr"><i id="wxi"></i><span id="wxd">—</span><span id="wxhl">最高 --° 最低 --°</span></div></div><div class="wxh" id="wxh"></div></div>
+<div class="wg w4 aw-wx" id="awx"><div class="wxt"><div><b id="wxc">新加坡</b><svg class="loc" viewBox="0 0 12 12"><path d="M11 1 1 5.3l4.6 1.1L6.7 11z" fill="#fff"/></svg><div class="wxn" id="wxn">--°</div></div><div class="wxr"><i id="wxi"></i><span id="wxd">—</span><span id="wxhl">最高 --° 最低 --°</span></div></div><div class="wxh" id="wxh"></div></div>
 <div class="wg w2 aw-cal"><div class="cw" id="cw">星期五</div><div class="cd" id="cd">11</div><div class="ce" id="ce"><b>今天没有日程</b></div></div>
 <a class="hs app mi " data-nm="文件" data-id="m0"><div class="ib"><img></div><span></span></a><a class="hs app mi " data-nm="知乎" data-id="m1"><div class="ib"><img></div><span></span></a><a class="hs app mi " data-nm="微博" data-id="m2"><div class="ib"><img></div><span></span></a><a class="hs app mi " data-nm="抖音" data-id="m3"><div class="ib"><img></div><span></span></a>
 <a class="hs app mi " data-nm="微信" data-id="m4"><div class="ib"><img></div><span></span></a><a class="hs app mi " data-nm="小红书" data-id="m5"><div class="ib"><img></div><span></span></a><a class="hs app mi " data-nm="支付宝" data-id="m6"><div class="ib"><img></div><span></span></a><a class="hs app mi " data-nm="Claude" data-id="m7"><div class="ib"><img></div><span></span></a>
@@ -673,7 +674,7 @@ input,textarea,select,button{font-family:var(--f)}
 <div id="tip">长按图标、照片、文字或空白处，就能换成自己的 ♡</div>
 <input type="file" id="fi" accept="image/*" style="display:none">
 <script>
-var VER='20261212r';
+var VER='20261212s';
 (function(){var R=document.documentElement.style;var pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;bottom:0;left:0;width:1px;visibility:hidden;pointer-events:none';document.documentElement.appendChild(pr);function sz(){var w=window.innerWidth,h=Math.max(window.innerHeight,pr.offsetHeight||0,document.documentElement.clientHeight||0);R.setProperty('--H',h+'px');var u=w/390,v=h/844;R.setProperty('--u',u+'px');R.setProperty('--v',v+'px');R.setProperty('--s',Math.min(u,v)+'px')}sz();window.addEventListener('resize',sz);window.addEventListener('orientationchange',function(){setTimeout(sz,300)})})();
 function upd(){try{fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var v=(h.match(/var VER='([^']+)'/)||[])[1];if(!v||v===VER)return;var k='upd_'+v,n=+(sessionStorage.getItem(k)||0);if(n>=2)return;sessionStorage.setItem(k,n+1);location.replace(location.pathname+'?v='+v)}).catch(function(){})}catch(e){}}
 upd();setInterval(upd,300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)upd()});
@@ -1159,12 +1160,8 @@ for(var k=0;k<6;k++){var q=st+k;if(q<0||q>=H.time.length)continue;var hh=new Dat
 document.getElementById('wxh').innerHTML=o}catch(e){}}
 function fetchW(lat,lon,city){var u='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code,is_day&hourly=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=2&timezone=auto';
 fetch(u).then(function(r){return r.json()}).then(function(j){try{localStorage.setItem('aw_wx',JSON.stringify({t:Date.now(),j:j,c:city}))}catch(e){}draw(j,city)}).catch(function(){})}
-function wx(){var c=null;try{c=JSON.parse(localStorage.getItem('aw_wx')||'null')}catch(e){}if(c){draw(c.j,c.c);if(Date.now()-c.t<18e5)return}
-var L=null;try{L=JSON.parse(localStorage.getItem('aw_loc')||'null')}catch(e){}
-if(L){fetchW(L.lat,L.lon,L.city);return}
-fetchW(31.23,121.47,'上海');
-if(navigator.geolocation)navigator.geolocation.getCurrentPosition(function(p){var lat=p.coords.latitude.toFixed(3),lon=p.coords.longitude.toFixed(3);
-fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lon+'&localityLanguage=zh').then(function(r){return r.json()}).then(function(g){var city=(g.city||g.locality||g.principalSubdivision||'我的位置').replace(/市$/,'');try{localStorage.setItem('aw_loc',JSON.stringify({lat:lat,lon:lon,city:city}))}catch(e){}fetchW(lat,lon,city)}).catch(function(){fetchW(lat,lon,'我的位置')})},function(){},{timeout:8000,maximumAge:36e5})}
+function wx(){try{localStorage.removeItem('aw_loc')}catch(e){}var c=null;try{c=JSON.parse(localStorage.getItem('aw_wx')||'null')}catch(e){}if(c&&c.c==='新加坡'){draw(c.j,c.c);if(Date.now()-c.t<18e5)return}
+fetchW(1.29,103.85,'新加坡')}
 function tick(){cal();clk()}
 setTimeout(function(){tick();bat();wx()},300);setInterval(clk,1000);setInterval(cal,60000);setInterval(wx,18e5);
 })();
