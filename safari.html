@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#f6f6f8"><title>Safari</title>
+<meta name="theme-color" content="#F2F2F7"><title>Safari</title>
 <style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden}
 body{-webkit-font-smoothing:antialiased;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif}
@@ -205,9 +205,151 @@ body.pv #tv{background:#111113}
 .hi2 i{display:block;font-size:11.5px;color:var(--mu);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hi2 em{display:inline-block;font-size:10px;color:#af52de;border:1px solid rgba(175,82,222,.4);border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px;font-weight:400}
 @keyframes shin{from{transform:translateY(24px);opacity:0}}
+
+/* ===== iOS 18 Safari · 1:1 overrides ===== */
+:root{--bg:#F2F2F7;--pg:#fff;--cd:#fff;--ink:#000;--mu:rgba(60,60,67,.6);--ln:rgba(60,60,67,.29);--ch:rgba(249,249,249,.94);--fld:#fff;--bl:#007AFF;--sh:0 0 0 .5px rgba(0,0,0,.04),0 1px 3px rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.06);--sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif CJK SC",Georgia,serif;--ease:cubic-bezier(.32,.72,0,1)}
+body.pv{--bg:#1C1C1E;--pg:#1C1C1E;--cd:#2C2C2E;--ink:#fff;--mu:rgba(235,235,245,.6);--ln:rgba(84,84,88,.65);--ch:rgba(28,28,30,.94);--fld:#3A3A3C;--bl:#0A84FF;--sh:none}
+body{font-family:var(--sys);font-size:17px;letter-spacing:-.4px}
+/* top: minimal compact domain like scrolled Safari */
+.tp{background:var(--pg)}
+.tp .r{height:30px}
+.tp .r span{font-size:12px;font-weight:500;letter-spacing:0}
+.hb{font-size:17px;height:30px;gap:3px}
+.hb svg{width:13px;height:20px}
+/* bottom toolbar: translucent material + floating address field */
+.bot{background:var(--ch);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:0;box-shadow:inset 0 .5px 0 var(--ln);padding:8px 10px calc(0px + env(safe-area-inset-bottom))}
+.adr{height:50px;border-radius:13px;background:var(--fld);box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.1)}
+body.pv .adr{box-shadow:none}
+.adr .ib{color:var(--ink)}
+.adr .ax{font-size:17px;font-weight:400;letter-spacing:-.4px}
+.adr .ax.ph{color:var(--mu)}
+.tb{padding:2px 4px 0}
+.tb .ib{color:var(--bl);width:50px;height:44px}
+.ib:disabled{opacity:.3}
+.pvt{font-size:11px;letter-spacing:0;font-weight:500;margin:2px 0 4px}
+/* start page */
+#vw{background:var(--bg)}
+.stp{padding:20px 20px calc(40px + env(safe-area-inset-bottom))}
+.sec{margin:30px 0 12px}
+.sec:first-child{margin-top:8px}
+.sec b{font-size:22px;font-weight:700;letter-spacing:.35px}
+.sec button{font-size:17px;color:var(--bl);height:30px}
+.fv{grid-template-columns:repeat(4,1fr);gap:18px 10px}
+.fi{gap:6px;font-size:12px;letter-spacing:0}
+.fi span{max-width:76px}
+.mg{width:60px;height:60px;border-radius:13px;font-family:var(--sys);font-size:26px;font-weight:600;color:#fff;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.06)}
+body.pv .mg{filter:brightness(.8) saturate(.9);color:#fff}
+.fi .dx{background:var(--fill,rgba(120,120,128,.5));background:#8E8E93}
+.cd{border-radius:12px;box-shadow:none}
+.fq .mg{width:40px;height:40px;border-radius:9px;font-size:17px}
+.fq b{font-size:15px;font-weight:600;letter-spacing:-.2px}
+.fq i{font-size:13px}
+.pr{padding:14px 16px}
+.pr b{font-family:var(--sys);font-size:28px;font-weight:700}
+.pr p{font-size:15px;line-height:1.33;letter-spacing:-.2px}
+.rc em{font-size:12px;letter-spacing:0}
+.rc b{font-family:var(--sys);font-size:17px;font-weight:600;line-height:1.3;letter-spacing:-.4px}
+.rc i{font-size:13px;line-height:1.38}
+.who button{font-size:12px}
+.tah p{font-size:15px;line-height:1.33;letter-spacing:-.2px}
+.hint{font-size:15px}
+/* search results */
+.serp{padding:20px 16px calc(40px + env(safe-area-inset-bottom))}
+.sqh{font-size:13px;letter-spacing:-.08px;font-weight:600;text-transform:uppercase}
+.sqh+h2{font-size:28px;font-weight:700;letter-spacing:.36px;line-height:1.2}
+.real{height:34px;border-radius:17px;background:rgba(0,122,255,.12);box-shadow:none;font-size:15px;font-weight:600;color:var(--bl)}
+body.pv .real{background:rgba(10,132,255,.2)}
+.res{padding:14px 16px}
+.res .sr b{font-size:15px;letter-spacing:-.2px}
+.res .sr i{font-size:13px}
+.res .ty{border:0;background:var(--bg);font-size:12px;font-weight:500;padding:2px 7px}
+.res h3{font-size:20px;font-weight:600;line-height:1.25;letter-spacing:.38px;color:#1A0DAB}
+body.pv .res h3{color:#8AB4F8}
+.res p{font-size:15px;line-height:1.4;letter-spacing:-.2px}
+.rel button{height:34px;border-radius:17px;box-shadow:none;font-size:15px}
+.na b{font-size:22px;font-weight:700;letter-spacing:.35px}
+.na p{font-size:15px;line-height:1.45}
+/* article (Reader-like) */
+.art h1{font-family:var(--sys);font-weight:700;letter-spacing:.36px;line-height:1.25}
+.art.sf h1{font-family:var(--serif)}
+.art .st{letter-spacing:0;font-size:13px}
+.art .mt{font-size:13px}
+.art .le{line-height:1.6;border-bottom:.5px solid var(--ln)}
+.art .bd{line-height:1.7}
+.art .bd blockquote{font-family:inherit;border-left:3px solid var(--bl)}
+.art.sf .bd blockquote{font-family:var(--serif)}
+.art .ft{border-top:.5px solid var(--ln)}
+.who-bn{font-size:13px;border-radius:12px;background:var(--cd)}
+/* sheets */
+.sheet{animation:shin .45s var(--ease)}
+@keyframes shin{from{transform:translateY(40px);opacity:0}}
+.hd{height:44px;padding:0 8px}
+.hd b{font-size:17px;font-weight:600;letter-spacing:-.4px}
+.hd .tx{font-size:17px}
+.seg{margin:4px 16px 12px;background:rgba(118,118,128,.12);border-radius:9px;padding:2px;height:32px}
+body.pv .seg{background:rgba(118,118,128,.24)}
+.seg button{height:28px;border-radius:7px;font-size:13px;font-weight:500}
+.seg button.on{background:#fff;color:#000;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04);font-weight:600}
+body.pv .seg button.on{background:#636366;color:#fff}
+.lst{margin:0 16px 18px}
+.li{padding:0 6px 0 16px;min-height:56px;border-bottom:0;position:relative}
+.li+.li:before{content:"";position:absolute;left:60px;right:0;top:0;height:.5px;background:var(--ln)}
+.li .mg{width:30px;height:30px;border-radius:7px;font-size:14px}
+.li .tx b{font-size:17px;font-weight:400;letter-spacing:-.4px}
+.li .tx i{font-size:13px}
+.li .x{color:var(--mu)}
+.gh{font-size:13px;font-weight:400;text-transform:uppercase;color:var(--mu);margin:20px 32px 7px;letter-spacing:-.08px}
+.emp{font-size:15px}
+.hs{margin:0 16px 8px;height:36px;border-radius:10px;background:rgba(118,118,128,.12);color:var(--mu)}
+body.pv .hs{background:rgba(118,118,128,.24)}
+.hs input{height:36px;font-size:17px}
+.hs input::placeholder{color:var(--mu)}
+.clr{font-size:17px}
+/* tab overview */
+#tv{background:#E5E5EA}
+body.pv #tv{background:#000}
+#tv .hd{background:transparent}
+.tg{gap:20px 16px;padding:12px 18px 30px}
+.tc .pv0{aspect-ratio:.72;border-radius:12px;box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 6px 16px -6px rgba(0,0,0,.25);border:0;outline:3px solid transparent;outline-offset:2px}
+.tc.on .pv0{outline-color:var(--bl)}
+.tc .pv0 b{font-family:var(--sys);font-size:14px;letter-spacing:-.15px}
+.tc .nm{font-size:12px;font-weight:500;justify-content:center;letter-spacing:0}
+.tc .nm span{flex:0 1 auto}
+.tc .cx{width:24px;height:24px;background:rgba(60,60,67,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tvb{background:var(--ch);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:0;box-shadow:inset 0 .5px 0 var(--ln)}
+.tvb .seg button{font-size:13px}
+.tvb .tx{font-size:17px;font-weight:600;color:var(--bl)}
+/* action panels: iOS sheet with grabber */
+.ov{background:rgba(0,0,0,.4)}
+.pan{border-radius:10px 10px 0 0;padding-top:6px;animation:shin .45s var(--ease)}
+.pan:before{content:"";display:block;width:36px;height:5px;border-radius:2.5px;background:#C7C7CC;margin:0 auto 6px}
+body.pv .pan:before{background:#48484A}
+.pan .ph b{font-size:17px;letter-spacing:-.4px}
+.pan .ph i{font-size:13px}
+.act{height:50px;font-size:17px;letter-spacing:-.4px;border-bottom:.5px solid var(--ln);padding:0 16px}
+.act svg{color:var(--bl)}
+.aa{margin:4px 16px 12px}
+.tg2{width:51px;height:31px;border-radius:16px;background:rgba(120,120,128,.16)}
+.tg2:after{width:27px;height:27px;box-shadow:0 3px 8px rgba(0,0,0,.15),0 3px 1px rgba(0,0,0,.06)}
+.tg2.on{background:#34C759}.tg2.on:after{left:22px}
+/* address entry */
+.ain .f{height:44px;border-radius:12px;background:rgba(118,118,128,.12);box-shadow:none}
+body.pv .ain .f{background:rgba(118,118,128,.24)}
+.ain input{font-size:17px}
+.ain .tx{font-size:17px}
+/* someone's history */
+.chp b{font-size:22px;letter-spacing:.35px}
+.chp i{font-size:13px}
+.peek{margin:0 16px 6px;width:calc(100% - 32px);height:50px;border-radius:12px;background:var(--bl);color:#fff;font-size:17px;font-weight:600}
+.hi2{border-bottom:.5px solid var(--ln)}
+.hi2 .tm{font-family:var(--sys);font-variant-numeric:tabular-nums;font-size:13px}
+.hi2 .ic{border-radius:7px}
+.hi2 b{font-size:17px;font-weight:400;letter-spacing:-.4px;line-height:1.3}
+.hi2 i{font-size:13px}
+#toast{background:rgba(30,30,30,.85);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:14px;font-size:15px;padding:11px 18px}
 </style></head><body>
 <div class="main">
- <div class="tp"><div class="r"><button class="ib hb" id="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>主屏</button><span id="dom"></span></div></div>
+ <div class="tp"><div class="r"><button class="ib hb" id="home"><svg width="13" height="21" viewBox="0 0 13 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 2.5 2.5 10.5l8 8"/></svg>主屏</button><span id="dom"></span></div></div>
  <div class="scr" id="vw"></div>
  <div class="bot">
   <div class="adr"><button class="ib" id="aab"></button><button class="ax" id="ax"></button><button class="ib" id="rfb"></button></div>
@@ -261,7 +403,7 @@ var P_={bk:'<path d="M15 4l-8 8 8 8"/>',fw:'<path d="M9 4l8 8-8 8"/>',sh:'<path 
 function I(n,w){return sv(P_[n],w)}
 ['bk','fw','sh','bm','tb'].forEach(function(k){$('#'+k+(k==='sh'?'b':k==='bm'?'b':k==='tb'?'b':'')).innerHTML=I(k)});
 $('#aab').innerHTML=I('aa',21);$('#rfb').innerHTML=I('rf',19);
-var PAL=['#ece5da','#dde8e3','#e1e5ef','#f0e1dc','#e7e1ee','#e3ebdc','#efe8d6','#dbe6ec'];
+var PAL=['#5E5CE6','#FF9500','#34C759','#FF2D55','#30B0C7','#AF52DE','#007AFF','#8E8E93'];
 function hsh(s){s=String(s||'');var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%9973;return h}
 function mg(t,u){var s=String(t||u||'?').replace(/^www\./,'');return'<span class="mg" style="background:'+PAL[hsh(u||t)%PAL.length]+'">'+esc(s.slice(0,1).toUpperCase())+'</span>'}
 function dom(u){return String(u||'').replace(/^https?:\/\//,'').split('/')[0].replace(/^www\./,'')}

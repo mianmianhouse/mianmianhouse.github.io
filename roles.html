@@ -5,128 +5,154 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>角色与身份</title>
 <style>
-:root{--serif:"Songti SC","STSong",Georgia,serif;--en:Georgia,"Times New Roman",serif;--sans:-apple-system,"PingFang SC",sans-serif;--bg:#fcfcfc;--ink:#222;--mut:#999;--line:#eee;--pill:#f2f2f2;--red:#d4474e}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
-body{font-family:var(--serif);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-input,textarea{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
-.zapp{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
-.zhd{position:relative;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 14px;flex:none}
-.zhd b{position:absolute;left:50%;transform:translateX(-50%);font:italic 24px var(--en);letter-spacing:.5px;font-weight:400}
-.zib{width:38px;height:38px;display:grid;place-items:center;border-radius:50%}
-.zib:active{background:#0000000a}
-.ztb{display:flex;justify-content:space-around;margin:6px 0 0;border-bottom:1px solid var(--line);font:16px var(--en);color:#888;flex:none}
-.ztb button{position:relative;padding:0 10px 11px;transition:color .2s}
-.ztb button.on{color:var(--ink)}
-.ztb button.on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:2px;background:#333}
-.zbd{position:relative;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 20px calc(40px + env(safe-area-inset-bottom))}
-.zpg{display:none;animation:zin .35s ease}.zpg.on{display:block}
-@keyframes zin{from{opacity:0;transform:translateY(8px)}}
-/* hero */
-.zhero{display:flex;flex-direction:column;align-items:center;margin:4px 0 22px}
-.zclay{width:88px;height:88px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#ececec);box-shadow:8px 8px 18px #00000014,-6px -6px 14px #fff,inset 1px 1px 0 #fff}
-.zhero h2{margin:14px 0 0;font:italic 26px var(--en);font-weight:400;letter-spacing:.5px}
-.zhero p{margin:6px 0 0;font:italic 12px var(--en);letter-spacing:3px;color:#aaa}
-.zacts{display:flex;gap:10px;margin-bottom:22px}
-.zacts button{flex:1;height:46px;border-radius:99px;border:1.5px solid #555;font-size:15px;letter-spacing:2px;display:flex;align-items:center;justify-content:center;gap:7px;background:#fff}
-.zacts button.dk{background:#222;border-color:#222;color:#fff}
-.zacts button:active{transform:scale(.97)}
-.zfmt{margin:-12px 0 20px;text-align:center;font:11px var(--sans);color:#b5b5b5;letter-spacing:1px}
-.zsec{display:flex;align-items:baseline;justify-content:space-between;margin:6px 2px 12px}
-.zsec b{font:italic 17px var(--en);font-weight:400}
-.zsec em{font-style:normal;font-size:12px;color:var(--mut)}
-/* char cards */
-.zgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.zcd{display:block;padding:7px 7px 12px;border-radius:22px;background:#fff;box-shadow:0 6px 18px #0000000d;border:1px solid #f1f1f1;text-align:left;animation:zin .4s ease both}
-.zcd:active{transform:scale(.97)}
-.zcd .im{position:relative;display:block;aspect-ratio:1;border-radius:16px;overflow:hidden;background:linear-gradient(145deg,#fafafa,#e9e9e9)}
+:root{--blue:#007AFF;--green:#34C759;--red:#FF3B30;--orange:#FF9500;--yellow:#FFCC00;--pink:#FF2D55;--purple:#AF52DE;--teal:#30B0C7;--indigo:#5856D6;--gray:#8E8E93;--gray2:#AEAEB2;--gray3:#C7C7CC;--gray4:#D1D1D6;--gray5:#E5E5EA;--gray6:#F2F2F7;--label:#000;--label2:rgba(60,60,67,.6);--label3:rgba(60,60,67,.3);--sep:rgba(60,60,67,.29);--bg:#fff;--gbg:#F2F2F7;--cell:#fff;--fill:rgba(120,120,128,.2);--fill3:rgba(118,118,128,.12);--bar:rgba(249,249,249,.94);--chev:#C4C4C6;--hl:#D1D1D6;--tint:var(--blue);--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;--ease:cubic-bezier(.32,.72,0,1)}
+@media (prefers-color-scheme:dark){:root{--blue:#0A84FF;--green:#30D158;--red:#FF453A;--orange:#FF9F0A;--gray:#8E8E93;--gray2:#636366;--gray3:#48484A;--gray4:#3A3A3C;--gray5:#2C2C2E;--gray6:#1C1C1E;--label:#fff;--label2:rgba(235,235,245,.6);--label3:rgba(235,235,245,.3);--sep:rgba(84,84,88,.65);--bg:#000;--gbg:#000;--cell:#1C1C1E;--fill:rgba(120,120,128,.36);--fill3:rgba(118,118,128,.24);--bar:rgba(22,22,22,.94);--chev:#5A5A5E;--hl:#3A3A3C}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:var(--sf);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;color:var(--label);font-size:17px;letter-spacing:-.4px;line-height:1.29}
+button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{background:none;border:0;cursor:pointer}
+/* iOS nav bar */
+.ios-nav{position:relative;z-index:20;flex:none;padding-top:env(safe-area-inset-top);background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+.ios-nav.clear{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.ios-nav:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--sep);transform:scaleY(.5);transform-origin:0 100%;opacity:0;transition:opacity .2s}
+.ios-nav.line:after{opacity:1}
+.ios-nav.clear.line{background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+.ios-nav .row{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;position:relative}
+.ios-nav .ttl{position:absolute;left:90px;right:90px;text-align:center;font-size:17px;font-weight:600;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;transition:opacity .2s}
+.ios-nav.big .ttl{opacity:0}
+.ios-nav.big.line .ttl{opacity:1}
+.nbtn{height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:3px;color:var(--tint);font-size:17px;letter-spacing:-.4px;padding:0 8px;position:relative;z-index:1}
+.nbtn.back{padding-left:0;justify-content:flex-start}
+.nbtn:active{opacity:.4}
+.nbtn svg{flex:none}
+.lt{font-size:34px;line-height:41px;font-weight:700;letter-spacing:.37px;padding:2px 20px 8px}
+.ios-sec-h{font-size:13px;line-height:18px;color:var(--label2);text-transform:uppercase;padding:0 16px 7px;letter-spacing:-.08px}
+.ios-sec-f{font-size:13px;line-height:18px;color:var(--label2);padding:7px 16px 0;letter-spacing:-.08px}
+.ios-nav.big{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .2s}
+.ios-nav.big.line{background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+
+html,body{overflow:hidden;background:var(--gbg)}
+body{-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+.av,.zcd .im,.zava .zav{background:linear-gradient(180deg,#A5ABB8,#858994)}
+.zapp{position:fixed;inset:0;display:flex;flex-direction:column}
+.zbd{position:relative;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 calc(40px + env(safe-area-inset-bottom))}
+/* segmented */
+.ztb{display:flex;margin:0 16px 20px;padding:2px;height:32px;background:var(--fill3);border-radius:9px}
+.ztb button{flex:1;height:28px;border-radius:7px;font-size:13px;font-weight:500;letter-spacing:-.08px;color:var(--label);transition:background .2s}
+.ztb button.on{background:var(--cell);font-weight:600;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
+.zpg{display:none}.zpg.on{display:block;animation:zin .25s ease}
+@keyframes zin{from{opacity:0}}
+.zhero{display:none}
+/* action rows */
+.zacts{margin:0 16px;background:var(--cell);border-radius:10px;overflow:hidden}
+.zacts button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 16px;font-size:17px;color:var(--tint);text-align:left;position:relative;letter-spacing:-.4px}
+.zacts button svg{stroke:var(--tint);width:20px;height:20px;flex:none}
+.zacts button+button:before{content:"";position:absolute;left:48px;right:0;top:0;height:1px;background:var(--sep);transform:scaleY(.5);transform-origin:0 0}
+.zacts button:active{background:var(--hl)}
+.zfmt{padding:7px 32px 0;font-size:13px;line-height:18px;color:var(--label2);letter-spacing:-.08px}
+.zsec{display:flex;align-items:baseline;justify-content:space-between;padding:24px 32px 7px}
+.zsec b{font-size:13px;font-weight:400;color:var(--label2);text-transform:uppercase;letter-spacing:-.08px}
+.zsec em{font-style:normal;font-size:13px;color:var(--label2);letter-spacing:-.08px}
+/* contact list */
+.zgrid{margin:0 16px;background:var(--cell);border-radius:10px;overflow:hidden}
+.zcd{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;width:100%;min-height:60px;padding:8px 16px;text-align:left;position:relative}
+.zcd+.zcd:before{content:"";position:absolute;left:68px;right:0;top:0;height:1px;background:var(--sep);transform:scaleY(.5);transform-origin:0 0}
+.zcd:active{background:var(--hl)}
+.zcd .im{grid-row:1/3;position:relative;display:block;width:40px;height:40px;border-radius:50%;overflow:hidden}
 .zcd .im img{width:100%;height:100%;object-fit:cover;display:block}
-.zcd .im i{position:absolute;inset:0;display:grid;place-items:center;font:italic 44px var(--en);color:#bdbdbd;font-style:normal}
-.zcd b{display:block;margin:10px 6px 0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.zcd span{display:block;margin:3px 6px 0;font:11px var(--sans);color:#aaa;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.zempty{grid-column:1/-1;padding:34px 10px;text-align:center;font-size:13px;color:#aaa;line-height:2}
-/* identity */
-.zid{display:flex;align-items:center;gap:12px;padding:14px;border-radius:22px;background:#fff;border:1.5px solid transparent;box-shadow:0 6px 18px #0000000d;margin-bottom:12px;animation:zin .4s ease both}
-.zid.on{border-color:#333}
-.zid .av{width:52px;height:52px;flex:none;border-radius:50%;object-fit:cover;display:grid;place-items:center;font-size:20px;color:#aaa;background:linear-gradient(145deg,#fafafa,#e6e6e6)}
+.zcd .im i{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;font-weight:500;color:#fff;font-style:normal}
+.zcd b{display:block;align-self:end;font-size:17px;font-weight:600;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zcd span:not(.im){display:block;align-self:start;font-size:15px;color:var(--label2);letter-spacing:-.24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.zempty{padding:28px 16px;text-align:center;font-size:15px;color:var(--label2);line-height:22px}
+/* identities */
+#idList{margin:0 16px;background:var(--cell);border-radius:10px;overflow:hidden}
+.zid{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 16px;position:relative}
+.zid+.zid:before{content:"";position:absolute;left:72px;right:0;top:0;height:1px;background:var(--sep);transform:scaleY(.5);transform-origin:0 0}
+.zid:active{background:var(--hl)}
+.zid .av{width:44px;height:44px;flex:none;border-radius:50%;object-fit:cover;display:grid;place-items:center;font-size:18px;font-weight:500;color:#fff}
 .zid .tx{flex:1;min-width:0}
-.zid .tx b{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:600}
-.zid .tx b u{text-decoration:none;font:italic 11px var(--en);font-weight:400;color:#999;padding:1px 8px;border-radius:99px;background:var(--pill)}
-.zid .tx p{margin:4px 0 0;font:12px var(--sans);color:#aaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.zuse{flex:none;height:30px;padding:0 14px;border-radius:99px;border:1.5px solid #555;font-size:13px;background:#fff}
-.zuse.on{background:#222;border-color:#222;color:#fff}
-.ztip{margin:8px 6px 0;font-size:12px;color:#aaa;line-height:1.9;text-align:center}
-/* editor */
-.zed{position:fixed;inset:0;z-index:10;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);transform:translateX(100%);transition:transform .35s cubic-bezier(.25,.9,.3,1)}
+.zid .tx b{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:600;letter-spacing:-.4px}
+.zid .tx b u{text-decoration:none;font-size:12px;font-weight:500;color:var(--label2);padding:1px 7px;border-radius:5px;background:var(--fill3);letter-spacing:0}
+.zid .tx p{margin-top:2px;font-size:15px;color:var(--label2);letter-spacing:-.24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zuse{flex:none;height:30px;padding:0 14px;border-radius:15px;font-size:15px;font-weight:600;background:var(--fill3);color:var(--tint);letter-spacing:-.24px}
+.zuse.on{background:transparent;color:var(--label2);font-weight:400;padding-right:0}
+.zuse:active{opacity:.6}
+.ztip{padding:7px 32px 0;font-size:13px;color:var(--label2);line-height:18px;letter-spacing:-.08px}
+/* editor (push) */
+.zed{position:fixed;inset:0;z-index:10;background:var(--gbg);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .45s var(--ease);box-shadow:-10px 0 30px rgba(0,0,0,.08)}
 .zed.on{transform:none}
-.zed .zhd b{font-size:20px}
-.zsave{height:32px;padding:0 4px;font:italic 17px var(--en)}
-.zava{display:block;position:relative;width:104px;height:104px;margin:8px auto 8px;border-radius:30px;background:linear-gradient(145deg,#fff,#ececec);box-shadow:8px 8px 18px #00000014,-6px -6px 14px #fff}
-.zava .zav{position:absolute;inset:6px;border-radius:24px;object-fit:cover;width:92px;height:92px;display:grid;place-items:center;font:italic 38px var(--en);color:#bbb}
-.zava i{position:absolute;right:-6px;bottom:-6px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1.5px solid #555}
-.zhint{text-align:center;font:italic 12px var(--en);color:#aaa;letter-spacing:1px;margin-bottom:16px}
-.zkind{display:flex;margin:0 0 16px;padding:4px;border-radius:99px;background:var(--pill)}
-.zkind button{flex:1;height:36px;border-radius:99px;font-size:14px;letter-spacing:2px;color:#888}
-.zkind button.on{background:#fff;color:#222;box-shadow:0 2px 8px #00000014}
-.zimp{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;margin-bottom:16px;border-radius:99px;border:1.5px dashed #bbb;font-size:14px;color:#666;letter-spacing:1px}
-.zimp:active{background:#f5f5f5}
-.zcard{border-radius:22px;background:#fff;box-shadow:0 6px 18px #0000000a;border:1px solid #f1f1f1;padding:4px 16px;margin-bottom:14px}
-.zf{display:flex;align-items:center;gap:10px;min-height:54px;border-bottom:1px solid var(--line)}
-.zf:last-child{border:0}
-.zf label{width:58px;flex:none;font-size:14px;color:#888}
-.zf input{flex:1;min-width:0;height:44px;border:0;outline:0;background:none;font-size:16px}
-.zf input.ph{font-family:var(--sans);letter-spacing:1px}
-.zf input::placeholder,.zta::placeholder{color:#c8c8c8}
-.zrnd{flex:none;display:flex;align-items:center;gap:5px;height:30px;padding:0 13px;border-radius:99px;border:1.5px solid #555;font-size:13px;background:#fff}
-.zrnd:active{background:#222;color:#fff}
+.zed .zbd{padding-top:12px}
+.zsave{font-weight:600}
+.zava{display:block;position:relative;width:120px;height:120px;margin:4px auto 0;border-radius:50%}
+.zava .zav{position:absolute;inset:0;border-radius:50%;object-fit:cover;width:120px;height:120px;display:grid;place-items:center;font-size:48px;font-weight:500;color:#fff}
+.zava i{display:none}
+.zhint{text-align:center;font-size:15px;color:var(--tint);margin:10px 0 22px;letter-spacing:-.24px}
+.zkind{display:flex;margin:0 16px 20px;padding:2px;height:32px;border-radius:9px;background:var(--fill3)}
+.zkind button{flex:1;height:28px;border-radius:7px;font-size:13px;font-weight:500;color:var(--label);letter-spacing:-.08px}
+.zkind button.on{background:var(--cell);font-weight:600;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)}
+.zimp{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:0 16px 20px;min-height:44px;padding:0 16px;border-radius:10px;background:var(--cell);font-size:17px;color:var(--tint);letter-spacing:-.4px}
+.zimp svg{stroke:var(--tint);width:20px;height:20px}
+.zimp:active{background:var(--hl)}
+.zcard{margin:0 16px 20px;border-radius:10px;background:var(--cell);padding-left:16px;overflow:hidden}
+.zf{display:flex;align-items:center;gap:10px;min-height:44px;padding-right:16px;position:relative}
+.zf+.zf:before,.zblk+.zblk:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--sep);transform:scaleY(.5);transform-origin:0 0}
+.zf label{width:62px;flex:none;font-size:17px;color:var(--label);letter-spacing:-.4px}
+.zf input{flex:1;min-width:0;height:44px;border:0;outline:0;background:none;font-size:17px;letter-spacing:-.4px}
+.zf input.ph{font-variant-numeric:tabular-nums}
+.zf input::placeholder,.zta::placeholder{color:var(--label3)}
+.zrnd{flex:none;display:flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:14px;background:var(--fill3);font-size:15px;color:var(--tint);letter-spacing:-.24px}
+.zrnd:active{opacity:.6}
 .zrnd svg{stroke:currentColor}
 .zrnd.bz{opacity:.5;pointer-events:none}
 .zrnd.bz svg{animation:zsp 1s linear infinite}
 @keyframes zsp{to{transform:rotate(360deg)}}
-.zblk{padding:14px 0;border-bottom:1px solid var(--line)}
-.zblk:last-child{border:0}
-.zblk label{display:flex;justify-content:space-between;font-size:14px;color:#888}
-.zblk label em{font-style:normal;font-size:11px;color:#bbb}
-.zta{display:block;width:100%;margin-top:10px;min-height:150px;border:0;outline:0;resize:none;font-size:15px;line-height:1.8;background:var(--pill);border-radius:16px;padding:12px 14px}
-.zta.s{min-height:72px}
-.zgo{display:block;width:100%;height:48px;margin-top:8px;border-radius:99px;background:#222;color:#fff;font-size:15px;letter-spacing:4px}
-.zdel{display:block;width:100%;height:46px;margin-top:10px;border-radius:99px;border:1.5px solid #e3c2c4;color:var(--red);font-size:14px;letter-spacing:2px;background:#fff}
-/* sheet + toast (same as 绵绵屋) */
-.zmask{position:fixed;inset:0;z-index:20;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .25s}
+.zblk{padding:11px 16px 10px 0;position:relative}
+.zblk label{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;color:var(--label);letter-spacing:-.4px}
+.zblk label em{font-style:normal;font-size:13px;color:var(--label2);letter-spacing:-.08px}
+.zta{display:block;width:100%;margin-top:6px;min-height:150px;border:0;outline:0;resize:none;font-size:17px;line-height:22px;background:none;padding:0;letter-spacing:-.4px}
+.zta.s{min-height:66px}
+.zgo{display:block;width:calc(100% - 32px);height:50px;margin:0 16px;border-radius:12px;background:var(--tint);color:#fff;font-size:17px;font-weight:600;letter-spacing:-.4px}
+.zgo:active{opacity:.6}
+.zdel{display:block;width:calc(100% - 32px);height:44px;margin:20px 16px 0;border-radius:10px;background:var(--cell);color:var(--red);font-size:17px;letter-spacing:-.4px}
+.zdel:active{background:var(--hl)}
+/* alert */
+.zmask{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .25s}
 .zmask.on{opacity:1;pointer-events:auto}
-.zsh{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);z-index:21;width:min(92vw,420px);background:#fff;border:1.5px solid #555;border-radius:26px;padding:24px 20px 18px;text-align:center;box-shadow:0 10px 30px #00000014;transform:translate(-50%,calc(100% + 120px));opacity:0;visibility:hidden;pointer-events:none;transition:transform .32s cubic-bezier(.25,.9,.3,1),opacity .2s,visibility 0s .32s}
-.zsh.on{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto;transition:transform .32s cubic-bezier(.25,.9,.3,1),opacity .2s,visibility 0s}
-.zsh h3{margin:0;font-size:18px;font-weight:600}
-.zsh p{margin:10px 0 18px;font-size:13px;color:#777;line-height:1.7}
-.zsh .rw{display:flex;gap:10px}
-.zsh .rw button{flex:1;height:44px;border-radius:99px;border:1.5px solid #555;font-size:15px}
-.zsh .rw button.y{background:#222;border-color:#222;color:#fff}
-.zsh .rw button.y.r{background:var(--red);border-color:var(--red)}
-.ztoast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));z-index:30;transform:translate(-50%,-8px);padding:10px 18px;border-radius:99px;background:#222;color:#fff;font-size:13px;opacity:0;pointer-events:none;transition:all .25s;max-width:86vw;text-align:center}
-.ztoast.on{opacity:1;transform:translate(-50%,0)}
+.zsh{position:fixed;left:50%;top:50%;z-index:21;width:270px;background:rgba(242,242,242,.82);-webkit-backdrop-filter:saturate(180%) blur(30px);backdrop-filter:saturate(180%) blur(30px);border-radius:14px;padding:19px 16px 0;text-align:center;transform:translate(-50%,-50%) scale(1.15);opacity:0;visibility:hidden;pointer-events:none;transition:transform .3s var(--ease),opacity .2s,visibility 0s .3s;overflow:hidden}
+.zsh.on{transform:translate(-50%,-50%) scale(1);opacity:1;visibility:visible;pointer-events:auto;transition:transform .3s var(--ease),opacity .2s,visibility 0s}
+.zsh h3{font-size:17px;font-weight:600;line-height:22px;letter-spacing:-.4px;color:#000}
+.zsh p{margin:2px 0 19px;font-size:13px;line-height:18px;color:#000;letter-spacing:-.08px}
+.zsh .rw{display:flex;margin:0 -16px;position:relative}
+.zsh .rw:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(60,60,67,.36);transform:scaleY(.5);transform-origin:0 0}
+.zsh .rw button{flex:1;height:44px;font-size:17px;color:#007AFF;letter-spacing:-.4px;position:relative}
+.zsh .rw button+button:before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(60,60,67,.36);transform:scaleX(.5)}
+.zsh .rw button:active{background:rgba(0,0,0,.06)}
+.zsh .rw button.y{font-weight:600}
+.zsh .rw button.y.r{color:#FF3B30}
+.ztoast{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));z-index:30;transform:translate(-50%,-12px) scale(.96);padding:11px 18px;border-radius:22px;background:rgba(242,242,242,.88);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:#000;font-size:15px;font-weight:500;letter-spacing:-.24px;box-shadow:0 8px 28px rgba(0,0,0,.14);opacity:0;pointer-events:none;transition:all .35s var(--ease);max-width:86vw;text-align:center}
+.ztoast.on{opacity:1;transform:translate(-50%,0) scale(1)}
+@media (prefers-color-scheme:dark){.zsh{background:rgba(44,44,46,.85)}.zsh h3,.zsh p{color:#fff}.zsh .rw button{color:#0A84FF}.ztoast{background:rgba(44,44,46,.88);color:#fff}}
 </style>
 </head>
 <body>
 <div class="zapp">
-  <div class="zhd">
-    <button class="zib" id="back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.7" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <b>Contacts</b>
-    <span class="zib"></span>
-  </div>
-  <div class="ztb"><button class="on" data-tab="c">Characters</button><button data-tab="u">Me</button></div>
-  <div class="zbd">
+  <div class="ios-nav big"><div class="row"><button class="nbtn back" id="back"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2L2 10l8 8"/></svg><span>返回</span></button><div class="ttl">通讯录</div><span class="nbtn"></span></div></div>
+  <div class="zbd" id="sc">
+    <h1 class="lt">通讯录</h1>
+    <div class="ztb"><button class="on" data-tab="c">角色</button><button data-tab="u">我的身份</button></div>
     <div class="zpg on" id="pgC">
       <div class="zhero"><div class="zclay"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#b9b9b9" stroke-width="2"><circle cx="20" cy="15" r="6.5"/><path d="M8 33c1.5-7 6.5-10.5 12-10.5S30.5 26 32 33"/></svg></div><h2>Characters</h2><p id="cN">Still with you.</p></div>
       <div class="zacts"><button class="dk" id="newC"><svg width="16" height="16" viewBox="0 0 24 24" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>创建角色</button><button id="impC"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>导入人设</button></div>
       <div class="zfmt">支持 docx · txt · json · 酒馆角色卡 png</div>
-      <div class="zsec"><b>All</b><em id="cC"></em></div>
+      <div class="zsec"><b>所有角色</b><em id="cC"></em></div>
       <div class="zgrid" id="cList"></div>
     </div>
     <div class="zpg" id="pgU">
       <div class="zhero"><div class="zclay"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#b9b9b9" stroke-width="2"><path d="M8 14c4-4 20-4 24 0-1 8-5 13-12 13S9 22 8 14z"/><circle cx="15" cy="16" r="2"/><circle cx="25" cy="16" r="2"/></svg></div><h2>Masks</h2><p>Who are you today.</p></div>
       <div class="zacts"><button class="dk" data-new="alt">＋ 小号</button><button data-new="mask">＋ 面具</button></div>
-      <div class="zsec"><b>Identities</b><em id="uC"></em></div>
+      <div class="zsec"><b>身份</b><em id="uC"></em></div>
       <div id="idList"></div>
       <div class="ztip">点「使用」切换身份，角色们会把你当作这个人<br>点卡片可以编辑</div>
     </div>
@@ -134,11 +160,11 @@ input,textarea{font:inherit;color:inherit;-webkit-user-select:text;user-select:t
 </div>
 
 <div class="zed" id="ed">
-  <div class="zhd"><button class="zib" id="edBack"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.7" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><b id="edT">New</b><button class="zsave" id="edSave">Done</button></div>
+  <div class="ios-nav"><div class="row"><button class="nbtn back" id="edBack"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2L2 10l8 8"/></svg><span>通讯录</span></button><div class="ttl" id="edT">New</div><button class="nbtn zsave" id="edSave">完成</button></div></div>
   <div class="zbd">
     <div class="zkind" id="kindRow"><button data-k="alt">小号</button><button data-k="mask">面具</button></div>
     <button class="zava" id="edAv"><span class="zav" id="edAvI">＋</span><i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></button>
-    <div class="zhint">tap to change photo</div>
+    <div class="zhint">添加照片</div>
     <button class="zimp" id="edImp"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>从文件导入人设</button>
     <div class="zcard">
       <div class="zf"><label>名字</label><input id="fN" maxlength="20" placeholder="必填"></div>
@@ -191,7 +217,7 @@ function renderC(){var L=chars(),w=$('#cList');w.innerHTML='';$('#cC').textConte
 function renderU(){var L=ids(),cur=g('me_cur');if(cur&&!L.some(function(x){return x.id===cur})){LS.removeItem('me_cur');cur=''}
  var w=$('#idList');w.innerHTML='';$('#uC').textContent=(L.length+1)+' 个';
  [{id:'',type:'main',name:meP().n,img:meP().img,wxid:meP().id}].concat(L).forEach(function(x,i){var on=(x.id||'')===(cur||''),d=document.createElement('div');d.className='zid'+(on?' on':'');d.style.animationDelay=(i*.04)+'s';
-  d.innerHTML=avH(x.img,x.name)+'<div class="tx"><b>'+esc(x.name)+' <u>'+(x.type==='main'?'Main':x.type==='alt'?'小号':'面具')+'</u></b><p>'+esc(x.type==='main'?'微信号 '+x.wxid:[x.phone?'☏ '+x.phone:'',(x.desc||'').replace(/\s+/g,' ').slice(0,24)].filter(Boolean).join('　')||'点击编辑')+'</p></div><button class="zuse'+(on?' on':'')+'">'+(on?'使用中':'使用')+'</button>';
+  d.innerHTML=avH(x.img,x.name)+'<div class="tx"><b>'+esc(x.name)+' <u>'+(x.type==='main'?'大号':x.type==='alt'?'小号':'面具')+'</u></b><p>'+esc(x.type==='main'?'微信号 '+x.wxid:[x.phone?'☏ '+x.phone:'',(x.desc||'').replace(/\s+/g,' ').slice(0,24)].filter(Boolean).join('　')||'点击编辑')+'</p></div><button class="zuse'+(on?' on':'')+'">'+(on?'使用中':'使用')+'</button>';
   if(x.type!=='main')d.onclick=function(){openEd(x.type,x)};
   d.querySelector('.zuse').onclick=function(ev){ev.stopPropagation();if(on)return;if(x.id)LS.setItem('me_cur',x.id);else LS.removeItem('me_cur');renderU();toast(x.id?'已切换为「'+x.name+'」':'已切回大号')};
   w.appendChild(d)})}
@@ -199,7 +225,7 @@ function renderU(){var L=ids(),cur=g('me_cur');if(cur&&!L.some(function(x){retur
 /* editor */
 var E=null,edImg='';
 function openEd(kind,obj,pre){E={kind:kind,obj:obj||null};var o=obj||pre||{};edImg=o.img||'';
- $('#edT').textContent=obj?'Edit':'New';
+ $('#edT').textContent=obj?'编辑':'新建';
  $('#kindRow').style.display=kind==='char'?'none':'flex';[].forEach.call(document.querySelectorAll('#kindRow button'),function(b){b.classList.toggle('on',b.dataset.k===kind)});
  $('#rowId').style.display=kind==='alt'?'flex':'none';$('#rowG').style.display=kind==='char'?'block':'none';$('#edImp').style.display=kind==='alt'?'none':'flex';
  $('#fN').value=obj&&kind==='char'?(g('t_wrx'+obj.id+'n')||obj.name):(o.name||'');$('#fId').value=o.wxid||'';$('#fP').value=o.phone||'';$('#fD').value=o.desc||'';$('#fG').value=o.greet||'';
@@ -276,5 +302,7 @@ var q=location.search;tab(/tab=u/.test(q)?'u':'c');
 if(/new=1/.test(q))openEd('char',null);
 })();
 </script>
+<script>/* iOS large-title collapse (presentation only) */(function(){var n=document.querySelector('.ios-nav'),s=document.getElementById('sc');if(!n||!s)return;function f(){n.classList.toggle('line',s.scrollTop>(n.classList.contains('big')?40:1))}s.addEventListener('scroll',f,{passive:true});f()})();</script>
+
 </body>
 </html>
