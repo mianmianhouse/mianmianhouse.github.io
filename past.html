@@ -58,8 +58,8 @@ background:radial-gradient(circle at 38% 34%,#fffaf0 0%,#efe4c8 35%,#c9b88f 70%,
 .enter{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 64px);text-align:center;font-size:12px;letter-spacing:8px;color:var(--gold);opacity:0;animation:fo 1s 5.4s forwards,br 2.4s 6.4s ease-in-out infinite;padding-left:8px}
 @keyframes br{50%{opacity:.35}}
 .enter:before,.enter:after{content:"";display:inline-block;width:28px;height:1px;background:var(--gold);vertical-align:middle;margin:0 14px;opacity:.5}
-#sOpen.go .wheel{transform:scale(3.2);opacity:0}
-#sOpen.go .ttl,#sOpen.go .verse,#sOpen.go .enter{transition:opacity .6s;opacity:0!important;animation:none}
+#sOpen.zgone .wheel{transform:scale(3.2);opacity:0}
+#sOpen.zgone .ttl,#sOpen.zgone .verse,#sOpen.zgone .enter{transition:opacity .6s;opacity:0!important;animation:none}
 .flash{position:fixed;inset:0;z-index:40;pointer-events:none;background:radial-gradient(circle,#fff8e6,#d8c08a88 40%,#0b0d14 80%);opacity:0}
 .flash.on{animation:fl 1.4s ease forwards}
 @keyframes fl{30%{opacity:.9}100%{opacity:0}}
@@ -254,7 +254,7 @@ body.op #dust{opacity:0}
 #sOpen .enter{color:#ffd9e4;animation:fo 1s 6.5s forwards,br 2.4s 7.5s ease-in-out infinite}
 #sOpen .enter:before,#sOpen .enter:after{background:#ffd9e4}
 #sOpen.skip .enter{animation:fo .3s forwards,br 2.4s .3s ease-in-out infinite!important}
-#sOpen.go .ttl,#sOpen.go .verse,#sOpen.go .enter{opacity:0!important}
+#sOpen.zgone .ttl,#sOpen.zgone .verse,#sOpen.zgone .enter{opacity:0!important}
 .flash{background:radial-gradient(circle,#fff,#fff3e8 45%,#fbe7e4 85%)}
 .orn{display:none}
 
@@ -368,6 +368,42 @@ body.th-jd .vs{border-top:3px double #2a2622;border-bottom:3px double #2a2622}
 body.th-jd .kw span{border-color:#2a2622;color:#2a2622;border-radius:0}
 body.th-jd .lg div{background:#2a262208;border-color:#2a262233;border-radius:0}
 body.th-jd .yuan .m i{background:linear-gradient(90deg,#b08a4a,#7a2e2a)}
+
+/* ===== 主页重做 ===== */
+.hd .tt{background:linear-gradient(90deg,#c98a5a,#d8606b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.zhero{position:relative;height:300px;border-radius:30px;overflow:hidden;margin-top:6px;
+ background:radial-gradient(80% 60% at 75% 30%,#8a5aa066,transparent 70%),linear-gradient(165deg,#2f2a5c 0%,#56407e 38%,#a86a95 70%,#f0a9a8 100%);
+ box-shadow:0 24px 50px #b5708a40,0 2px 0 #ffffff80 inset}
+#hcv{position:absolute;inset:0;width:100%;height:100%}
+.zfr{position:absolute;inset:10px;border-radius:22px;border:1px solid #ffe6c455;pointer-events:none}
+.zfr:before,.zfr:after{content:"";position:absolute;width:7px;height:7px;background:#ffe0b0;transform:rotate(45deg);left:50%;margin-left:-3.5px}
+.zfr:before{top:-4px}.zfr:after{bottom:-4px}
+.zht{position:absolute;left:28px;bottom:40px;z-index:2}
+.zht small{display:block;font-size:9px;letter-spacing:3px;color:#ffe3cccc}
+.zht h1{margin:10px 0 0;font-family:var(--serif);font-size:36px;font-weight:700;letter-spacing:8px;background:linear-gradient(180deg,#ffffff,#ffe0cf);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 4px 24px #ff9fbf55}
+.zht p{margin:10px 0 0;font-size:12px;letter-spacing:3px;line-height:1.9;color:#fff1eacc}
+.zcloud{position:absolute;left:-10%;right:-10%;bottom:-30px;height:90px;background:radial-gradient(40% 60% at 20% 60%,#ffffff66,transparent 70%),radial-gradient(40% 60% at 70% 70%,#ffe6ee66,transparent 70%);filter:blur(6px);animation:mv 14s ease-in-out infinite alternate}
+.zmd{position:relative;padding:20px 16px 16px;border-radius:24px;text-align:left;overflow:hidden;
+ border:1px solid transparent;background:linear-gradient(160deg,#fffdfb,#fff4f1) padding-box,linear-gradient(140deg,#f6d2ab,#f2a9b8 50%,#cdbdf5) border-box;
+ box-shadow:0 14px 30px #d9a3a02a}
+.zmd:active{transform:scale(.97)}
+.zmd .zem{position:absolute;right:10px;top:10px;width:52px;height:52px;animation:zfl 6s ease-in-out infinite}
+.zmd.p .zem{animation-delay:-3s}
+@keyframes zfl{50%{transform:translateY(-4px) rotate(6deg)}}
+.zmd em{display:block;font-style:normal;font-size:9px;letter-spacing:3px;color:#c98a5a}
+.zmd.p em{color:#c86c8a}
+.zmd b{display:block;font-family:var(--serif);font-size:22px;letter-spacing:4px;margin:12px 0 6px;color:#4b3a40}
+.zmd small{display:block;font-size:11px;color:#9a858b;line-height:1.7}
+.zgo{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-style:normal;font-size:11px;letter-spacing:2px;color:#fff;padding:6px 12px;border-radius:14px;background:linear-gradient(135deg,#f6b98e,#e98a8f)}
+.zmd.p .zgo{background:linear-gradient(135deg,#f2a2b4,#b9a4f0)}
+.zgo span{transition:transform .3s}.zmd:active .zgo span{transform:translateX(3px)}
+.sh b{background:linear-gradient(90deg,#4b3a40,#b8707a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.it{border:1px solid transparent;background:linear-gradient(#fffdfb,#fff6f3) padding-box,linear-gradient(140deg,#f6d2ab,#f2a9b8,#cdbdf5) border-box}
+.znone{display:flex;flex-direction:column;align-items:center;padding:22px 20px 26px;border-radius:24px;background:#ffffff8c;border:1px dashed #e9bfc0}
+.znone svg{width:120px;height:80px}
+.znone b{margin-top:10px;font-family:var(--serif);font-size:15px;letter-spacing:3px;color:#4b3a40}
+.znone small{margin-top:6px;font-size:11px;color:#a8939a;letter-spacing:1px}
+.znone .zcta{margin-top:16px;height:40px;padding:0 22px;border-radius:20px;font-size:13px;letter-spacing:3px;color:#fff;background:linear-gradient(135deg,#f6b98e,#e0606c);box-shadow:0 8px 18px #e0606c33}
 </style>
 </head>
 <body>
@@ -389,14 +425,19 @@ body.th-jd .yuan .m i{background:linear-gradient(90deg,#b08a4a,#7a2e2a)}
 <section class="scr" id="sHome">
   <div class="hd"><button class="ib" data-back><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tt">前世今生</div><div class="sp"></div></div>
   <div class="pane">
-    <div class="hero fade">
-      <div class="mn"></div><div class="rt"></div>
-      <div class="stone"><b>三生石</b></div>
-      <div class="tx"><h1>照见前尘</h1><p>一念回溯 · 千年一瞬<br>今生种种，皆有来处</p></div>
+    <div class="zhero fade">
+      <canvas id="hcv"></canvas>
+      <div class="zfr"></div>
+      <div class="zht">
+        <small>THREE LIVES · ONE THREAD</small>
+        <h1>照见前尘</h1>
+        <p>星河亿万，偏偏是你<br>今生种种，皆有来处</p>
+      </div>
+      <div class="zcloud"></div>
     </div>
     <div class="modes fade">
-      <button class="md" data-mode="s"><div class="gl"></div><em>PAST LIFE</em><b>溯前世</b><small>看看你上一世，<br>是谁，在何处，为何事</small></button>
-      <button class="md p" data-mode="p"><div class="gl"></div><em>DESTINY</em><b>问前缘</b><small>你与那个人，<br>上一世是什么关系</small></button>
+      <button class="zmd" data-mode="s"><svg class="zem" viewBox="0 0 64 64"><defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6c48e"/><stop offset="1" stop-color="#e0828f"/></linearGradient></defs><circle cx="32" cy="32" r="24" fill="none" stroke="url(#ga)" stroke-width="1.2" stroke-dasharray="2 3"/><circle cx="32" cy="32" r="17" fill="none" stroke="url(#ga)" stroke-width="1"/><path d="M38 20a13 13 0 1 0 0 24a10 10 0 1 1 0-24z" fill="url(#ga)" opacity=".9"/><circle cx="50" cy="16" r="1.6" fill="#f6c48e"/><circle cx="14" cy="48" r="1.2" fill="#e0828f"/></svg><em>PAST LIFE</em><b>溯前世</b><small>你的上一世<br>是谁，在何处，为何事</small><i class="zgo">开启 <span>→</span></i></button>
+      <button class="zmd p" data-mode="p"><svg class="zem" viewBox="0 0 64 64"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2a2b4"/><stop offset="1" stop-color="#b9a4f0"/></linearGradient></defs><circle cx="24" cy="32" r="13" fill="none" stroke="url(#gb)" stroke-width="1.4"/><circle cx="40" cy="32" r="13" fill="none" stroke="url(#gb)" stroke-width="1.4"/><path d="M6 44 C20 30, 44 34, 58 18" fill="none" stroke="#e0606c" stroke-width="1.4" stroke-linecap="round"/><circle cx="24" cy="32" r="2.4" fill="#f6c48e"/><circle cx="40" cy="32" r="2.4" fill="#f2a2b4"/></svg><em>DESTINY</em><b>问前缘</b><small>你与那个人<br>上一世是什么关系</small><i class="zgo">牵线 <span>→</span></i></button>
     </div>
     <div class="sh"><b>三生簿</b><small id="bkN">RECORDS</small></div>
     <div class="bk" id="book"></div>
@@ -525,12 +566,32 @@ document.body.classList.add('op');
 var t0=Date.now(),entered=false;
 $('#sOpen').onclick=function(){if(entered)return;var el=(performance.now()-gT0)/1000;
  if(el<6.2&&!$('#sOpen').classList.contains('skip')){$('#sOpen').classList.add('skip');if(el<MEET+.15){gT0-=(MEET+.15-el)*1000;TA=[];TB=[]}return}
- entered=true;$('#sOpen').classList.add('go');var w0=performance.now();(function wp(n){warp=Math.min(1,Math.max(0,(n-w0)/1100));warp=warp*warp;if(warp<1&&gRun)requestAnimationFrame(wp)})(w0);
+ entered=true;$('#sOpen').classList.add('zgone');var w0=performance.now();(function wp(n){warp=Math.min(1,Math.max(0,(n-w0)/1100));warp=warp*warp;if(warp<1&&gRun)requestAnimationFrame(wp)})(w0);
  setTimeout(function(){$('#flash').classList.add('on')},650);setTimeout(function(){gRun=false;document.body.classList.remove('op');show('sHome');renderBook()},1250)};
 
+
+/* ---------- home hero sky ---------- */
+var HC=$('#hcv'),hx=HC.getContext('2d'),HS=[],HA=[],HB=[],hT0=performance.now();
+for(var i2=0;i2<70;i2++)HS.push({x:Math.random(),y:Math.random()*.8,z:Math.random()*1.1+.3,p:Math.random()*6.28,s:.6+Math.random()*1.8});
+function hsz(){var r=HC.getBoundingClientRect();HC.width=r.width*DPR;HC.height=r.height*DPR;hx.setTransform(DPR,0,0,DPR,0,0);HC._w=r.width;HC._h=r.height}
+function hg(x,y,rad,col,al){var g=hx.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');hx.globalAlpha=al;hx.fillStyle=g;hx.beginPath();hx.arc(x,y,rad,0,6.283);hx.fill()}
+function hloop(now){requestAnimationFrame(hloop);if(!$('#sHome').classList.contains('on'))return;if(!HC._w||HC._w<10)hsz();var w=HC._w,h=HC._h,t=(now-hT0)/1000;
+ hx.globalCompositeOperation='source-over';hx.globalAlpha=1;hx.clearRect(0,0,w,h);hx.globalCompositeOperation='lighter';
+ HS.forEach(function(q){hx.globalAlpha=.25+.45*Math.abs(Math.sin(q.p+t*q.s*.6));hx.fillStyle='#fff';hx.beginPath();hx.arc(q.x*w,q.y*h,q.z,0,6.283);hx.fill()});
+ var cx=w*.72,cy=h*.36,R=Math.min(w,h)*.2,a=t*.55;
+ hg(cx,cy,R*2.2,'#ffc2d6',.22);
+ hx.globalAlpha=.25;hx.strokeStyle='#ffe3c4';hx.lineWidth=.8;hx.beginPath();hx.ellipse(cx,cy,R,R*.42,-.3,0,6.283);hx.stroke();
+ function pt(an){var x=Math.cos(an)*R,y=Math.sin(an)*R*.42,c=Math.cos(-.3),s=Math.sin(-.3);return[cx+x*c-y*s,cy+x*s+y*c]}
+ var A=pt(a),B=pt(a+Math.PI);HA.push(A);HB.push(B);if(HA.length>28){HA.shift();HB.shift()}
+ [[HA,'#ffd59a'],[HB,'#ff9fc4']].forEach(function(o){var T=o[0];for(var k=1;k<T.length;k++){hx.globalAlpha=k/T.length*.5;hx.strokeStyle=o[1];hx.lineWidth=k/T.length*2;hx.beginPath();hx.moveTo(T[k-1][0],T[k-1][1]);hx.lineTo(T[k][0],T[k][1]);hx.stroke()}});
+ var lg=hx.createLinearGradient(A[0],A[1],B[0]+.01,B[1]+.01);lg.addColorStop(0,'#ffe0a8');lg.addColorStop(.5,'#ff6f8f');lg.addColorStop(1,'#ffb3d0');
+ hx.globalAlpha=.85;hx.strokeStyle=lg;hx.lineWidth=1.3;hx.shadowColor='#ff7f9b';hx.shadowBlur=10;var mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,sg=.12*Math.sin(t*1.3);hx.beginPath();hx.moveTo(A[0],A[1]);hx.quadraticCurveTo(mx-(B[1]-A[1])*sg,my+(B[0]-A[0])*sg,B[0],B[1]);hx.stroke();hx.shadowBlur=0;
+ [[A,'#ffcf8a'],[B,'#ff8fbd']].forEach(function(o){var p=o[0];hg(p[0],p[1],20,o[1],.6);hg(p[0],p[1],6,'#ffffff',.95);hx.globalAlpha=1;hx.fillStyle='#fff';hx.beginPath();hx.arc(p[0],p[1],1.8,0,6.283);hx.fill()});
+ hx.globalCompositeOperation='source-over'}
+addEventListener('resize',function(){HC._w=0});requestAnimationFrame(hloop);
 /* ---------- home ---------- */
 function renderBook(){var L=list(),b=$('#book');$('#bkN').textContent=L.length?L.length+' 卷':'RECORDS';
- if(!L.length){b.innerHTML='<div class="none">簿上尚无记载<br>去照一照你的前世吧</div>';return}
+ if(!L.length){b.innerHTML='<div class="znone"><svg viewBox="0 0 120 80"><defs><linearGradient id="gn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6c48e"/><stop offset="1" stop-color="#e0828f"/></linearGradient></defs><path d="M60 22 C46 14 26 14 14 20 V66 C26 60 46 60 60 68 C74 60 94 60 106 66 V20 C94 14 74 14 60 22Z" fill="#fffaf6" stroke="url(#gn)" stroke-width="1.4"/><path d="M60 22 V68" stroke="url(#gn)" stroke-width="1.2"/><path d="M24 30 H50 M24 38 H46 M24 46 H50 M70 30 H96 M74 38 H96 M70 46 H96" stroke="#e9c2b8" stroke-width="1.2" stroke-linecap="round"/><path d="M60 4 l2 5 5 2 -5 2 -2 5 -2-5 -5-2 5-2z" fill="#f6c48e"/></svg><b>三生簿上，尚无一字</b><small>照见的每一世，都会落笔于此</small><button class="zcta" data-mode="s">照一照我的前世</button></div>';[].forEach.call(b.querySelectorAll('[data-mode]'),function(x){x.onclick=function(){openForm(x.dataset.mode)}});return}
  b.innerHTML=L.map(function(r,i){var v=r.v||{},p=r.m==='p';var t=p?(r.in.aName+' × '+r.in.bName):(v.dynasty?v.dynasty+' · ':'')+(v.identity||'');var s=p?((v.relation||'前缘')+' · 缘分 '+(v.score||'?')):((v.name||'')+' · '+r.in.aName+'的前世');
   return'<button class="it'+(p?' p':'')+'" data-i="'+i+'"><div class="sl">'+(p?'缘':'世')+'</div><div class="if"><b>'+esc(t)+'</b><small>'+esc(s)+'</small></div><i>›</i></button>'}).join('');
  [].forEach.call(b.querySelectorAll('.it'),function(e){e.onclick=function(){var r=list()[+e.dataset.i];if(r){curIdx=+e.dataset.i;renderRes(r);show('sRes')}}})}
