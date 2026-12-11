@@ -8,6 +8,7 @@ body{-webkit-font-smoothing:antialiased;font-family:-apple-system,"PingFang SC",
 button,input,textarea{font:inherit;color:inherit;background:none;border:0;outline:0;-webkit-appearance:none}
 input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 img{display:block}
+i,em{font-style:normal}
 .av{display:inline-grid;place-items:center;border-radius:50%;overflow:hidden;background:#e9e7e3;flex:none;width:32px;height:32px;vertical-align:middle}
 .av img{width:100%;height:100%;object-fit:cover}
 .av b{font-weight:500;font-size:13px;color:#77736b}
@@ -78,7 +79,7 @@ body{background:#fff;color:var(--ink);font-size:15px}
 .bn{height:150px;background:linear-gradient(135deg,#efe4d6,#dfe6ec);position:relative;background-size:cover;background-position:center}
 .bn button{position:absolute;right:12px;bottom:10px;font-size:11px;color:#fff;background:rgba(0,0,0,.3);padding:3px 9px;border-radius:10px}
 .pf{padding:0 18px 16px;border-bottom:8px solid #f7f6f4}
-.pf .av{width:78px;height:78px;margin-top:-39px;border:3px solid #fff}
+.pf .av{width:78px;height:78px;margin-top:-39px;border:3px solid #fff;position:relative;z-index:2;box-shadow:0 6px 18px -8px rgba(0,0,0,.25)}.pf .av b{font-size:26px}
 .pf h2{font-size:20px;margin-top:10px;font-weight:600}
 .pf .bio{font-size:13.5px;color:#55524d;margin-top:6px;line-height:1.6;min-height:20px}
 .pf .bio:empty:before{content:"点击填写简介";color:#c3bfb8}
