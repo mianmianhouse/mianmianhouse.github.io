@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d14">
+<title>前世今生</title>
+<style>
+:root{--bg:#0b0d14;--ink:#ece6da;--mut:#8c8a94;--gold:#d8c08a;--gold2:#a88d58;--red:#c2453a;--line:#d8c08a26;--card:#ffffff08;--serif:"Songti SC","Noto Serif CJK SC","STSong","SimSun",Georgia,serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input,textarea{font:inherit;color:inherit;-webkit-user-select:text;user-select:text}
+#dust{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.bgx{position:fixed;inset:0;z-index:0;background:radial-gradient(90% 60% at 50% 38%,#1c2133 0%,#11141f 45%,#0b0d14 80%)}
+.bgx:after{content:"";position:absolute;inset:-50%;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+.mist{position:fixed;left:-20%;right:-20%;bottom:-10%;height:45%;z-index:0;pointer-events:none;background:radial-gradient(50% 60% at 30% 70%,#8ea0c812,transparent 70%),radial-gradient(45% 50% at 75% 80%,#d8c08a0c,transparent 70%);animation:mv 18s ease-in-out infinite alternate}
+@keyframes mv{to{transform:translateX(8%)}}
+.scr{position:fixed;inset:0;z-index:1;display:none}
+.scr.on{display:block}
+.pane{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 64px) 20px calc(env(safe-area-inset-bottom) + 40px)}
+.fade{animation:fin .7s cubic-bezier(.2,.75,.2,1)}
+@keyframes fin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hd{position:fixed;left:0;right:0;top:0;z-index:5;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;display:flex;align-items:center;background:linear-gradient(#0b0d14ee,#0b0d1400)}
+.ib{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:#ffffff08;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.ib svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hd .tt{flex:1;text-align:center;font-family:var(--serif);font-size:16px;letter-spacing:8px;padding-left:8px;color:var(--gold)}
+.hd .sp{width:38px}
+
+/* ================= OPENING ================= */
+#sOpen{background:transparent}
+.op{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.wheel{position:relative;width:min(78vw,330px);aspect-ratio:1;transition:transform 1.4s cubic-bezier(.6,0,.2,1),opacity 1.2s}
+.wheel svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.r1{stroke:var(--gold);stroke-width:.6;fill:none;stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 2.6s cubic-bezier(.6,0,.2,1) .3s forwards}
+.r2{stroke:#d8c08a55;stroke-width:.4;fill:none;stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 2.6s cubic-bezier(.6,0,.2,1) .8s forwards}
+.r3{stroke:#d8c08a33;stroke-width:.4;fill:none;stroke-dasharray:2 4;opacity:0;animation:fo 1.5s 1.8s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fo{to{opacity:1}}
+.spinA{transform-origin:50% 50%;animation:rot 60s linear infinite}
+.spinB{transform-origin:50% 50%;animation:rot 90s linear infinite reverse}
+@keyframes rot{to{transform:rotate(360deg)}}
+.zhi text{font-family:var(--serif);font-size:7px;fill:var(--gold);opacity:0;animation:fo .8s forwards}
+.tick{stroke:#d8c08a66;stroke-width:.4;opacity:0;animation:fo 1s 2.2s forwards}
+.moon{position:absolute;left:50%;top:50%;width:38%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.4);border-radius:50%;opacity:0;
+background:radial-gradient(circle at 38% 34%,#fffaf0 0%,#efe4c8 35%,#c9b88f 70%,#8f7e58 100%);box-shadow:0 0 60px #f3e6c255,0 0 140px #d8c08a33;animation:mo 2.4s cubic-bezier(.2,.8,.2,1) 1.6s forwards}
+.moon:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 62% 60%,#0000 0 28%,#7d6b4818 40%,#0000 55%),radial-gradient(circle at 30% 66%,#7d6b4822 0 8%,#0000 12%),radial-gradient(circle at 66% 30%,#7d6b481c 0 6%,#0000 10%)}
+@keyframes mo{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.thread{position:absolute;left:50%;top:50%;width:160%;height:2px;transform:translate(-50%,-50%) rotate(-14deg);pointer-events:none}
+.thread path{stroke:var(--red);stroke-width:1.2;fill:none;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.2s cubic-bezier(.6,0,.2,1) 3.1s forwards;filter:drop-shadow(0 0 4px #c2453a)}
+.ttl{margin-top:44px;display:flex;gap:18px;font-family:var(--serif);font-size:38px;font-weight:600;letter-spacing:0}
+.ttl span{opacity:0;filter:blur(12px);transform:translateY(8px);animation:ch 1.4s cubic-bezier(.2,.8,.2,1) forwards;background:linear-gradient(180deg,#fff8e6,#d8c08a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ttl i{width:1px;background:linear-gradient(transparent,var(--gold),transparent);opacity:0;animation:fo 1s 4.2s forwards}
+@keyframes ch{to{opacity:1;filter:blur(0);transform:none}}
+.verse{margin-top:16px;font-family:var(--serif);font-size:13px;letter-spacing:6px;color:var(--mut);opacity:0;animation:fo 1.6s 4.6s forwards;padding-left:6px}
+.enter{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 64px);text-align:center;font-size:12px;letter-spacing:8px;color:var(--gold);opacity:0;animation:fo 1s 5.4s forwards,br 2.4s 6.4s ease-in-out infinite;padding-left:8px}
+@keyframes br{50%{opacity:.35}}
+.enter:before,.enter:after{content:"";display:inline-block;width:28px;height:1px;background:var(--gold);vertical-align:middle;margin:0 14px;opacity:.5}
+#sOpen.go .wheel{transform:scale(3.2);opacity:0}
+#sOpen.go .ttl,#sOpen.go .verse,#sOpen.go .enter{transition:opacity .6s;opacity:0!important;animation:none}
+.flash{position:fixed;inset:0;z-index:40;pointer-events:none;background:radial-gradient(circle,#fff8e6,#d8c08a88 40%,#0b0d14 80%);opacity:0}
+.flash.on{animation:fl 1.4s ease forwards}
+@keyframes fl{30%{opacity:.9}100%{opacity:0}}
+#sOpen.skip *{animation-delay:0s!important;animation-duration:.01s!important}
+#sOpen.skip .spinA,#sOpen.skip .spinB{animation-duration:60s!important}
+#sOpen.skip .enter{animation:fo .3s forwards,br 2.4s .3s ease-in-out infinite!important}
+
+/* ================= HOME ================= */
+.hero{position:relative;height:250px;border-radius:28px;overflow:hidden;margin-top:6px;border:1px solid var(--line);
+background:radial-gradient(70% 90% at 70% 30%,#2a3148 0%,#161a28 60%,#10131c 100%)}
+.hero .stone{position:absolute;left:26px;bottom:-30px;width:120px;height:230px;border-radius:60px 70px 20px 20px;
+background:radial-gradient(circle at 35% 25%,#5b6072,#33374a 50%,#1b1e2a);box-shadow:inset -10px -10px 30px #0008,inset 8px 8px 20px #ffffff10,0 20px 40px #0009}
+.hero .stone b{position:absolute;left:50%;top:44px;transform:translateX(-50%);writing-mode:vertical-rl;font-family:var(--serif);font-size:22px;letter-spacing:10px;color:#c2453acc;text-shadow:0 1px 0 #0006,0 -1px 0 #ffffff14}
+.hero .mn{position:absolute;right:30px;top:30px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fffaf0,#e9dcbc 45%,#b9a77e);box-shadow:0 0 40px #f3e6c244}
+.hero .tx{position:absolute;right:26px;bottom:28px;text-align:right}
+.hero .tx h1{margin:0;font-family:var(--serif);font-size:28px;font-weight:600;letter-spacing:6px}
+.hero .tx p{margin:8px 0 0;font-size:11px;letter-spacing:3px;color:var(--mut);line-height:1.8}
+.hero .rt{position:absolute;left:0;right:0;top:118px;height:1px;background:linear-gradient(90deg,transparent,#c2453a 30%,#c2453a 70%,transparent);opacity:.55;transform:rotate(-8deg)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 26px}
+.md{position:relative;padding:20px 16px 18px;border-radius:22px;text-align:left;border:1px solid var(--line);background:linear-gradient(160deg,#ffffff0d,#ffffff03);overflow:hidden}
+.md:active{transform:scale(.98)}
+.md .gl{position:absolute;right:-20px;top:-20px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,#d8c08a30,transparent 70%)}
+.md.p .gl{background:radial-gradient(circle,#c2453a40,transparent 70%)}
+.md em{display:block;font-style:normal;font-size:9px;letter-spacing:3px;color:var(--gold);opacity:.8}
+.md b{display:block;font-family:var(--serif);font-size:21px;letter-spacing:4px;margin:10px 0 6px}
+.md small{font-size:11px;color:var(--mut);line-height:1.6}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 12px}
+.sh b{font-family:var(--serif);font-size:16px;letter-spacing:4px}
+.sh small{font-size:9px;letter-spacing:3px;color:var(--gold)}
+.bk{display:flex;flex-direction:column;gap:10px}
+.it{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid #ffffff0c;text-align:left;width:100%}
+.it .sl{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-family:var(--serif);font-size:16px;color:#f5e9e6;background:linear-gradient(145deg,#c9554a,#8f2c24);box-shadow:0 4px 10px #c2453a33}
+.it.p .sl{background:linear-gradient(145deg,#e1c98f,#9f8450);color:#2b2214}
+.it .if{flex:1;min-width:0}
+.it .if b{display:block;font-family:var(--serif);font-size:15px;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .if small{font-size:11px;color:var(--mut)}
+.it i{color:var(--mut);font-style:normal}
+.none{text-align:center;padding:26px 0;font-size:12px;color:var(--mut);letter-spacing:2px;line-height:2}
+.foot{margin-top:28px;text-align:center;font-size:10px;letter-spacing:2px;color:#ffffff30;line-height:1.8}
+
+/* ================= FORM ================= */
+.fh{text-align:center;margin:4px 0 22px}
+.fh b{font-family:var(--serif);font-size:24px;letter-spacing:6px;padding-left:6px}
+.fh p{margin:8px 0 0;font-size:12px;color:var(--mut);letter-spacing:2px}
+.box{padding:18px 16px;border-radius:22px;background:var(--card);border:1px solid var(--line);margin-bottom:14px}
+.box h3{margin:0 0 14px;font-family:var(--serif);font-size:14px;letter-spacing:4px;font-weight:600;color:var(--gold);display:flex;align-items:center;gap:8px}
+.box h3:before{content:"";width:5px;height:5px;transform:rotate(45deg);background:var(--red)}
+.fd{margin-bottom:14px}.fd:last-child{margin-bottom:0}
+.fd label{display:block;font-size:11px;letter-spacing:2px;color:var(--mut);margin:0 0 7px 2px}
+.fd input,.fd textarea{width:100%;border:1px solid #ffffff14;background:#00000038;border-radius:14px;padding:12px 14px;font-size:15px;outline:none;-webkit-appearance:none;appearance:none}
+.fd input:focus,.fd textarea:focus{border-color:#d8c08a77}
+.fd textarea{min-height:84px;resize:none;line-height:1.6}
+.fd input[type=date]{min-height:46px;color-scheme:dark}
+.cps{display:flex;flex-wrap:wrap;gap:8px}
+.cp{height:36px;padding:0 15px;border-radius:18px;font-size:13px;color:var(--mut);border:1px solid #ffffff14;background:#00000030;transition:.2s}
+.cp.on{color:#2b2214;background:linear-gradient(135deg,#f3e4bd,#c4a96f);border-color:transparent;font-weight:600}
+.cps.g4{display:grid;grid-template-columns:repeat(4,1fr)}
+.cps.g4 .cp{padding:0;font-size:12px;height:46px;line-height:1.25}
+.cps.g4 .cp small{display:block;font-size:9px;opacity:.7;font-weight:400}
+.go{width:100%;height:58px;border-radius:20px;margin-top:8px;font-family:var(--serif);font-size:17px;letter-spacing:6px;color:#2b2214;font-weight:600;
+background:linear-gradient(135deg,#fbf0d2,#d8c08a 50%,#a88d58);box-shadow:0 12px 30px #d8c08a2a;position:relative;overflow:hidden}
+.go:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffffaa,transparent);animation:shn 3.4s ease-in-out infinite}
+@keyframes shn{60%,100%{left:130%}}
+.go:active{transform:scale(.98)}
+.note{text-align:center;font-size:10px;color:#ffffff40;margin-top:14px;letter-spacing:1px;line-height:1.7}
+
+/* ================= RITUAL ================= */
+#sRit .rw{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mir{position:relative;width:min(70vw,280px);aspect-ratio:1}
+.mir .fr{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#a88d58,#fbf0d2,#a88d58,#6f5a33,#a88d58,#fbf0d2,#a88d58);padding:6px;-webkit-mask:radial-gradient(circle,#0000 calc(50% - 8px),#000 calc(50% - 7px));mask:radial-gradient(circle,#0000 calc(50% - 8px),#000 calc(50% - 7px));animation:rot 8s linear infinite;filter:drop-shadow(0 0 10px #d8c08a66)}
+.mir .gl{position:absolute;inset:10px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 45%,#2c3550,#121624 70%);box-shadow:inset 0 0 40px #000}
+.mir .gl i{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid #d8c08a66;transform:translate(-50%,-50%);animation:rip 3s ease-out infinite;width:10%;height:10%;opacity:0}
+.mir .gl i:nth-child(2){animation-delay:1s}.mir .gl i:nth-child(3){animation-delay:2s}
+@keyframes rip{0%{width:6%;height:6%;opacity:.9}100%{width:120%;height:120%;opacity:0}}
+.mir .gl b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--serif);font-size:44px;color:#d8c08a;opacity:.15;animation:zz 3.2s ease-in-out infinite}
+@keyframes zz{50%{opacity:.5;transform:translate(-50%,-50%) scale(1.08)}}
+.mir svg{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px)}
+.mir svg text{font-family:var(--serif);font-size:7px;fill:#d8c08a99}
+.rtx{margin-top:46px;font-family:var(--serif);font-size:15px;letter-spacing:6px;color:var(--ink);min-height:24px;transition:opacity .5s;padding-left:6px}
+.rsub{margin-top:10px;font-size:10px;letter-spacing:4px;color:var(--mut)}
+
+/* ================= RESULT ================= */
+.scroll{position:relative;margin:2px 0 18px;padding:34px 22px 30px;border-radius:6px;color:#2a2219;
+background:linear-gradient(180deg,#efe5cf,#e7dbc0 50%,#e2d4b6);box-shadow:0 30px 60px #000a,inset 0 0 60px #a88d5833;transform-origin:50% 0;animation:unroll 1.3s cubic-bezier(.2,.8,.2,1)}
+.scroll:before,.scroll:after{content:"";position:absolute;left:-8px;right:-8px;height:16px;border-radius:8px;background:linear-gradient(180deg,#5a3c22,#2e1d10 60%,#4a3019);box-shadow:0 4px 8px #0006}
+.scroll:before{top:-10px}.scroll:after{bottom:-10px}
+@keyframes unroll{from{clip-path:inset(0 0 100% 0);transform:translateY(-10px)}to{clip-path:inset(0 0 0 0);transform:none}}
+.scroll .tex{position:absolute;inset:0;opacity:.35;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E")}
+.scroll>*{position:relative}
+.seal{position:absolute;right:18px;top:22px;width:54px;height:54px;border:2px solid #b43a2f;border-radius:6px;color:#b43a2f;display:grid;place-items:center;font-family:var(--serif);font-size:15px;line-height:1.1;text-align:center;transform:rotate(8deg);opacity:.85;letter-spacing:2px}
+.dyn{font-size:11px;letter-spacing:4px;color:#7a6a52}
+.idt{font-family:var(--serif);font-size:28px;font-weight:700;letter-spacing:4px;margin:10px 0 4px;line-height:1.3;padding-right:60px}
+.pnm{font-family:var(--serif);font-size:14px;color:#6a5a44;letter-spacing:3px}
+.kw{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.kw span{font-size:11px;padding:4px 10px;border:1px solid #a88d5888;border-radius:12px;color:#6a5a44}
+.vs{margin:24px -6px;padding:18px 0;border-top:1px solid #a88d5866;border-bottom:1px solid #a88d5866;text-align:center;font-family:var(--serif);font-size:16px;line-height:2.1;letter-spacing:4px;color:#3a2e20}
+.vs small{display:block;font-size:10px;letter-spacing:6px;color:#b43a2f;margin-bottom:6px}
+.blk{margin-top:22px}
+.blk h4{margin:0 0 10px;font-family:var(--serif);font-size:14px;letter-spacing:5px;color:#b43a2f;display:flex;align-items:center;gap:8px}
+.blk h4:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#b43a2f55,transparent)}
+.blk p{margin:0;font-family:var(--serif);font-size:15px;line-height:2;color:#2f261b;text-align:justify;white-space:pre-wrap;-webkit-user-select:text;user-select:text}
+.lg{display:grid;gap:10px}
+.lg div{display:flex;gap:12px;padding:12px;border-radius:10px;background:#a88d5818;border:1px solid #a88d5833}
+.lg b{flex:none;width:22px;writing-mode:vertical-rl;font-family:var(--serif);font-size:14px;letter-spacing:3px;color:#b43a2f}
+.lg span{font-family:var(--serif);font-size:14px;line-height:1.8;color:#2f261b}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:18px 0 4px;text-align:center}
+.pair div b{display:block;font-family:var(--serif);font-size:18px;letter-spacing:2px}
+.pair div small{font-size:11px;color:#6a5a44}
+.pair i{font-style:normal;color:#b43a2f;font-family:var(--serif);font-size:13px;letter-spacing:2px;writing-mode:vertical-rl}
+.yuan{margin-top:16px;text-align:center}
+.yuan small{font-size:10px;letter-spacing:4px;color:#7a6a52}
+.yuan b{display:block;font-family:var(--serif);font-size:40px;color:#b43a2f;font-weight:700;margin:2px 0}
+.yuan .m{height:4px;border-radius:2px;background:#a88d5833;overflow:hidden;margin:0 30px}
+.yuan .m i{display:block;height:100%;background:linear-gradient(90deg,#d97a6c,#b43a2f);width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1) .6s}
+.sig{margin-top:26px;text-align:right;font-family:var(--serif);font-size:12px;letter-spacing:3px;color:#7a6a52}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ab{height:50px;border-radius:16px;font-size:14px;letter-spacing:3px;border:1px solid var(--line);background:#ffffff08}
+.ab.pr{grid-column:1/-1;font-family:var(--serif);font-size:16px;letter-spacing:6px;color:#2b2214;font-weight:600;border:0;background:linear-gradient(135deg,#fbf0d2,#d8c08a 50%,#a88d58)}
+.ab.dl{color:#d98b82}
+
+/* sheet & toast */
+.mask{position:fixed;inset:0;z-index:20;background:#000b;opacity:0;pointer-events:none;transition:.3s}
+.mask.on{opacity:1;pointer-events:auto}
+.sht{position:fixed;left:0;right:0;bottom:0;z-index:21;background:linear-gradient(180deg,#1d2130,#131622);border-radius:26px 26px 0 0;border-top:1px solid var(--line);padding:22px 22px calc(env(safe-area-inset-bottom) + 24px);transform:translateY(105%);transition:transform .42s cubic-bezier(.2,.85,.2,1);text-align:center}
+.sht.on{transform:none}
+.sht h4{margin:0 0 8px;font-family:var(--serif);font-size:18px;letter-spacing:4px;color:var(--gold)}
+.sht p{margin:0 0 20px;font-size:13px;color:var(--mut);line-height:1.8}
+.sht .acts .ab{height:48px}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 62px);transform:translate(-50%,-10px);z-index:50;padding:10px 18px;border-radius:20px;background:#ece6da;color:#141722;font-size:13px;opacity:0;transition:.3s;pointer-events:none;max-width:86vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="bgx"></div><div class="mist"></div><canvas id="dust"></canvas>
+<div class="flash" id="flash"></div>
+
+<!-- ============ OPENING ============ -->
+<section class="scr on" id="sOpen">
+  <div class="op">
+    <div class="wheel" id="wheel">
+      <svg viewBox="-110 -110 220 220">
+        <circle class="r1" r="100"/>
+        <g class="spinA"><circle class="r3" r="92"/><g class="zhi" id="zhi"></g><g id="ticks"></g></g>
+        <g class="spinB"><circle class="r2" r="70"/><circle class="r2" r="66" style="stroke-dasharray:1 5;stroke-dashoffset:0;opacity:.6"/></g>
+      </svg>
+      <div class="moon"></div>
+      <svg class="thread" viewBox="0 0 600 2" preserveAspectRatio="none"><path d="M0 1 L600 1"/></svg>
+    </div>
+    <div class="ttl" id="ttl"><span style="animation-delay:3.4s">前</span><span style="animation-delay:3.65s">世</span><i></i><span style="animation-delay:3.95s">今</span><span style="animation-delay:4.2s">生</span></div>
+    <div class="verse">三生石上旧精魂</div>
+  </div>
+  <div class="enter">轻触 · 入轮回</div>
+</section>
+
+<!-- ============ HOME ============ -->
+<section class="scr" id="sHome">
+  <div class="hd"><button class="ib" data-back><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tt">前世今生</div><div class="sp"></div></div>
+  <div class="pane">
+    <div class="hero fade">
+      <div class="mn"></div><div class="rt"></div>
+      <div class="stone"><b>三生石</b></div>
+      <div class="tx"><h1>照见前尘</h1><p>一念回溯 · 千年一瞬<br>今生种种，皆有来处</p></div>
+    </div>
+    <div class="modes fade">
+      <button class="md" data-mode="s"><div class="gl"></div><em>PAST LIFE</em><b>溯前世</b><small>看看你上一世，<br>是谁，在何处，为何事</small></button>
+      <button class="md p" data-mode="p"><div class="gl"></div><em>DESTINY</em><b>问前缘</b><small>你与那个人，<br>上一世是什么关系</small></button>
+    </div>
+    <div class="sh"><b>三生簿</b><small id="bkN">RECORDS</small></div>
+    <div class="bk" id="book"></div>
+    <div class="foot">由你在「设置 › 聊天 API」里填的模型推演<br>前尘如梦，仅供一笑</div>
+  </div>
+</section>
+
+<!-- ============ FORM ============ -->
+<section class="scr" id="sForm">
+  <div class="hd"><button class="ib" data-home><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tt" id="fTt">溯前世</div><div class="sp"></div></div>
+  <div class="pane" id="fPane">
+    <div class="fh"><b id="fH">报上今生</b><p id="fP">名字与生辰，是找回前世的线索</p></div>
+    <div class="box"><h3 id="aH">今生的你</h3>
+      <div class="fd"><label>名字</label><input id="aName" maxlength="12" placeholder="真名或常用的名字"></div>
+      <div class="fd"><label>性别</label><div class="cps" id="aSex"></div></div>
+      <div class="fd"><label>生辰</label><input id="aBirth" type="date"></div>
+      <div class="fd"><label>时辰（不知道可不选）</label><div class="cps g4" id="aHour"></div></div>
+    </div>
+    <div class="box" id="bBox" style="display:none"><h3>那个人</h3>
+      <div class="fd"><label>名字</label><input id="bName" maxlength="12" placeholder="TA 的名字"></div>
+      <div class="fd"><label>性别</label><div class="cps" id="bSex"></div></div>
+      <div class="fd"><label>生辰（可不填）</label><input id="bBirth" type="date"></div>
+      <div class="fd"><label>今生你们是</label><div class="cps" id="bRel"></div></div>
+    </div>
+    <div class="box"><h3>心中所问</h3>
+      <div class="fd"><label id="qL">此生的执念或困惑（可不填）</label><textarea id="q" maxlength="200" placeholder="比如：为什么总是怕被丢下？为什么一见水就安心？"></textarea></div>
+      <div class="fd"><label>前世之境</label><div class="cps" id="sty"></div></div>
+    </div>
+    <button class="go" id="goBtn">入 轮 回 镜</button>
+    <div class="note">推演由 AI 生成，前尘如梦，仅供娱乐</div>
+  </div>
+</section>
+
+<!-- ============ RITUAL ============ -->
+<section class="scr" id="sRit">
+  <div class="rw">
+    <div class="mir">
+      <svg viewBox="-110 -110 220 220"><g class="spinA" id="rz"></g></svg>
+      <div class="fr"></div>
+      <div class="gl"><i></i><i></i><i></i><b>镜</b></div>
+    </div>
+    <div class="rtx" id="rtx">翻阅三生簿</div>
+    <div class="rsub">请 静 心 片 刻</div>
+  </div>
+</section>
+
+<!-- ============ RESULT ============ -->
+<section class="scr" id="sRes">
+  <div class="hd"><button class="ib" data-home><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tt" id="rTt">前世</div><div class="sp"></div></div>
+  <div class="pane" id="rPane"></div>
+</section>
+
+<div class="mask" id="mask"></div>
+<div class="sht" id="sht"><h4 id="shT"></h4><p id="shP"></p><div class="acts"><button class="ab" id="shNo">取消</button><button class="ab pr" style="grid-column:auto" id="shYes">确定</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},LS=localStorage;
+function g(k){return LS.getItem(k)||''}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(t,ms){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},ms||2400)}
+function list(){try{return JSON.parse(g('past_list')||'[]')}catch(e){return[]}}
+function saveList(L){try{LS.setItem('past_list',JSON.stringify(L.slice(0,40)));return true}catch(e){toast('存储空间满了');return false}}
+function show(id){['sOpen','sHome','sForm','sRit','sRes'].forEach(function(k){$('#'+k).classList.toggle('on',k===id)});var p=$('#'+id+' .pane');if(p){p.scrollTop=0;[].forEach.call(p.children,function(c){c.classList.remove('fade');void c.offsetWidth;c.classList.add('fade')})}}
+var sheetCb=null;function ask(t,p,y,cb){$('#shT').textContent=t;$('#shP').textContent=p;$('#shYes').textContent=y||'确定';sheetCb=cb;$('#sht').classList.add('on');$('#mask').classList.add('on')}
+function closeSheet(){$('#sht').classList.remove('on');$('#mask').classList.remove('on')}
+$('#mask').onclick=closeSheet;$('#shNo').onclick=closeSheet;$('#shYes').onclick=function(){closeSheet();sheetCb&&sheetCb()};
+
+/* ---------- dust ---------- */
+var DPR=Math.min(2,devicePixelRatio||1),cv=$('#dust'),cx=cv.getContext('2d'),W,H,PT=[],pull=1;
+function sz(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
+sz();addEventListener('resize',sz);
+for(var i=0;i<90;i++)PT.push({a:Math.random()*6.28,d:60+Math.random()*Math.max(innerWidth,innerHeight)*.7,s:.0006+Math.random()*.0016,r:Math.random()*1.4+.3,p:Math.random()*6.28,dr:.02+Math.random()*.08});
+(function lp(){cx.clearRect(0,0,W,H);var ox=W/2,oy=H*.42;PT.forEach(function(q){q.a+=q.s*pull;q.d-=q.dr*pull;if(q.d<30){q.d=Math.max(W,H)*.7;q.a=Math.random()*6.28}q.p+=.03;var x=ox+Math.cos(q.a)*q.d,y=oy+Math.sin(q.a)*q.d*.75;cx.globalAlpha=Math.min(1,q.d/200)*(.35+Math.sin(q.p)*.3);cx.fillStyle='#f0deb0';cx.beginPath();cx.arc(x,y,q.r,0,6.28);cx.fill()});requestAnimationFrame(lp)})();
+
+/* ---------- opening ---------- */
+var ZHI='子丑寅卯辰巳午未申酉戌亥'.split(''),ns='http://www.w3.org/2000/svg';
+function ring(gEl,r,delay,step){ZHI.forEach(function(z,k){var a=k/12*Math.PI*2-Math.PI/2,t=document.createElementNS(ns,'text');t.setAttribute('x',(Math.cos(a)*r).toFixed(2));t.setAttribute('y',(Math.sin(a)*r+2.5).toFixed(2));t.setAttribute('text-anchor','middle');t.setAttribute('transform','rotate('+(k*30)+' '+(Math.cos(a)*r).toFixed(2)+' '+(Math.sin(a)*r).toFixed(2)+')');if(delay!=null)t.style.animationDelay=(delay+k*step)+'s';t.textContent=z;gEl.appendChild(t)})}
+ring($('#zhi'),81,1.4,.11);ring($('#rz'),104);
+for(var k=0;k<72;k++){var a=k/72*Math.PI*2,l=document.createElementNS(ns,'line'),r1=k%6?95:93;l.setAttribute('x1',Math.cos(a)*r1);l.setAttribute('y1',Math.sin(a)*r1);l.setAttribute('x2',Math.cos(a)*97);l.setAttribute('y2',Math.sin(a)*97);l.setAttribute('class','tick');$('#ticks').appendChild(l)}
+var t0=Date.now(),entered=false;
+$('#sOpen').onclick=function(){if(entered)return;if(Date.now()-t0<5200&&!$('#sOpen').classList.contains('skip')){$('#sOpen').classList.add('skip');return}
+ entered=true;$('#sOpen').classList.add('go');pull=8;setTimeout(function(){$('#flash').classList.add('on')},700);setTimeout(function(){pull=1;show('sHome');renderBook()},1300)};
+
+/* ---------- home ---------- */
+function renderBook(){var L=list(),b=$('#book');$('#bkN').textContent=L.length?L.length+' 卷':'RECORDS';
+ if(!L.length){b.innerHTML='<div class="none">簿上尚无记载<br>去照一照你的前世吧</div>';return}
+ b.innerHTML=L.map(function(r,i){var v=r.v||{},p=r.m==='p';var t=p?(r.in.aName+' × '+r.in.bName):(v.dynasty?v.dynasty+' · ':'')+(v.identity||'');var s=p?((v.relation||'前缘')+' · 缘分 '+(v.score||'?')):((v.name||'')+' · '+r.in.aName+'的前世');
+  return'<button class="it'+(p?' p':'')+'" data-i="'+i+'"><div class="sl">'+(p?'缘':'世')+'</div><div class="if"><b>'+esc(t)+'</b><small>'+esc(s)+'</small></div><i>›</i></button>'}).join('');
+ [].forEach.call(b.querySelectorAll('.it'),function(e){e.onclick=function(){var r=list()[+e.dataset.i];if(r){curIdx=+e.dataset.i;renderRes(r);show('sRes')}}})}
+[].forEach.call(document.querySelectorAll('[data-mode]'),function(b){b.onclick=function(){openForm(b.dataset.mode)}});
+[].forEach.call(document.querySelectorAll('[data-home]'),function(b){b.onclick=function(){show('sHome');renderBook()}});
+[].forEach.call(document.querySelectorAll('[data-back]'),function(b){b.onclick=function(){try{if(parent!==window&&parent.closePast)return parent.closePast()}catch(e){}history.back()}});
+
+/* ---------- form ---------- */
+var F={aSex:'',aHour:'',bSex:'',bRel:'',sty:'随缘'},mode='s',editIn=null;
+var HOURS=[['子','23-1'],['丑','1-3'],['寅','3-5'],['卯','5-7'],['辰','7-9'],['巳','9-11'],['午','11-13'],['未','13-15'],['申','15-17'],['酉','17-19'],['戌','19-21'],['亥','21-23']];
+function chips(id,opts,key,html){var w=$('#'+id);w.innerHTML='';opts.forEach(function(o,k){var b=document.createElement('button');b.className='cp'+(F[key]===o?' on':'');if(html)b.innerHTML=html[k];else b.textContent=o;b.onclick=function(){F[key]=F[key]===o&&key!=='sty'?'':o;chips(id,opts,key,html)};w.appendChild(b)})}
+function drawChips(){chips('aSex',['男','女','不说'],'aSex');chips('bSex',['男','女','不说'],'bSex');chips('bRel',['恋人','暗恋','朋友','家人','冤家','陌生人'],'bRel');
+ chips('sty',['随缘','古风','仙侠','江湖','异域','近代'],'sty');chips('aHour',HOURS.map(function(h){return h[0]}),'aHour',HOURS.map(function(h){return h[0]+'时<small>'+h[1]+'点</small>'}))}
+function openForm(m,inp){mode=m;var p=m==='p';$('#fTt').textContent=p?'问前缘':'溯前世';$('#fH').textContent=p?'牵一根红线':'报上今生';$('#fP').textContent=p?'两个名字，一段前尘':'名字与生辰，是找回前世的线索';
+ $('#aH').textContent=p?'你':'今生的你';$('#bBox').style.display=p?'':'none';$('#qL').textContent=p?'想问这段缘的什么（可不填）':'此生的执念或困惑（可不填）';
+ $('#q').placeholder=p?'比如：为什么第一次见就觉得认识很久了？':'比如：为什么总是怕被丢下？为什么一见水就安心？';
+ var i=inp||{};$('#aName').value=i.aName||g('past_name');$('#aBirth').value=i.aBirth||g('past_birth');$('#bName').value=i.bName||'';$('#bBirth').value=i.bBirth||'';$('#q').value=i.q||'';
+ F={aSex:i.aSex||g('past_sex'),aHour:i.aHour||g('past_hour'),bSex:i.bSex||'',bRel:i.bRel||'',sty:i.sty||'随缘'};drawChips();show('sForm')}
+$('#goBtn').onclick=function(){var inp={aName:$('#aName').value.trim(),aBirth:$('#aBirth').value,aSex:F.aSex,aHour:F.aHour,bName:$('#bName').value.trim(),bBirth:$('#bBirth').value,bSex:F.bSex,bRel:F.bRel,q:$('#q').value.trim(),sty:F.sty};
+ if(!inp.aName){toast('先报上你的名字');$('#aName').focus();return}if(mode==='p'&&!inp.bName){toast('写下那个人的名字');$('#bName').focus();return}
+ LS.setItem('past_name',inp.aName);if(inp.aBirth)LS.setItem('past_birth',inp.aBirth);if(inp.aSex)LS.setItem('past_sex',inp.aSex);if(inp.aHour)LS.setItem('past_hour',inp.aHour);
+ run(mode,inp,null)};
+
+/* ---------- AI ---------- */
+function apiCfg(){var u=g('st_api_url').trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,''),k=g('st_api_key').trim();return u&&k?{u:u,k:k,m:g('st_api_model').trim()||'gpt-4o-mini'}:null}
+var STY={'随缘':'朝代与地域由你根据此人的名字与生辰自由感应，可以是中国任何朝代，偶尔也可以是异国。','古风':'设定在中国古代真实朝代（如唐、宋、明），市井或宫廷皆可。','仙侠':'设定在仙侠世界：宗门、修士、妖族、天劫、飞升。','江湖':'设定在武侠江湖：门派、侠客、恩怨、刀剑。','异域':'设定在异国古代：如波斯、威尼斯、京都、敦煌丝路、北欧。','近代':'设定在民国或近代：旧上海、北平、战火、留洋。'};
+function who(n,s,b,h){return n+(s&&s!=='不说'?'（'+s+'）':'')+(b?'，生于'+b:'')+(h?'，'+h+'时生':'')}
+function buildMsgs(m,i){var base='你是「三生石」的守石人，能照见人的前世。你的文字古雅、有画面感、有情绪，像一篇精致的短篇小说，不说空话套话，不用“或许”“可能”。细节要具体：真实可感的物件、气味、地名、年份或年号。用中文。'+STY[i.sty||'随缘']+'\n只输出一个 JSON 对象，不要任何其他文字、不要代码块。';
+ if(m==='s'){return[{role:'system',content:base+'\nJSON 格式：{"dynasty":"朝代或年号（如：南宋·淳熙年间）","place":"地点（如：临安府·西湖畔）","identity":"前世身份，6字以内（如：瓷窑画师）","name":"前世的名字","keywords":["三个两字关键词"],"verse":["判词四句，每句七字，押韵"],"life":"前世生平，320-420字，有起承转合，有一个让人心头一紧的瞬间","ending":"结局与死因，80-120字","legacy":[{"k":"天赋","v":"带到今生的天赋，40字"},{"k":"执念","v":"未放下的执念，40字"},{"k":"宿债","v":"欠下或被欠的一段债，40字"}],"echo":"今生印记：前世如何影响了此人今生的性格、喜好、恐惧，要和他的困惑呼应，120字","guide":"给今生的指引，温柔而具体，80字"}'},
+  {role:'user',content:'今生之人：'+who(i.aName,i.aSex,i.aBirth,i.aHour)+'。'+(i.q?'TA 此生的困惑：'+i.q:'')+'\n请照见 TA 的前世。'}]}
+ return[{role:'system',content:base+'\n你要照见两个人上一世的缘分。JSON 格式：{"dynasty":"朝代或年号","place":"地点","relation":"两人前世关系，4字以内（如：师徒、宿敌、未婚夫妻、主仆）","title":"这段前缘的故事名，4-8字","a":{"name":"甲前世名","identity":"甲前世身份，6字内"},"b":{"name":"乙前世名","identity":"乙前世身份，6字内"},"score":"缘分指数，40-99的整数","keywords":["三个两字关键词"],"verse":["判词四句，每句七字，押韵"],"story":"两人前世的故事，380-480字，有初遇、羁绊、转折、离别，有一个具体的信物","ending":"结局，80-120字","token":"那件信物，以及它今生可能以什么形式出现，50字","echo":"今生为何再相遇：前世未了之事如何牵引两人，要和今生关系呼应，120字","guide":"给两人的寄语，80字"}'},
+  {role:'user',content:'甲：'+who(i.aName,i.aSex,i.aBirth,i.aHour)+'\n乙：'+who(i.bName,i.bSex,i.bBirth,'')+(i.bRel?'\n今生两人是：'+i.bRel:'')+(i.q?'\n想问：'+i.q:'')+'\n请照见两人的前缘。'}]}
+function parseV(t){t=String(t||'').replace(/```json|```/g,'');var a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('三生石没有给出清晰的影像，再试一次');return JSON.parse(t.slice(a,b+1))}
+var RT=['翻阅三生簿','渡过忘川水','拂去镜上尘','照见旧时月','寻回前世名','缘线渐清晰'],rtT=null;
+function ritual(){var k=0,e=$('#rtx');e.textContent=RT[0];e.style.opacity=1;clearInterval(rtT);rtT=setInterval(function(){e.style.opacity=0;setTimeout(function(){k=(k+1)%RT.length;e.textContent=RT[k];e.style.opacity=1},500)},2200)}
+function noApi(){ask('尚未连通三生石','前世由你在「设置 › 聊天 API」里填的模型推演。先去设置里填好接口地址、Key 和模型。','去设置',function(){try{parent.closePast&&parent.closePast();parent.openSt&&parent.openSt()}catch(e){}})}
+var curIdx=-1;
+function run(m,inp,replaceIdx){var cfg=apiCfg();if(!cfg){noApi();return}show('sRit');ritual();pull=4;var tS=Date.now();
+ fetch(cfg.u+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+cfg.k},body:JSON.stringify({model:cfg.m,messages:buildMsgs(m,inp),temperature:.95})})
+ .then(function(r){return r.ok?r.json():r.text().then(function(t){var x=t;try{var j=JSON.parse(t);x=(j.error&&(j.error.message||j.error))||j.message||t}catch(e){}throw new Error('三生石连线失败（'+r.status+'）：'+String(x).slice(0,120))})})
+ .then(function(j){var v=parseV(j.choices[0].message.content);var w=Math.max(0,4200-(Date.now()-tS));return new Promise(function(ok){setTimeout(function(){ok(v)},w)})})
+ .then(function(v){clearInterval(rtT);pull=1;var L=list(),rec={id:Date.now().toString(36),m:m,in:inp,v:v,ts:Date.now()};if(replaceIdx!=null&&L[replaceIdx]){L.splice(replaceIdx,1)}L.unshift(rec);saveList(L);curIdx=0;
+  $('#flash').classList.remove('on');void $('#flash').offsetWidth;$('#flash').classList.add('on');setTimeout(function(){renderRes(rec);show('sRes')},350)})
+ .catch(function(e){clearInterval(rtT);pull=1;show(replaceIdx!=null?'sRes':'sForm');toast(e.message||'连线失败',4200)})}
+
+/* ---------- result ---------- */
+function vs(v){var a=Array.isArray(v.verse)?v.verse:String(v.verse||'').split(/[，。,\n]/).filter(Boolean);return a.map(esc).join('<br>')}
+function kws(v){return(Array.isArray(v.keywords)?v.keywords:[]).map(function(k){return'<span>'+esc(k)+'</span>'}).join('')}
+function renderRes(r){var v=r.v||{},i=r.in||{},p=r.m==='p',d=new Date(r.ts),h='';$('#rTt').textContent=p?'前缘':'前世';
+ if(!p){var lg=(Array.isArray(v.legacy)?v.legacy:[]).map(function(x){return'<div><b>'+esc(x.k)+'</b><span>'+esc(x.v)+'</span></div>'}).join('');
+  h='<div class="scroll"><div class="tex"></div><div class="seal">前世<br>之印</div><div class="dyn">'+esc(v.dynasty)+(v.place?' · '+esc(v.place):'')+'</div><div class="idt">'+esc(v.identity)+'</div><div class="pnm">名 · '+esc(v.name)+'</div><div class="kw">'+kws(v)+'</div>'+
+  '<div class="vs"><small>判 词</small>'+vs(v)+'</div>'+
+  '<div class="blk"><h4>生平</h4><p>'+esc(v.life)+'</p></div><div class="blk"><h4>结局</h4><p>'+esc(v.ending)+'</p></div>'+
+  (lg?'<div class="blk"><h4>前世遗留</h4><div class="lg">'+lg+'</div></div>':'')+
+  '<div class="blk"><h4>今生印记</h4><p>'+esc(v.echo)+'</p></div><div class="blk"><h4>指引</h4><p>'+esc(v.guide)+'</p></div>'+
+  '<div class="sig">三生石 录于 '+d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+'<br>今生 · '+esc(i.aName)+'</div></div>'}
+ else{var a=v.a||{},b=v.b||{},sc=Math.max(0,Math.min(100,parseInt(v.score)||0));
+  h='<div class="scroll"><div class="tex"></div><div class="seal">前缘<br>之印</div><div class="dyn">'+esc(v.dynasty)+(v.place?' · '+esc(v.place):'')+'</div><div class="idt">'+esc(v.title||v.relation)+'</div><div class="pnm">前世 · '+esc(v.relation)+'</div>'+
+  '<div class="pair"><div><b>'+esc(a.name)+'</b><small>'+esc(a.identity)+'<br>今生 · '+esc(i.aName)+'</small></div><i>红线</i><div><b>'+esc(b.name)+'</b><small>'+esc(b.identity)+'<br>今生 · '+esc(i.bName)+'</small></div></div>'+
+  '<div class="yuan"><small>缘 分 指 数</small><b>'+sc+'</b><div class="m"><i data-w="'+sc+'"></i></div></div><div class="kw" style="justify-content:center">'+kws(v)+'</div>'+
+  '<div class="vs"><small>判 词</small>'+vs(v)+'</div>'+
+  '<div class="blk"><h4>前尘</h4><p>'+esc(v.story)+'</p></div><div class="blk"><h4>结局</h4><p>'+esc(v.ending)+'</p></div>'+
+  (v.token?'<div class="blk"><h4>信物</h4><p>'+esc(v.token)+'</p></div>':'')+
+  '<div class="blk"><h4>今生重逢</h4><p>'+esc(v.echo)+'</p></div><div class="blk"><h4>寄语</h4><p>'+esc(v.guide)+'</p></div>'+
+  '<div class="sig">三生石 录于 '+d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+'</div></div>'}
+ h+='<div class="acts"><button class="ab pr" id="again">再 照 一 次</button><button class="ab" id="edit">修改信息</button><button class="ab" id="copy">复制全文</button><button class="ab dl" id="del" style="grid-column:1/-1">从三生簿中抹去</button></div>';
+ $('#rPane').innerHTML=h;setTimeout(function(){var m=$('#rPane .yuan .m i');if(m)m.style.width=m.dataset.w+'%'},50);
+ $('#again').onclick=function(){ask('再照一次','三生石会重新推演，这一卷会被新的影像替换。','再照',function(){run(r.m,r.in,curIdx)})};
+ $('#edit').onclick=function(){openForm(r.m,r.in)};
+ $('#del').onclick=function(){ask('抹去这一卷','抹去后无法找回。','抹去',function(){var L=list();L=L.filter(function(x){return x.id!==r.id});saveList(L);show('sHome');renderBook();toast('已抹去')})};
+ $('#copy').onclick=function(){var t=$('#rPane .scroll').innerText;var done=function(){toast('已复制')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){fb(t)});else fb(t);function fb(s){var ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){toast('复制失败')}ta.remove()}}}
+})();
+</script>
+</body>
+</html>
