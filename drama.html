@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0b0b0c"><title>红果短剧</title>
+<meta name="theme-color" content="#f7f5f2"><title>红果短剧</title>
 <style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden}
 body{-webkit-font-smoothing:antialiased;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif}
@@ -278,6 +278,80 @@ textarea.in::placeholder,input::placeholder{color:#5f5d5a}
 .po .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .po.hi:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.78) 100%);z-index:1}
 .po.hi>span{z-index:2}.po.hi .wmk{display:none}.po.hi .sub{opacity:.85}
+
+/* ===== 日间主题 ===== */
+:root{--bg:#f7f5f2;--c1:#ffffff;--c2:#f0ede8;--ln:#ebe7e1;--tx:#1f1c1a;--mu:#8f8a83;--rd:#e8342e;--gd:#c8932c}
+body{background:var(--bg);color:var(--tx)}
+.top,.tabbar,.dfoot{background:rgba(247,245,242,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.bar svg[stroke="#f2f0ed"],.dh svg{stroke:var(--tx)}
+.coin{background:#fff;box-shadow:0 1px 3px rgba(60,40,20,.06)}
+.hero,.cta,.card,.wal,.log,.rv{background:#fff;box-shadow:0 2px 14px rgba(60,40,20,.05)}
+.cta{border-color:var(--ln)}
+.cta .avs .av,.who .av{box-shadow:0 0 0 2px #fff}
+.who button.on .av{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--rd)}
+.av{background:#ece8e2}.av b{color:#8a857e}
+.rk .n{color:#c9c4bc}
+.pick button{background:var(--c2);color:#5c5852}
+textarea.in::placeholder,input::placeholder{color:#b4afa8}
+.my .tx span{color:#7d7871}
+.mh span em{color:var(--gd)}
+.vip{background:linear-gradient(120deg,#fbf3e2,#f6e7c8);border-color:#efdcb3}
+.vip b{color:#8a6316}.vip span{color:#a68a55}.vip button{background:#1f1c1a;color:#f6e7c8}
+.days div.ok{background:#fdecea;color:#d4615b}
+.desc{color:#55514c}
+.dhero .tg span{background:var(--c2);color:#6f6a63}
+.eps button{background:#fff;box-shadow:inset 0 0 0 1px var(--ln)}
+.eps button.cur{background:#fdecea;box-shadow:inset 0 0 0 1px #f5c4c1}
+.eps button.lk{color:#b4afa8}
+.rv p{color:#3a3633}.rv .rp div{color:#5c5852}
+.tabbar button{color:#a29d96}.tabbar button svg{stroke:#a29d96}
+.tabbar button.on{color:var(--tx)}.tabbar button.on svg{stroke:var(--rd)}
+.bs{background:rgba(30,25,20,.35)}
+.bs .bx{background:#fbfaf8}
+.packs button{background:#fff;box-shadow:inset 0 0 0 1px var(--ln)}
+.packs button em{color:#3a3633}
+.packs button.on{background:#fff4f3;border-color:var(--rd)}
+.packs.vp button.on{background:#fcf5e6;border-color:var(--gd)}
+.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.srcs{background:#fff}.srcs button{border-bottom-color:var(--ln)}.srcs button i{border-color:#cfcac3}
+.rin input{color:var(--tx)}
+.cmi span{color:#b4afa8}
+.del{color:#a29d96}
+#toast{background:rgba(31,28,26,.9)}
+.log div div{display:block;padding:0;border:0}
+.mh .av{display:grid;place-items:center}.mh .av b{line-height:1}
+/* 播放页：上方剧照，下方字幕 */
+#vw{background:var(--bg)!important}
+#vw .bgc{position:absolute;left:0;right:0;top:0;height:64vh;overflow:hidden}
+#vw .bgc .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 18s ease-out both}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+#vw .bgc .wk{opacity:.12;top:6vh;right:-14vw}
+#vw .bgc:after{background:linear-gradient(to bottom,rgba(247,245,242,0) 0,rgba(247,245,242,0) 55%,rgba(247,245,242,.85) 86%,var(--bg) 100%)}
+#vw .bgc.np{background:linear-gradient(160deg,#fbf9f6,#efe9e1)}
+#vw .bgc .scrim{position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(to bottom,rgba(0,0,0,.35),rgba(0,0,0,0));z-index:1}
+#vw .bgc.np .scrim{display:none}
+.vh b{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)}.vh span{color:rgba(255,255,255,.85);text-shadow:0 1px 6px rgba(0,0,0,.35)}
+#vw.np .vh b{color:var(--tx);text-shadow:none}#vw.np .vh span{color:var(--mu);text-shadow:none}#vw.np .vh svg{stroke:var(--tx)}
+.vstage{padding:0 78px 14px 22px}
+.ln p{color:var(--tx);text-shadow:none}
+.ln.nar p{color:#6f6a63}
+.ln.old{opacity:.3}
+.hint{color:#b4afa8}
+.rail{bottom:96px}
+.rail button{color:#5c5852}
+.rail button svg{stroke:#3a3633}
+.rail button.on svg{fill:var(--rd);stroke:var(--rd)}
+.rail .av{box-shadow:0 0 0 2px #fff,0 2px 10px rgba(0,0,0,.12)}
+.vdm{height:34%}
+.vdm span{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.vdm span.c{background:rgba(232,52,46,.75);border-color:transparent;text-shadow:none}
+.vpg{background:#e6e1da}
+.vbar input{background:#fff;color:var(--tx);box-shadow:inset 0 0 0 1px var(--ln)}
+.vbar button{background:var(--tx);color:#fff}
+.endc{background:#fff;border-color:var(--ln);box-shadow:0 6px 24px rgba(60,40,20,.08)}
+.ch button{background:var(--c2);color:var(--tx)}
+.ch button.pk{background:#fdecea}
+.ch .cu input{background:var(--c2);color:var(--tx)}
 </style></head><body>
 <div class="main">
  <div class="top"><div class="bar"><button class="ib" id="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2f0ed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="wm"><span class="lg">果</span><b id="tt">红果短剧</b></div><button class="coin" id="cn"></button></div></div>
@@ -496,8 +570,9 @@ function epData(d,i){if(d.my)return d.eps[i];if(i<d.eps.length)return d.eps[i];r
 function view(d,i){var e=epData(d,i);if(!e)return;stopV();HIST[d.id]={ep:i,ts:Date.now()};S('dr_hist',HIST);
  var el=$('#vw'),p=d.pal||MPAL[0],c=d.my?chBy(d.ch):RC(),fol=FOL.indexOf(d.id)>=0,tot=d.my?d.eps.length:d.n;
  V={d:d,i:i,e:e,k:0,tm:null,dmt:null,end:false};
- el.style.background=p[0];
- el.innerHTML='<div class="bgc"><span class="wk" style="color:'+p[1]+'">'+esc(String(d.t).replace(/[，,\s]/g,'').slice(0,1))+'</span></div><div class="vdm" id="vdm"></div>'+
+ 
+ var stl=d.my?'':(i<2?'img/dr_'+d.id+'_e'+i+'.jpg':'img/dr_'+d.id+'.jpg');el.classList.toggle('np',!stl);
+ el.innerHTML='<div class="bgc'+(stl?'':' np')+'">'+(stl?'<img class="still" src="'+stl+'" alt=""><div class="scrim"></div>':'<span class="wk" style="color:'+p[1]+'">'+esc(String(d.t).replace(/[，,\s]/g,'').slice(0,1))+'</span>')+'</div><div class="vdm" id="vdm"></div>'+
   '<div class="vh"><button class="ib" id="vx"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><div><b>'+esc(d.t)+'</b><span>第 '+(i+1)+' 集 · '+esc(e.title||'')+(d.my?'':' · 共 '+tot+' 集')+'</span></div></div>'+
   '<div class="vstage" id="vs"><div class="sub" id="sub"></div><div class="hint" id="hint">轻点屏幕，加速播放</div></div>'+
   '<div class="rail">'+(c?'<button id="vch">'+avH(c)+'<span>TA 说</span></button>':'')+'<button id="vfo" class="'+(fol?'on':'')+'">'+BOOK+'<span>'+(fol?'已追':'追剧')+'</span></button><button id="vdmb">'+'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/>'+(SET.dm?'<path d="M8 9.5h8M8 12.5h5" stroke-linecap="round"/>':'<path d="M5 5l14 14" stroke-linecap="round"/>')+'</svg><span>弹幕'+(SET.dm?'':'关')+'</span></button><button id="vep"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>选集</span></button></div>'+
