@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff"><title>信息</title>
 <style>
-:root{--blue:#007AFF;--green:#34C759;--red:#FF3B30;--orange:#FF9500;--yellow:#FFCC00;--pink:#FF2D55;--purple:#AF52DE;--teal:#30B0C7;--indigo:#5856D6;--gray:#8E8E93;--gray2:#AEAEB2;--gray3:#C7C7CC;--gray4:#D1D1D6;--gray5:#E5E5EA;--gray6:#F2F2F7;--label:#000;--label2:rgba(60,60,67,.6);--label3:rgba(60,60,67,.3);--sep:rgba(60,60,67,.29);--bg:#fff;--gbg:#F2F2F7;--cell:#fff;--fill:rgba(120,120,128,.2);--fill3:rgba(118,118,128,.12);--bar:rgba(249,249,249,.94);--chev:#C4C4C6;--hl:#D1D1D6;--tint:var(--blue);--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;--ease:cubic-bezier(.32,.72,0,1)}
+:root{--blue:#007AFF;--green:#34C759;--red:#FF3B30;--orange:#FF9500;--yellow:#FFCC00;--pink:#FF2D55;--purple:#AF52DE;--teal:#30B0C7;--indigo:#5856D6;--gray:#8E8E93;--gray2:#AEAEB2;--gray3:#C7C7CC;--gray4:#D1D1D6;--gray5:#E5E5EA;--gray6:#F2F2F7;--label:#000;--label2:rgba(60,60,67,.6);--label3:rgba(60,60,67,.3);--sep:rgba(60,60,67,.29);--bg:#fff;--gbg:#F2F2F7;--cell:#fff;--fill:rgba(120,120,128,.2);--fill3:rgba(118,118,128,.12);--bar:#F9F9F9;--chev:#C4C4C6;--hl:#D1D1D6;--tint:var(--blue);--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;--ease:cubic-bezier(.32,.72,0,1)}
 @media (prefers-color-scheme:dark){:root{--blue:#0A84FF;--green:#30D158;--red:#FF453A;--orange:#FF9F0A;--gray:#8E8E93;--gray2:#636366;--gray3:#48484A;--gray4:#3A3A3C;--gray5:#2C2C2E;--gray6:#1C1C1E;--label:#fff;--label2:rgba(235,235,245,.6);--label3:rgba(235,235,245,.3);--sep:rgba(84,84,88,.65);--bg:#000;--gbg:#000;--cell:#1C1C1E;--fill:rgba(120,120,128,.36);--fill3:rgba(118,118,128,.24);--bar:rgba(22,22,22,.94);--chev:#5A5A5E;--hl:#3A3A3C}}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -11,11 +11,11 @@ body{font-family:var(--sf);-webkit-font-smoothing:antialiased;-moz-osx-font-smoo
 button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}
 button{background:none;border:0;cursor:pointer}
 /* iOS nav bar */
-.ios-nav{position:relative;z-index:20;flex:none;padding-top:env(safe-area-inset-top);background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
-.ios-nav.clear{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.ios-nav{position:relative;z-index:20;flex:none;padding-top:env(safe-area-inset-top);background:var(--bar);}
+.ios-nav.clear{background:transparent;}
 .ios-nav:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--sep);transform:scaleY(.5);transform-origin:0 100%;opacity:0;transition:opacity .2s}
 .ios-nav.line:after{opacity:1}
-.ios-nav.clear.line{background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+.ios-nav.clear.line{background:var(--bar);}
 .ios-nav .row{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;position:relative}
 .ios-nav .ttl{position:absolute;left:90px;right:90px;text-align:center;font-size:17px;font-weight:600;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;transition:opacity .2s}
 .ios-nav.big .ttl{opacity:0}
@@ -27,8 +27,8 @@ button{background:none;border:0;cursor:pointer}
 .lt{font-size:34px;line-height:41px;font-weight:700;letter-spacing:.37px;padding:2px 20px 8px}
 .ios-sec-h{font-size:13px;line-height:18px;color:var(--label2);text-transform:uppercase;padding:0 16px 7px;letter-spacing:-.08px}
 .ios-sec-f{font-size:13px;line-height:18px;color:var(--label2);padding:7px 16px 0;letter-spacing:-.08px}
-.ios-nav.big{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .2s}
-.ios-nav.big.line{background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+.ios-nav.big{background:transparent;transition:background .2s}
+.ios-nav.big.line{background:var(--bar);}
 
 html,body{overflow:hidden;background:var(--bg)}
 input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
@@ -43,7 +43,7 @@ i,em{font-style:normal}
 .av.ini{background:linear-gradient(180deg,#A5ABB8,#858994)}
 .ld{display:inline-flex;gap:4px;vertical-align:middle}.ld i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:lp 1.2s infinite}.ld i:nth-child(2){animation-delay:.2s}.ld i:nth-child(3){animation-delay:.4s}
 @keyframes lp{50%{opacity:.3}}
-#toast{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%) scale(.92);background:rgba(242,242,242,.88);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:#000;font-size:15px;font-weight:500;padding:12px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .3s var(--ease);z-index:999;max-width:76vw;text-align:center;line-height:20px;box-shadow:0 10px 30px rgba(0,0,0,.14);letter-spacing:-.24px}
+#toast{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%) scale(.92);background:rgba(242,242,242,.88);color:#000;font-size:15px;font-weight:500;padding:12px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .3s var(--ease);z-index:999;max-width:76vw;text-align:center;line-height:20px;box-shadow:0 10px 30px rgba(0,0,0,.14);letter-spacing:-.24px}
 #toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .sheet{position:fixed;inset:0;z-index:50;display:none;flex-direction:column}
 .sheet.on{display:flex}
@@ -91,7 +91,7 @@ i,em{font-style:normal}
 .empty b{display:block;font-weight:600;font-size:22px;color:var(--label3);margin-bottom:6px;letter-spacing:.35px}
 /* chat */
 .ch{background:var(--bg);z-index:50}
-.chd{flex:none;padding-top:env(safe-area-inset-top);background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);position:relative;z-index:2}
+.chd{flex:none;padding-top:env(safe-area-inset-top);background:var(--bar);position:relative;z-index:2}
 .chd:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--sep);transform:scaleY(.5);transform-origin:0 100%}
 .chd .r{height:82px;display:flex;align-items:flex-start;padding:2px 6px 0 0}
 .chd .bk{height:44px;display:flex;align-items:center;gap:2px;color:var(--blue);font-size:17px;padding:0 6px 0 6px;min-width:76px}
@@ -198,11 +198,27 @@ i,em{font-style:normal}
 #iv{position:fixed;inset:0;background:#000;z-index:99;display:none;align-items:center;justify-content:center}
 #iv.on{display:flex}#iv img{max-width:100%;max-height:100%}
 @media (prefers-color-scheme:dark){#toast{background:rgba(44,44,46,.88);color:#fff}}
+
+/* ===== iOS 18 Messages overrides ===== */
+.srch{color:rgba(60,60,67,.6);background:rgba(118,118,128,.12)}
+.srch .mic{flex:none;color:rgba(60,60,67,.6)}
+.lt span{display:none}
+.rw{padding-left:16px}
+.rw .dot{left:3px;width:10px;height:10px}
+.rw .av,.rw .sav{width:40px;height:40px;margin:13px 12px 0 0}
+.rw .tx{padding:11px 16px 12px 0;min-height:74px}
+.rw .l1 b{font-weight:600}
+.chd{background:#F7F7F7}
+.chd .who>span:last-child{font-size:11px;font-weight:400}
+.me .bub{background:#007AFF}
+.bub{padding:7px 12px 7px;font-size:17px}
+.box{border:1px solid #D1D1D6;border-radius:18px}
+.pl{background:#E9E9EB;color:#7C7C80}
 </style></head><body>
 <div class="main">
  <div class="top"><div class="nav"><button class="tb" id="bk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>主屏</button><span style="display:flex"><button class="tb" id="ed">编辑</button><button class="tb" id="nw"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 13v5.5a2 2 0 0 1-2 2h-12a2 2 0 0 1-2-2v-12a2 2 0 0 1 2-2H11"/><path d="M10 14l.6-3L18.5 3a1.8 1.8 0 0 1 2.5 2.5L13 13.4z"/></svg></button></span></div>
  <div class="lt"><h1>信息</h1><span id="unc"></span></div>
- <div class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg><input id="q" placeholder="搜索"></div></div>
+ <div class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg><input id="q" placeholder="搜索"><svg class="mic" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14.6a3.2 3.2 0 0 0 3.2-3.2V5.6a3.2 3.2 0 0 0-6.4 0v5.8a3.2 3.2 0 0 0 3.2 3.2z"/><path d="M18 11.2a.9.9 0 0 0-1.8 0 4.2 4.2 0 0 1-8.4 0 .9.9 0 0 0-1.8 0 6 6 0 0 0 5.1 5.9v2.3H8.8a.9.9 0 0 0 0 1.8h6.4a.9.9 0 0 0 0-1.8h-2.3v-2.3a6 6 0 0 0 5.1-5.9z"/></svg></div></div>
  <div class="scr" id="sc"><div id="ls"></div></div>
 </div>
 <div class="sheet ch" id="chat"></div>

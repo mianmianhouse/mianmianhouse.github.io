@@ -207,8 +207,8 @@ body.pv #tv{background:#111113}
 @keyframes shin{from{transform:translateY(24px);opacity:0}}
 
 /* ===== iOS 18 Safari · 1:1 overrides ===== */
-:root{--bg:#F2F2F7;--pg:#fff;--cd:#fff;--ink:#000;--mu:rgba(60,60,67,.6);--ln:rgba(60,60,67,.29);--ch:rgba(249,249,249,.94);--fld:#fff;--bl:#007AFF;--sh:0 0 0 .5px rgba(0,0,0,.04),0 1px 3px rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.06);--sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif CJK SC",Georgia,serif;--ease:cubic-bezier(.32,.72,0,1)}
-body.pv{--bg:#1C1C1E;--pg:#1C1C1E;--cd:#2C2C2E;--ink:#fff;--mu:rgba(235,235,245,.6);--ln:rgba(84,84,88,.65);--ch:rgba(28,28,30,.94);--fld:#3A3A3C;--bl:#0A84FF;--sh:none}
+:root{--bg:#F2F2F7;--pg:#fff;--cd:#fff;--ink:#000;--mu:rgba(60,60,67,.6);--ln:rgba(60,60,67,.29);--ch:#F9F9F9;--fld:#fff;--bl:#007AFF;--sh:0 0 0 .5px rgba(0,0,0,.04),0 1px 3px rgba(0,0,0,.08),0 4px 14px rgba(0,0,0,.06);--sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;--serif:"Songti SC","Noto Serif CJK SC",Georgia,serif;--ease:cubic-bezier(.32,.72,0,1)}
+body.pv{--bg:#1C1C1E;--pg:#1C1C1E;--cd:#2C2C2E;--ink:#fff;--mu:rgba(235,235,245,.6);--ln:rgba(84,84,88,.65);--ch:#1C1C1E;--fld:#3A3A3C;--bl:#0A84FF;--sh:none}
 body{font-family:var(--sys);font-size:17px;letter-spacing:-.4px}
 /* top: minimal compact domain like scrolled Safari */
 .tp{background:var(--pg)}
@@ -217,7 +217,7 @@ body{font-family:var(--sys);font-size:17px;letter-spacing:-.4px}
 .hb{font-size:17px;height:30px;gap:3px}
 .hb svg{width:13px;height:20px}
 /* bottom toolbar: translucent material + floating address field */
-.bot{background:var(--ch);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:0;box-shadow:inset 0 .5px 0 var(--ln);padding:8px 10px calc(0px + env(safe-area-inset-bottom))}
+.bot{background:var(--ch);border-top:0;box-shadow:inset 0 .5px 0 var(--ln);padding:8px 10px calc(0px + env(safe-area-inset-bottom))}
 .adr{height:50px;border-radius:13px;background:var(--fld);box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.1)}
 body.pv .adr{box-shadow:none}
 .adr .ib{color:var(--ink)}
@@ -315,8 +315,8 @@ body.pv #tv{background:#000}
 .tc .pv0 b{font-family:var(--sys);font-size:14px;letter-spacing:-.15px}
 .tc .nm{font-size:12px;font-weight:500;justify-content:center;letter-spacing:0}
 .tc .nm span{flex:0 1 auto}
-.tc .cx{width:24px;height:24px;background:rgba(60,60,67,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.tvb{background:var(--ch);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:0;box-shadow:inset 0 .5px 0 var(--ln)}
+.tc .cx{width:24px;height:24px;background:rgba(60,60,67,.35);}
+.tvb{background:var(--ch);border-top:0;box-shadow:inset 0 .5px 0 var(--ln)}
 .tvb .seg button{font-size:13px}
 .tvb .tx{font-size:17px;font-weight:600;color:var(--bl)}
 /* action panels: iOS sheet with grabber */
@@ -346,7 +346,16 @@ body.pv .ain .f{background:rgba(118,118,128,.24)}
 .hi2 .ic{border-radius:7px}
 .hi2 b{font-size:17px;font-weight:400;letter-spacing:-.4px;line-height:1.3}
 .hi2 i{font-size:13px}
-#toast{background:rgba(30,30,30,.85);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:14px;font-size:15px;padding:11px 18px}
+#toast{background:rgba(30,30,30,.85);border-radius:14px;font-size:15px;padding:11px 18px}
+
+/* ===== iOS 18 Safari start page polish ===== */
+.tp{background:var(--bg)}
+.stp{padding-top:14px}
+.fv{gap:20px 8px}
+.mg{box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.06)}
+.cd{box-shadow:0 0 0 .5px rgba(0,0,0,.04)}
+.bot{box-shadow:0 -.5px 0 rgba(0,0,0,.18)}
+#toast{background:rgba(30,30,30,.9)}
 </style></head><body>
 <div class="main">
  <div class="tp"><div class="r"><button class="ib hb" id="home"><svg width="13" height="21" viewBox="0 0 13 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 2.5 2.5 10.5l8 8"/></svg>主屏</button><span id="dom"></span></div></div>
