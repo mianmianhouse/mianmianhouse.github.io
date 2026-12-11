@@ -487,7 +487,7 @@ function charSay(){var C=CALL;if(!C)return;setBusy(true);addLine('wait');
 function sendLine(){var C=CALL;if(!C||!C.ts||C.busy)return;var inp=$('#cmsg'),t=inp.value.trim();if(!t)return;inp.value='';$('#csend').disabled=true;addLine('me',t);
  if(C.muted){setBusy(true);setTimeout(function(){if(CALL!==C)return;var x=rnd(['喂？……喂？听得到吗？','怎么没声音了……你那边信号不好吗？','喂？你是不是按到静音了。']);C.hist.push({role:'assistant',content:x});addLine('c',x);setBusy(false)},1200);return}
  C.hist.push({role:'user',content:t});charSay()}
-function dial(c){if(CALL||RING)return;stopVm();hush();CALL={c:c,dir:'out',t0:Date.now(),lines:[],hist:[{role:'system',content:sysPrompt(c,'是「'+ME.name+'」打给你的，你刚接起电话。')},{role:'user',content:'（电话接通了，你先开口说第一句。）'}],spk:false,muted:false};callShell(c,'正在呼叫…');bindCall();actx();ringback();
+function dial(c){if(CALL||RING)return;stopVm();hush();CALL={c:c,dir:'out',t0:Date.now(),lines:[],hist:[{role:'system',content:(function(){try{return parent.MM_CORE?parent.MM_CORE+'\n\n':''}catch(e){return''}})()+sysPrompt(c,'是「'+ME.name+'」打给你的，你刚接起电话。')},{role:'user',content:'（电话接通了，你先开口说第一句。）'}],spk:false,muted:false};callShell(c,'正在呼叫…');bindCall();actx();ringback();
  var C=CALL;C.ct=setTimeout(function(){if(CALL!==C)return;connect();charSay()},2600+Math.random()*2200)}
 function dialUnknown(n){if(CALL||RING)return;var c={name:fmtNum(n),img:'',desc:''};CALL={c:c,dir:'out',t0:Date.now(),lines:[],hist:[],unk:1,silent:false};callShell(c,'正在呼叫…');bindCall();$('#cmsg').placeholder='无法接通';actx();
  var C=CALL;C.ct=setTimeout(function(){if(CALL!==C)return;tone([950],.33,.04);setTimeout(function(){tone([1400],.33,.04)},380);setTimeout(function(){tone([1800],.33,.04)},760);setTimeout(function(){if(CALL!==C)return;var t='您好，您拨打的号码是空号，请查证后再拨。';var e2=document.createElement('div');e2.className='ln c now';$('#subs').appendChild(e2);typeIn(e2,t);speak(t,'f',vol());C.ct=setTimeout(function(){if(CALL===C)hang()},5200)},1300)},1800)}
@@ -523,7 +523,7 @@ function incoming(c){if(CALL||RING){render();return}stopVm();hush();S('ph2_lasti
  $('#iok').onclick=accept;render()}
 function accept(){var R=RING;if(!R)return;RING=null;clearTimeout(R.to);stopTone();$('#inc').classList.remove('on');var c=R.c;
  CALL={c:c,dir:'in',t0:R.t,lines:[],hist:[],spk:false,muted:false};var C=CALL;callShell(c,'连接中…');bindCall();actx();connect();setBusy(true);addLine('wait');
- R.p.then(function(d){if(CALL!==C)return;C.hist=[{role:'system',content:sysPrompt(c,'是你主动打给「'+ME.name+'」的，理由：'+d.reason+'。TA 刚接起电话。')},{role:'assistant',content:d.opener}];setTimeout(function(){if(CALL!==C)return;addLine('c',d.opener);setBusy(false)},500)})}
+ R.p.then(function(d){if(CALL!==C)return;C.hist=[{role:'system',content:(function(){try{return parent.MM_CORE?parent.MM_CORE+'\n\n':''}catch(e){return''}})()+sysPrompt(c,'是你主动打给「'+ME.name+'」的，理由：'+d.reason+'。TA 刚接起电话。')},{role:'assistant',content:d.opener}];setTimeout(function(){if(CALL!==C)return;addLine('c',d.opener);setBusy(false)},500)})}
 function decline(kind){var R=RING;if(!R)return;RING=null;clearTimeout(R.to);stopTone();var el=$('#inc');el.classList.remove('on');el.innerHTML='';var c=R.c;
  LOG.unshift({id:uid(),name:c.name,dir:kind,t:R.t,dur:0,lines:[],seen:kind==='rej'?1:0});save();render();
  if(kind==='miss')toast('未接来电：'+c.name);

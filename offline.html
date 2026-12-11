@@ -72,6 +72,21 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .empty{text-align:center;color:var(--mu);font-size:13px;line-height:2;padding:20px 30px 40px;font-family:var(--serif)}
 
 /* 场景 */
+.cover{position:relative;margin:0 -26px 26px;padding:54px 30px 34px;text-align:center;overflow:hidden;background:var(--cv,linear-gradient(180deg,#efe3d6,#f5f1ea))}
+.cover .orb{position:absolute;left:50%;top:38%;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;background:radial-gradient(circle,var(--orb,rgba(255,236,214,.95)) 0,rgba(255,236,214,0) 70%);animation:br 6s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.12);opacity:.8}}
+.cover small{position:relative;font-family:var(--en);font-style:italic;font-size:12px;letter-spacing:5px;color:var(--cvm,#9b9289)}
+.cover h1{position:relative;font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:8px;text-indent:8px;margin-top:14px;color:var(--cvi,#211d19)}
+.cover p{position:relative;font-family:var(--en);font-size:11px;letter-spacing:4px;color:var(--cvm,#9b9289);margin-top:14px}
+.cover .hr{position:relative;width:42px;height:1px;background:currentColor;opacity:.25;margin:16px auto 0;color:var(--cvi,#211d19)}
+.cover:after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(to bottom,rgba(245,241,234,0),var(--bg))}
+.story .bt.nar.first p:first-letter{float:left;font-size:42px;line-height:1;margin:4px 8px 0 0;color:var(--ac)}
+.taBtn{width:46px;height:46px;border-radius:50%;flex:none;position:relative;padding:0;box-shadow:0 0 0 1.5px var(--bg),0 0 0 2.5px var(--ac),0 6px 16px rgba(166,124,98,.25)}
+.taBtn .av{width:46px;height:46px}
+.taBtn b{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--ink);display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
+.taBtn.go1{animation:pu 1.2s ease-in-out infinite}
+@keyframes pu{50%{box-shadow:0 0 0 1.5px var(--bg),0 0 0 6px rgba(166,124,98,.25),0 6px 16px rgba(166,124,98,.25)}}
+.hint{text-align:center;font-size:11.5px;color:var(--mu);letter-spacing:1px;margin:-4px 0 18px;font-family:var(--serif)}
 #sc{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column;padding-top:env(safe-area-inset-top)}
 #sc.on{display:flex;animation:fi .5s ease}
 @keyframes fi{from{opacity:0}}
@@ -82,12 +97,12 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .bt{animation:bin .6s cubic-bezier(.2,.8,.2,1) both;margin:0 0 16px}
 @keyframes bin{from{opacity:0;transform:translateY(8px);filter:blur(2px)}}
 .bt.nar p{font-family:var(--serif);font-size:15.5px;line-height:1.95;color:#5d554e;letter-spacing:.3px}
-.bt.say small{display:block;font-size:11px;letter-spacing:2px;color:var(--ac);margin-bottom:3px}
+.bt.say small{display:flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:3px;color:var(--ac);margin-bottom:4px}.bt.say small:after{content:'';width:18px;height:1px;background:var(--ac);opacity:.5}
 .bt.say p{font-family:var(--serif);font-size:18px;line-height:1.7;color:var(--ink)}
 .bt.say p:before{content:"「";color:var(--mu)}.bt.say p:after{content:"」";color:var(--mu)}
 .bt.me{text-align:right}
 .bt.me small{display:block;font-size:11px;letter-spacing:2px;color:var(--mu);margin-bottom:3px}
-.bt.me p{display:inline-block;text-align:left;font-family:var(--serif);font-size:16px;line-height:1.7;background:var(--pp);padding:8px 14px;border-radius:16px 16px 4px 16px;box-shadow:0 2px 10px rgba(80,60,40,.05)}
+.bt.me p{display:inline-block;text-align:left;font-family:var(--serif);font-size:16px;line-height:1.7;padding:2px 14px 2px 0;border-right:1.5px solid var(--ac);color:#3c352f}
 .bt.me.act p{background:transparent;box-shadow:none;padding:0;color:#7d746b;font-size:15px}
 .bt.tm{text-align:center;font-family:var(--en);font-size:11px;letter-spacing:3px;color:var(--mu);margin:6px 0 20px}
 .bt.end{text-align:center;padding:16px 0}
@@ -95,7 +110,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .bt.end p{font-family:var(--serif);font-size:14px;line-height:1.9;color:#6d655d;margin-top:10px;text-align:left;background:var(--pp);border-radius:16px;padding:14px 16px}
 .typing{display:flex;gap:5px;padding:4px 0 18px}.typing i{width:5px;height:5px;border-radius:50%;background:var(--mu);animation:tp 1.2s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
 @keyframes tp{50%{opacity:.2}}
-.inb{flex:none;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,rgba(245,241,234,0))}
+.inb{flex:none;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(245,241,234,.82);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border-top:1px solid rgba(33,29,25,.05)}
 .mode{display:flex;gap:6px;margin:0 4px 8px}
 .mode button{height:28px;padding:0 12px;border-radius:14px;font-size:12px;letter-spacing:1px;color:var(--mu)}
 .mode button.on{background:var(--ink);color:var(--bg)}
@@ -161,12 +176,13 @@ textarea.fld{height:84px;padding:12px 16px;line-height:1.6;resize:none}
  </div>
  <div class="story" id="story"></div>
  <div class="inb" id="inb">
-  <div class="mode"><button data-m="say" class="on">说话</button><button data-m="act">动作</button><span class="sp"></span><button class="nx" id="nx">让剧情继续</button></div>
-  <div class="row"><textarea id="tx" rows="1" placeholder="对 TA 说…"></textarea><button class="snd" id="snd"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f5f1ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
+  <div class="mode"><button data-m="say" class="on">说话</button><button data-m="act">动作</button><span class="sp"></span><button class="nx" id="nx">旁白推进</button></div>
+  <div class="row"><button class="taBtn" id="ta"></button><textarea id="tx" rows="1" placeholder="对 TA 说…"></textarea><button class="snd" id="snd"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f5f1ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
  </div>
 </div>
 <div class="sh" id="sh"><div class="bx" id="shb"></div></div>
 
+<script src="core.js?v=20261212m"></script>
 <script>
 var LS=localStorage;
 function $(s){return document.querySelector(s)}
@@ -208,6 +224,7 @@ function ai(msgsA,temp){var c=cfg();if(!c)return Promise.reject(new Error('先�
  return fetch(c.u+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.k},body:JSON.stringify({model:c.m,temperature:temp==null?.9:temp,messages:msgsA})})
  .then(function(r){return r.ok?r.json():r.text().then(function(t){throw new Error('API 出错（'+r.status+'）'+String(t).slice(0,60))})})
  .then(function(j){return String(j.choices[0].message.content||'')})}
+function parseBeats(t){var s0=String(t||'').replace(/```(json)?/gi,'').trim(),a=s0.indexOf('{'),b=s0.lastIndexOf('}');if(a>=0&&b>a&&(s0.indexOf('[')<0||a<s0.indexOf('['))){try{var o=JSON.parse(s0.slice(a,b+1));var r=o.beats||o.msgs;if(Array.isArray(r))return r}catch(e){}var m=s0.match(/"beats"\s*:\s*(\[[\s\S]*\])/);if(m){try{return JSON.parse(m[1])}catch(e){}}}return parseArr(t)}
 function parseArr(t){t=String(t||'').replace(/```(json)?/gi,'').trim();var a=t.indexOf('['),b=t.lastIndexOf(']');if(a>=0&&b>a){try{var j=JSON.parse(t.slice(a,b+1));if(Array.isArray(j))return j}catch(e){}}
  return t.split(/\n+/).filter(function(x){return x.trim()}).map(function(x){x=x.trim();var m=x.match(/^[「“"](.+)[」”"]$/);return m?{t:'say',c:m[1]}:{t:'nar',c:x}})}
 /* 一句一句：把长句拆开 */
@@ -260,9 +277,11 @@ function startSheet(){var pick=PLACES[0];
 /* 场景 */
 function newScene(place,z){var s={id:uid(),ts:Date.now(),place:place,setup:z,beats:[],done:false};D=db();D.sc.push(s);save(D);openScene(s);turn(s,null)}
 function persistScene(s){D=db();var k=-1;D.sc.forEach(function(x,i){if(x.id===s.id)k=i});if(k>=0)D.sc[k]=s;else D.sc.push(s);save(D)}
+function pal(h){return h<5||h>=22?['linear-gradient(180deg,#2b2a35,#4a4552 55%,#f5f1ea)','rgba(255,226,190,.55)','#f5efe6','#c9bfb4']:h<8?['linear-gradient(180deg,#f2d9cf,#f5e6da 60%,#f5f1ea)','rgba(255,240,226,.95)','#211d19','#9b9289']:h<16?['linear-gradient(180deg,#e9e4d8,#f1ede4 60%,#f5f1ea)','rgba(255,250,236,.95)','#211d19','#9b9289']:h<19?['linear-gradient(180deg,#e9c9b1,#f0ddcc 60%,#f5f1ea)','rgba(255,222,190,.95)','#211d19','#8f7f72']:['linear-gradient(180deg,#3b3a47,#6b6270 55%,#f5f1ea)','rgba(255,214,170,.5)','#f5efe6','#d4cabf']}
+function coverH(s){var sd=new Date(s.ts),P=pal(sd.getHours()),n=D.sc.filter(function(x){return x.ts<=s.ts}).length;return'<div class="cover" style="--cv:'+P[0]+';--orb:'+P[1]+';--cvi:'+P[2]+';--cvm:'+P[3]+'"><div class="orb"></div><small>chapter '+['i','ii','iii','iv','v','vi','vii','viii','ix','x'][Math.min(9,n-1)]+(n>10?' · '+n:'')+'</small><h1>'+esc(s.place)+'</h1><div class="hr"></div><p>'+(sd.getMonth()+1)+'.'+p2(sd.getDate())+' · '+['SUN','MON','TUE','WED','THU','FRI','SAT'][sd.getDay()]+' · '+p2(sd.getHours())+':'+p2(sd.getMinutes())+'</p></div>'}
 function openScene(s){SC=s;var sd=new Date(s.ts);$('#sct').innerHTML='<b style="font-size:15px;letter-spacing:4px;text-indent:4px">'+esc(cur.name)+'</b><i>'+esc(s.place)+'</i>';
- var st=$('#story');st.innerHTML='<div class="bt tm">'+(sd.getMonth()+1)+'.'+p2(sd.getDate())+' · '+period(sd.getHours())+' '+p2(sd.getHours())+':'+p2(sd.getMinutes())+' · '+esc(s.place)+'</div>';
- s.beats.forEach(function(b){st.insertAdjacentHTML('beforeend',beatH(b))});
+ var st=$('#story');st.innerHTML=coverH(s);var fst=true;
+ s.beats.forEach(function(b){var h=beatH(b);if(fst&&b.t==='nar'){h=h.replace('bt nar','bt nar first');fst=false}st.insertAdjacentHTML('beforeend',h)});$('#ta').innerHTML=avH(cur)+'<b><svg width="11" height="11" viewBox="0 0 24 24" fill="#f5f1ea"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></b>';hintTa();
  if(s.done&&s.sum)st.insertAdjacentHTML('beforeend',endH(s));
  $('#inb').style.display=s.done?'none':'';$('#sc').classList.add('on');scrollEnd()}
 function beatH(b){var M=me();if(b.t==='me')return'<div class="bt me"><small>'+esc(M.name)+'</small><p>'+esc(b.c)+'</p></div>';if(b.t==='act')return'<div class="bt me act"><p>'+esc(b.c)+'</p></div>';if(b.t==='tm')return'<div class="bt tm">'+esc(b.c)+'</div>';
@@ -272,31 +291,35 @@ function scrollEnd(){var st=$('#story');setTimeout(function(){st.scrollTop=st.sc
 $('#scx').onclick=function(){$('#sc').classList.remove('on');SC=null;renderHome()};
 $$('.mode [data-m]').forEach(function(b){b.onclick=function(){MODE=b.dataset.m;$$('.mode [data-m]').forEach(function(x){x.classList.toggle('on',x===b)});$('#tx').placeholder=MODE==='say'?'对 TA 说…':'你做了什么…（比如：把围巾递给 TA）'}});
 $('#tx').oninput=function(){this.style.height='auto';this.style.height=Math.min(120,this.scrollHeight)+'px'};
-$('#snd').onclick=function(){var v=$('#tx').value.trim();if(!v||!SC||BUSY)return;$('#tx').value='';$('#tx').style.height='';var b={t:MODE==='say'?'me':'act',c:v};SC.beats.push(b);persistScene(SC);$('#story').insertAdjacentHTML('beforeend',beatH(b));scrollEnd();turn(SC,b)};
+$('#snd').onclick=function(){var v=$('#tx').value.trim();if(!v||!SC||BUSY)return;$('#tx').value='';$('#tx').style.height='';var b={t:MODE==='say'?'me':'act',c:v};SC.beats.push(b);persistScene(SC);$('#story').insertAdjacentHTML('beforeend',beatH(b));scrollEnd();hintTa()};
+function hintTa(){var s=SC,t=$('#ta');if(!s||!t)return;var l=s.beats[s.beats.length-1];t.classList.toggle('go1',!!l&&(l.t==='me'||l.t==='act'))}
+$('#ta').onclick=function(){if(!SC||BUSY||SC.done)return;var l=SC.beats[SC.beats.length-1];turn(SC,l&&(l.t==='me'||l.t==='act')?l:null,'say')};
 $('#tx').onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#snd').click()}};
-$('#nx').onclick=function(){if(SC&&!BUSY)turn(SC,null)};
+$('#nx').onclick=function(){if(SC&&!BUSY&&!SC.done)turn(SC,null,'nar')};
 $('#scm').onclick=function(){if(!SC)return;var s=SC;var h='<div class="grab"></div><h3>'+esc(s.place)+'</h3><div class="menu" style="margin-top:12px">'+(s.done?'':'<button data-k="end">结束这次见面</button>')+'<button data-k="sync">'+(s.synced?'已同步到微信':'把这次见面同步到微信')+'</button><button data-k="del" class="dg">删除这段记录</button></div>';
  sheet(h,function(e){var k=(e.target.closest('[data-k]')||{}).dataset;if(!k)return;k=k.k;closeSh();if(k==='end')endScene(s);if(k==='sync'){if(s.synced)return toast('已经同步过了');if(!s.sum)return toast('结束见面后会自动同步');syncWx(s);toast('已写进微信记忆')}
   if(k==='del'){D=db();D.sc=D.sc.filter(function(x){return x.id!==s.id});save(D);var M2=mems(cur).filter(function(m){return m.id!==s.id});S(memK(cur),M2);$('#sc').classList.remove('on');SC=null;renderHome();toast('已删除')}})};
 
 function sysPrompt(s){var M=me(),ms=mems(cur).slice(-6),w=wb();
- return'你在和「'+M.name+'」进行一场线下见面的角色扮演。你扮演「'+cur.name+'」，同时负责旁白。'+
+ return'你在和「'+M.name+'」进行一场线下见面的角色扮演。你扮演「'+cur.name+'」，同时负责旁白。'+(window.MM_CORE?'\n\n'+MM_CORE+'\n（线下剧情里允许旁白描写动作和环境，但'+cur.name+'的台词仍要遵守以上活人感和人设规则。）\n':'')+
  (cur.desc?'\n【'+cur.name+'的人设】\n'+String(cur.desc).slice(0,5000):'')+(M.desc?'\n【'+M.name+'的人设】\n'+String(M.desc).slice(0,1200):'')+(w?'\n【世界书】\n'+w:'')+
  '\n【'+timeCtx()+'】\n【地点】'+s.place+(s.setup?'\n【开场设定】'+s.setup:'')+
  '\n【你们最近的微信聊天（线上记忆，见面时要自然地记得、提起或延续）】\n'+(wxBrief(cur,30)||'（还没聊过）')+
  (ms.length?'\n【以前线下见面的记忆】\n'+ms.map(function(m){return m.date+' 在'+m.place+'：'+m.sum}).join('\n'):'')+
  '\n\n写法规则：'+
- '\n1. 只输出 JSON 数组，每个元素是一个节拍：{"t":"nar","c":"旁白"} 或 {"t":"say","c":"'+cur.name+'说的一句话"}。'+
- '\n2. 一句一句来：每个节拍只写一句，旁白不超过 40 字，台词不超过 20 字。一次输出 4~8 个节拍，旁白和台词交替。'+
+ '\n1. 只输出 JSON 对象 {"think":"内部思考","beats":[节拍数组]}。每个节拍是 {"t":"nar","c":"旁白"} 或 {"t":"say","c":"'+cur.name+'说的一句话"}。'+(window.MM_THINK||'')+
+ '\n2. 一句一句来：每个节拍只写一句，旁白不超过 40 字，台词不超过 20 字。一次输出 3~7 个节拍，旁白和台词交替。台词多少按人设决定，寡言的角色可以只说一两句。'+
  '\n3. 旁白用第二人称称呼对方为「你」，写'+cur.name+'的动作、神情、环境和细节，有画面感，细腻克制，不要替「你」说话、不要替「你」做决定。'+
  '\n4. 台词完全符合人设和你们的关系，口语化，有情绪和小动作，不要客套。'+
  '\n5. 结尾停在一个让对方可以回应的地方。'}
-function turn(s,last){if(BUSY)return;BUSY=true;var st=$('#story');st.insertAdjacentHTML('beforeend','<div class="typing" id="ty"><i></i><i></i><i></i></div>');scrollEnd();$('#snd').disabled=true;
+function turn(s,last,kind){if(BUSY)return;BUSY=true;$('#ta').classList.remove('go1');var st=$('#story');st.insertAdjacentHTML('beforeend','<div class="typing" id="ty"><i></i><i></i><i></i></div>');scrollEnd();$('#snd').disabled=true;
  var M=me(),hist=s.beats.slice(-40).map(function(b){return b.t==='me'?{role:'user',content:M.name+'说：'+b.c}:b.t==='act'?{role:'user',content:'（'+M.name+'的动作：'+b.c+'）'}:b.t==='tm'?{role:'system',content:'（'+b.c+'）'}:{role:'assistant',content:JSON.stringify([b])}});
  var msgsA=[{role:'system',content:sysPrompt(s)}].concat(hist);
  if(!s.beats.length)msgsA.push({role:'user',content:'（见面开始。从'+cur.name+'出现的那一刻写起。）'});
- else if(!last)msgsA.push({role:'user',content:'（'+M.name+'没有说话。让剧情自然往前推进一点。）'});
- ai(msgsA).then(function(t){var A=parseArr(t),out=[];A.forEach(function(o){if(!o)return;if(typeof o==='string')o={t:'nar',c:o};var tp=o.t==='say'?'say':'nar',c=String(o.c||o.text||'').trim().replace(/^[「“"]|[」”"]$/g,'');if(!c)return;splitLine(c,tp==='say'?20:40).forEach(function(x){if(tp==='say')x=x.replace(/[，,、]+$/,'');out.push({t:tp,c:x})})});
+ else if(kind==='nar')msgsA.push({role:'user',content:'（只用旁白把场景自然往前推进一小段：时间流逝、环境变化、'+cur.name+'的小动作，2~4 个节拍，'+cur.name+'可以不说话。）'});
+ else if(!last)msgsA.push({role:'user',content:'（'+M.name+'没有说话。'+cur.name+'按自己的性格主动做点什么或说点什么。）'});
+ else msgsA.push({role:'user',content:'（轮到'+cur.name+'回应'+M.name+'刚才说的话和做的事。）'});
+ ai(msgsA).then(function(t){var A=parseBeats(t),out=[];A.forEach(function(o){if(!o)return;if(typeof o==='string')o={t:'nar',c:o};var tp=o.t==='say'?'say':'nar',c=String(o.c||o.text||'').trim().replace(/^[「“"]|[」”"]$/g,'');if(!c)return;splitLine(c,tp==='say'?20:40).forEach(function(x){if(tp==='say')x=x.replace(/[，,、]+$/,'');out.push({t:tp,c:x})})});
   var ty=$('#ty');if(ty)ty.remove();var i=0;(function step(){if(SC!==s){s.beats=s.beats.concat(out.slice(i));persistScene(s);fin();return}if(i>=out.length){fin();return}var b=out[i++];s.beats.push(b);persistScene(s);st.insertAdjacentHTML('beforeend',beatH(b));scrollEnd();setTimeout(step,Math.min(2600,700+b.c.length*45))})()})
  .catch(function(e){var ty=$('#ty');if(ty)ty.remove();toast(e.message,3200);fin()});
  function fin(){BUSY=false;$('#snd').disabled=false}}
@@ -312,6 +335,9 @@ function syncWx(s){if(s.synced)return;var sd=new Date(s.ts);var M2=mems(cur).fil
  var L=wxMsgs(cur).slice(),line='线下见面 · '+s.place+'｜'+s.sum;L.push([2,line,nowS(),{t:'sys',text:line}]);wxSave(cur,L);s.synced=true;persistScene(s)}
 
 renderHome();
+(function(){var go=J('off_go',null);if(!go)return;LS.removeItem('off_go');var c=CH.filter(function(x){return x.key===String(go.key)})[0];if(!c)return;cur=c;LS.setItem('off_cur',cur.key);D=db();renderHome();
+ var setup='这是你们在微信里约好的见面（'+(go.from==='char'?cur.name+'主动约的':'对方约的，'+cur.name+'答应了')+'），约定时间 '+String(go.when||'').replace('T',' ')+(go.note?'，留言：'+go.note:'')+'。';
+ setTimeout(function(){newScene(go.place,setup)},3700)})();
 </script>
 </body>
 </html>
