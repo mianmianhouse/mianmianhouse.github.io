@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#f7f5f2"><title>红果短剧</title>
+<meta name="theme-color" content="#fbfbfb"><title>红果短剧</title>
 <style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden}
 body{-webkit-font-smoothing:antialiased;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif}
@@ -279,45 +279,90 @@ textarea.in::placeholder,input::placeholder{color:#5f5d5a}
 .po.hi:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.78) 100%);z-index:1}
 .po.hi>span{z-index:2}.po.hi .wmk{display:none}.po.hi .sub{opacity:.85}
 
-/* ===== 日间主题 ===== */
-:root{--bg:#f7f5f2;--c1:#ffffff;--c2:#f0ede8;--ln:#ebe7e1;--tx:#1f1c1a;--mu:#8f8a83;--rd:#e8342e;--gd:#c8932c}
+/* ===== 日间主题 · 冷白 ===== */
+:root{--bg:#fbfbfb;--c1:#ffffff;--c2:#f3f4f6;--ln:rgba(30,33,37,.08);--tx:#1e2125;--se:#666b72;--mu:#9da1a7;--fa:#b8bcc1;--rd:#6d7884;--gd:#6d7884;--tn:#e7eaed;--sh:0 2px 12px rgba(30,40,50,.05);--serif:"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif;--en:"Didot","Bodoni 72",Georgia,serif}
 body{background:var(--bg);color:var(--tx)}
-.top,.tabbar,.dfoot{background:rgba(247,245,242,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.top,.tabbar,.dfoot{background:rgba(251,251,251,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.top{border-bottom:1px solid transparent}
 .bar svg[stroke="#f2f0ed"],.dh svg{stroke:var(--tx)}
-.coin{background:#fff;box-shadow:0 1px 3px rgba(60,40,20,.06)}
-.hero,.cta,.card,.wal,.log,.rv{background:#fff;box-shadow:0 2px 14px rgba(60,40,20,.05)}
+.wm .lg{background:var(--tx);border-radius:50%;font-weight:600;font-size:13px}
+.wm b{font-family:var(--serif);font-weight:600;letter-spacing:3px;font-size:17px}
+.coin{background:#fff;border:1px solid var(--ln);box-shadow:var(--sh);font-family:var(--en);font-weight:400;letter-spacing:.5px}
+.chips button{color:var(--mu)}
+.chips button.on{color:var(--tx);font-weight:600}
+.chips button.on:after{left:38%;right:38%;height:1.5px;bottom:6px;background:var(--tx)}
+.hero,.cta,.card,.wal,.log,.rv{background:#fff;border:1px solid var(--ln);box-shadow:var(--sh)}
+.hero{border-radius:14px}
+.hero .tx small{color:var(--rd);font-family:var(--en);letter-spacing:3px}
+.hero h2{font-weight:600}
+.hero .go,.btn,.ch .cu button,.rin button{background:var(--tx);color:#fff}
+.hero .go{font-weight:500;letter-spacing:1px}
+.btn{font-weight:500;letter-spacing:1px;box-shadow:0 6px 18px rgba(30,40,50,.1)}
+.btn.gh{background:#fff;color:var(--tx);box-shadow:inset 0 0 0 1px rgba(30,33,37,.14)}
+.sh h3{font-family:var(--serif);font-weight:600;letter-spacing:1px}
+.sh h3 i{width:2px;height:13px;background:var(--rd)}
+.gc span em{color:var(--rd)}
+.po .ex{background:rgba(30,33,37,.72);letter-spacing:2px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.po .ep{background:rgba(30,33,37,.5);color:#fff}
 .cta{border-color:var(--ln)}
+.cta b{font-weight:600}
 .cta .avs .av,.who .av{box-shadow:0 0 0 2px #fff}
-.who button.on .av{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--rd)}
-.av{background:#ece8e2}.av b{color:#8a857e}
-.rk .n{color:#c9c4bc}
-.pick button{background:var(--c2);color:#5c5852}
-textarea.in::placeholder,input::placeholder{color:#b4afa8}
-.my .tx span{color:#7d7871}
-.mh span em{color:var(--gd)}
-.vip{background:linear-gradient(120deg,#fbf3e2,#f6e7c8);border-color:#efdcb3}
-.vip b{color:#8a6316}.vip span{color:#a68a55}.vip button{background:#1f1c1a;color:#f6e7c8}
-.days div.ok{background:#fdecea;color:#d4615b}
-.desc{color:#55514c}
-.dhero .tg span{background:var(--c2);color:#6f6a63}
-.eps button{background:#fff;box-shadow:inset 0 0 0 1px var(--ln)}
-.eps button.cur{background:#fdecea;box-shadow:inset 0 0 0 1px #f5c4c1}
-.eps button.lk{color:#b4afa8}
-.rv p{color:#3a3633}.rv .rp div{color:#5c5852}
-.tabbar button{color:#a29d96}.tabbar button svg{stroke:#a29d96}
-.tabbar button.on{color:var(--tx)}.tabbar button.on svg{stroke:var(--rd)}
-.bs{background:rgba(30,25,20,.35)}
-.bs .bx{background:#fbfaf8}
+.who button.on .av{box-shadow:0 0 0 2px #fff,0 0 0 3px var(--tx)}
+.av{background:var(--tn)}.av b{color:var(--se)}
+.rk .n{color:var(--fa);font-family:var(--en)}
+.rk .n.t{color:var(--tx)}
+.pick button{background:#fff;color:var(--se);box-shadow:inset 0 0 0 1px var(--ln)}
+.pick button.on{background:var(--tx);color:#fff;box-shadow:none}
+textarea.in{background:#f7f8f9;border:1px solid var(--ln)}
+textarea.in::placeholder,input::placeholder{color:var(--fa)}
+.my .tx span{color:var(--se)}
+.my .pr{background:var(--tn)}
+.my .pr i{background:var(--rd)}
+.mh b{font-family:var(--serif)}
+.mh span em{color:var(--rd)}
+.vip{background:linear-gradient(120deg,#ffffff,#eef0f3);border:1px solid var(--ln);box-shadow:var(--sh)}
+.vip b{color:var(--tx);font-family:var(--serif);letter-spacing:3px}.vip span{color:var(--se)}.vip button{background:var(--tx);color:#fff;font-weight:500}
+.vip svg{stroke:var(--rd)}
+.wal .r b{font-family:var(--en)}
+.days div{background:#f7f8f9;color:var(--mu)}
+.days div b{color:var(--tx)}
+.days div.ok{background:var(--tn);color:var(--se)}
+.days div.ok b{color:var(--tx)}
+.days div.td{box-shadow:inset 0 0 0 1px var(--tx)}
+.log div em.p{color:var(--rd)}
+.desc{color:var(--se)}
+.dhero h1{font-weight:600}
+.dhero .tg span{background:var(--tn);color:var(--se)}
+.dhero .ht em{color:var(--tx)}
+.fol{border-color:rgba(30,33,37,.18);color:var(--tx)}
+.fol.on{border-color:var(--ln);color:var(--mu)}
+.eps button{background:#fff;box-shadow:inset 0 0 0 1px var(--ln);font-family:var(--en)}
+.eps button.cur{background:var(--tx);color:#fff;box-shadow:none}
+.eps button.lk{color:var(--fa)}
+.eps button.vp:after{color:var(--rd)}
+.myeps .e .n{color:var(--rd);font-family:var(--en)}
+.rv .h em{color:var(--rd)}
+.rv p{color:#3a3e44}.rv .rp div{color:var(--se)}
+.tabbar{border-top-color:var(--ln)}
+.tabbar button{color:var(--fa)}.tabbar button svg{stroke:var(--fa)}
+.tabbar button.on{color:var(--tx)}.tabbar button.on svg{stroke:var(--tx)}
+.bs{background:rgba(30,33,37,.22)}
+.bs .bx{background:#fff;box-shadow:0 -10px 40px rgba(30,40,50,.08)}
 .packs button{background:#fff;box-shadow:inset 0 0 0 1px var(--ln)}
-.packs button em{color:#3a3633}
-.packs button.on{background:#fff4f3;border-color:var(--rd)}
-.packs.vp button.on{background:#fcf5e6;border-color:var(--gd)}
-.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.srcs{background:#fff}.srcs button{border-bottom-color:var(--ln)}.srcs button i{border-color:#cfcac3}
-.rin input{color:var(--tx)}
-.cmi span{color:#b4afa8}
-.del{color:#a29d96}
-#toast{background:rgba(31,28,26,.9)}
+.packs button b{font-family:var(--en)}
+.packs button em{color:#3a3e44}
+.packs button small{background:var(--tx)}
+.packs button.on{background:#f6f7f8;border-color:var(--tx)}
+.packs.vp button.on{background:#f6f7f8;border-color:var(--rd)}
+.seg{background:var(--c2)}
+.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(30,40,50,.08)}
+.srcs{background:#fff;border:1px solid var(--ln)}.srcs button{border-bottom-color:var(--ln)}.srcs button i{border-color:#cfd3d7}
+.srcs button.on i{border-color:var(--tx)}
+.ul b{font-family:var(--en)}
+.rin input{background:var(--c2);color:var(--tx)}
+.cmi span{color:var(--fa)}
+.del{color:var(--mu)}
+#toast{background:rgba(30,33,37,.9)}
 .log div div{display:block;padding:0;border:0}
 .mh .av{display:grid;place-items:center}.mh .av b{line-height:1}
 /* 播放页：上方剧照，下方字幕 */
@@ -325,33 +370,40 @@ textarea.in::placeholder,input::placeholder{color:#b4afa8}
 #vw .bgc{position:absolute;left:0;right:0;top:0;height:64vh;overflow:hidden}
 #vw .bgc .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 18s ease-out both}
 @keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
-#vw .bgc .wk{opacity:.12;top:6vh;right:-14vw}
-#vw .bgc:after{background:linear-gradient(to bottom,rgba(247,245,242,0) 0,rgba(247,245,242,0) 55%,rgba(247,245,242,.85) 86%,var(--bg) 100%)}
-#vw .bgc.np{background:linear-gradient(160deg,#fbf9f6,#efe9e1)}
-#vw .bgc .scrim{position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(to bottom,rgba(0,0,0,.35),rgba(0,0,0,0));z-index:1}
+#vw .bgc .wk{opacity:.1;top:6vh;right:-14vw}
+#vw .bgc:after{background:linear-gradient(to bottom,rgba(251,251,251,0) 0,rgba(251,251,251,0) 55%,rgba(251,251,251,.85) 86%,var(--bg) 100%)}
+#vw .bgc.np{background:linear-gradient(160deg,#ffffff,#eceff2)}
+#vw .bgc .scrim{position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(to bottom,rgba(20,24,28,.32),rgba(20,24,28,0));z-index:1}
 #vw .bgc.np .scrim{display:none}
 .vh b{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)}.vh span{color:rgba(255,255,255,.85);text-shadow:0 1px 6px rgba(0,0,0,.35)}
 #vw.np .vh b{color:var(--tx);text-shadow:none}#vw.np .vh span{color:var(--mu);text-shadow:none}#vw.np .vh svg{stroke:var(--tx)}
 .vstage{padding:0 78px 14px 22px}
+.ln small{color:var(--rd);letter-spacing:2px}
+.ln small.me{color:var(--tx)}
 .ln p{color:var(--tx);text-shadow:none}
-.ln.nar p{color:#6f6a63}
+.ln.nar p{color:var(--se)}
 .ln.old{opacity:.3}
-.hint{color:#b4afa8}
+.hint{color:var(--fa)}
 .rail{bottom:96px}
-.rail button{color:#5c5852}
-.rail button svg{stroke:#3a3633}
-.rail button.on svg{fill:var(--rd);stroke:var(--rd)}
-.rail .av{box-shadow:0 0 0 2px #fff,0 2px 10px rgba(0,0,0,.12)}
+.rail button{color:var(--se)}
+.rail button svg{stroke:#3a3e44}
+.rail button.on svg{fill:var(--tx);stroke:var(--tx)}
+.rail .av{box-shadow:0 0 0 2px #fff,0 2px 10px rgba(30,40,50,.12)}
 .vdm{height:34%}
-.vdm span{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
-.vdm span.c{background:rgba(232,52,46,.75);border-color:transparent;text-shadow:none}
-.vpg{background:#e6e1da}
+.vdm span{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.55)}
+.vdm span.me{color:#fff}
+.vdm span.c{background:rgba(30,33,37,.6);border-color:transparent;text-shadow:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.vpg{background:var(--tn)}
+.vpg i{background:var(--tx)}
 .vbar input{background:#fff;color:var(--tx);box-shadow:inset 0 0 0 1px var(--ln)}
 .vbar button{background:var(--tx);color:#fff}
-.endc{background:#fff;border-color:var(--ln);box-shadow:0 6px 24px rgba(60,40,20,.08)}
-.ch button{background:var(--c2);color:var(--tx)}
-.ch button.pk{background:#fdecea}
-.ch .cu input{background:var(--c2);color:var(--tx)}
+.endc{background:#fff;border-color:var(--ln);box-shadow:0 6px 24px rgba(30,40,50,.08)}
+.endc h4{color:var(--rd);font-family:var(--en);font-weight:400}
+.ch button{background:#f6f7f8;color:var(--tx);box-shadow:inset 0 0 0 1px var(--ln)}
+.ch button i{color:var(--rd);font-family:var(--en)}
+.ch button.pk{background:var(--tn);box-shadow:inset 0 0 0 1px var(--tx)}
+.ch .cu input{background:#f6f7f8;color:var(--tx);box-shadow:inset 0 0 0 1px var(--ln)}
+.ch .cu button{background:var(--tx);color:#fff;box-shadow:none}
 </style></head><body>
 <div class="main">
  <div class="top"><div class="bar"><button class="ib" id="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2f0ed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="wm"><span class="lg">果</span><b id="tt">红果短剧</b></div><button class="coin" id="cn"></button></div></div>
@@ -404,28 +456,28 @@ function payMove(src,amt,title,cat,who,note){var A=wallet();amt=+(+amt).toFixed(
 var CH=chars(),ME=me();
 function L_(a){return a.map(function(x){return{s:x[0],x:x[1]}})}
 var DR=[
- {id:'d1',t:'闪婚后，冷面总裁他掉马了',cat:'霸总',tags:['霸总','先婚后爱','甜宠'],n:80,heat:9.6,lead:['苏念','陆砚深'],pal:['#1b1214','#e8342e'],v:0,desc:'为了给母亲凑手术费，苏念和相亲对象闪婚。她以为对方只是个普通打工人，直到入职第一天，在会议室主位看见了自己的新婚丈夫。',
+ {id:'d1',t:'闪婚后，冷面总裁他掉马了',cat:'霸总',tags:['霸总','先婚后爱','甜宠'],n:80,heat:9.6,lead:['苏念','陆砚深'],pal:['#1f2328','#aab4be'],v:0,desc:'为了给母亲凑手术费，苏念和相亲对象闪婚。她以为对方只是个普通打工人，直到入职第一天，在会议室主位看见了自己的新婚丈夫。',
   eps:[{title:'一纸契约',lines:L_([['','民政局门口，暴雨。'],['苏念','你就是来相亲的陆先生？'],['陆砚深','嗯。结婚，三个月后离婚，五十万。'],['','她攥紧医院的缴费单，指节发白。'],['苏念','成交。但我有个条件——不许碰我。'],['陆砚深','放心，你不是我喜欢的类型。'],['','红本盖章的那一刻，他的手机亮了。'],['','屏幕上写着：陆总，集团董事会已就位。'],['苏念','你……也是打工的？'],['陆砚深','对，给自己打工。']])},
    {title:'合约第一天',lines:L_([['','清晨，她在他的公寓醒来，桌上放着一份早餐。'],['苏念','这是你做的？'],['陆砚深','楼下买的。别多想。'],['','可垃圾桶里，是三个煎糊的鸡蛋。'],['','入职新公司第一天，前台小声议论。'],['同事','听说今天总裁要亲自来面试新人。'],['','会议室门开，那张熟悉的脸出现在主位。'],['苏念','……陆、陆先生？'],['陆砚深','苏小姐，请叫我陆总。'],['','他低头翻简历，耳尖却悄悄红了。']])}]},
- {id:'d2',t:'凤归长安',cat:'古风',tags:['古风','重生','权谋'],n:72,heat:8.1,lead:['沈清辞','萧珩'],pal:['#14191a','#c9a45c'],v:0,desc:'沈家嫡女死于冷宫一场大火，再睁眼回到十五岁。这一世，她推开所有人眼中的良配，选中了那位最不受宠的七皇子。',
+ {id:'d2',t:'凤归长安',cat:'古风',tags:['古风','重生','权谋'],n:72,heat:8.1,lead:['沈清辞','萧珩'],pal:['#2b3036','#d8dde3'],v:0,desc:'沈家嫡女死于冷宫一场大火，再睁眼回到十五岁。这一世，她推开所有人眼中的良配，选中了那位最不受宠的七皇子。',
   eps:[{title:'冷宫火起',lines:L_([['','永安十三年，冷宫大火。'],['沈清辞','我沈家满门忠烈，竟换来一杯毒酒。'],['','火光里，她闭上眼。'],['','再睁眼，是十五岁那年的闺房。'],['丫鬟','小姐，三皇子派人送来了定情玉佩！'],['沈清辞','砸了。'],['丫鬟','啊？'],['沈清辞','这一世，我要嫁的，是那位被所有人看轻的七皇子。'],['','窗外，一身青衣的少年恰好抬头。'],['萧珩','沈姑娘，你认得我？']])},
    {title:'殿前赐婚',lines:L_([['','太和殿上，皇帝要为三皇子赐婚。'],['三皇子','儿臣心悦沈家嫡女。'],['沈清辞','臣女不愿。'],['','满殿哗然。'],['沈清辞','臣女心中，已有七殿下。'],['','角落里的萧珩握紧了酒杯。'],['萧珩','父皇，儿臣……求之不得。'],['','退朝后，他在宫墙下拦住她。'],['萧珩','你在利用我。'],['沈清辞','是。那殿下，愿意被我利用吗？'],['萧珩','愿意。一辈子都行。']])}]},
- {id:'d3',t:'第七次心动',cat:'甜宠',tags:['甜宠','邻居','都市'],n:60,heat:7.4,lead:['林小满','江屿'],pal:['#1c1517','#f08a8a'],v:1,desc:'搬家第一天，林小满的胖橘猫跑进了楼上邻居家。那个抱着猫开门的男生说，这是他第一次心动——后来他数到了第七次。',
+ {id:'d3',t:'第七次心动',cat:'甜宠',tags:['甜宠','邻居','都市'],n:60,heat:7.4,lead:['林小满','江屿'],pal:['#262a2f','#9aa6b2'],v:1,desc:'搬家第一天，林小满的胖橘猫跑进了楼上邻居家。那个抱着猫开门的男生说，这是他第一次心动——后来他数到了第七次。',
   eps:[{title:'楼上的新邻居',lines:L_([['','搬家第一天，林小满的猫跑丢了。'],['','她敲开楼上的门。'],['林小满','请问，你看到一只橘猫吗？很胖的那种。'],['江屿','你说的是……正在我床上睡觉的这只？'],['','开门的男生头发微乱，怀里抱着她的猫。'],['林小满','对不起对不起！它平时很高冷的！'],['江屿','是吗，它一进门就蹭我。'],['江屿','跟它主人不太像。'],['林小满','你怎么知道我不蹭——'],['','空气安静了三秒。'],['林小满','我、我是说，我先走了！']])},
    {title:'停在半空的电梯',lines:L_([['','第二天，电梯里。'],['江屿','早，楼下的。'],['林小满','我有名字，林小满。'],['江屿','江屿。'],['','电梯突然一晃，停在了半空。灯灭了。'],['','她下意识抓住了他的袖子。'],['江屿','怕黑？'],['林小满','才没有……'],['江屿','那手别抖。'],['','黑暗里，他轻轻反握住她的手。'],['江屿','这是第二次了，林小满。'],['林小满','什么第二次？'],['江屿','我心动的第二次。']])}]},
- {id:'d4',t:'雾港来信',cat:'悬疑',tags:['悬疑','刑侦','时间'],n:50,heat:6.9,lead:['周雾','顾临'],pal:['#0f1418','#7da2b8'],v:2,desc:'凌晨三点，一封没有邮戳的信塞进周雾的门缝，预言了一场死亡。落款日期是十年后，字迹属于前来调查她的刑警。',
+ {id:'d4',t:'雾港来信',cat:'悬疑',tags:['悬疑','刑侦','时间'],n:50,heat:6.9,lead:['周雾','顾临'],pal:['#1c2126','#c3ccd4'],v:2,desc:'凌晨三点，一封没有邮戳的信塞进周雾的门缝，预言了一场死亡。落款日期是十年后，字迹属于前来调查她的刑警。',
   eps:[{title:'第一封信',lines:L_([['','雾港，凌晨三点，邮局早已关门。'],['','周雾的门缝下，塞进一封没有邮戳的信。'],['','信上只有一行字：「明天，第三个人会死在灯塔。」'],['周雾','又是恶作剧？'],['','她翻到背面，落款日期，是十年后。'],['','第二天，灯塔下真的发现了一具尸体。'],['顾临','刑侦支队，顾临。周小姐，昨晚你在哪？'],['周雾','你怀疑我？'],['顾临','死者手里，攥着一张写着你名字的纸。']])},
    {title:'时间差',lines:L_([['','审讯室里，灯光惨白。'],['顾临','这封信，你还给谁看过？'],['周雾','没有。'],['','顾临盯着落款，眉头一点点皱紧。'],['顾临','这是我的字迹。'],['周雾','什么？'],['顾临','可我，从来没有写过它。'],['','窗外，雾又起了。'],['','周雾的手机收到一条新短信：「第四封信，在他的口袋里。」'],['','她抬头，看向顾临的风衣口袋。']])}]},
- {id:'d5',t:'她在雪夜离开',cat:'虐恋',tags:['虐恋','追妻','豪门'],n:66,heat:8.8,lead:['温晚','傅寒州'],pal:['#121417','#d8dde3'],v:1,desc:'结婚第三年，温晚把离婚协议放在了桌上，口袋里装着一张没人知道的确诊单。等傅寒州终于明白，她已经走进了那年第一场雪。',
+ {id:'d5',t:'她在雪夜离开',cat:'虐恋',tags:['虐恋','追妻','豪门'],n:66,heat:8.8,lead:['温晚','傅寒州'],pal:['#30353b','#e7eaed'],v:1,desc:'结婚第三年，温晚把离婚协议放在了桌上，口袋里装着一张没人知道的确诊单。等傅寒州终于明白，她已经走进了那年第一场雪。',
   eps:[{title:'离婚协议',lines:L_([['','结婚第三年，温晚把离婚协议放在了桌上。'],['傅寒州','又在闹什么？'],['温晚','没有闹。签字吧，傅寒州。'],['傅寒州','因为今晚我没陪你过生日？'],['','她笑了一下，没说话。她口袋里，是一张确诊单。'],['','他签字时，钢笔停顿了很久。'],['傅寒州','温晚，你别后悔。'],['温晚','不会了。我这辈子最后悔的事，已经做过了。'],['','那天夜里，下了今年的第一场雪。']])},
    {title:'迟来的真相',lines:L_([['','三个月后，傅寒州在医院走廊撞见了她的主治医生。'],['医生','傅先生？温小姐的家属一直没来签字。'],['傅寒州','什么字？'],['医生','手术同意书。她……没告诉你吗？'],['','他的世界，在这一刻失了声。'],['傅寒州','她在哪？'],['医生','她昨天办了出院，说要去看一场雪。'],['','他冲进风雪里，一遍遍拨打那个早已把他拉黑的号码。'],['傅寒州','温晚，你接电话……求你。']])}]},
- {id:'d6',t:'重生八零当首富',cat:'重生',tags:['重生','逆袭','年代'],n:90,heat:9.1,lead:['姜禾','陆远'],pal:['#1a150f','#e2a94b'],v:2,desc:'一睁眼回到1983年，被继母骗走录取通知书的那一天。上一世熬坏双眼的纺织女工姜禾，这一次要把命运和第一桶金都攥在自己手里。',
+ {id:'d6',t:'重生八零当首富',cat:'重生',tags:['重生','逆袭','年代'],n:90,heat:9.1,lead:['姜禾','陆远'],pal:['#24282d','#8f9ba7'],v:2,desc:'一睁眼回到1983年，被继母骗走录取通知书的那一天。上一世熬坏双眼的纺织女工姜禾，这一次要把命运和第一桶金都攥在自己手里。',
   eps:[{title:'回到1983',lines:L_([['','睁开眼，墙上挂着1983年的挂历。'],['姜禾','我……回来了？'],['','上一世，她被继母骗走录取通知书，在纺织厂熬坏了一双眼。'],['继母','小禾，这通知书妈先帮你收着。'],['姜禾','不必了，我自己拿着。'],['继母','你这孩子怎么跟长辈说话呢！'],['姜禾','长辈？偷别人前途的，也算长辈？'],['','门外，一个推着自行车的青年停下脚步。'],['陆远','姜禾同志，需要帮忙吗？']])},
    {title:'第一桶金',lines:L_([['','县城集市，人声鼎沸。'],['姜禾','陆远，你信不信，这些喇叭裤三天能卖空？'],['陆远','我信你。可本钱从哪来？'],['','她摊开手心，是上一世记得清清楚楚的——一张中奖的国库券。'],['','第三天傍晚，最后一条裤子被抢走。'],['陆远','姜禾，你到底是什么人？'],['姜禾','未来的首富。'],['陆远','那首富缺不缺一个……蹬三轮的？'],['姜禾','缺。终身制的。']])}]},
- {id:'d7',t:'替身新娘不干了',cat:'虐恋',tags:['虐恋','逆袭','大女主'],n:68,heat:7.9,lead:['宋知意','顾景琛'],pal:['#170f12','#b9475a'],v:0,desc:'婚礼前一夜，她发现自己只是个替身。宋知意摘下戒指转身离开，第二天，失踪多年的宋氏大小姐站上了发布会的聚光灯。',
+ {id:'d7',t:'替身新娘不干了',cat:'虐恋',tags:['虐恋','逆袭','大女主'],n:68,heat:7.9,lead:['宋知意','顾景琛'],pal:['#2a2e33','#b8c1ca'],v:0,desc:'婚礼前一夜，她发现自己只是个替身。宋知意摘下戒指转身离开，第二天，失踪多年的宋氏大小姐站上了发布会的聚光灯。',
   eps:[{title:'替身',lines:L_([['','婚礼前一夜，宋知意发现了他书房里的照片。'],['','照片上的女孩，和她有七分像。'],['顾景琛','她回来了。婚礼取消。'],['宋知意','那我呢？'],['顾景琛','你本来就只是个替身。'],['','她摘下戒指，放在他手心。'],['宋知意','顾景琛，替身也会累的。'],['','第二天，宋氏集团发布公告：失踪多年的大小姐，正式回归。'],['顾景琛','……宋氏？'],['','发布会上，她一身黑裙，站在聚光灯下。']])},
    {title:'求而不得',lines:L_([['','顾景琛第一次在宋氏楼下等了一整夜。'],['助理','顾总，宋总说不见。'],['顾景琛','告诉她，我只要五分钟。'],['','电梯门开，宋知意挽着另一个男人走出来。'],['宋知意','顾总，有事预约。'],['顾景琛','知意，我错了。'],['宋知意','错在哪？'],['顾景琛','错在……我爱的一直是你，却不敢承认。'],['宋知意','可惜，我已经不想听了。']])}]},
- {id:'d8',t:'十八岁的夏天没有结束',cat:'甜宠',tags:['甜宠','校园','青春'],n:40,heat:6.2,lead:['夏栀','陈屿白'],pal:['#0f1715','#7cc4a8'],v:2,desc:'高三开学，转学生陈屿白坐到了夏栀旁边。他说七岁那年被她推进过游泳池，记了整整十年，这次是来让她负责的。',
+ {id:'d8',t:'十八岁的夏天没有结束',cat:'甜宠',tags:['甜宠','校园','青春'],n:40,heat:6.2,lead:['夏栀','陈屿白'],pal:['#1e2226','#a3adb7'],v:2,desc:'高三开学，转学生陈屿白坐到了夏栀旁边。他说七岁那年被她推进过游泳池，记了整整十年，这次是来让她负责的。',
   eps:[{title:'高三开学',lines:L_([['','高三开学，教室里多了一个转学生。'],['老师','陈屿白，你就坐夏栀旁边。'],['','他放下书包，递来一颗薄荷糖。'],['陈屿白','同桌，以后请多指教。'],['夏栀','我们……是不是在哪见过？'],['陈屿白','嗯，七岁那年，你把我推进过游泳池。'],['夏栀','……'],['陈屿白','我记了十年。'],['夏栀','所以你是来报仇的？'],['陈屿白','我是来——让你负责的。']])},
    {title:'晚自习停电',lines:L_([['','晚自习，整栋楼突然停电。'],['','教室里一片尖叫和笑声。'],['陈屿白','夏栀，伸手。'],['','她摸到一只温热的手，掌心里多了一张纸条。'],['','手机光照亮上面的字：「高考完，能不能一起去看海？」'],['夏栀','你这是……'],['陈屿白','不是表白。'],['陈屿白','是预约。'],['','来电了，全班都看见他们的手还牵着。']])}]}
 ];
@@ -435,7 +487,7 @@ var DMP={'甜宠':['嗑到了嗑到了','好甜啊啊啊','嘴角压不住了','
 var NETC={'甜宠':['看得我姨母笑','求求编剧多加点糖','每天就等这一集'],'霸总':['又土又上头是怎么回事','男主演技在线','追到这里停不下来了'],'虐恋':['看一集哭一集','女主快跑','后劲太大了'],'悬疑':['伏笔埋得好深','我已经开始画关系图了','细节全是线索'],'古风':['妆造太绝了','台词有古韵','这对好好嗑'],'重生':['太爽了','大女主就该这样','节奏好快'],'_':['好看','催更','追了']};
 var NICK=['橘子汽水','夜猫子小林','今天也要早睡','momo','追剧达人','西柚不加冰','一颗栗子','晚风','阿七','奶茶续命'];
 function hs(s){var h=0;s=String(s||'');for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
-var MPAL=[['#1b1214','#e8342e'],['#14191a','#c9a45c'],['#1c1517','#f08a8a'],['#0f1418','#7da2b8'],['#121417','#d8dde3'],['#1a150f','#e2a94b'],['#170f12','#b9475a'],['#0f1715','#7cc4a8']];
+var MPAL=[['#1f2328','#aab4be'],['#2b3036','#d8dde3'],['#262a2f','#9aa6b2'],['#1c2126','#c3ccd4'],['#30353b','#e7eaed'],['#24282d','#8f9ba7'],['#2a2e33','#b8c1ca'],['#1e2226','#a3adb7']];
 function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function dayStr(off){var d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 
@@ -452,7 +504,7 @@ var PRICE=20,FREE=2,MYFREE=3,MYPRICE=10;
 var TAB=0,CAT='全部';
 function find(id){return DR.filter(function(d){return d.id===id})[0]||MY.filter(function(d){return d.id===id})[0]||(id==='demo'?DEMO():null)}
 function nl(l){return Array.isArray(l)?{s:l[0],x:l[1]}:l}
-var COIN='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e6b450" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5h5M12 9.5v5.5M9.5 15h5" stroke-linecap="round"/></svg>';
+var COIN='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6d7884" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5h5M12 9.5v5.5M9.5 15h5" stroke-linecap="round"/></svg>';
 var LOCK='<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#6d6b68" stroke-width="2.2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 var PLAY='<svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M7 5v14l12-7z"/></svg>';
 var BOOK='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4z"/></svg>';
@@ -464,7 +516,7 @@ function poster(d,cls){var p=d.pal||MPAL[hs(d.id)%MPAL.length],v=d.v==null?hs(d.
  return'<div class="po v'+v+(IM?' hi':'')+(cls?' '+cls:'')+'" style="background:'+p[0]+'">'+(IM?'<img class="pimg" src="img/dr_'+d.id+'.jpg" loading="lazy" alt="">':'')+'<span class="wmk" style="color:'+p[1]+'">'+esc(t.replace(/[，,\s]/g,'').slice(0,1))+'</span>'+(d.my?'<span class="me">主演是你</span>':'<span class="ex">红果独家</span>')+'<span class="bar2" style="background:'+p[1]+'"></span><span class="tt">'+esc(t)+'</span><span class="sub" style="color:'+p[1]+'">'+esc(d.my?(d.cat||'')+' · 互动剧':(d.lead||[]).join(' × '))+'</span><span class="ep">'+(d.my?'已拍 '+d.eps.length+' 集':'全 '+d.n+' 集')+'</span></div>'}
 
 /* ---------- demo interactive (no API) ---------- */
-function DEMO(){var c=RC()||{name:'TA'},u=ME.name;return{id:'demo',my:1,demo:1,t:'雨夜，你借我一把伞',cat:'甜宠',ch:c.name,logline:'加班到深夜的你，在公司楼下撞见了躲雨的'+c.name+'。一把伞，两个人，一段说不清的开始。',pal:['#14161b','#e8342e'],v:1,
+function DEMO(){var c=RC()||{name:'TA'},u=ME.name;return{id:'demo',my:1,demo:1,t:'雨夜，你借我一把伞',cat:'甜宠',ch:c.name,logline:'加班到深夜的你，在公司楼下撞见了躲雨的'+c.name+'。一把伞，两个人，一段说不清的开始。',pal:['#24282d','#aab4be'],v:1,
  eps:[{title:'一把伞',sum:'',lines:[{s:'',x:'晚上十一点，写字楼大堂只剩下你和保安。'},{s:'',x:'外面的雨，下得像要把城市淹掉。'},{s:'',x:'玻璃门边，站着一个熟悉的身影。'},{s:c.name,x:u+'？这么晚还没走。'},{s:u,x:'加班。你呢？'},{s:c.name,x:'在等雨停。'},{s:'',x:'你看了看手里唯一的一把伞。'},{s:u,x:'……要不要一起走？伞有点小。'},{s:c.name,x:'小一点好。'},{s:'',x:'走进雨里的那一刻，TA 的肩膀悄悄往你这边偏了偏。'},{s:'',x:'你的手机忽然震了一下——'}],choices:['看手机，是谁发来的消息','假装没听见，继续往前走','问 TA：你肩膀湿了怎么不说']}]}}
 
 /* ---------- pages ---------- */
@@ -498,7 +550,7 @@ function page2(){var ids=FOL.slice();var hs_=Object.keys(HIST).sort(function(a,b
 function page3(){var st=W.sign,td=today(),signed=st.last===td,streak=st.last===td||st.last===dayStr(-1)?st.streak:0;var REW=[10,15,20,25,30,40,60];
  var pos=signed?(streak-1)%7:streak%7;
  var h='<div class="mh">'+avH(ME)+'<div><b>'+esc(ME.name)+'</b><span>'+(isVip()?'<em>红果会员</em> · '+new Date(W.vip).toLocaleDateString('zh-CN')+' 到期':'普通用户 · 开通会员全剧免费看')+'</span></div></div>';
- h+='<div class="vip"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e6b450" stroke-width="1.5" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg><div><b>'+(isVip()?'会员生效中':'红果会员')+'</b><span>全部短剧免费看 · 互动剧不限集数 · 去广告</span></div><button id="ov">'+(isVip()?'续费':'开通')+'</button></div>';
+ h+='<div class="vip"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6d7884" stroke-width="1.5" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg><div><b>'+(isVip()?'会员生效中':'红果会员')+'</b><span>全部短剧免费看 · 互动剧不限集数 · 去广告</span></div><button id="ov">'+(isVip()?'续费':'开通')+'</button></div>';
  h+='<div class="wal"><div class="r"><div><small>我的金币</small><b>'+num(W.coins)+'</b></div><button class="btn" id="oc" style="height:38px;font-size:13px">充值</button></div><div class="days">'+REW.map(function(r,i){var ok=signed?i<=pos:i<pos;var tdc=(!signed&&i===pos);return'<div class="'+(ok?'ok':'')+(tdc?' td':'')+'"><b>+'+r+'</b>第'+(i+1)+'天</div>'}).join('')+'</div><button class="btn w" id="sg" style="margin-top:14px"'+(signed?' disabled':'')+'>'+(signed?'今日已签到 · 明天再来':'签到领 '+REW[pos]+' 金币')+'</button></div>';
  h+='<div class="sec"><div class="sh"><h3><i></i>金币明细</h3></div></div><div class="log">'+W.log.slice(0,20).map(function(l){return'<div><div>'+esc(l.x)+'<span>'+ago(l.t)+'</span></div><em class="'+(l.v>0?'p':'')+'">'+(l.v>0?'+':'')+l.v+'</em></div>'}).join('')+'</div>';
  $('#p3').innerHTML=h;

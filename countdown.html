@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#faf8f4"><title>倒数日</title>
+<meta name="theme-color" content="#fbfbfb"><title>倒数日</title>
 <style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden}
 body{-webkit-font-smoothing:antialiased;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif}
@@ -9,9 +9,9 @@ button,input,textarea{font:inherit;color:inherit;background:none;border:0;outlin
 input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 img{display:block}
 i,em{font-style:normal}
-.av{display:inline-grid;place-items:center;border-radius:50%;overflow:hidden;background:#e9e7e3;flex:none;width:32px;height:32px;vertical-align:middle}
+.av{display:inline-grid;place-items:center;border-radius:50%;overflow:hidden;background:#eceef0;flex:none;width:32px;height:32px;vertical-align:middle}
 .av img{width:100%;height:100%;object-fit:cover}
-.av b{font-weight:500;font-size:13px;color:#77736b}
+.av b{font-weight:500;font-size:13px;color:#666b72}
 .ld{display:inline-flex;gap:4px;vertical-align:middle}.ld i{width:5px;height:5px;border-radius:50%;background:currentColor;animation:lp 1.2s infinite}.ld i:nth-child(2){animation-delay:.2s}.ld i:nth-child(3){animation-delay:.4s}
 @keyframes lp{50%{opacity:.2}}
 #toast{position:fixed;left:50%;top:46%;transform:translate(-50%,6px);background:rgba(20,20,20,.92);color:#fff;font-size:13px;padding:9px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:all .22s;z-index:999;max-width:80vw;text-align:center;line-height:1.5}
@@ -22,7 +22,7 @@ i,em{font-style:normal}
 .scr{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .pb{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 
-:root{--bg:#faf8f4;--ink:#1b1a18;--mu:#9d998f;--ln:#ece8df;--cd:#fff;--se:"Didot","Bodoni 72","Bodoni 72 Oldstyle","Playfair Display",Georgia,"Songti SC",serif;--sc:"Songti SC","Noto Serif CJK SC",Georgia,serif}
+:root{--bg:#fbfbfb;--soft:#f3f4f5;--tint:#e7eaed;--ink:#1e2125;--sec:#666b72;--mu:#9da1a7;--fa:#b8bcc1;--ln:rgba(30,33,37,.08);--cd:#fff;--acc:#6d7884;--sh:0 2px 12px rgba(30,40,50,.05);--se:"Didot","Bodoni 72","Bodoni 72 Oldstyle","Playfair Display",Georgia,"Songti SC",serif;--sc:"Songti SC","Noto Serif CJK SC",Georgia,serif}
 body{background:var(--bg);color:var(--ink);font-size:15px}
 .main{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
 .hd{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;flex:none}
@@ -62,7 +62,7 @@ body{background:var(--bg);color:var(--ink);font-size:15px}
 /* chips */
 .cats{display:flex;gap:8px;overflow-x:auto;margin:24px -18px 4px;padding:0 18px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
-.cats button{flex:none;height:34px;padding:0 15px;border-radius:17px;border:1px solid var(--ln);font-size:13px;color:#57544d;background:var(--cd)}
+.cats button{flex:none;height:34px;padding:0 15px;border-radius:17px;border:1px solid var(--ln);font-size:13px;color:#666b72;background:var(--cd)}
 .cats button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 /* list */
 .ev{display:flex;align-items:center;gap:14px;background:var(--cd);border-radius:20px;padding:14px 16px 14px 14px;margin-top:10px;width:100%;text-align:left}
@@ -81,8 +81,8 @@ body{background:var(--bg);color:var(--ink);font-size:15px}
 .ev .n b.w{font-size:22px}
 .ev .n em{font-size:11px;margin-left:2px;color:var(--mu)}
 .ev .n.up b{color:var(--ink)}
-.ev .n.ps b{color:#8a867d}
-.add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;margin-top:10px;border-radius:20px;border:1px dashed #d6d1c6;color:var(--mu);font-size:14px}
+.ev .n.ps b{color:#9da1a7}
+.add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;margin-top:10px;border-radius:20px;border:1px dashed #d3d6da;color:var(--mu);font-size:14px}
 .empty{text-align:center;color:var(--mu);font-size:13px;padding:30px 0;line-height:1.8}
 /* detail */
 .sh{background:var(--bg)}
@@ -103,11 +103,11 @@ body{background:var(--bg);color:var(--ink);font-size:15px}
 .pc{margin:14px 18px 0;background:var(--cd);border-radius:22px;padding:18px}
 .pc h4{font-size:10.5px;letter-spacing:3px;color:var(--mu);font-weight:500;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
 .qt{font-family:var(--sc);font-size:17px;line-height:1.8;text-align:center;padding:4px 6px 0}
-.qt:before{content:"“";display:block;font-family:var(--se);font-size:46px;line-height:.6;color:#d3cdc0;margin-bottom:4px}
+.qt:before{content:"“";display:block;font-family:var(--se);font-size:46px;line-height:.6;color:#d5d8dc;margin-bottom:4px}
 .qw{text-align:center;font-size:12px;color:var(--mu);margin-top:10px;letter-spacing:1px}
 .who{display:flex;gap:14px;overflow-x:auto;padding:16px 2px 2px;scrollbar-width:none;margin-top:6px;border-top:1px solid var(--ln)}
 .who::-webkit-scrollbar{display:none}
-.who button{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:#57544d;width:54px}
+.who button{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:#666b72;width:54px}
 .who .av{width:46px;height:46px}
 .who button.on .av{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink)}
 .whohint{font-size:12px;color:var(--mu);text-align:center;margin-top:10px}
@@ -119,11 +119,11 @@ body{background:var(--bg);color:var(--ink);font-size:15px}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:4px}
 .cal .w{font-size:10.5px;color:var(--mu);padding-bottom:6px;letter-spacing:1px}
 .cal span{height:40px;display:grid;place-items:center;font-family:var(--se);font-size:15px;position:relative}
-.cal span.o{color:#d0cbc0}
+.cal span.o{color:#c9ccd0}
 .cal span i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
 .cal span.td i{box-shadow:0 0 0 1px var(--ink) inset}
 .cal span.hit i{background:var(--ink);color:#fff}
-.cal span.ms:after{content:"";position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#c0715f}
+.cal span.ms:after{content:"";position:absolute;bottom:2px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#6d7884}
 .lg{display:flex;gap:16px;font-size:11px;color:var(--mu);margin-top:10px;justify-content:center}
 .lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}
 /* milestones */
@@ -131,10 +131,10 @@ body{background:var(--bg);color:var(--ink);font-size:15px}
 .msl:last-child{border-bottom:0}
 .msl b{font-family:var(--se);font-size:26px;font-weight:400;width:74px;flex:none}
 .msl b small{font-family:var(--sc);font-size:12px;margin-left:2px}
-.msl .tx{flex:1;font-size:13px;color:#57544d}
+.msl .tx{flex:1;font-size:13px;color:#666b72}
 .msl .tx i{display:block;font-size:11.5px;color:var(--mu);margin-top:3px}
-.msl em{font-size:11.5px;flex:none;border-radius:10px;padding:3px 9px;background:#f3f0ea;color:#57544d}
-.msl.done b{color:#b9b4a9}
+.msl em{font-size:11.5px;flex:none;border-radius:10px;padding:3px 9px;background:#f3f4f5;color:#666b72}
+.msl.done b{color:#b8bcc1}
 .msl.done em{background:none;color:var(--mu)}
 .msl.nx em{background:var(--ink);color:#fff}
 /* settings */
@@ -144,20 +144,41 @@ body{background:var(--bg);color:var(--ink);font-size:15px}
 .sr.f{display:flex;justify-content:space-between;align-items:center}
 .sr.f>label{margin:0;font-size:15px;color:var(--ink);letter-spacing:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{height:34px;padding:0 15px;border-radius:17px;border:1px solid var(--ln);font-size:13px;color:#57544d}
+.chips button{height:34px;padding:0 15px;border-radius:17px;border:1px solid var(--ln);font-size:13px;color:#666b72}
 .chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .sws{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .sws button{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.08) inset}
 .sws button.on{box-shadow:0 0 0 1px rgba(0,0,0,.08) inset,0 0 0 2px #fff,0 0 0 3.5px var(--ink)}
-.sws .img{width:auto;padding:0 14px;border-radius:17px;font-size:12.5px;display:flex;align-items:center;gap:6px;color:#57544d;box-shadow:0 0 0 1px var(--ln) inset}
-.sw{width:51px;height:31px;border-radius:16px;background:#e5e1d8;position:relative;transition:background .2s;flex:none}
+.sws .img{width:auto;padding:0 14px;border-radius:17px;font-size:12.5px;display:flex;align-items:center;gap:6px;color:#666b72;box-shadow:0 0 0 1px var(--ln) inset}
+.sw{width:51px;height:31px;border-radius:16px;background:#e4e7ea;position:relative;transition:background .2s;flex:none}
 .sw:after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.15);transition:transform .2s}
 .sw.on{background:var(--ink)}.sw.on:after{transform:translateX(20px)}
-.del{display:block;width:calc(100% - 36px);margin:18px 18px 0;height:50px;border-radius:18px;background:var(--cd);color:#b5473a;font-size:15px}
+.del{display:block;width:calc(100% - 36px);margin:18px 18px 0;height:50px;border-radius:18px;background:var(--cd);color:#9a6a6a;font-size:15px}
 .note{font-size:11.5px;color:var(--mu);margin-top:8px;line-height:1.6}
+
+/* ---- white · melancholic restyle ---- */
+#toast{background:rgba(255,255,255,.97);color:var(--ink);box-shadow:0 6px 28px rgba(30,40,50,.12);border:1px solid var(--ln);border-radius:14px}
+.wm{color:var(--ink)}
+.today b{font-weight:300}
+.hero{box-shadow:var(--sh),inset 0 0 0 1px rgba(30,33,37,.04)}
+.hero.im:before{background:linear-gradient(180deg,rgba(20,24,28,.08),rgba(20,24,28,.5))}
+.hero .big b,.dh .big{font-weight:300}
+.ev,.pc,.del{box-shadow:var(--sh)}
+.cats button{color:var(--sec);border-color:var(--ln)}
+.cats button.on{background:var(--ink);color:#fff}
+.tile{box-shadow:0 0 0 1px var(--ln) inset}
+.ev .tx b{font-weight:500}
+.add{border-color:#d3d6da;background:rgba(255,255,255,.5)}
+.dh{box-shadow:0 2px 12px rgba(30,40,50,.04)}
+.dh.im:before{background:linear-gradient(180deg,rgba(20,24,28,.14),rgba(20,24,28,.5))}
+.pc h4,.rmh{letter-spacing:3.5px}
+.cal span.hit i{background:var(--acc)}
+.msl.nx em{background:var(--acc)}
+.sw.on{background:var(--acc)}
+.chips button.on{background:var(--ink)}
 </style></head><body>
 <div class="main">
- <div class="hd"><button class="ib" id="back"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1b1a18" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="wm">days</div><button class="ib" id="addb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b1a18" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+ <div class="hd"><button class="ib" id="back"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1e2125" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="wm">days</div><button class="ib" id="addb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e2125" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
  <div class="scr"><div class="wrap" id="home"></div></div>
 </div>
 <div class="sheet sh" id="sh"></div>
@@ -199,6 +220,7 @@ function payMove(src,amt,title,cat,who,note){var A=wallet();amt=+(+amt).toFixed(
 var ME=me(),CH=chars();
 var CATS=['纪念日','生日','考试','旅行','工作'];
 var CBG={'纪念日':'#f2e1dc','生日':'#efe5c9','考试':'#dde4ec','旅行':'#e2e8da','工作':'#efebe3'};
+var TONE={'#f4efe6':'#f4f5f6','#f2e1dc':'#ede7e8','#efe5c9':'#eeede8','#e2e8da':'#e6ebe8','#dde4ec':'#e3e8ed','#e8e2ee':'#e9e7ee','#efebe3':'#eeeff0','#1d1c1a':'#4e5862','#6e2b28':'#7d7378','#2f3d33':'#5e6b66'};function tn(c){return TONE[String(c).toLowerCase()]||c}
 var SW=['#f4efe6','#f2e1dc','#efe5c9','#e2e8da','#dde4ec','#e8e2ee','#1d1c1a','#6e2b28','#2f3d33'];
 var MS=[100,365,520,1000,1314,2000];
 var MON=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
@@ -239,10 +261,10 @@ function info(e){var b=base(e),T=t0(),r=e.rep||'none',d=b,ord=0;
  if(e.cat==='纪念日')return{d:d,b:b,n:-x+1,lab:'第',past:1,ord:ord};
  return{d:d,b:b,n:-x,lab:'已经',past:1,ord:ord}}
 function ordTxt(e,I){if(e.sys||!I.ord||I.ord<1)return'';var r=e.rep;if(r==='year')return e.cat==='生日'?I.ord+' 岁生日':'第 '+I.ord+' 个年头';if(r==='month')return e.cat==='纪念日'?'第 '+I.ord+' 个月':'第 '+(I.ord+1)+' 次';return''}
-function bgOf(e){return e.bg||CBG[e.cat]||'#f4efe6'}
+function bgOf(e){return tn(e.bg||CBG[e.cat]||'#f4efe6')}
 function dark(h){var m=String(h).match(/^#(..)(..)(..)$/);if(!m)return false;var r=parseInt(m[1],16),gg=parseInt(m[2],16),b=parseInt(m[3],16);return(.299*r+.587*gg+.114*b)/255<.5}
-function fg(e){return e.img||dark(bgOf(e))?'#fbf9f4':'#1b1a18'}
-function bgCss(e){return e.img?'background-color:#333;background-image:url('+e.img+');color:#fbf9f4':'background:'+bgOf(e)+';color:'+fg(e)}
+function fg(e){return e.img||dark(bgOf(e))?'#fbfbfb':'#1e2125'}
+function bgCss(e){return e.img?'background-color:#5c636b;background-image:url('+e.img+');color:#fbfbfb':'background:'+bgOf(e)+';color:'+fg(e)}
 function repTxt(r){return r==='year'?'每年':r==='month'?'每月':''}
 function sorted(L){return L.slice().sort(function(a,b){var A=info(a),B=info(b);if(A.up!==B.up)return A.up?-1:1;return A.up?A.n-B.n:dd(B.d,A.d)})}
 function msOf(e){var I=info(e);if((e.rep||'none')!=='none')return[];var T=t0();return MS.map(function(N){var d=new Date(I.b.getTime()+(N-1)*D);d=new Date(d.getFullYear(),d.getMonth(),d.getDate());return{N:N,d:d,x:dd(d,T)}})}
@@ -256,21 +278,21 @@ function reminders(){var R=[];EV.forEach(function(e){var I=info(e);if(I.up&&I.n<
 function heroH(e){var I=info(e),q=e.q&&e.q.text;var c=q&&e.q.who?chBy(e.q.who):null;
  return'<button class="hero'+(e.img?' im':'')+'" data-ev="'+e.id+'" style="'+bgCss(e)+'"><div class="top"><span class="tag">'+esc(e.cat)+(repTxt(e.rep)?' · '+repTxt(e.rep):'')+'</span><span>'+MON[I.d.getMonth()]+' '+pad(I.d.getDate())+'</span></div><div class="sp"></div><div class="lb">'+esc(I.today?'TODAY':I.lab)+'</div><div class="big"><b class="'+(I.today?'w':'')+'">'+bigN(I)+'</b>'+(I.today?'':'<i>天</i>')+'</div><h2>'+esc(e.title)+'</h2><div class="dl">'+dot(I.d)+' · '+WK[I.d.getDay()]+(ordTxt(e,I)?' · '+ordTxt(e,I):'')+'</div>'+(q?'<div class="q">'+(c?avH(c):'')+'<p>'+esc(e.q.text)+'</p></div>':'')+'</button>'}
 function evH(e){var I=info(e),bg=bgOf(e),c=e.q&&e.q.who?chBy(e.q.who):null;
- return'<button class="ev" data-ev="'+e.id+'"><span class="tile"><i style="background:'+(e.img?'#1b1a18':bg)+';color:'+(e.img||dark(bg)?'#fbf9f4':'#1b1a18')+'">'+MON[I.d.getMonth()]+'</i><b>'+I.d.getDate()+'</b></span><span class="tx"><b>'+esc(e.title)+'</b><i>'+dot(I.d)+' '+WK[I.d.getDay()].slice(-1)+(repTxt(e.rep)?'<span class="rp">'+repTxt(e.rep)+'</span>':'')+(c?avH(c):'')+'</i></span><span class="n '+(I.up?'up':'ps')+'"><small>'+(I.today?'就是':I.lab)+'</small><b class="'+(I.today?'w':'')+'">'+bigN(I)+'</b>'+(I.today?'':'<em>天</em>')+'</span></button>'}
+ return'<button class="ev" data-ev="'+e.id+'"><span class="tile"><i style="background:'+(e.img?'#5c636b':bg)+';color:'+(e.img||dark(bg)?'#fbfbfb':'#1e2125')+'">'+MON[I.d.getMonth()]+'</i><b>'+I.d.getDate()+'</b></span><span class="tx"><b>'+esc(e.title)+'</b><i>'+dot(I.d)+' '+WK[I.d.getDay()].slice(-1)+(repTxt(e.rep)?'<span class="rp">'+repTxt(e.rep)+'</span>':'')+(c?avH(c):'')+'</i></span><span class="n '+(I.up?'up':'ps')+'"><small>'+(I.today?'就是':I.lab)+'</small><b class="'+(I.today?'w':'')+'">'+bigN(I)+'</b>'+(I.today?'':'<em>天</em>')+'</span></button>'}
 function home(){var T=t0(),h='<div class="today"><b>'+MON[T.getMonth()].charAt(0)+MON[T.getMonth()].slice(1).toLowerCase()+' '+T.getDate()+'<small>'+T.getFullYear()+'</small></b><span>'+WK[T.getDay()]+'<br>'+(T.getMonth()+1)+' 月 '+T.getDate()+' 日</span></div>';
  var R=reminders();if(R.length)h+='<div class="rmh">COMING UP · 7 天内</div><div class="rm" style="border-top:0">'+R.slice(0,4).map(function(r){return'<button class="rmi" data-ev="'+r.e.id+'"><span class="dt" style="background:'+bgOf(r.e)+'"></span><span class="tx">'+esc(r.t)+'</span><em>'+(r.n?r.n+' 天后':'今天')+'</em></button>'}).join('')+'</div>';
  var hero=EV.length?heroEv():null;if(hero)h+=heroH(hero);
  h+='<div class="cats" id="cats">'+['全部'].concat(CATS).map(function(c){return'<button data-c="'+c+'" class="'+(F===c?'on':'')+'">'+c+'</button>'}).join('')+'</div>';
  var L=sorted(EV.filter(function(e){return F==='全部'?e!==hero:e.cat===F}));
  h+=L.length?L.map(evH).join(''):(EV.length>1||F!=='全部'?'<div class="empty">这个分类里还没有日子</div>':'');
- h+='<button class="add" id="addl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9d998f" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>记下一个日子</button>';
+ h+='<button class="add" id="addl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9da1a7" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>记下一个日子</button>';
  $('#home').innerHTML=h}
 $('#home').onclick=function(e){var b;if(b=e.target.closest('[data-c]')){F=b.dataset.c;home();return}if(b=e.target.closest('[data-ev]')){openEv(b.dataset.ev);return}if(e.target.closest('#addl'))newEv()};
 function newEv(){var T=t0(),cat=F!=='全部'?F:'纪念日';var e={id:uid(),title:'新的日子',date:iso(new Date(T.getTime()+30*D)),cat:cat,rep:'none',bg:CBG[cat]};EV.push(e);save();openEv(e.id,1)}
 /* ---------- detail ---------- */
 var ICB='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>';
 function pinI(on){return'<svg width="20" height="20" viewBox="0 0 24 24" fill="'+(on?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M9 3.5h6l-1 6 3.5 3.5h-11L10 9.5z"/><path d="M12 13v7.5" fill="none" stroke-linecap="round"/></svg>'}
-var CHV='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1b1a18" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',CHN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1b1a18" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+var CHV='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e2125" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',CHN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e2125" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
 function calH(e){var I=info(e),T=t0(),first=new Date(CY,CM,1),start=first.getDay(),days=new Date(CY,CM+1,0).getDate(),prev=new Date(CY,CM,0).getDate();
  var hit={},ms={};var b=I.b,r=e.rep||'none';
  if(r==='none'){if(b.getFullYear()===CY&&b.getMonth()===CM)hit[b.getDate()]=1;msOf(e).forEach(function(m){if(m.d.getFullYear()===CY&&m.d.getMonth()===CM)ms[m.d.getDate()]=m.N})}
@@ -280,7 +302,7 @@ function calH(e){var I=info(e),T=t0(),first=new Date(CY,CM,1),start=first.getDay
  for(var i=0;i<start;i++)h+='<span class="o"><i>'+(prev-start+1+i)+'</i></span>';
  for(var d=1;d<=days;d++){var td=CY===T.getFullYear()&&CM===T.getMonth()&&d===T.getDate();h+='<span class="'+(td?'td ':'')+(hit[d]?'hit ':'')+(ms[d]?'ms':'')+'"><i>'+d+'</i></span>'}
  var tail=(7-(start+days)%7)%7;for(var k=1;k<=tail;k++)h+='<span class="o"><i>'+k+'</i></span>';
- return h+'</div><div class="lg"><span><i style="background:#1b1a18"></i>这一天</span><span><i style="box-shadow:0 0 0 1px #1b1a18 inset"></i>今天</span>'+(r==='none'?'<span><i style="background:#c0715f"></i>里程碑</span>':'')+'</div>'}
+ return h+'</div><div class="lg"><span><i style="background:#6d7884"></i>这一天</span><span><i style="box-shadow:0 0 0 1px #1e2125 inset"></i>今天</span>'+(r==='none'?'<span><i style="background:#6d7884"></i>里程碑</span>':'')+'</div>'}
 function msH(e){var I=info(e);if((e.rep||'none')==='none'){var L=msOf(e),nx=L.filter(function(m){return m.x>=0})[0];
   return'<h4>MILESTONES · 里程碑</h4>'+L.map(function(m){var st=m.x<0?'已走过':m.x===0?'就是今天':'还有 '+m.x+' 天';return'<div class="msl'+(m.x<0?' done':'')+(m===nx?' nx':'')+'"><b>'+m.N+'<small>天</small></b><div class="tx">第 '+m.N+' 天<i>'+dot(m.d)+' · '+WK[m.d.getDay()]+'</i></div><em>'+st+'</em></div>'}).join('')+(I.up?'<div class="note">从 '+dot(I.b)+' 那天算作第 1 天。</div>':'')}
  var out=[],d=I.d;for(var i=0;i<4;i++){var nd=e.rep==='year'?mk(I.b.getFullYear()+I.ord+i,I.b.getMonth(),I.b.getDate()):mk(I.b.getFullYear(),I.b.getMonth()+I.ord+i,I.b.getDate());if(e.sys==='bday')nd=mk(I.d.getFullYear()+i,I.b.getMonth(),I.b.getDate());out.push(nd)}
@@ -291,7 +313,7 @@ function drawEv(isNew){var e=byId(CUR);if(!e)return;var I=info(e),c=e.q&&e.q.who
  h+='<div class="pc" id="qc"><h4>TA 写给这一天</h4>'+(e.q&&e.q.text?'<div class="qt">'+esc(e.q.text)+'</div>'+(c?'<div class="qw">— '+esc(c.name)+'</div>':''):'<div class="whohint">选一个人，让 TA 按自己的性格为这个日子写一句话</div>')+(CH.length?'<div class="who" id="who">'+CH.map(function(x,i){return'<button data-w="'+i+'" class="'+(c&&c.name===x.name?'on':'')+'">'+avH(x)+'<span>'+esc(x.name.slice(0,5))+'</span></button>'}).join('')+'</div>':'<div class="whohint" style="margin-top:14px">通讯录里还没有角色，先去微信里添加吧</div>')+'</div>';
  h+='<div class="pc"><h4>CALENDAR · 月历</h4><div id="calw">'+calH(e)+'</div></div>';
  h+='<div class="pc">'+msH(e)+'</div>';
- h+='<div class="pc"><div class="sr"><label>分类</label><div class="chips">'+CATS.map(function(x){return'<button data-cat="'+x+'" class="'+(e.cat===x?'on':'')+'">'+x+'</button>'}).join('')+'</div></div><div class="sr"><label>重复</label><div class="chips">'+[['none','不重复'],['year','每年'],['month','每月']].map(function(x){return'<button data-rep="'+x[0]+'" class="'+((e.rep||'none')===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div></div><div class="sr f"><label>置顶为大卡片</label><button class="sw'+(e.pin?' on':'')+'" data-pin="1"></button></div><div class="sr"><label>背景</label><div class="sws">'+SW.map(function(s){return'<button data-bg="'+s+'" style="background:'+s+'" class="'+(!e.img&&bgOf(e)===s?'on':'')+'"></button>'}).join('')+'<button class="img" data-img="1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#57544d" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg>'+(e.img?'换图片':'图片')+'</button>'+(e.img?'<button class="img" data-noimg="1">去掉图片</button>':'')+'</div></div></div>';
+ h+='<div class="pc"><div class="sr"><label>分类</label><div class="chips">'+CATS.map(function(x){return'<button data-cat="'+x+'" class="'+(e.cat===x?'on':'')+'">'+x+'</button>'}).join('')+'</div></div><div class="sr"><label>重复</label><div class="chips">'+[['none','不重复'],['year','每年'],['month','每月']].map(function(x){return'<button data-rep="'+x[0]+'" class="'+((e.rep||'none')===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div></div><div class="sr f"><label>置顶为大卡片</label><button class="sw'+(e.pin?' on':'')+'" data-pin="1"></button></div><div class="sr"><label>背景</label><div class="sws">'+SW.map(function(s){return'<button data-bg="'+s+'" style="background:'+tn(s)+'" class="'+(!e.img&&bgOf(e)===tn(s)?'on':'')+'"></button>'}).join('')+'<button class="img" data-img="1"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#666b72" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg>'+(e.img?'换图片':'图片')+'</button>'+(e.img?'<button class="img" data-noimg="1">去掉图片</button>':'')+'</div></div></div>';
  h+='<button class="del" id="del">删除这个日子</button><div style="height:calc(30px + env(safe-area-inset-bottom))"></div>';
  var el=$('#sh');el.innerHTML='<div class="scr" id="sb">'+h+'</div>';el.classList.add('on');
  var t=$('#ttl');t.onkeydown=function(ev){if(ev.key==='Enter'){ev.preventDefault();t.blur()}};t.onblur=function(){var v=t.textContent.replace(/\s+/g,' ').trim().slice(0,30);if(v&&v!==e.title){e.title=v;save()}t.textContent=e.title};

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#fdf6ee">
+<meta name="theme-color" content="#fbfbfb">
 <title>前世今生</title>
 <style>
 :root{--bg:#0b0d14;--ink:#ece6da;--mut:#8c8a94;--gold:#d8c08a;--gold2:#a88d58;--red:#c2453a;--line:#d8c08a26;--card:#ffffff08;--serif:"Songti SC","Noto Serif CJK SC","STSong","SimSun",Georgia,serif}
@@ -404,6 +404,168 @@ body.th-jd .yuan .m i{background:linear-gradient(90deg,#b08a4a,#7a2e2a)}
 .znone b{margin-top:10px;font-family:var(--serif);font-size:15px;letter-spacing:3px;color:#4b3a40}
 .znone small{margin-top:6px;font-size:11px;color:#a8939a;letter-spacing:1px}
 .znone .zcta{margin-top:16px;height:40px;padding:0 22px;border-radius:20px;font-size:13px;letter-spacing:3px;color:#fff;background:linear-gradient(135deg,#f6b98e,#e0606c);box-shadow:0 8px 18px #e0606c33}
+
+/* ===== WHITE · MELANCHOLIC RESTYLE (overrides everything above) ===== */
+:root{--bg:#fbfbfb;--ink:#1e2125;--sec:#666b72;--mut:#9da1a7;--fnt:#b8bcc1;--gold:#6d7884;--gold2:#666b72;--red:#6d7884;--ac:#6d7884;--act:#e7eaed;--line:rgba(30,33,37,.08);--card:#ffffff;--sh:0 2px 12px rgba(30,40,50,.05)}
+body.th-xian,body.th-jh,body.th-yy,body.th-jd{--ink:#1e2125;--mut:#9da1a7}
+html,body{background:#fbfbfb}
+.bgx,body.th-gu .bgx,body.th-xian .bgx,body.th-jh .bgx,body.th-yy .bgx,body.th-jd .bgx{background:radial-gradient(90% 50% at 50% 0%,#ffffff,rgba(255,255,255,0) 70%),linear-gradient(180deg,#fbfbfb,#f6f7f8)}
+.bgx:before{display:none}
+.bgx:after,body.th-jh .bgx:after,body.th-jd .bgx:after{opacity:.025}
+body.th-gu .bgx{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 140 Q60 80 110 120 T220 100 T330 115 T400 95 V200 H0Z' fill='%239da1a7' opacity='.10'/%3E%3Cpath d='M0 165 Q80 120 150 150 T290 140 T400 150 V200 H0Z' fill='%236d7884' opacity='.08'/%3E%3C/svg%3E") bottom/100% 34% no-repeat,linear-gradient(180deg,#fbfbfb,#f5f6f7)}
+body.th-xian .bgx{background:radial-gradient(40% 14% at 20% 78%,#fff,transparent 70%),radial-gradient(45% 12% at 80% 88%,#fff,transparent 70%),linear-gradient(180deg,#fbfbfb 0%,#f1f3f5 60%,#eef0f3 100%)}
+body.th-jh .bgx{background:radial-gradient(28% 18% at 88% 12%,rgba(30,33,37,.05),transparent 70%),radial-gradient(18% 10% at 8% 70%,rgba(30,33,37,.04),transparent 70%),linear-gradient(180deg,#fbfbfb,#f3f4f5)}
+body.th-yy .bgx{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%239da1a7' stroke-width='.6' opacity='.16'%3E%3Crect x='18' y='18' width='24' height='24'/%3E%3Crect x='18' y='18' width='24' height='24' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E") 0 0/60px 60px,linear-gradient(180deg,#fbfbfb,#f5f6f7)}
+body.th-jd .bgx{background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(30,33,37,.025) 46px 47px),linear-gradient(180deg,#fbfbfb,#f4f5f6)}
+.mist,body.th-xian .mist{background:radial-gradient(50% 60% at 30% 70%,rgba(255,255,255,.9),transparent 70%),radial-gradient(45% 50% at 75% 80%,rgba(231,234,237,.5),transparent 70%)}
+.hd{background:linear-gradient(rgba(251,251,251,.96),rgba(251,251,251,0))}
+.ib{background:rgba(255,255,255,.9);border-color:var(--line);box-shadow:var(--sh)}
+.ib svg{stroke:#1e2125;stroke-width:1.5}
+.hd .tt,body.th-gu .hd .tt,body.th-xian .hd .tt,body.th-jh .hd .tt,body.th-yy .hd .tt,body.th-jd .hd .tt{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);font-size:15px;letter-spacing:9px;font-weight:500}
+/* opening */
+#sOpen{background:radial-gradient(70% 40% at 50% 38%,#ffffff 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#fbfbfb,#f4f5f7)}
+#sOpen .ttl span{background:linear-gradient(180deg,#1e2125,#4a5058 60%,#6d7884);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ttl{font-weight:500}
+#sOpen .ttl i{background:linear-gradient(transparent,rgba(30,33,37,.25),transparent)}
+#sOpen .verse{color:var(--sec)}
+#sOpen .enter{color:var(--mut)}
+#sOpen .enter:before,#sOpen .enter:after{background:rgba(30,33,37,.2);opacity:1}
+.flash{background:radial-gradient(circle,#ffffff,rgba(255,255,255,.92) 45%,rgba(251,251,251,.85) 85%)}
+/* home */
+.zhero{background:radial-gradient(70% 60% at 78% 28%,#ffffff,rgba(255,255,255,0) 70%),linear-gradient(165deg,#f3f4f6 0%,#e8ebee 55%,#dde1e5 100%);box-shadow:0 2px 16px rgba(30,40,50,.06);border:1px solid var(--line)}
+.zfr{border-color:rgba(30,33,37,.10)}
+.zfr:before,.zfr:after{background:#9da1a7;width:5px;height:5px;margin-left:-2.5px}
+.zfr:before{top:-3px}.zfr:after{bottom:-3px}
+.zht small{color:var(--mut);letter-spacing:4px}
+.zht h1{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);text-shadow:none;font-weight:500;letter-spacing:10px}
+.zht p{color:var(--sec)}
+.zcloud{background:radial-gradient(40% 60% at 20% 60%,rgba(255,255,255,.8),transparent 70%),radial-gradient(40% 60% at 70% 70%,rgba(255,255,255,.6),transparent 70%)}
+.zmd{background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
+.zmd em,.zmd.p em{color:var(--mut)}
+.zmd b{color:var(--ink);font-weight:500}
+.zmd small{color:var(--sec)}
+.zgo,.zmd.p .zgo{color:var(--ink);background:var(--act)}
+.sh b{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);font-weight:500}
+.sh small{color:var(--mut)}
+.it{background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
+.it .sl{background:#1e2125;color:#fff;box-shadow:none;font-size:15px}
+.it.p .sl{background:var(--act);color:var(--ac)}
+.it .if b{color:var(--ink)}
+.it .if small,.it i{color:var(--mut)}
+.znone{background:#fff;border:1px dashed rgba(30,33,37,.14)}
+.znone b{color:var(--ink);font-weight:500}
+.znone small{color:var(--mut)}
+.znone .zcta{color:#fff;background:var(--ink);box-shadow:0 6px 16px rgba(30,33,37,.12)}
+.foot,.note{color:var(--fnt)}
+/* form */
+.fh b{font-weight:500}
+.fh p{color:var(--mut)}
+.box{background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
+.box h3,body.th-gu .box h3,body.th-xian .box h3,body.th-jh .box h3,body.th-yy .box h3,body.th-jd .box h3{color:var(--ink);font-weight:500}
+.box h3:before,body.th-xian .box h3:before,body.th-yy .box h3:before,body.th-jd .box h3:before{background:var(--ac)}
+body.th-jh .box h3:before{background:var(--ink)}
+.fd label{color:var(--mut)}
+.fd input,.fd textarea{background:#fbfbfb;border-color:rgba(30,33,37,.08);color:var(--ink)}
+.fd input::placeholder,.fd textarea::placeholder{color:var(--fnt)}
+.fd input:focus,.fd textarea:focus{border-color:rgba(109,120,132,.45)}
+.fd input[type=date]{color-scheme:light}
+.cp{background:#fff;border-color:rgba(30,33,37,.1);color:var(--sec);box-shadow:none}
+.cp.on,body.th-gu .cp.on,body.th-xian .cp.on,body.th-jh .cp.on,body.th-yy .cp.on,body.th-jd .cp.on{color:#fff;background:var(--ac);border-color:transparent;box-shadow:none;font-weight:500}
+.go,body.th-gu .go,body.th-xian .go,body.th-jh .go,body.th-yy .go,body.th-jd .go{color:#fff;background:var(--ink);box-shadow:0 8px 24px rgba(30,33,37,.12);font-weight:500}
+.go:after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent)}
+/* ritual */
+.mir .fr,body.th-gu .mir .fr,body.th-xian .mir .fr,body.th-jh .mir .fr,body.th-yy .mir .fr,body.th-jd .mir .fr{background:conic-gradient(from 0deg,#c3c9cf,#ffffff,#9da1a7,#6d7884,#c3c9cf,#ffffff,#9da1a7,#c3c9cf);filter:drop-shadow(0 4px 12px rgba(30,40,50,.08))}
+.mir .gl,body.th-xian .mir .gl,body.th-jh .mir .gl,body.th-yy .mir .gl,body.th-jd .mir .gl{background:radial-gradient(circle at 50% 42%,#ffffff,#eef0f2 72%);box-shadow:inset 0 0 30px rgba(109,120,132,.14)}
+.mir .gl i,body.th-xian .mir .gl i,body.th-jh .mir .gl i,body.th-yy .mir .gl i,body.th-jd .mir .gl i{border-color:rgba(109,120,132,.4)}
+.mir .gl b,body.th-xian .mir .gl b,body.th-jh .mir .gl b,body.th-yy .mir .gl b,body.th-jd .mir .gl b{color:var(--ac)}
+.mir svg text{fill:#9da1a7}
+.rtx{color:var(--ink)}
+.rsub{color:var(--mut)}
+/* result scroll — base (古风) */
+.scroll,body.th-gu .scroll{color:var(--ink);background:#fff;border-radius:4px;border:1px solid var(--line);box-shadow:0 2px 20px rgba(30,40,50,.06)}
+.scroll .tex{display:none}
+.scroll:before,.scroll:after{left:-6px;right:-6px;height:6px;border-radius:3px;background:linear-gradient(180deg,#d7dbe0,#9da1a7);box-shadow:0 2px 6px rgba(30,40,50,.08)}
+.scroll:before{top:-4px}.scroll:after{bottom:-4px}
+.seal{border:1px solid var(--ac);color:var(--ac);opacity:.9;font-size:14px}
+.dyn,.pnm,.sig,.yuan small{color:var(--mut)}
+.idt{font-weight:500;color:var(--ink)}
+.pnm{color:var(--sec)}
+.kw span{border-color:rgba(30,33,37,.12);color:var(--sec);background:#fbfbfb}
+.vs{color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.vs small,.blk h4,.lg b,.pair i,.yuan b{color:var(--ac)}
+.blk h4{font-weight:500}
+.blk h4:after{background:linear-gradient(90deg,rgba(109,120,132,.3),transparent)}
+.blk p,.lg span{color:#33373c}
+.lg div{background:#fbfbfb;border-color:var(--line)}
+.pair div b{color:var(--ink);font-weight:500}
+.pair div small{color:var(--sec)}
+.yuan b{font-weight:400;font-family:Didot,"Bodoni 72",Georgia,serif}
+.yuan .m{background:var(--act)}
+.yuan .m i{background:var(--ac)}
+/* 仙侠 */
+body.th-xian .scroll{color:var(--ink);border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 0 0 6px rgba(255,255,255,.9),0 0 0 7px rgba(30,33,37,.06),0 6px 24px rgba(30,40,50,.06)}
+body.th-xian .scroll:before,body.th-xian .scroll:after{left:22%;right:22%;height:1px;background:linear-gradient(90deg,transparent,rgba(109,120,132,.5),transparent);box-shadow:none}
+body.th-xian .seal{border:1px solid var(--ac);color:var(--ac);box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px rgba(109,120,132,.4)}
+body.th-xian .dyn,body.th-xian .pnm,body.th-xian .sig,body.th-xian .yuan small{color:var(--mut)}
+body.th-xian .blk h4,body.th-xian .vs small,body.th-xian .lg b,body.th-xian .pair i,body.th-xian .yuan b{color:var(--ac)}
+body.th-xian .blk h4:after{background:linear-gradient(90deg,rgba(109,120,132,.3),transparent)}
+body.th-xian .blk p,body.th-xian .lg span,body.th-xian .vs{color:#33373c}
+body.th-xian .vs{border-color:var(--line)}
+body.th-xian .kw span{border-color:rgba(109,120,132,.3);color:var(--ac);background:#fbfbfb}
+body.th-xian .lg div{background:#fbfbfb;border-color:var(--line)}
+body.th-xian .yuan .m i{background:var(--ac)}
+/* 江湖 */
+body.th-jh .scroll{color:var(--ink);border-radius:2px;background:#fff;border:1px solid var(--line);border-left:3px solid #1e2125;box-shadow:0 2px 20px rgba(30,40,50,.06)}
+body.th-jh .scroll:before{background:linear-gradient(90deg,transparent,#1e2125 40%,#1e2125);height:2px;top:-6px;box-shadow:none}
+body.th-jh .scroll:after{background:linear-gradient(90deg,#6d7884,transparent);height:2px;box-shadow:none}
+body.th-jh .seal{color:var(--ink);border-color:var(--ink);border-width:1.5px}
+body.th-jh .idt{font-weight:600}
+body.th-jh .dyn,body.th-jh .pnm,body.th-jh .sig,body.th-jh .yuan small{color:var(--mut)}
+body.th-jh .vs small,body.th-jh .lg b,body.th-jh .pair i{color:var(--ac)}
+body.th-jh .blk h4,body.th-jh .yuan b{color:var(--ink)}
+body.th-jh .blk h4:before{background:var(--ac)}
+body.th-jh .blk h4:after{background:linear-gradient(90deg,rgba(30,33,37,.2),transparent)}
+body.th-jh .blk p,body.th-jh .lg span,body.th-jh .vs{color:#33373c}
+body.th-jh .vs{border-color:rgba(30,33,37,.14)}
+body.th-jh .kw span{border-color:rgba(30,33,37,.2);color:var(--ink);background:#fff}
+body.th-jh .lg div{background:#fbfbfb;border-color:var(--line)}
+body.th-jh .yuan .m i{background:linear-gradient(90deg,#1e2125,#6d7884)}
+/* 异域 */
+body.th-yy .scroll{color:var(--ink);background:#fff;border:1px solid rgba(109,120,132,.35);box-shadow:0 0 0 5px #fff,0 0 0 6px rgba(30,33,37,.07),0 6px 24px rgba(30,40,50,.06)}
+body.th-yy .orn,body.th-yy .orn:after{border-color:rgba(109,120,132,.6);border-width:1px}
+body.th-yy .seal{color:var(--ac);border-color:var(--ac)}
+body.th-yy .dyn,body.th-yy .pnm,body.th-yy .sig,body.th-yy .yuan small{color:var(--mut)}
+body.th-yy .blk h4,body.th-yy .vs small,body.th-yy .lg b,body.th-yy .pair i,body.th-yy .yuan b{color:var(--ac)}
+body.th-yy .blk h4:before{background:linear-gradient(270deg,rgba(109,120,132,.35),transparent)}
+body.th-yy .blk h4:after{background:linear-gradient(90deg,rgba(109,120,132,.35),transparent)}
+body.th-yy .blk p,body.th-yy .lg span,body.th-yy .vs{color:#33373c}
+body.th-yy .vs{border-color:var(--line)}
+body.th-yy .kw span{border-color:rgba(109,120,132,.3);color:var(--sec)}
+body.th-yy .lg div{background:#fbfbfb;border-color:var(--line)}
+body.th-yy .yuan .m i{background:var(--ac)}
+/* 近代 */
+body.th-jd .scroll{color:var(--ink);background:#fff;border:1px solid rgba(30,33,37,.5);box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 6px rgba(30,33,37,.25),0 4px 22px rgba(30,40,50,.06)}
+body.th-jd .scroll:before{border-top:1px solid rgba(30,33,37,.3);border-bottom:1px solid rgba(30,33,37,.3);background:none}
+body.th-jd .scroll:after{background:var(--ac)}
+body.th-jd .seal{border:1px dashed var(--ac);color:var(--ac);box-shadow:0 0 0 3px #fff,0 0 0 4px rgba(109,120,132,.3)}
+body.th-jd .idt{font-weight:600}
+body.th-jd .dyn,body.th-jd .pnm,body.th-jd .sig,body.th-jd .yuan small{color:var(--mut)}
+body.th-jd .blk h4{color:#fff;background:var(--ink)}
+body.th-jd .vs small,body.th-jd .lg b,body.th-jd .pair i,body.th-jd .yuan b{color:var(--ac)}
+body.th-jd .blk p,body.th-jd .lg span,body.th-jd .vs{color:#33373c}
+body.th-jd .vs{border-top:3px double rgba(30,33,37,.3);border-bottom:3px double rgba(30,33,37,.3)}
+body.th-jd .kw span{border-color:rgba(30,33,37,.3);color:var(--ink)}
+body.th-jd .lg div{background:#fbfbfb;border-color:var(--line)}
+body.th-jd .yuan .m i{background:linear-gradient(90deg,#9da1a7,#1e2125)}
+/* actions / sheet / toast */
+.ab{background:#fff;border:1px solid rgba(30,33,37,.1);color:var(--sec)}
+.ab.pr,body.th-gu .ab.pr,body.th-xian .ab.pr,body.th-jh .ab.pr,body.th-yy .ab.pr,body.th-jd .ab.pr{color:#fff;background:var(--ink);box-shadow:0 8px 22px rgba(30,33,37,.12);font-weight:500;border:0}
+.ab.dl{color:var(--mut);border-color:transparent;background:transparent}
+.mask{background:rgba(30,33,37,.18)}
+.sht{background:#fff;border-top:0;box-shadow:0 -6px 30px rgba(30,40,50,.07)}
+.sht h4{color:var(--ink);font-weight:500}
+.sht p{color:var(--sec)}
+.toast{background:rgba(255,255,255,.97);color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 24px rgba(30,40,50,.08)}
 </style>
 </head>
 <body>
@@ -436,8 +598,8 @@ body.th-jd .yuan .m i{background:linear-gradient(90deg,#b08a4a,#7a2e2a)}
       <div class="zcloud"></div>
     </div>
     <div class="modes fade">
-      <button class="zmd" data-mode="s"><svg class="zem" viewBox="0 0 64 64"><defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6c48e"/><stop offset="1" stop-color="#e0828f"/></linearGradient></defs><circle cx="32" cy="32" r="24" fill="none" stroke="url(#ga)" stroke-width="1.2" stroke-dasharray="2 3"/><circle cx="32" cy="32" r="17" fill="none" stroke="url(#ga)" stroke-width="1"/><path d="M38 20a13 13 0 1 0 0 24a10 10 0 1 1 0-24z" fill="url(#ga)" opacity=".9"/><circle cx="50" cy="16" r="1.6" fill="#f6c48e"/><circle cx="14" cy="48" r="1.2" fill="#e0828f"/></svg><em>PAST LIFE</em><b>溯前世</b><small>你的上一世<br>是谁，在何处，为何事</small><i class="zgo">开启 <span>→</span></i></button>
-      <button class="zmd p" data-mode="p"><svg class="zem" viewBox="0 0 64 64"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2a2b4"/><stop offset="1" stop-color="#b9a4f0"/></linearGradient></defs><circle cx="24" cy="32" r="13" fill="none" stroke="url(#gb)" stroke-width="1.4"/><circle cx="40" cy="32" r="13" fill="none" stroke="url(#gb)" stroke-width="1.4"/><path d="M6 44 C20 30, 44 34, 58 18" fill="none" stroke="#e0606c" stroke-width="1.4" stroke-linecap="round"/><circle cx="24" cy="32" r="2.4" fill="#f6c48e"/><circle cx="40" cy="32" r="2.4" fill="#f2a2b4"/></svg><em>DESTINY</em><b>问前缘</b><small>你与那个人<br>上一世是什么关系</small><i class="zgo">牵线 <span>→</span></i></button>
+      <button class="zmd" data-mode="s"><svg class="zem" viewBox="0 0 64 64"><defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8bcc1"/><stop offset="1" stop-color="#6d7884"/></linearGradient></defs><circle cx="32" cy="32" r="24" fill="none" stroke="url(#ga)" stroke-width="1.2" stroke-dasharray="2 3"/><circle cx="32" cy="32" r="17" fill="none" stroke="url(#ga)" stroke-width="1"/><path d="M38 20a13 13 0 1 0 0 24a10 10 0 1 1 0-24z" fill="url(#ga)" opacity=".9"/><circle cx="50" cy="16" r="1.6" fill="#9da1a7"/><circle cx="14" cy="48" r="1.2" fill="#6d7884"/></svg><em>PAST LIFE</em><b>溯前世</b><small>你的上一世<br>是谁，在何处，为何事</small><i class="zgo">开启 <span>→</span></i></button>
+      <button class="zmd p" data-mode="p"><svg class="zem" viewBox="0 0 64 64"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8bcc1"/><stop offset="1" stop-color="#6d7884"/></linearGradient></defs><circle cx="24" cy="32" r="13" fill="none" stroke="url(#gb)" stroke-width="1.4"/><circle cx="40" cy="32" r="13" fill="none" stroke="url(#gb)" stroke-width="1.4"/><path d="M6 44 C20 30, 44 34, 58 18" fill="none" stroke="#1e2125" stroke-width="1.4" stroke-linecap="round"/><circle cx="24" cy="32" r="2.4" fill="#9da1a7"/><circle cx="40" cy="32" r="2.4" fill="#b8bcc1"/></svg><em>DESTINY</em><b>问前缘</b><small>你与那个人<br>上一世是什么关系</small><i class="zgo">牵线 <span>→</span></i></button>
     </div>
     <div class="sh"><b>三生簿</b><small id="bkN">RECORDS</small></div>
     <div class="bk" id="book"></div>
@@ -502,7 +664,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function toast(t,ms){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},ms||2400)}
 function list(){try{return JSON.parse(g('past_list')||'[]')}catch(e){return[]}}
 function saveList(L){try{LS.setItem('past_list',JSON.stringify(L.slice(0,40)));return true}catch(e){toast('存储空间满了');return false}}
-var THC={'':'#e9a27a',gu:'#8b7a66',xian:'#7fd3e6',jh:'#2b2b2b',yy:'#d9a441',jd:'#9a8060'},DC='#e9a27a',CUR='';
+var THC={'':'#9da1a7',gu:'#9da1a7',xian:'#93a6b6',jh:'#666b72',yy:'#a7b0b9',jd:'#8a939c'},DC='#9da1a7',CUR='';
 var THM={'古风':'gu','仙侠':'xian','江湖':'jh','异域':'yy','近代':'jd'};
 function setTh(k){CUR=k||'';['gu','xian','jh','yy','jd'].forEach(function(x){document.body.classList.toggle('th-'+x,x===CUR)});DC=THC[CUR]}
 function realmOf(r){var s=(r.in&&r.in.sty)||'随缘';if(s==='随缘')s=(r.v&&r.v.realm)||'';s=String(s);for(var n in THM)if(s.indexOf(n)>=0)return THM[n];return 'gu'}
@@ -525,7 +687,7 @@ ring($('#rz'),104);
 /* ---------- galaxy opening ---------- */
 var G=$('#gx'),gc=G.getContext('2d'),GW,GH,gRun=true,warp=0,gT0=performance.now(),GS=[],BS=[],TA=[],TB=[];
 function gsz(){GW=innerWidth;GH=innerHeight;G.width=GW*DPR;G.height=GH*DPR;gc.setTransform(DPR,0,0,DPR,0,0)}gsz();addEventListener('resize',gsz);
-var GC1=['#fff6e2','#ffe7c9','#ffd9c4'],GC2=['#ffc4d8','#f3b6ff','#c9b8ff','#ffd6e6'],GC3=['#a9c8ff','#c4b5ff','#ffb8d2','#9fe0ff','#e6d2ff'];
+var GC1=['#7d8792','#8a939c','#6d7884'],GC2=['#6d7884','#7d8792','#8a939c','#666b72'],GC3=['#9da1a7','#b8bcc1','#a7b0b9','#c3c9cf','#aeb6bf'];
 for(var i=0;i<1400;i++){var r=Math.pow(Math.random(),.62),arm=i%3,sc=(Math.random()-.5)*(.25+.9*(1-r))+(Math.random()-.5)*.25,pal=r<.14?GC1:r<.42?GC2:GC3;
  GS.push({r:r*(.96+Math.random()*.08),a:arm*2.094+r*5.6+sc,c:pal[i%pal.length],z:Math.random()*1.3+.3+(r<.14?.6:0),tw:Math.random()*6.28,dl:r*1.6})}
 for(i=0;i<180;i++)BS.push({x:Math.random(),y:Math.random(),z:Math.random()*1.1+.2,p:Math.random()*6.28,s:.5+Math.random()*2});
@@ -533,15 +695,15 @@ function ez(x){x=Math.max(0,Math.min(1,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2
 function ctr(){var e=$('#gsp').getBoundingClientRect();return[GW/2,e.top+e.height/2]}
 var TILT=.4,ROT=-.42,cR=Math.cos(ROT),sR=Math.sin(ROT);
 function prj(cx,cy,rr,a,R){var x=Math.cos(a)*rr*R,y=Math.sin(a)*rr*R*TILT;return[cx+x*cR-y*sR,cy+x*sR+y*cR]}
-function glow(x,y,rad,col,al){if(rad<=0)return;var g=gc.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');gc.globalAlpha=Math.max(0,Math.min(1,al));gc.fillStyle=g;gc.beginPath();gc.arc(x,y,rad,0,6.283);gc.fill()}
-function star(x,y,col,k){glow(x,y,30*k,col,.55);glow(x,y,9*k,'#ffffff',.9);gc.globalAlpha=.7*k;gc.strokeStyle=col;gc.lineWidth=.8;gc.beginPath();gc.moveTo(x-22*k,y);gc.lineTo(x+22*k,y);gc.moveTo(x,y-22*k);gc.lineTo(x,y+22*k);gc.stroke();gc.globalAlpha=Math.min(1,k);gc.fillStyle='#fff';gc.beginPath();gc.arc(x,y,2.2*k,0,6.283);gc.fill()}
+function glow(x,y,rad,col,al){if(rad<=0)return;var g=gc.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,col);g.addColorStop(1,'rgba(255,255,255,0)');gc.globalAlpha=Math.max(0,Math.min(1,al));gc.fillStyle=g;gc.beginPath();gc.arc(x,y,rad,0,6.283);gc.fill()}
+function star(x,y,col,k){glow(x,y,30*k,col,.14);glow(x,y,9*k,'#ffffff',.9);gc.globalAlpha=.7*k;gc.strokeStyle=col;gc.lineWidth=.8;gc.beginPath();gc.moveTo(x-22*k,y);gc.lineTo(x+22*k,y);gc.moveTo(x,y-22*k);gc.lineTo(x,y+22*k);gc.stroke();gc.globalAlpha=Math.min(1,k);gc.fillStyle='#8a939c';gc.beginPath();gc.arc(x,y,2.2*k,0,6.283);gc.fill()}
 function trail(T,col){for(var k=1;k<T.length;k++){gc.globalAlpha=(k/T.length)*.55;gc.strokeStyle=col;gc.lineWidth=(k/T.length)*2.2;gc.beginPath();gc.moveTo(T[k-1][0],T[k-1][1]);gc.lineTo(T[k][0],T[k][1]);gc.stroke()}}
 var MEET=4.3;
 function gframe(now){if(!gRun)return;var t=(now-gT0)/1000,c=ctr(),cx=c[0],cy=c[1],R=Math.min(GW*.62,GH*.42,360);
- gc.globalCompositeOperation='source-over';gc.globalAlpha=1;gc.clearRect(0,0,GW,GH);gc.globalCompositeOperation='lighter';
- BS.forEach(function(b){gc.globalAlpha=Math.max(0,Math.min(1,t*.8)*(.25+.35*Math.sin(b.p+t*b.s)));gc.fillStyle='#fff';gc.beginPath();gc.arc(b.x*GW,b.y*GH,b.z,0,6.283);gc.fill()});
+ gc.globalCompositeOperation='source-over';gc.globalAlpha=1;gc.clearRect(0,0,GW,GH);gc.globalCompositeOperation='source-over';
+ BS.forEach(function(b){gc.globalAlpha=Math.max(0,Math.min(1,t*.8)*(.25+.35*Math.sin(b.p+t*b.s)));gc.fillStyle='#8a939c';gc.beginPath();gc.arc(b.x*GW,b.y*GH,b.z,0,6.283);gc.fill()});
  var boost=t>MEET?1+.8*Math.exp(-(t-MEET)*1.6):1,fin=Math.min(1,t/2.2);
- glow(cx,cy,R*.55*(1+warp*2),'#ffd9c2',.28*fin*boost);glow(cx,cy,R*.22,'#fff4e0',.55*fin*boost);
+ glow(cx,cy,R*.55*(1+warp*2),'#ffffff',.28*fin*boost);glow(cx,cy,R*.22,'#ffffff',.55*fin*boost);
  GS.forEach(function(q){var ap=Math.max(0,Math.min(1,(t-q.dl*.6)/1.2));if(!ap)return;var a=q.a+t*(.09/(.22+q.r)),rr=q.r*(1+warp*3.2),p=prj(cx,cy,rr,a,R);
   var al=ap*(.45+.35*Math.sin(q.tw+t*2))*boost*(1-warp*.7);gc.globalAlpha=Math.max(0,Math.min(1,al));
   if(warp>0){var p0=prj(cx,cy,q.r*(1+warp*2.2),a,R);gc.strokeStyle=q.c;gc.lineWidth=q.z;gc.beginPath();gc.moveTo(p0[0],p0[1]);gc.lineTo(p[0],p[1]);gc.stroke()}
@@ -551,14 +713,14 @@ function gframe(now){if(!gRun)return;var t=(now-gT0)/1000,c=ctr(),cx=c[0],cy=c[1
   if(t<MEET){ra=1.05*(1-pp)+.07*pp;rb=1.15*(1-pp)+.07*pp;aa=-2.5+pp*4.2;ab=aa+Math.PI+.5*(1-pp)}
   else{var w=(t-MEET)*2.4;ra=rb=.07;aa=-2.5+4.2+w;ab=aa+Math.PI}
   A=prj(cx,cy,ra*(1+warp*4),aa,R);B=prj(cx,cy,rb*(1+warp*4),ab,R);TA.push(A);TB.push(B);if(TA.length>46){TA.shift();TB.shift()}
-  var fi=Math.min(1,(t-ST)/.8);trail(TA,'#ffd59a');trail(TB,'#ff9fc4');
+  var fi=Math.min(1,(t-ST)/.8);trail(TA,'#6d7884');trail(TB,'#9da1a7');
   var tp=t<MEET?Math.max(0,(pp-.45)/.55):1;
-  if(tp>0){var lg=gc.createLinearGradient(A[0],A[1],B[0]+.01,B[1]+.01);lg.addColorStop(0,'#ffe0a8');lg.addColorStop(.5,'#ff6f8f');lg.addColorStop(1,'#ffb3d0');gc.globalAlpha=tp*fi;gc.strokeStyle=lg;gc.lineWidth=1.4+(t>MEET?1:0);gc.shadowColor='#ff7f9b';gc.shadowBlur=12;
+  if(tp>0){var lg=gc.createLinearGradient(A[0],A[1],B[0]+.01,B[1]+.01);lg.addColorStop(0,'#b8bcc1');lg.addColorStop(.5,'#1e2125');lg.addColorStop(1,'#b8bcc1');gc.globalAlpha=tp*fi;gc.strokeStyle=lg;gc.lineWidth=1.4+(t>MEET?1:0);gc.shadowColor='rgba(109,120,132,.35)';gc.shadowBlur=12;
    var mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,dx=B[0]-A[0],dy=B[1]-A[1],sag=t<MEET?.18*(1-tp):0;gc.beginPath();gc.moveTo(A[0],A[1]);gc.quadraticCurveTo(mx-dy*sag,my+dx*sag,B[0],B[1]);gc.stroke();gc.shadowBlur=0}
-  var k=fi*(t>MEET?1.15:1);star(A[0],A[1],'#ffcf8a',k);star(B[0],B[1],'#ff8fbd',k)}
+  var k=fi*(t>MEET?1.15:1);star(A[0],A[1],'#6d7884',k);star(B[0],B[1],'#8a939c',k)}
  if(t>MEET){var e=t-MEET;
-  for(var j=0;j<2;j++){var ee=e-j*.35;if(ee>0&&ee<2.2){gc.globalAlpha=Math.max(0,1-ee/2.2)*.7;gc.strokeStyle=j?'#ffc2d6':'#ffe2b0';gc.lineWidth=1.6;gc.beginPath();gc.ellipse(cx,cy,ee*R*.55,ee*R*.55*TILT*1.6,ROT,0,6.283);gc.stroke()}}
-  glow(cx,cy,60+10*Math.sin(e*2.5),'#ff9fbf',.35);
+  for(var j=0;j<2;j++){var ee=e-j*.35;if(ee>0&&ee<2.2){gc.globalAlpha=Math.max(0,1-ee/2.2)*.7;gc.strokeStyle=j?'#c3c9cf':'#d7dbe0';gc.lineWidth=1.6;gc.beginPath();gc.ellipse(cx,cy,ee*R*.55,ee*R*.55*TILT*1.6,ROT,0,6.283);gc.stroke()}}
+  glow(cx,cy,60+10*Math.sin(e*2.5),'#e7eaed',.3);
   if(e<.5)glow(cx,cy,R*(.3+e*1.6),'#ffffff',(.5-e)*1.2)}
  gc.globalCompositeOperation='source-over';requestAnimationFrame(gframe)}
 requestAnimationFrame(gframe);
@@ -574,24 +736,24 @@ $('#sOpen').onclick=function(){if(entered)return;var el=(performance.now()-gT0)/
 var HC=$('#hcv'),hx=HC.getContext('2d'),HS=[],HA=[],HB=[],hT0=performance.now();
 for(var i2=0;i2<70;i2++)HS.push({x:Math.random(),y:Math.random()*.8,z:Math.random()*1.1+.3,p:Math.random()*6.28,s:.6+Math.random()*1.8});
 function hsz(){var r=HC.getBoundingClientRect();HC.width=r.width*DPR;HC.height=r.height*DPR;hx.setTransform(DPR,0,0,DPR,0,0);HC._w=r.width;HC._h=r.height}
-function hg(x,y,rad,col,al){var g=hx.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');hx.globalAlpha=al;hx.fillStyle=g;hx.beginPath();hx.arc(x,y,rad,0,6.283);hx.fill()}
+function hg(x,y,rad,col,al){var g=hx.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,col);g.addColorStop(1,'rgba(255,255,255,0)');hx.globalAlpha=al;hx.fillStyle=g;hx.beginPath();hx.arc(x,y,rad,0,6.283);hx.fill()}
 function hloop(now){requestAnimationFrame(hloop);if(!$('#sHome').classList.contains('on'))return;if(!HC._w||HC._w<10)hsz();var w=HC._w,h=HC._h,t=(now-hT0)/1000;
- hx.globalCompositeOperation='source-over';hx.globalAlpha=1;hx.clearRect(0,0,w,h);hx.globalCompositeOperation='lighter';
- HS.forEach(function(q){hx.globalAlpha=.25+.45*Math.abs(Math.sin(q.p+t*q.s*.6));hx.fillStyle='#fff';hx.beginPath();hx.arc(q.x*w,q.y*h,q.z,0,6.283);hx.fill()});
+ hx.globalCompositeOperation='source-over';hx.globalAlpha=1;hx.clearRect(0,0,w,h);hx.globalCompositeOperation='source-over';
+ HS.forEach(function(q){hx.globalAlpha=.25+.45*Math.abs(Math.sin(q.p+t*q.s*.6));hx.fillStyle='#8a939c';hx.beginPath();hx.arc(q.x*w,q.y*h,q.z,0,6.283);hx.fill()});
  var cx=w*.72,cy=h*.36,R=Math.min(w,h)*.2,a=t*.55;
- hg(cx,cy,R*2.2,'#ffc2d6',.22);
- hx.globalAlpha=.25;hx.strokeStyle='#ffe3c4';hx.lineWidth=.8;hx.beginPath();hx.ellipse(cx,cy,R,R*.42,-.3,0,6.283);hx.stroke();
+ hg(cx,cy,R*2.2,'#c3c9cf',.22);
+ hx.globalAlpha=.25;hx.strokeStyle='#9da1a7';hx.lineWidth=.8;hx.beginPath();hx.ellipse(cx,cy,R,R*.42,-.3,0,6.283);hx.stroke();
  function pt(an){var x=Math.cos(an)*R,y=Math.sin(an)*R*.42,c=Math.cos(-.3),s=Math.sin(-.3);return[cx+x*c-y*s,cy+x*s+y*c]}
  var A=pt(a),B=pt(a+Math.PI);HA.push(A);HB.push(B);if(HA.length>28){HA.shift();HB.shift()}
- [[HA,'#ffd59a'],[HB,'#ff9fc4']].forEach(function(o){var T=o[0];for(var k=1;k<T.length;k++){hx.globalAlpha=k/T.length*.5;hx.strokeStyle=o[1];hx.lineWidth=k/T.length*2;hx.beginPath();hx.moveTo(T[k-1][0],T[k-1][1]);hx.lineTo(T[k][0],T[k][1]);hx.stroke()}});
- var lg=hx.createLinearGradient(A[0],A[1],B[0]+.01,B[1]+.01);lg.addColorStop(0,'#ffe0a8');lg.addColorStop(.5,'#ff6f8f');lg.addColorStop(1,'#ffb3d0');
- hx.globalAlpha=.85;hx.strokeStyle=lg;hx.lineWidth=1.3;hx.shadowColor='#ff7f9b';hx.shadowBlur=10;var mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,sg=.12*Math.sin(t*1.3);hx.beginPath();hx.moveTo(A[0],A[1]);hx.quadraticCurveTo(mx-(B[1]-A[1])*sg,my+(B[0]-A[0])*sg,B[0],B[1]);hx.stroke();hx.shadowBlur=0;
- [[A,'#ffcf8a'],[B,'#ff8fbd']].forEach(function(o){var p=o[0];hg(p[0],p[1],20,o[1],.6);hg(p[0],p[1],6,'#ffffff',.95);hx.globalAlpha=1;hx.fillStyle='#fff';hx.beginPath();hx.arc(p[0],p[1],1.8,0,6.283);hx.fill()});
+ [[HA,'#6d7884'],[HB,'#9da1a7']].forEach(function(o){var T=o[0];for(var k=1;k<T.length;k++){hx.globalAlpha=k/T.length*.5;hx.strokeStyle=o[1];hx.lineWidth=k/T.length*2;hx.beginPath();hx.moveTo(T[k-1][0],T[k-1][1]);hx.lineTo(T[k][0],T[k][1]);hx.stroke()}});
+ var lg=hx.createLinearGradient(A[0],A[1],B[0]+.01,B[1]+.01);lg.addColorStop(0,'#b8bcc1');lg.addColorStop(.5,'#1e2125');lg.addColorStop(1,'#b8bcc1');
+ hx.globalAlpha=.85;hx.strokeStyle=lg;hx.lineWidth=1.3;hx.shadowColor='rgba(109,120,132,.35)';hx.shadowBlur=10;var mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,sg=.12*Math.sin(t*1.3);hx.beginPath();hx.moveTo(A[0],A[1]);hx.quadraticCurveTo(mx-(B[1]-A[1])*sg,my+(B[0]-A[0])*sg,B[0],B[1]);hx.stroke();hx.shadowBlur=0;
+ [[A,'#6d7884'],[B,'#8a939c']].forEach(function(o){var p=o[0];hg(p[0],p[1],20,o[1],.16);hg(p[0],p[1],6,'#ffffff',.95);hx.globalAlpha=1;hx.fillStyle='#8a939c';hx.beginPath();hx.arc(p[0],p[1],1.8,0,6.283);hx.fill()});
  hx.globalCompositeOperation='source-over'}
 addEventListener('resize',function(){HC._w=0});requestAnimationFrame(hloop);
 /* ---------- home ---------- */
 function renderBook(){var L=list(),b=$('#book');$('#bkN').textContent=L.length?L.length+' 卷':'RECORDS';
- if(!L.length){b.innerHTML='<div class="znone"><svg viewBox="0 0 120 80"><defs><linearGradient id="gn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6c48e"/><stop offset="1" stop-color="#e0828f"/></linearGradient></defs><path d="M60 22 C46 14 26 14 14 20 V66 C26 60 46 60 60 68 C74 60 94 60 106 66 V20 C94 14 74 14 60 22Z" fill="#fffaf6" stroke="url(#gn)" stroke-width="1.4"/><path d="M60 22 V68" stroke="url(#gn)" stroke-width="1.2"/><path d="M24 30 H50 M24 38 H46 M24 46 H50 M70 30 H96 M74 38 H96 M70 46 H96" stroke="#e9c2b8" stroke-width="1.2" stroke-linecap="round"/><path d="M60 4 l2 5 5 2 -5 2 -2 5 -2-5 -5-2 5-2z" fill="#f6c48e"/></svg><b>三生簿上，尚无一字</b><small>照见的每一世，都会落笔于此</small><button class="zcta" data-mode="s">照一照我的前世</button></div>';[].forEach.call(b.querySelectorAll('[data-mode]'),function(x){x.onclick=function(){openForm(x.dataset.mode)}});return}
+ if(!L.length){b.innerHTML='<div class="znone"><svg viewBox="0 0 120 80"><defs><linearGradient id="gn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8bcc1"/><stop offset="1" stop-color="#6d7884"/></linearGradient></defs><path d="M60 22 C46 14 26 14 14 20 V66 C26 60 46 60 60 68 C74 60 94 60 106 66 V20 C94 14 74 14 60 22Z" fill="#ffffff" stroke="url(#gn)" stroke-width="1.4"/><path d="M60 22 V68" stroke="url(#gn)" stroke-width="1.2"/><path d="M24 30 H50 M24 38 H46 M24 46 H50 M70 30 H96 M74 38 H96 M70 46 H96" stroke="#dfe3e7" stroke-width="1.2" stroke-linecap="round"/><path d="M60 4 l2 5 5 2 -5 2 -2 5 -2-5 -5-2 5-2z" fill="#9da1a7"/></svg><b>三生簿上，尚无一字</b><small>照见的每一世，都会落笔于此</small><button class="zcta" data-mode="s">照一照我的前世</button></div>';[].forEach.call(b.querySelectorAll('[data-mode]'),function(x){x.onclick=function(){openForm(x.dataset.mode)}});return}
  b.innerHTML=L.map(function(r,i){var v=r.v||{},p=r.m==='p';var t=p?(r.in.aName+' × '+r.in.bName):(v.dynasty?v.dynasty+' · ':'')+(v.identity||'');var s=p?((v.relation||'前缘')+' · 缘分 '+(v.score||'?')):((v.name||'')+' · '+r.in.aName+'的前世');
   return'<button class="it'+(p?' p':'')+'" data-i="'+i+'"><div class="sl">'+(p?'缘':'世')+'</div><div class="if"><b>'+esc(t)+'</b><small>'+esc(s)+'</small></div><i>›</i></button>'}).join('');
  [].forEach.call(b.querySelectorAll('.it'),function(e){e.onclick=function(){var r=list()[+e.dataset.i];if(r){curIdx=+e.dataset.i;renderRes(r);show('sRes')}}})}

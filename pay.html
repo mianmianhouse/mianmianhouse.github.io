@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#f6f5f1"><title>支付宝</title>
+<meta name="theme-color" content="#fbfbfb"><title>支付宝</title>
 <style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden}
 body{-webkit-font-smoothing:antialiased;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif}
@@ -9,9 +9,9 @@ button,input,textarea{font:inherit;color:inherit;background:none;border:0;outlin
 input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 img{display:block}
 i,em{font-style:normal}
-.av{display:inline-grid;place-items:center;border-radius:50%;overflow:hidden;background:#e9e7e3;flex:none;width:32px;height:32px;vertical-align:middle}
+.av{display:inline-grid;place-items:center;border-radius:50%;overflow:hidden;background:#eceef0;flex:none;width:32px;height:32px;vertical-align:middle}
 .av img{width:100%;height:100%;object-fit:cover}
-.av b{font-weight:500;font-size:13px;color:#77736b}
+.av b{font-weight:500;font-size:13px;color:#666b72}
 .ld{display:inline-flex;gap:4px;vertical-align:middle}.ld i{width:5px;height:5px;border-radius:50%;background:currentColor;animation:lp 1.2s infinite}.ld i:nth-child(2){animation-delay:.2s}.ld i:nth-child(3){animation-delay:.4s}
 @keyframes lp{50%{opacity:.2}}
 #toast{position:fixed;left:50%;top:46%;transform:translate(-50%,6px);background:rgba(20,20,20,.92);color:#fff;font-size:13px;padding:9px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:all .22s;z-index:999;max-width:80vw;text-align:center;line-height:1.5}
@@ -22,7 +22,7 @@ i,em{font-style:normal}
 .scr{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .pb{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 
-:root{--bg:#f6f5f1;--ink:#151515;--mu:#9a968e;--ln:#e9e6df;--cd:#fff;--gr:#3f6b55;--rd:#b5473a;--scr:"Snell Roundhand","Savoye LET","Brush Script MT",cursive;--serif:"Didot","Bodoni 72","Songti SC",Georgia,serif}
+:root{--bg:#fbfbfb;--soft:#f3f4f5;--tint:#e7eaed;--ink:#1e2125;--sec:#666b72;--mu:#9da1a7;--fa:#b8bcc1;--ln:rgba(30,33,37,.08);--cd:#fff;--gr:#6d7884;--rd:#9a6a6a;--sh:0 2px 12px rgba(30,40,50,.05);--scr:"Snell Roundhand","Savoye LET","Brush Script MT",cursive;--serif:"Didot","Bodoni 72","Songti SC",Georgia,serif}
 body{background:var(--bg);color:var(--ink);font-size:15px}
 .main{position:fixed;inset:0;display:flex;flex-direction:column}
 .bar{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;margin-top:env(safe-area-inset-top);flex:none}
@@ -39,15 +39,15 @@ body{background:var(--bg);color:var(--ink);font-size:15px}
 .bal .sub{display:flex;gap:26px;margin-top:18px;font-size:12px;opacity:.75}
 .bal .sub b{display:block;font-family:var(--serif);font-size:17px;font-weight:400;margin-top:3px;opacity:1}
 .qa{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;background:var(--cd);border-radius:18px;padding:16px 6px}
-.qa button{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:#3b3934}
-.qa i{width:44px;height:44px;border-radius:14px;background:var(--bg);display:grid;place-items:center}
+.qa button{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:#3a3e44}
+.qa i{width:44px;height:44px;border-radius:14px;background:var(--soft);display:grid;place-items:center}
 .sec{display:flex;align-items:baseline;justify-content:space-between;margin:28px 2px 10px}
 .sec b{font-size:16px;font-weight:600}
 .sec button{font-size:12px;color:var(--mu)}
 .card{background:var(--cd);border-radius:18px;padding:4px 16px}
 .bl{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--ln)}
 .bl:last-child{border-bottom:0}
-.bl .ic{width:38px;height:38px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:16px;flex:none;overflow:hidden}
+.bl .ic{width:38px;height:38px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:16px;flex:none;overflow:hidden}
 .bl .ic img{width:100%;height:100%;object-fit:cover}
 .bl .tx{flex:1;min-width:0}
 .bl b{display:block;font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -56,12 +56,12 @@ body{background:var(--bg);color:var(--ink);font-size:15px}
 .bl .am.p{color:var(--gr)}
 .empty{text-align:center;color:var(--mu);font-size:13px;padding:26px 0;line-height:1.8}
 .bars{display:flex;align-items:flex-end;gap:3px;height:70px;margin-top:6px}
-.bars i{flex:1;background:#e4e0d6;border-radius:2px;min-height:2px}
+.bars i{flex:1;background:#e4e7ea;border-radius:2px;min-height:2px}
 .bars i.t{background:var(--ink)}
 .cats{margin-top:14px}
 .ct{display:flex;align-items:center;gap:10px;font-size:12.5px;margin-top:9px}
-.ct span{width:52px;color:#55524b}
-.ct div{flex:1;height:6px;background:var(--bg);border-radius:3px;overflow:hidden}
+.ct span{width:52px;color:#666b72}
+.ct div{flex:1;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}
 .ct div i{display:block;height:100%;background:var(--ink);border-radius:3px}
 .ct em{font-style:normal;width:70px;text-align:right;font-family:var(--serif)}
 /* sheets */
@@ -70,7 +70,7 @@ body{background:var(--bg);color:var(--ink);font-size:15px}
 .sh .hd b{flex:1;text-align:center;font-size:16px;font-weight:600;margin-right:36px}
 .who{display:flex;gap:14px;overflow-x:auto;padding:6px 18px 4px;scrollbar-width:none}
 .who::-webkit-scrollbar{display:none}
-.who button{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:#55524b;width:58px}
+.who button{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:#666b72;width:58px}
 .who .av{width:50px;height:50px;transition:box-shadow .2s}
 .who button.on .av{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
 .who button.on{color:var(--ink);font-weight:600}
@@ -80,7 +80,7 @@ body{background:var(--bg);color:var(--ink);font-size:15px}
 .amt .r small{font-family:var(--serif);font-size:24px}
 .amt .r input{flex:1;font-family:var(--serif);font-size:40px;min-width:0}
 .amt input.nt{width:100%;height:46px;font-size:14.5px}
-.amt ::placeholder{color:#c9c5bc}
+.amt ::placeholder{color:#b8bcc1}
 .go{display:block;width:calc(100% - 36px);margin:20px 18px 0;height:52px;border-radius:26px;background:var(--ink);color:#f4f1ea;font-size:15.5px;letter-spacing:2px}
 .go[disabled]{opacity:.5}
 .go.o{background:none;color:var(--ink);border:1px solid var(--ink)}
@@ -90,7 +90,7 @@ body{background:var(--bg);color:var(--ink);font-size:15px}
 .res .m{font-family:var(--serif);font-size:30px;margin-top:6px}
 .res .q{display:flex;gap:10px;text-align:left;margin-top:18px;padding-top:16px;border-top:1px solid var(--ln)}
 .res .q .av{width:34px;height:34px}
-.res .q p{flex:1;font-size:14px;line-height:1.7;background:var(--bg);border-radius:4px 14px 14px 14px;padding:10px 12px}
+.res .q p{flex:1;font-size:14px;line-height:1.7;background:var(--soft);border-radius:4px 14px 14px 14px;padding:10px 12px}
 .tip{font-size:12px;color:var(--mu);padding:12px 20px;line-height:1.7;text-align:center}
 .jar{background:var(--cd);border-radius:18px;padding:18px;margin-top:12px;display:flex;gap:16px;align-items:center;width:100%;text-align:left}
 .ring{width:66px;height:66px;flex:none;position:relative}
@@ -99,7 +99,7 @@ body{background:var(--bg);color:var(--ink);font-size:15px}
 .jar .tx{flex:1;min-width:0}
 .jar h4{font-size:15.5px;font-weight:600;outline:0}
 .jar i{display:block;font-style:normal;font-size:12px;color:var(--mu);margin-top:4px}
-.jar .ps{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:#55524b}
+.jar .ps{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:#666b72}
 .jar .ps .av{width:20px;height:20px}.jar .ps .av b{font-size:9px}
 .qn{background:var(--cd);border-radius:18px;padding:18px;margin-top:12px}
 .qn .h{display:flex;align-items:center;gap:12px}
@@ -107,9 +107,9 @@ body{background:var(--bg);color:var(--ink);font-size:15px}
 .qn .h div{flex:1}
 .qn .h b{font-size:15px;font-weight:600}
 .qn .h i{display:block;font-style:normal;font-size:12px;color:var(--mu);margin-top:3px}
-.qn .bar2{height:6px;border-radius:3px;background:var(--bg);margin-top:14px;overflow:hidden}
+.qn .bar2{height:6px;border-radius:3px;background:var(--soft);margin-top:14px;overflow:hidden}
 .qn .bar2 i{display:block;height:100%;background:var(--ink)}
-.qn .nt{font-size:13px;line-height:1.7;color:#55524b;margin-top:12px;font-style:italic}
+.qn .nt{font-size:13px;line-height:1.7;color:#666b72;margin-top:12px;font-style:italic}
 .qn .ac{display:flex;gap:8px;margin-top:14px}
 .qn .ac button{flex:1;height:38px;border-radius:19px;border:1px solid var(--ln);font-size:13px}
 .qn .ac button.k{background:var(--ink);color:#f4f1ea;border-color:var(--ink)}
@@ -131,10 +131,41 @@ body{background:var(--bg);color:var(--ink);font-size:15px}
 .bk .cb small{font-size:11px;opacity:.55;letter-spacing:.1em}
 .bk .cb span{font:20px Georgia,serif;outline:0}
 .bk .dl{width:28px;height:28px;border-radius:14px;color:rgba(244,241,234,.5);font-size:18px}
-.bk .dl.sure{width:auto;padding:0 10px;background:#c0392b;color:#fff;font-size:12px}
+.bk .dl.sure{width:auto;padding:0 10px;background:#9a6a6a;color:#fff;font-size:12px}
+
+/* ---- white · melancholic restyle ---- */
+#toast{background:rgba(255,255,255,.97);color:var(--ink);box-shadow:0 6px 28px rgba(30,40,50,.12);border:1px solid var(--ln);border-radius:14px}
+.wm{font-weight:400;color:var(--ink);letter-spacing:.5px}
+.bal{background:var(--cd);color:var(--ink);border:1px solid var(--ln);box-shadow:var(--sh);padding:24px 22px 22px}
+.bal:after{border-color:rgba(109,120,132,.13)}
+.bal:before{border-color:rgba(109,120,132,.08)}
+.bal .lb{opacity:1;color:var(--mu);letter-spacing:3px;font-size:11px}
+.bal .n{font-weight:300}
+.bal .n small{opacity:1;color:var(--mu)}
+.bal .sub{opacity:1;color:var(--mu)}
+.bal .sub b{color:var(--ink)}
+.qa,.card,.jar,.qn,.amt,.res{box-shadow:var(--sh)}
+.qa button{color:var(--sec)}
+.qa i{background:var(--soft)}
+.sec b,.sh .hd b,.res h3{font-family:"Songti SC",Georgia,serif;font-weight:500;letter-spacing:1.5px}
+.bars i{background:#e4e7ea}
+.bars i.t{background:var(--gr)}
+.ct div i{background:var(--gr)}
+.qn .bar2 i{background:var(--gr)}
+.go{color:#fff;letter-spacing:3px;font-weight:400}
+.qn .ac button.k,.chips button.on{color:#fff}
+.res .ck{background:var(--tint)}
+.bk{color:var(--ink);border:1px solid var(--ln);box-shadow:var(--sh)}
+.bk0{background:#ffffff}.bk1{background:#eef1f0}.bk2{background:#f2eff0}.bk3{background:#ebeef2}
+.bk em,.bk .cb small{opacity:1;color:var(--mu)}
+.bk .no{opacity:1;color:var(--sec)}
+.bk .dl{color:rgba(30,33,37,.3)}
+.bk .dl.sure{color:#fff}
+.bl .am{font-weight:300}
+.who button.on .av{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--gr)}
 </style></head><body>
 <div class="main">
- <div class="bar"><button class="ib" id="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="wm">wallet</div><button class="ib" id="eye"></button></div>
+ <div class="bar"><button class="ib" id="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e2125" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="wm">wallet</div><button class="ib" id="eye"></button></div>
  <div class="scr"><div class="wrap" id="home"></div></div>
 </div>
 <div class="sheet sh" id="sh"></div>
@@ -183,7 +214,7 @@ function f2(n){return(+n).toFixed(2)}
 function money(n){var s=f2(Math.abs(n)).split('.');return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,',')+'.'+s[1]}
 function chBy(n){return CH.filter(function(c){return c.name===n})[0]}
 $('#back').onclick=goBack;
-var EYE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="1.6"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',EYE2='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.6 6.6C3.8 8.4 2 12 2 12s4 7 10 7a9.6 9.6 0 0 0 4.4-1.1"/></svg>';
+var EYE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e2125" stroke-width="1.6"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',EYE2='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e2125" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.6 6.6C3.8 8.4 2 12 2 12s4 7 10 7a9.6 9.6 0 0 0 4.4-1.1"/></svg>';
 $('#eye').onclick=function(){A.hide=!A.hide;save();home()};
 function month(t){var d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)}
 function billH(b){var c=b.who?chBy(b.who):null;return'<div class="bl"><span class="ic">'+(c&&c.img?'<img src="'+esc(c.img)+'">':(CAT[b.cat]||'·'))+'</span><span class="tx"><b>'+esc(b.title)+'</b><i>'+esc(b.cat)+(b.note?' · '+esc(b.note):'')+' · '+ago(b.t)+'</i></span><span class="am'+(b.amt>0?' p':'')+'">'+(b.amt>0?'+':'−')+money(b.amt)+'</span></div>'}
@@ -193,18 +224,18 @@ function home(){var F=J('ap_data',null);if(F){A=F;if(!A.cards)A.cards=[]}$('#eye
  var cats={};mb.forEach(function(b){if(b.amt<0)cats[b.cat]=(cats[b.cat]||0)-b.amt});var ck=Object.keys(cats).sort(function(a,b){return cats[b]-cats[a]}).slice(0,4);
  var h='<div class="bal"><div class="lb">总资产（元）</div><div class="n"><small>¥</small><span id="bn" contenteditable="'+(A.hide?'false':'true')+'" inputmode="decimal">'+(A.hide?'****':money(A.bal))+'</span></div><div class="sub"><div>本月支出<b>'+(A.hide?'**':money(out))+'</b></div><div>本月收入<b>'+(A.hide?'**':money(inn))+'</b></div></div></div>';
  h+='<div class="sec"><b>银行卡</b><button data-go="card">＋ 添加</button></div><div class="bks">'+A.cards.map(function(c,i){return'<div class="bk bk'+(i%4)+'" data-ci="'+i+'"><div class="t"><b contenteditable="true" data-cf="bank">'+esc(c.bank)+'</b><button class="dl" data-cd="'+i+'">×</button></div><em contenteditable="true" data-cf="type">'+esc(c.type)+'</em><div class="no">•••• •••• •••• <span contenteditable="true" inputmode="numeric" data-cf="last4">'+esc(c.last4)+'</span></div><div class="cb"><small>余额</small><span contenteditable="'+(A.hide?'false':'true')+'" inputmode="decimal" data-cf="bal">'+(A.hide?'****':money(c.bal))+'</span></div></div>'}).join('')+(A.cards.length?'':'<div class="empty" style="width:100%">还没有银行卡</div>')+'</div>';
-h+='<div class="qa"><button data-go="tr"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></i>转账</button><button data-go="ask"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7L7 17M15 17H7V9"/></svg></i>向 TA 要</button><button data-go="qin"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i>亲密付</button><button data-go="jar"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="7" width="14" height="13" rx="4"/><path d="M8 4h8M10 12h4"/></svg></i>存钱罐</button></div>';
+h+='<div class="qa"><button data-go="tr"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e2125" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></i>转账</button><button data-go="ask"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e2125" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7L7 17M15 17H7V9"/></svg></i>向 TA 要</button><button data-go="qin"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e2125" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i>亲密付</button><button data-go="jar"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e2125" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="7" width="14" height="13" rx="4"/><path d="M8 4h8M10 12h4"/></svg></i>存钱罐</button></div>';
  h+='<div class="sec"><b>本月</b><button data-go="add">＋ 记一笔</button></div><div class="card" style="padding:16px"><div class="bars">'+by.map(function(v,i){return'<i class="'+(i===d.getDate()-1?'t':'')+'" style="height:'+Math.max(3,v/mx*100)+'%"></i>'}).join('')+'</div>'+(ck.length?'<div class="cats">'+ck.map(function(k){return'<div class="ct"><span>'+esc(k)+'</span><div><i style="width:'+(cats[k]/out*100)+'%"></i></div><em>'+money(cats[k])+'</em></div>'}).join('')+'</div>':'')+'</div>';
  h+='<div class="sec"><b>账单</b><button data-go="bills">全部 ›</button></div><div class="card">'+(A.bills.length?A.bills.slice(0,6).map(billH).join(''):'<div class="empty">还没有账单</div>')+'</div>';
  $('#home').innerHTML=h;
  $$('.bk [data-cf]').forEach(function(el){var c=A.cards[+el.closest('.bk').dataset.ci],f=el.dataset.cf;el.onfocus=function(){if(f==='bal'&&!A.hide)el.textContent=f2(c.bal)};el.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();el.blur()}};el.onblur=function(){var v=el.textContent.trim();if(f==='bal'){var n=parseFloat(v.replace(/[^\d.\-]/g,''));if(!isNaN(n)&&n!==c.bal){c.bal=+n.toFixed(2);save();toast('卡内余额已修改')}}else if(f==='last4'){v=v.replace(/\D/g,'').slice(-4);if(v)c.last4=v;save()}else if(v){c[f]=v.slice(0,12);save()}home()}});
  var bn=$('#bn');bn.onfocus=function(){if(!A.hide)bn.textContent=f2(A.bal)};bn.onblur=function(){var v=parseFloat(bn.textContent.replace(/[^\d.\-]/g,''));if(!isNaN(v)&&v!==A.bal){A.bal=+v.toFixed(2);save();toast('余额已修改')}home()};bn.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();bn.blur()}}}
 $('#home').onclick=function(e){var cd=e.target.closest('[data-cd]');if(cd){var i=+cd.dataset.cd;if(cd.dataset.sure){A.cards.splice(i,1);save();home()}else{cd.dataset.sure=1;cd.textContent='删除';cd.classList.add('sure');setTimeout(function(){if(cd.isConnected){delete cd.dataset.sure;cd.textContent='×';cd.classList.remove('sure')}},2500)}return}if(e.target.closest('[data-go="card"]')){var B=['招商银行','工商银行','建设银行','中国银行','农业银行','交通银行'];A.cards.push({id:uid(),bank:B[A.cards.length%B.length],type:'储蓄卡',last4:String(1000+Math.floor(Math.random()*9000)),bal:10000});save();home();toast('已添加，点卡片上的文字可以直接改');return}var b=e.target.closest('[data-go]');if(!b)return;({tr:transfer,ask:askMoney,qin:qin,jar:jars,add:addOne,bills:bills})[b.dataset.go]()};
-function sheet(t,body){var el=$('#sh');el.innerHTML='<div class="hd"><button class="ib" id="sx"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><b>'+t+'</b></div><div class="scr pb" id="sb">'+body+'</div>';el.classList.add('on');$('#sx').onclick=closeSh;return el}
+function sheet(t,body){var el=$('#sh');el.innerHTML='<div class="hd"><button class="ib" id="sx"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e2125" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><b>'+t+'</b></div><div class="scr pb" id="sb">'+body+'</div>';el.classList.add('on');$('#sx').onclick=closeSh;return el}
 function closeSh(){$('#sh').classList.remove('on');home()}
 function whoH(){if(!CH.length)return'<div class="tip">通讯录里还没有角色，先去微信里添加吧</div>';return'<div class="who" id="who">'+CH.map(function(c,i){return'<button data-w="'+i+'" class="'+(i?'':'on')+'">'+avH(c)+'<span>'+esc(c.name.slice(0,5))+'</span></button>'}).join('')+'</div>'}
 function bindWho(){var w=0;var el=$('#who');if(el)el.onclick=function(e){var b=e.target.closest('[data-w]');if(!b)return;w=+b.dataset.w;$$('#who button').forEach(function(x){x.classList.toggle('on',x===b)})};return function(){return CH[w]}}
-function resH(c,title,amt,text){return'<div class="res"><div class="ck"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f4f1ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>'+esc(title)+'</h3>'+(amt!=null?'<div class="m">¥'+money(amt)+'</div>':'')+(text?'<div class="q">'+avH(c)+'<p>'+esc(text)+'</p></div>':'')+'</div>'}
+function resH(c,title,amt,text){return'<div class="res"><div class="ck"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e2125" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>'+esc(title)+'</h3>'+(amt!=null?'<div class="m">¥'+money(amt)+'</div>':'')+(text?'<div class="q">'+avH(c)+'<p>'+esc(text)+'</p></div>':'')+'</div>'}
 function nm(){return'<div class="amt"><label>金额</label><div class="r"><small>¥</small><input id="am" type="text" inputmode="decimal" placeholder="0.00"></div><input class="nt" id="nt" placeholder="添加备注（选填）" maxlength="30"></div>'}
 function transfer(){if(!CH.length)return sheet('转账',whoH());sheet('转账给 TA',whoH()+nm()+'<button class="go" id="go">转账</button><div id="out"></div>');var who=bindWho();
  $('#go').onclick=function(){var c=who(),v=parseFloat($('#am').value),n=$('#nt').value.trim();if(!(v>0))return toast('输入金额');if(v>A.bal)return toast('余额不足');var b=this;b.disabled=true;
@@ -230,7 +261,7 @@ function qin(){var mo=month(Date.now());A.qin.forEach(function(q){if(q.mo!==mo){
   if(b=e.target.closest('[data-pay]')){var k=+b.dataset.pay,q=A.qin[k],it=$('#qi'+k).value.trim(),p=parseFloat($('#qp'+k).value);if(!it||!(p>0))return toast('填好物品和价格');if(p>q.limit-q.used)return toast('超出本月额度');q.used+=p;A.bills.unshift({id:uid(),t:Date.now(),title:it,amt:-p,cat:'亲密付',who:q.name,note:q.name+' 代付'});save();var c=chBy(q.name)||{name:q.name};
    var box2=$('#qb'+k);box2.innerHTML=resH(c,q.name+' 帮你付了',p,null);
    if(cfg())ai('你是「'+c.name+'」。'+persona(c)+'\n你给「'+ME.name+'」开了亲密付，TA 刚用它买了「'+it+'」，花了 '+f2(p)+' 元。你收到了扣款提醒，给 TA 发一句话（20~50 字）。返回 JSON：{"reply":""}',.95).then(function(r){box2.querySelector('.res').insertAdjacentHTML('beforeend','<div class="q">'+avH(c)+'<p>'+esc(r.reply)+'</p></div>')}).catch(function(){})}}}
-function ringH(p){var r=28,cc=2*Math.PI*r;return'<div class="ring"><svg viewBox="0 0 66 66"><circle cx="33" cy="33" r="'+r+'" fill="none" stroke="#efece5" stroke-width="5"/><circle cx="33" cy="33" r="'+r+'" fill="none" stroke="#151515" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+cc+'" stroke-dashoffset="'+cc*(1-Math.min(1,p))+'"/></svg><b>'+Math.floor(Math.min(1,p)*100)+'%</b></div>'}
+function ringH(p){var r=28,cc=2*Math.PI*r;return'<div class="ring"><svg viewBox="0 0 66 66"><circle cx="33" cy="33" r="'+r+'" fill="none" stroke="#eceef0" stroke-width="5"/><circle cx="33" cy="33" r="'+r+'" fill="none" stroke="#1e2125" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+cc+'" stroke-dashoffset="'+cc*(1-Math.min(1,p))+'"/></svg><b>'+Math.floor(Math.min(1,p)*100)+'%</b></div>'}
 function jars(){var h='<div style="padding:0 18px">'+A.jars.map(function(j,i){var c=j.partner?chBy(j.partner)||{name:j.partner}:null;return'<div class="jar" data-j="'+i+'">'+ringH(j.saved/j.goal)+'<div class="tx"><h4>'+esc(j.name)+'</h4><i>已存 ¥'+money(j.saved)+' / 目标 ¥'+money(j.goal)+'</i>'+(c?'<div class="ps">'+avH(c)+'和 '+esc(c.name)+' 一起存</div>':'')+'</div></div>'}).join('')+'<div class="amt" style="margin:16px 0 0"><label>新建一个存钱罐</label><input class="nt" id="jn" placeholder="名字，比如「一起去冰岛」"><input class="nt" id="jg" inputmode="decimal" placeholder="目标金额"></div><button class="go" id="jc" style="width:100%;margin:14px 0 0">创建</button></div>';
  sheet('存钱罐',h);$('#jc').onclick=function(){var n=$('#jn').value.trim(),gl=parseFloat($('#jg').value);if(!n||!(gl>0))return toast('填好名字和目标');A.jars.push({id:uid(),name:n,goal:gl,saved:0,partner:'',log:[]});save();jars()};
  $('#sb').onclick=function(e){var b=e.target.closest('[data-j]');if(b)jar(+b.dataset.j)}}
@@ -253,7 +284,7 @@ function addOne(){var cs=['餐饮','交通','购物','娱乐','居住','其他',
  $('#go').onclick=function(){var v=parseFloat($('#am').value);if(!(v>0))return toast('输入金额');var c=cs[ci];addBill($('#nt').value.trim()||c,c==='收入'?v:-v,c);closeSh();toast('已记下')}}
 function bills(){var g={};A.bills.forEach(function(b){var m=month(b.t);(g[m]=g[m]||[]).push(b)});
  sheet('全部账单','<div style="padding:0 18px">'+(A.bills.length?Object.keys(g).map(function(m){var L=g[m],o=L.filter(function(b){return b.amt<0}).reduce(function(s,b){return s-b.amt},0),n=L.filter(function(b){return b.amt>0}).reduce(function(s,b){return s+b.amt},0);var p=m.split('-');return'<div class="mh"><span>'+p[0]+' 年 '+p[1]+' 月</span><span>支出 ¥'+money(o)+' · 收入 ¥'+money(n)+'</span></div><div class="card">'+L.map(function(b){return billH(b).replace('<div class="bl">','<div class="bl" data-b="'+b.id+'">')}).join('')+'</div>'}).join(''):'<div class="empty">还没有账单</div>')+'<div class="tip">轻点两次一笔账单可以删除</div></div>');
- $('#sb').onclick=function(e){var r=e.target.closest('[data-b]');if(!r)return;if(r.dataset.c){A.bills=A.bills.filter(function(b){return b.id!==r.dataset.b});save();bills();toast('已删除，余额未变');return}$$('[data-c]').forEach(function(x){delete x.dataset.c;x.style.background=''});r.dataset.c=1;r.style.background='#f8eeec';toast('再点一次删除这笔')}}
+ $('#sb').onclick=function(e){var r=e.target.closest('[data-b]');if(!r)return;if(r.dataset.c){A.bills=A.bills.filter(function(b){return b.id!==r.dataset.b});save();bills();toast('已删除，余额未变');return}$$('[data-c]').forEach(function(x){delete x.dataset.c;x.style.background=''});r.dataset.c=1;r.style.background='#f5f0f0';toast('再点一次删除这笔')}}
 home();
 })();
 </script></body></html>

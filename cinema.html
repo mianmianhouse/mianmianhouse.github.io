@@ -3,30 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0d0c0b">
+<meta name="theme-color" content="#fbfbfb">
 <title>电影俱乐部</title>
 <style>
-:root{--bg:#0d0c0b;--c1:#151311;--c2:#1c1916;--ln:rgba(232,214,180,.10);--tx:#efe7da;--mu:#8d8478;--au:#c9a96e;--au2:#e6cf9f;--rd:#b0503f;--serif:"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif;--en:"Didot","Bodoni 72",Georgia,serif}
+:root{--bg:#fbfbfb;--c1:#ffffff;--c2:#f4f5f6;--ln:rgba(30,33,37,.08);--tx:#1e2125;--mu:#9da1a7;--au:#6d7884;--au2:#1e2125;--rd:#9a8a8c;--tint:#e7eaed;--sh:0 2px 12px rgba(30,40,50,.05);--serif:"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif;--en:"Didot","Bodoni 72",Georgia,serif}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:var(--bg)}
 body{color:var(--tx);font-family:-apple-system,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased;font-size:15px}
 button,input,textarea,select{font:inherit;color:inherit;background:none;border:0;outline:0}
 input,textarea{-webkit-user-select:text;user-select:text}
-.grain{position:fixed;inset:-50%;pointer-events:none;z-index:90;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(4) infinite}
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:90;opacity:.018;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(4) infinite}
 @keyframes gr{25%{transform:translate(3%,-2%)}50%{transform:translate(-2%,3%)}75%{transform:translate(2%,2%)}}
 /* intro */
-#intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;overflow:hidden;transition:opacity .8s ease}
+#intro{position:fixed;inset:0;z-index:100;background:#fbfbfb;display:grid;place-items:center;overflow:hidden;transition:opacity .8s ease}
 #intro.out{opacity:0;pointer-events:none}
-.beam{position:absolute;top:-10%;left:50%;width:160vw;height:120%;transform:translateX(-50%);background:conic-gradient(from 180deg at 50% 0%,transparent 168deg,rgba(255,236,200,.10) 176deg,rgba(255,240,210,.18) 180deg,rgba(255,236,200,.10) 184deg,transparent 192deg);opacity:0;animation:bm 2.8s ease forwards}
+.beam{position:absolute;top:-10%;left:50%;width:160vw;height:120%;transform:translateX(-50%);background:conic-gradient(from 180deg at 50% 0%,transparent 168deg,rgba(109,120,132,.035) 176deg,rgba(109,120,132,.07) 180deg,rgba(109,120,132,.035) 184deg,transparent 192deg);opacity:0;animation:bm 2.8s ease forwards}
 @keyframes bm{20%{opacity:1}100%{opacity:.8}}
 .dust{position:absolute;inset:0}
-.dust i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff3d6;opacity:0;animation:du 4s ease-in-out infinite}
+.dust i{position:absolute;width:2px;height:2px;border-radius:50%;background:#9da1a7;opacity:0;animation:du 4s ease-in-out infinite}
 @keyframes du{30%{opacity:.7}100%{opacity:0;transform:translate(14px,-40px)}}
-.cd{position:relative;width:150px;height:150px;border-radius:50%;border:1px solid rgba(230,207,159,.5);display:grid;place-items:center;animation:cdo 2.4s ease forwards}
-.cd:before,.cd:after{content:"";position:absolute;background:rgba(230,207,159,.35)}
+.cd{position:relative;width:150px;height:150px;border-radius:50%;border:1px solid rgba(109,120,132,.5);display:grid;place-items:center;animation:cdo 2.4s ease forwards}
+.cd:before,.cd:after{content:"";position:absolute;background:rgba(109,120,132,.35)}
 .cd:before{left:50%;top:-30px;bottom:-30px;width:1px}
 .cd:after{top:50%;left:-30px;right:-30px;height:1px}
-.cd .sw{position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(230,207,159,.25) var(--p,0deg),transparent 0);animation:sw .8s linear 3}
+.cd .sw{position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(109,120,132,.25) var(--p,0deg),transparent 0);animation:sw .8s linear 3}
 @property --p{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes sw{to{--p:360deg}}
 .cd b{font-family:var(--en);font-size:64px;font-weight:400;color:var(--au2);position:relative}
@@ -41,7 +41,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .app{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
 .hd{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;flex:none}
 .ib{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ln)}
-.ib:active{background:rgba(255,255,255,.05)}
+.ib:active{background:rgba(30,33,37,.05)}
 .ttl{text-align:center;min-width:0}
 .ttl b{display:block;font-family:var(--en);font-weight:400;font-size:17px;letter-spacing:4px;color:var(--au2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ttl i{display:block;font-style:normal;font-size:10px;letter-spacing:3px;color:var(--mu);margin-top:2px}
@@ -49,23 +49,23 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .v{display:none;animation:fi .35s ease}
 .v.on{display:block}
 @keyframes fi{from{opacity:0;transform:translateY(6px)}}
-.card{background:var(--c1);border:1px solid var(--ln);border-radius:18px}
+.card{background:var(--c1);border:1px solid var(--ln);border-radius:18px;box-shadow:var(--sh)}
 .sec{display:flex;align-items:baseline;justify-content:space-between;margin:28px 2px 12px}
 .sec b{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:2px}
 .sec span,.sec button{font-family:var(--en);font-style:italic;font-size:12px;color:var(--mu)}
 .mu{color:var(--mu)}
 .btn{height:44px;border-radius:14px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:var(--serif);letter-spacing:2px;font-size:14px}
-.btn.g{background:linear-gradient(180deg,#d8bd85,#b8945a);color:#1a140c;font-weight:600}
-.btn.o{border:1px solid rgba(201,169,110,.45);color:var(--au2)}
+.btn.g{background:var(--tx);color:#fff;font-weight:400}
+.btn.o{border:1px solid rgba(109,120,132,.45);color:var(--au2)}
 .btn.q{background:var(--c2);color:var(--tx)}
 .btn:active{transform:scale(.98)}
 .btn[disabled]{opacity:.5}
 .row{display:flex;gap:10px}
 .row>*{flex:1}
-.tag{display:inline-block;font-size:11px;padding:3px 8px;border-radius:6px;border:1px solid var(--ln);color:#bfb4a4;margin:0 4px 4px 0}
+.tag{display:inline-block;font-size:11px;padding:3px 8px;border-radius:6px;border:1px solid var(--ln);color:#666b72;margin:0 4px 4px 0}
 /* who */
 .who{display:flex;align-items:center;gap:12px;padding:6px 2px 4px}
-.av{width:40px;height:40px;border-radius:50%;overflow:hidden;background:#2a2520;display:grid;place-items:center;font-family:var(--serif);color:var(--au2);flex:none;border:1px solid rgba(201,169,110,.35)}
+.av{width:40px;height:40px;border-radius:50%;overflow:hidden;background:#e7eaed;display:grid;place-items:center;font-family:var(--serif);color:var(--au2);flex:none;border:1px solid rgba(109,120,132,.35)}
 .av img{width:100%;height:100%;object-fit:cover}
 .av.s{width:28px;height:28px;font-size:12px}
 .who .tx{flex:1;min-width:0}
@@ -82,15 +82,15 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .stats b{display:block;font-family:var(--en);font-size:26px;font-weight:400;color:var(--au2)}
 .stats i{font-style:normal;font-size:11px;color:var(--mu);letter-spacing:1px}
 /* hero rec */
-.hero{position:relative;margin-top:16px;border-radius:22px;overflow:hidden;padding:22px 20px 20px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--c1);border:1px solid var(--ln)}
+.hero{position:relative;margin-top:16px;border-radius:22px;overflow:hidden;padding:22px 20px 20px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--c1);border:1px solid var(--ln);box-shadow:var(--sh)}
 .hero .ps{position:absolute;inset:0;opacity:.9}
-.hero .ps:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,11,.1),rgba(13,12,11,.92) 72%)}
+.hero .ps:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,33,37,.05),rgba(255,255,255,.94) 70%)}
 .hero>*{position:relative}
 .hero small{font-size:10px;letter-spacing:4px;color:var(--au)}
 .hero h2{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:2px;margin-top:8px}
-.hero h3{font-family:var(--en);font-style:italic;font-weight:400;font-size:13px;color:#bfb4a4;margin-top:3px}
-.hero p{font-family:var(--serif);font-size:13px;line-height:1.75;color:#d9cfc0;margin-top:12px}
-.hero .why{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:12.5px;line-height:1.6;color:#cbbfae}
+.hero h3{font-family:var(--en);font-style:italic;font-weight:400;font-size:13px;color:#666b72;margin-top:3px}
+.hero p{font-family:var(--serif);font-size:13px;line-height:1.75;color:#3c4046;margin-top:12px}
+.hero .why{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:12.5px;line-height:1.6;color:#555a61}
 .hero .row{margin-top:16px}
 /* tiles */
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
@@ -100,12 +100,12 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .tl b{font-family:var(--serif);font-size:14px;letter-spacing:1px;font-weight:600}
 .tl i{display:block;font-style:normal;font-family:var(--en);font-size:10px;color:var(--mu);letter-spacing:1px;margin-top:2px}
 .fx{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
-.fx button{border-radius:14px;padding:12px 4px;background:transparent;border:1px solid var(--ln);font-size:12px;font-family:var(--serif);letter-spacing:1px;color:#d9cfc0}
+.fx button{border-radius:14px;padding:12px 4px;background:transparent;border:1px solid var(--ln);font-size:12px;font-family:var(--serif);letter-spacing:1px;color:#3c4046}
 .fx button em{display:block;font-style:normal;font-size:18px;margin-bottom:4px;color:var(--au)}
 /* poster */
-.pst{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:2/3;background:#211d19;display:flex;flex-direction:column;justify-content:space-between;padding:10px 9px;border:1px solid rgba(232,214,180,.08)}
+.pst{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:2/3;background:#f1f2f3;display:flex;flex-direction:column;justify-content:space-between;padding:10px 9px;border:1px solid rgba(30,33,37,.06);color:#1e2125;box-shadow:0 2px 10px rgba(30,40,50,.06)}
 .pst .yr{font-family:var(--en);font-size:10px;letter-spacing:2px;opacity:.75}
-.pst .nm{font-family:var(--serif);font-weight:700;font-size:15px;line-height:1.25;letter-spacing:1px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.pst .nm{font-family:var(--serif);font-weight:700;font-size:15px;line-height:1.25;letter-spacing:1px;text-shadow:none}
 .pst .on{font-family:var(--en);font-style:italic;font-size:9px;opacity:.75;margin-top:3px;line-height:1.3}
 .pst .sc2{position:absolute;top:8px;right:8px;font-family:var(--en);font-size:12px;color:var(--au2)}
 .hs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
@@ -119,59 +119,59 @@ input,textarea{-webkit-user-select:text;user-select:text}
 /* library */
 .srch{display:flex;align-items:center;gap:8px;height:44px;border-radius:14px;background:var(--c1);border:1px solid var(--ln);padding:0 8px 0 14px}
 .srch input{flex:1;height:100%;font-size:14px}
-.srch input::placeholder{color:#6a6258}
+.srch input::placeholder{color:#b8bcc1}
 .srch select{font-size:12px;color:var(--mu);height:30px;-webkit-appearance:none;padding:0 6px}
-.srch button{height:32px;padding:0 12px;border-radius:10px;background:var(--au);color:#1a140c;font-size:13px}
+.srch button{height:32px;padding:0 12px;border-radius:10px;background:var(--au);color:#ffffff;font-size:13px}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:12px -16px 14px;padding:0 16px}
 .chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;height:30px;padding:0 13px;border-radius:15px;border:1px solid var(--ln);font-size:12px;color:#bfb4a4}
-.chips button.on{border-color:var(--au);color:#1a140c;background:var(--au)}
+.chips button{flex:none;height:30px;padding:0 13px;border-radius:15px;border:1px solid var(--ln);font-size:12px;color:#666b72}
+.chips button.on{border-color:var(--au);color:#ffffff;background:var(--au)}
 /* detail */
 .dt-top{display:flex;gap:14px}
 .dt-top .pst{width:118px;flex:none}
 .dt-top h2{font-family:var(--serif);font-size:22px;letter-spacing:1px;line-height:1.3}
-.dt-top h3{font-family:var(--en);font-style:italic;font-weight:400;font-size:13px;color:#bfb4a4;margin:4px 0 10px}
-.kv{font-size:12.5px;line-height:1.85;color:#cbbfae}
+.dt-top h3{font-family:var(--en);font-style:italic;font-weight:400;font-size:13px;color:#666b72;margin:4px 0 10px}
+.kv{font-size:12.5px;line-height:1.85;color:#555a61}
 .kv em{font-style:normal;color:var(--mu);margin-right:6px}
 .score{display:flex;align-items:baseline;gap:6px;margin-top:6px}
 .score b{font-family:var(--en);font-size:30px;font-weight:400;color:var(--au2)}
 .score span{font-size:11px;color:var(--mu)}
-.syn{font-family:var(--serif);font-size:14px;line-height:1.9;color:#d9cfc0;margin-top:18px}
+.syn{font-family:var(--serif);font-size:14px;line-height:1.9;color:#3c4046;margin-top:18px}
 .acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
-.acts button{border-radius:14px;padding:12px 0 10px;border:1px solid var(--ln);font-size:11.5px;color:#cbbfae}
+.acts button{border-radius:14px;padding:12px 0 10px;border:1px solid var(--ln);font-size:11.5px;color:#555a61}
 .acts button svg{display:block;margin:0 auto 6px}
-.acts button.on{color:var(--au2);border-color:rgba(201,169,110,.5)}
+.acts button.on{color:var(--au2);border-color:rgba(109,120,132,.5)}
 .plat{display:flex;flex-wrap:wrap;gap:8px}
 .plat a{height:34px;padding:0 14px;border-radius:10px;border:1px solid var(--ln);display:inline-flex;align-items:center;font-size:12.5px;color:var(--tx);text-decoration:none}
-.plat a.tr{border-color:rgba(201,169,110,.45);color:var(--au2)}
+.plat a.tr{border-color:rgba(109,120,132,.45);color:var(--au2)}
 .note{font-size:11px;color:var(--mu);margin-top:8px;line-height:1.6}
 /* sheet */
-.mask{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.62);display:none}
+.mask{position:fixed;inset:0;z-index:60;background:rgba(30,33,37,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none}
 .mask.on{display:block}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:#171512;border-top:1px solid var(--ln);border-radius:22px 22px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);max-height:86vh;overflow-y:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:#ffffff;box-shadow:0 -8px 30px rgba(30,40,50,.08);border-radius:22px 22px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);max-height:86vh;overflow-y:auto}
 .sheet.on{transform:none}
-.sheet .gb{width:36px;height:4px;border-radius:2px;background:rgba(255,255,255,.14);margin:0 auto 14px}
+.sheet .gb{width:36px;height:4px;border-radius:2px;background:rgba(30,33,37,.14);margin:0 auto 14px}
 .sheet h4{font-family:var(--serif);font-size:17px;letter-spacing:2px;margin-bottom:14px}
 .inv{display:flex;gap:12px;align-items:flex-start;margin:6px 0 16px}
 .bubble{background:var(--c2);border:1px solid var(--ln);border-radius:4px 16px 16px 16px;padding:12px 14px;font-family:var(--serif);font-size:14px;line-height:1.8;flex:1}
 .dec{font-size:11px;letter-spacing:2px;color:var(--au);margin-bottom:4px;font-family:-apple-system,"PingFang SC",sans-serif}
-.alt{margin-top:12px;padding:12px;border-radius:12px;border:1px dashed rgba(201,169,110,.4);font-size:13px;line-height:1.6}
+.alt{margin-top:12px;padding:12px;border-radius:12px;border:1px dashed rgba(109,120,132,.4);font-size:13px;line-height:1.6}
 .ld{display:inline-flex;gap:4px}
 .ld i{width:5px;height:5px;border-radius:50%;background:var(--au);animation:lp 1.2s infinite}
 .ld i:nth-child(2){animation-delay:.2s}.ld i:nth-child(3){animation-delay:.4s}
 @keyframes lp{50%{opacity:.25}}
 /* room */
-.scr{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#2a241d,#0a0908 70%);border:1px solid rgba(201,169,110,.2);box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 80px rgba(201,169,110,.06)}
+.scr{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#ffffff,#eceef0 75%);border:1px solid var(--ln);box-shadow:0 18px 40px -16px rgba(30,40,50,.16)}
 .scr .cap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px}
 .scr .cap b{font-family:var(--serif);font-size:22px;letter-spacing:4px}
 .scr .cap i{font-style:normal;font-family:var(--en);font-size:30px;color:var(--au2);margin-top:10px;letter-spacing:2px}
 .scr .cap small{font-size:11px;color:var(--mu);margin-top:6px;letter-spacing:2px}
-.dm{position:absolute;left:100%;white-space:nowrap;font-size:13px;color:#fff;text-shadow:0 1px 3px #000;animation:dmv 9s linear forwards;pointer-events:none}
-.dm.c{color:var(--au2)}
+.dm{position:absolute;left:100%;white-space:nowrap;font-size:13px;color:#33373c;text-shadow:0 1px 2px #fff;animation:dmv 9s linear forwards;pointer-events:none}
+.dm.c{color:var(--au)}
 @keyframes dmv{to{transform:translateX(calc(-100vw - 100%))}}
 .prog{margin-top:14px}
-.prog input[type=range]{width:100%;-webkit-appearance:none;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--au) var(--v,0%),rgba(255,255,255,.12) 0)}
-.prog input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--au2);box-shadow:0 0 0 4px rgba(201,169,110,.2)}
+.prog input[type=range]{width:100%;-webkit-appearance:none;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--au) var(--v,0%),rgba(30,33,37,.12) 0)}
+.prog input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--au2);box-shadow:0 0 0 4px rgba(109,120,132,.2)}
 .prog .tm{display:flex;justify-content:space-between;font-family:var(--en);font-size:12px;color:var(--mu);margin-top:6px}
 .ctl{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:8px}
 .ctl button{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ln)}
@@ -179,16 +179,16 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .sts{display:flex;gap:8px;margin-top:14px}
 .sts div{flex:1;display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;background:var(--c1);border:1px solid var(--ln);font-size:12px;min-width:0}
 .sts div span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sts .dot{width:7px;height:7px;border-radius:50%;background:#6d665c;flex:none}
-.sts .dot.on{background:#7fb08a;box-shadow:0 0 0 3px rgba(127,176,138,.18)}
+.sts .dot{width:7px;height:7px;border-radius:50%;background:#c3c8ce;flex:none}
+.sts .dot.on{background:#6d7884;box-shadow:0 0 0 3px rgba(109,120,132,.18)}
 .tgl{display:flex;gap:8px;margin-top:10px}
-.tgl button{flex:1;height:34px;border-radius:10px;border:1px solid var(--ln);font-size:12px;color:#bfb4a4}
-.tgl button.on{border-color:rgba(201,169,110,.5);color:var(--au2)}
+.tgl button{flex:1;height:34px;border-radius:10px;border:1px solid var(--ln);font-size:12px;color:#666b72}
+.tgl button.on{border-color:rgba(109,120,132,.5);color:var(--au2)}
 .chat{margin-top:14px;padding:12px;min-height:180px;max-height:42vh;overflow-y:auto}
 .msg{display:flex;gap:8px;margin-bottom:12px;align-items:flex-start}
 .msg.u{flex-direction:row-reverse}
 .msg .bb{max-width:78%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.65;background:var(--c2)}
-.msg.u .bb{background:#3a2f20;color:#f3e6cc}
+.msg.u .bb{background:#1e2125;color:#fff}
 .msg .t{font-family:var(--en);font-size:10px;color:var(--mu);margin-top:3px}
 .inp{display:flex;gap:8px;margin-top:10px}
 .inp input{flex:1;height:44px;border-radius:14px;background:var(--c1);border:1px solid var(--ln);padding:0 14px;font-size:14px}
@@ -199,14 +199,14 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .jr .hd2 b{font-family:var(--serif);font-size:18px;letter-spacing:1px}
 .jr .hd2 span{font-family:var(--en);font-size:12px;color:var(--mu)}
 .jr h6{font-size:10px;letter-spacing:3px;color:var(--au);margin:16px 0 8px;font-weight:500}
-.jr .kv2{font-size:13px;line-height:1.85;color:#d9cfc0}
+.jr .kv2{font-size:13px;line-height:1.85;color:#3c4046}
 .jr .kv2 em{font-style:normal;color:var(--mu);margin-right:8px}
 [contenteditable]{-webkit-user-select:text;user-select:text;outline:0;border-radius:4px}
-[contenteditable]:focus{background:rgba(201,169,110,.08);box-shadow:0 0 0 1px rgba(201,169,110,.3)}
-.jr p.ess{font-family:var(--serif);font-size:14px;line-height:1.9;color:#e4dacb}
+[contenteditable]:focus{background:rgba(109,120,132,.08);box-shadow:0 0 0 1px rgba(109,120,132,.3)}
+.jr p.ess{font-family:var(--serif);font-size:14px;line-height:1.9;color:#33373c}
 .jr .ops{display:flex;gap:8px;margin-top:16px}
-.jr .ops button{flex:1;height:34px;border-radius:10px;border:1px solid var(--ln);font-size:12px;color:#bfb4a4}
-.stars{display:inline-flex;gap:3px;font-size:17px;color:#4a433b}
+.jr .ops button{flex:1;height:34px;border-radius:10px;border:1px solid var(--ln);font-size:12px;color:#666b72}
+.stars{display:inline-flex;gap:3px;font-size:17px;color:#d5d8dc}
 .stars b{font-weight:400;cursor:pointer}
 .stars b.on{color:var(--au2)}
 .fld{margin-bottom:14px}
@@ -218,15 +218,16 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .yn button.on{border-color:var(--au);color:var(--au2)}
 /* lists */
 .ls{display:flex;gap:12px;align-items:center;padding:12px;margin-bottom:10px}
+.cv{filter:saturate(.28) brightness(1.08)}
 .ls .cv{width:54px;height:54px;border-radius:12px;flex:none;display:grid;place-items:center;font-family:var(--serif);font-size:20px;color:rgba(255,255,255,.85)}
 .ls .tx{flex:1;min-width:0}
 .ls .tx b{font-family:var(--serif);font-size:15px;letter-spacing:1px}
 .ls .tx i{display:block;font-style:normal;font-size:11.5px;color:var(--mu);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ls .mv{display:flex;flex-direction:column;gap:2px}
 .ls .mv button{width:28px;height:22px;color:var(--mu);font-size:11px}
-.shr{font-size:10px;color:var(--au);border:1px solid rgba(201,169,110,.4);border-radius:5px;padding:1px 5px;margin-left:6px;vertical-align:2px;letter-spacing:1px}
+.shr{font-size:10px;color:var(--au);border:1px solid rgba(109,120,132,.4);border-radius:5px;padding:1px 5px;margin-left:6px;vertical-align:2px;letter-spacing:1px}
 .cvs{display:flex;gap:8px;flex-wrap:wrap}
-.cvs button{width:34px;height:34px;border-radius:10px}
+.cvs button{width:34px;height:34px;border-radius:10px;filter:saturate(.28) brightness(1.08)}
 .cvs button.on{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--au)}
 .li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln)}
 .li .pst{width:44px;padding:4px;border-radius:6px}
@@ -236,28 +237,28 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .li .tx i{display:block;font-style:normal;font-size:11.5px;color:var(--mu);margin-top:2px}
 .li .x{color:var(--mu);font-size:12px;padding:6px}
 /* film roll */
-.roll{position:relative;background:#050505;border-radius:6px;padding:16px 10px;margin-bottom:14px}
-.roll:before,.roll:after{content:"";position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,transparent 0 6px,#d9cfc0 6px 14px,transparent 14px 20px);opacity:.18;border-radius:2px}
+.roll{position:relative;background:#ffffff;border:1px solid var(--ln);box-shadow:var(--sh);border-radius:10px;padding:16px 10px;margin-bottom:14px}
+.roll:before,.roll:after{content:"";position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,transparent 0 6px,#1e2125 6px 14px,transparent 14px 20px);opacity:.07;border-radius:2px}
 .roll:before{top:3px}.roll:after{bottom:3px}
-.roll .fr{border:1px solid #2a2520;border-radius:3px;padding:14px;background:linear-gradient(180deg,#14110e,#0e0c0a)}
+.roll .fr{border:1px solid var(--ln);border-radius:4px;padding:14px;background:#fff}
 .roll .fr b{font-family:var(--serif);font-size:16px;letter-spacing:2px}
 .roll .fr .no{float:right;font-family:var(--en);font-size:11px;color:var(--au)}
-.roll .fr p{font-size:12.5px;line-height:1.75;color:#cbbfae;margin-top:8px}
+.roll .fr p{font-size:12.5px;line-height:1.75;color:#555a61;margin-top:8px}
 .roll .fr q{display:block;font-family:var(--serif);font-size:13px;color:var(--au2);margin-top:8px;line-height:1.7}
 /* report */
 .rp{padding:20px 18px;margin-bottom:12px}
 .rp h6{font-size:10px;letter-spacing:3px;color:var(--au);font-weight:500}
 .rp .big{font-family:var(--en);font-size:54px;color:var(--au2);line-height:1.1;margin-top:6px}
-.rp p{font-family:var(--serif);font-size:14px;line-height:1.8;color:#d9cfc0;margin-top:6px}
+.rp p{font-family:var(--serif);font-size:14px;line-height:1.8;color:#3c4046;margin-top:6px}
 .bar2{display:flex;align-items:center;gap:8px;font-size:12px;margin-top:8px}
-.bar2 span{width:64px;color:#bfb4a4}
-.bar2 i{height:6px;border-radius:3px;background:linear-gradient(90deg,#b8945a,#e6cf9f)}
+.bar2 span{width:64px;color:#666b72}
+.bar2 i{height:4px;border-radius:2px;background:linear-gradient(90deg,#c3c8ce,#6d7884)}
 .bar2 em{font-style:normal;font-family:var(--en);color:var(--mu)}
 /* debate / post */
 .db{padding:16px;margin-bottom:12px}
 .db .q{font-family:var(--serif);font-size:16px;line-height:1.7;letter-spacing:1px}
 .db .who2{font-size:11px;letter-spacing:2px;color:var(--au);margin:14px 0 4px}
-.db p{font-size:13.5px;line-height:1.8;color:#d9cfc0}
+.db p{font-size:13.5px;line-height:1.8;color:#3c4046}
 .pt{padding:16px;margin-bottom:12px}
 .pt .h{display:flex;align-items:center;gap:10px}
 .pt .h b{font-size:14px}.pt .h i{display:block;font-style:normal;font-size:11px;color:var(--mu)}
@@ -272,11 +273,11 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .sch{display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:10px}
 .sch .tm2{font-family:var(--en);font-size:22px;color:var(--au2);width:62px;flex:none}
 .sch .tx{flex:1}.sch .tx b{font-family:var(--serif);font-size:15px}.sch .tx i{display:block;font-style:normal;font-size:11.5px;color:var(--mu);margin-top:2px}
-.live{display:inline-block;font-size:10px;letter-spacing:2px;color:#1a140c;background:var(--au2);border-radius:4px;padding:1px 6px;margin-left:6px}
+.live{display:inline-block;font-size:10px;letter-spacing:2px;color:#ffffff;background:var(--au2);border-radius:4px;padding:1px 6px;margin-left:6px}
 .taste{padding:16px;margin-top:12px}
-.taste .tx{font-size:13px;line-height:1.85;color:#d9cfc0}
+.taste .tx{font-size:13px;line-height:1.85;color:#3c4046}
 .taste .tx em{font-style:normal;color:var(--mu);margin-right:6px}
-.toast{position:fixed;left:50%;top:44%;transform:translate(-50%,6px);background:rgba(239,231,218,.95);color:#1a140c;font-size:13px;padding:9px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:all .22s;z-index:120;max-width:82vw;text-align:center;line-height:1.5}
+.toast{position:fixed;left:50%;top:44%;transform:translate(-50%,6px);background:rgba(30,33,37,.88);color:#fff;font-size:12.5px;padding:10px 18px;border-radius:20px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:all .22s;z-index:120;max-width:82vw;text-align:center;line-height:1.5}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
@@ -284,7 +285,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 <div class="grain"></div>
 <div id="intro"><div class="beam"></div><div class="dust" id="dust"></div><div class="cd" id="cd"><div class="sw"></div><b id="cdn">3</b></div><div class="logo"><b>CINÉ CLUB</b><i>电影俱乐部</i><s></s></div></div>
 <div class="app">
-  <div class="hd"><button class="ib" id="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e6cf9f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="ttl"><b id="ttlB">CINÉ CLUB</b><i id="ttlI">电 影 俱 乐 部</i></div><button class="ib" id="swB"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e6cf9f" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18.5 14.4c1.8.8 3 2.6 3 5.6"/></svg></button></div>
+  <div class="hd"><button class="ib" id="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e2125" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="ttl"><b id="ttlB">CINÉ CLUB</b><i id="ttlI">电 影 俱 乐 部</i></div><button class="ib" id="swB"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e2125" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18.5 14.4c1.8.8 3 2.6 3 5.6"/></svg></button></div>
   <div class="sc" id="sc">
     <section class="v" id="v-home"></section>
     <section class="v" id="v-lib"></section>
@@ -361,7 +362,7 @@ sf('楚门的世界','The Truman Show',1998,'彼得·威尔',['金·凯瑞','劳
 var FILMS=J('mc_films',{});SEED.forEach(function(f){if(!FILMS[f.id])FILMS[f.id]=f});
 function saveFilms(){S('mc_films',FILMS)}
 function addFilm(f){if(!f||!f.t)return null;f.y=parseInt(f.y)||'';f.id=f.id||(f.t+f.y);if(!Array.isArray(f.a))f.a=String(f.a||'').split(/[、,，\/]/).filter(Boolean);if(!Array.isArray(f.g))f.g=String(f.g||'').split(/[、,，\/]/).filter(Boolean);f.rt=parseInt(f.rt)||0;f.r=parseFloat(f.r)||'';f.rs=f.rs||'豆瓣';if(!FILMS[f.id])FILMS[f.id]=f;else{['s','o','d','rt','r'].forEach(function(k){if(!FILMS[f.id][k]&&f[k])FILMS[f.id][k]=f[k]})}saveFilms();return FILMS[f.id]}
-var PAL=[['#3b1f1a','#b0503f'],['#14232b','#4f7a8a'],['#1f2418','#6f8355'],['#2b2214','#c9a96e'],['#26182a','#7d5a8c'],['#1a1a1d','#6d6d78'],['#2c1c12','#a8683f'],['#122220','#4c8a7c']];
+var PAL=[['#eef0f2','#c6ccd3'],['#edefee','#c9cfcb'],['#f0eeed','#d3cdca'],['#eceef1','#bfc7d0'],['#efedef','#cdc8ce'],['#eeeeee','#c8c9cb'],['#f0efed','#d4d0cb'],['#eceff0','#c3cccd']];
 function hsh(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)}
 function pstH(f,big){var p=PAL[hsh(f.id)%PAL.length],k=hsh(f.t)%3;var bg=k===0?'linear-gradient(160deg,'+p[1]+' 0%,'+p[0]+' 70%)':k===1?'radial-gradient(120% 80% at 80% 10%,'+p[1]+','+p[0]+' 65%)':'linear-gradient(200deg,'+p[0]+' 30%,'+p[1]+' 130%)';
  return'<div class="pst" style="background:'+bg+'">'+(f.r?'<span class="sc2">'+f.r+'</span>':'')+'<span class="yr">'+esc(f.y)+'</span><div><div class="nm"'+(big?' style="font-size:19px"':'')+'>'+esc(f.t)+'</div><div class="on">'+esc(f.o||'')+'</div></div></div>'}
@@ -418,12 +419,12 @@ var R={};
 
 /* ---------- HOME ---------- */
 var IC={
-lib:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M3 15h18M7 5v4M12 5v4M17 5v4M7 15v4M12 15v4M17 15v4"/></svg>',
-room:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.4"><rect x="3" y="4" width="18" height="11" rx="1.5"/><path d="M8 20c0-2 1.8-3 4-3s4 1 4 3"/><circle cx="7" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/></svg>',
-list:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.4" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>',
-jr:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.4"><path d="M5 3h11l3 3v15H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>',
-comm:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.4"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>',
-rec:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9a96e" stroke-width="1.4"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg>'};
+lib:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6d7884" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M3 15h18M7 5v4M12 5v4M17 5v4M7 15v4M12 15v4M17 15v4"/></svg>',
+room:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6d7884" stroke-width="1.4"><rect x="3" y="4" width="18" height="11" rx="1.5"/><path d="M8 20c0-2 1.8-3 4-3s4 1 4 3"/><circle cx="7" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/></svg>',
+list:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6d7884" stroke-width="1.4" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>',
+jr:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6d7884" stroke-width="1.4"><path d="M5 3h11l3 3v15H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>',
+comm:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6d7884" stroke-width="1.4"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>',
+rec:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6d7884" stroke-width="1.4"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg>'};
 R.home=function(el){var m=me(),L=logs(),ls=lists(),want=0;ls.forEach(function(l){if(/想|计划|二刷/.test(l.name))want+=l.items.length});
  var rec=J(K('rec'),null);var cr=J(K('charrecs'),[]);var recent=L.slice(0,8);
  var h='<div class="who">'+avH(m)+'<div style="margin-left:-18px">'+avH(cur)+'</div><div class="tx"><b>'+esc(m.name)+' & '+esc(cur.name)+'</b><i>'+(L.length?'一起看过 '+L.length+' 部电影':'还没有一起看过电影')+'</i></div></div>';
@@ -432,7 +433,7 @@ R.home=function(el){var m=me(),L=logs(),ls=lists(),want=0;ls.forEach(function(l)
  // hero
  var rf=rec&&rec.date===today()&&FILMS[rec.film];
  if(rf){h+='<div class="hero"><div class="ps" style="'+pstBg(rf)+'"></div><small>TODAY · 今日推荐</small><h2>'+esc(rf.t)+'</h2><h3>'+esc(rf.o||'')+' · '+rf.y+'</h3><div class="why">'+avH(cur,1)+'<span>'+esc(rec.why)+'</span></div><div class="row"><button class="btn g" data-invite="'+esc(rf.id)+'">邀请 '+esc(cur.name)+'</button><button class="btn o" data-film="'+esc(rf.id)+'">看详情</button></div></div>'}
- else h+='<div class="hero"><div class="ps" style="background:radial-gradient(120% 90% at 80% 0%,#4a3a26,#0d0c0b 70%)"></div><small>TODAY · 今日推荐</small><h2>今晚看什么？</h2><p>根据你们俩的口味，让 '+esc(cur.name)+' 挑一部今天想和你看的电影。</p><div class="row"><button class="btn g" id="genRec">让 '+esc(cur.name)+' 推荐</button></div></div>';
+ else h+='<div class="hero"><div class="ps" style="background:radial-gradient(120% 90% at 80% 0%,#dfe3e7,#ffffff 70%)"></div><small>TODAY · 今日推荐</small><h2>今晚看什么？</h2><p>根据你们俩的口味，让 '+esc(cur.name)+' 挑一部今天想和你看的电影。</p><div class="row"><button class="btn g" id="genRec">让 '+esc(cur.name)+' 推荐</button></div></div>';
  h+='<div class="tiles"><button class="tl" data-go="lib">'+IC.lib+'<div><b>电影片库</b><i>LIBRARY</i></div></button><button class="tl" id="tRoom">'+IC.room+'<div><b>双人影院</b><i>DUO CINEMA</i></div></button><button class="tl" data-go="lists">'+IC.list+'<div><b>我的片单</b><i>MY LISTS</i></div></button><button class="tl" data-go="jr">'+IC.jr+'<div><b>观影手账</b><i>JOURNAL</i></div></button><button class="tl" data-go="comm">'+IC.comm+'<div><b>电影社区</b><i>COMMUNITY</i></div></button><button class="tl" id="tRec2">'+IC.rec+'<div><b>换个推荐</b><i>TODAY</i></div></button></div>';
  h+='<div class="fx"><button id="fBlind"><em>?</em>电影盲盒</button><button data-go="mid"><em>☾</em>午夜影院</button><button data-go="roll"><em>▤</em>记忆胶卷</button><button data-go="report"><em>✦</em>年度报告</button></div><div class="fx" style="grid-template-columns:1fr 1fr"><button data-go="debate" style="padding:12px"><em style="display:inline;margin:0 6px 0 0">⚖</em>电影辩论</button><button id="fTaste" style="padding:12px"><em style="display:inline;margin:0 6px 0 0">◎</em>'+esc(cur.name)+' 的口味</button></div>';
  var room=J(K('room'),null);if(room&&room.film&&FILMS[room.film])h+='<div class="sec"><b>放映中</b><span>NOW SHOWING</span></div><button class="card" id="resume" style="display:flex;gap:12px;align-items:center;padding:12px;width:100%;text-align:left"><div style="width:44px">'+pstH(FILMS[room.film])+'</div><div style="flex:1"><b style="font-family:var(--serif)">'+esc(FILMS[room.film].t)+'</b><div class="mu" style="font-size:12px;margin-top:4px">停在 '+fmtT(room.pos)+' · 回到影厅</div></div></button>';
@@ -444,7 +445,7 @@ R.home=function(el){var m=me(),L=logs(),ls=lists(),want=0;ls.forEach(function(l)
  var gr=$('#genRec');if(gr)gr.onclick=genRec;$('#tRec2').onclick=genRec;$('#tRoom').onclick=function(){var r=J(K('room'),null);if(r&&r.film)go('room');else{go('lib');toast('先挑一部电影，再邀请 '+cur.name)}};
  var rs=$('#resume');if(rs)rs.onclick=function(){go('room')};$('#fBlind').onclick=blind;$('#fTaste').onclick=tasteSheet;
  el.querySelectorAll('[data-invite]').forEach(function(b){b.onclick=function(){invite(b.dataset.invite)}})};
-function pstBg(f){var p=PAL[hsh(f.id)%PAL.length];return'background:radial-gradient(120% 90% at 80% 0%,'+p[1]+','+p[0]+' 55%,#0d0c0b)'}
+function pstBg(f){var p=PAL[hsh(f.id)%PAL.length];return'background:radial-gradient(120% 90% at 80% 0%,'+p[1]+','+p[0]+' 58%,#fafafa)'}
 function genRec(){if(!needApi())return;var b=this;b.disabled=true;var o=b.innerHTML;b.innerHTML='<span class="ld"><i></i><i></i><i></i></span>';var m=me();
  var u=J('mc_utaste','');
  ai([{role:'system',content:charCtx()},{role:'user',content:'今天是 '+today()+'。请以'+cur.name+'的身份，从真实存在的电影里推荐一部今天想和'+m.name+'一起看的。可以偏向你自己的口味，也可以照顾对方'+(u?'（'+m.name+'的喜好：'+u+'）':'')+'。不要推荐你们已经看过的。返回 JSON：{"film":'+FILMJSON+',"why":"用你的口吻说为什么想和 TA 看这部，40 字内，不剧透"}'}],true,1)
@@ -486,7 +487,7 @@ R.film=function(el,id){var f=FILMS[id];if(!f){el.innerHTML='<div class="empty">�
  var h='<div class="dt-top">'+pstH(f,1)+'<div style="flex:1;min-width:0"><h2>'+esc(f.t)+'</h2><h3>'+esc(f.o||'')+'</h3><div class="kv"><div><em>年份</em>'+esc(f.y)+'</div><div><em>导演</em>'+esc(f.d||'—')+'</div><div><em>片长</em>'+(f.rt?f.rt+' 分钟':'—')+'</div></div>'+(f.r?'<div class="score"><b>'+f.r+'</b><span>'+esc(f.rs||'豆瓣')+'参考分</span></div>':'')+'</div></div>';
  h+='<div style="margin-top:14px">'+(f.g||[]).map(function(x){return'<span class="tag">'+esc(x)+'</span>'}).join('')+'</div><div class="kv" style="margin-top:6px"><em>主演</em>'+esc((f.a||[]).join(' / ')||'—')+'</div>';
  h+='<p class="syn">'+esc(f.s||'暂无简介')+'</p>';
- h+='<div class="acts"><button id="aFav" class="'+(fav?'on':'')+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="'+(fav?'#c9a96e':'none')+'" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>收藏</button><button id="aWant" class="'+(want?'on':'')+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>待看</button><button id="aList"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 6h10M4 12h10M4 18h6M18 14v6M15 17h6"/></svg>加入片单</button><button id="aShare"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg>分享</button></div>';
+ h+='<div class="acts"><button id="aFav" class="'+(fav?'on':'')+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="'+(fav?'#6d7884':'none')+'" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>收藏</button><button id="aWant" class="'+(want?'on':'')+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>待看</button><button id="aList"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 6h10M4 12h10M4 18h6M18 14v6M15 17h6"/></svg>加入片单</button><button id="aShare"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg>分享</button></div>';
  h+='<button class="btn g" style="width:100%;margin-top:14px;height:50px" id="aInv">邀请 '+esc(cur.name)+' 一起看'+(seen?'（二刷）':'')+'</button>';
  var q=encodeURIComponent(f.t);
  h+='<div class="sec"><b>预告片</b><span>TRAILER</span></div><div class="plat"><a class="tr" target="_blank" href="https://search.bilibili.com/all?keyword='+encodeURIComponent(f.t+' 预告片')+'">哔哩哔哩 · 预告片</a><a class="tr" target="_blank" href="https://www.youtube.com/results?search_query='+encodeURIComponent((f.o||f.t)+' trailer')+'">YouTube · Trailer</a></div>';
@@ -527,12 +528,12 @@ R.room=function(el){var r=room();if(!r||!FILMS[r.film]){el.innerHTML='<div class
  var f=FILMS[r.film],m=me(),q=encodeURIComponent(f.t),dur=(f.rt||120)*60;
  var h='<div class="scr" id="scr"><div class="cap"><b>'+esc(f.t)+'</b><i id="rT">'+fmtT(pos(r))+'</i><small id="rS">'+(r.playing?'NOW PLAYING':'PAUSED')+'</small></div></div>';
  h+='<div class="prog"><input type="range" id="rR" min="0" max="'+dur+'" step="1" value="'+Math.floor(pos(r))+'"><div class="tm"><span id="rC">'+fmtT(pos(r))+'</span><span>'+fmtT(dur)+'</span></div></div>';
- h+='<div class="ctl"><button id="rB"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e6cf9f" stroke-width="1.6" stroke-linecap="round"><path d="M11 7l-5 5 5 5M18 7l-5 5 5 5"/></svg></button><button class="pp" id="rP"></button><button id="rF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e6cf9f" stroke-width="1.6" stroke-linecap="round"><path d="M13 7l5 5-5 5M6 7l5 5-5 5"/></svg></button></div>';
+ h+='<div class="ctl"><button id="rB"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e2125" stroke-width="1.6" stroke-linecap="round"><path d="M11 7l-5 5 5 5M18 7l-5 5 5 5"/></svg></button><button class="pp" id="rP"></button><button id="rF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e2125" stroke-width="1.6" stroke-linecap="round"><path d="M13 7l5 5-5 5M6 7l5 5-5 5"/></svg></button></div>';
  h+='<div class="note" style="text-align:center">在正版平台播放，这里的进度跟着你同步，'+esc(cur.name)+' 按进度陪你看</div>';
  h+='<div class="plat" style="justify-content:center;margin-top:10px">'+PLAT.map(function(p){return'<a target="_blank" href="'+p[1]+q+'">'+p[0]+'</a>'}).join('')+'</div>';
  h+='<div class="sts"><div><span class="dot on" id="dU"></span><span>'+esc(m.name)+' · <b id="sU">'+(r.playing?'观看中':'已暂停')+'</b></span></div><div><span class="dot on" id="dC"></span><span>'+esc(cur.name)+' · <b id="sC">'+(r.playing?'观看中':'在等你')+'</b></span></div></div>';
  h+='<div class="tgl"><button id="tDm" class="'+(r.dm?'on':'')+'">弹幕 '+(r.dm?'开':'关')+'</button><button id="tSp" class="'+(r.spoil?'on':'')+'">'+(r.spoil?'允许剧透':'禁止剧透')+'</button></div>';
- h+='<div class="card chat" id="chat"></div><div class="inp"><input id="rI" placeholder="和 '+esc(cur.name)+' 聊剧情…"><button id="rSend"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a140c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>';
+ h+='<div class="card chat" id="chat"></div><div class="inp"><input id="rI" placeholder="和 '+esc(cur.name)+' 聊剧情…"><button id="rSend"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>';
  h+='<div class="row" style="margin-top:14px"><button class="btn q" id="rExit">退出房间</button><button class="btn o" id="rEnd">观影结束</button></div>';
  el.innerHTML=h;renderChat();setPP();
  $('#rP').onclick=function(){var r=room();if(r.playing){r.pos=pos(r);r.playing=false}else{r.playing=true;r.at=Date.now()}saveRoom(r);setPP()};
@@ -547,7 +548,7 @@ R.room=function(el){var r=room();if(!r||!FILMS[r.film]){el.innerHTML='<div class
  clearInterval(tick);tick=setInterval(function(){if(V!=='room'){return}upd();var r=room();if(!r)return;var p=pos(r);if(r.playing&&p>=dur){r.pos=dur;r.playing=false;saveRoom(r);setPP();autoSay('end');return}
   if(r.playing&&!autoBusy&&p-(r.lastAuto||0)>=(r.gap||420)){r.lastAuto=p;r.gap=300+Math.floor(Math.random()*300);saveRoom(r);autoSay('mid')}},1000)};
 function upd(){var r=room();if(!r||!$('#rT'))return;var f=FILMS[r.film],dur=(f.rt||120)*60,p=Math.min(dur,pos(r));$('#rT').textContent=fmtT(p);$('#rC').textContent=fmtT(p);var rr=$('#rR');if(document.activeElement!==rr)rr.value=Math.floor(p);rr.style.setProperty('--v',(p/dur*100)+'%')}
-function setPP(){var r=room();if(!r)return;$('#rP').innerHTML=r.playing?'<svg width="20" height="20" viewBox="0 0 24 24" fill="#1a140c"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" fill="#1a140c"><path d="M8 5v14l11-7z"/></svg>';
+function setPP(){var r=room();if(!r)return;$('#rP').innerHTML=r.playing?'<svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff"><path d="M8 5v14l11-7z"/></svg>';
  $('#rS').textContent=r.playing?'NOW PLAYING':'PAUSED';$('#sU').textContent=r.playing?'观看中':'已暂停';$('#sC').textContent=r.playing?'观看中':'在等你';upd()}
 function renderChat(){var r=room(),c=$('#chat');if(!c)return;var m=me();
  c.innerHTML=r.chat.length?r.chat.map(function(x){return'<div class="msg '+(x.w==='u'?'u':'')+'">'+avH(x.w==='u'?m:cur,1)+'<div><div class="bb">'+esc(x.t)+'</div><div class="t" style="'+(x.w==='u'?'text-align:right':'')+'">'+fmtT(x.p||0)+'</div></div></div>'}).join(''):'<div class="empty" style="padding:30px 0">开场前，聊点什么吧</div>';c.scrollTop=c.scrollHeight}
@@ -595,7 +596,7 @@ function exportJr(arr){var m=me();var t=arr.map(function(x){var f=FILMS[x.film]|
 
 /* ---------- LISTS ---------- */
 var COV=['#7d5a8c','#4f7a8a','#b0503f','#6d6d78','#a8683f','#6f8355','#3b1f1a','#c9a96e','#2b3a55','#8a4a5c'];
-R.lists=function(el){var L=lists();el.innerHTML=L.map(function(l,i){return'<div class="card ls"><div class="cv" style="background:linear-gradient(150deg,'+l.cover+',#0d0c0b 140%)" data-go="list" data-arg="'+l.id+'">'+esc(l.name.slice(0,1))+'</div><div class="tx" data-go="list" data-arg="'+l.id+'"><b>'+esc(l.name)+'</b>'+(l.shared?'<span class="shr">共享</span>':'')+'<i>'+l.items.length+' 部'+(l.desc?' · '+esc(l.desc):'')+'</i></div><div class="mv"><button data-mv="'+i+'" data-d="-1">▲</button><button data-mv="'+i+'" data-d="1">▼</button></div></div>'}).join('')+'<button class="btn o" style="width:100%;margin-top:6px" id="nl">新建片单</button>';
+R.lists=function(el){var L=lists();el.innerHTML=L.map(function(l,i){return'<div class="card ls"><div class="cv" style="background:linear-gradient(150deg,'+l.cover+',#ffffff 160%)" data-go="list" data-arg="'+l.id+'">'+esc(l.name.slice(0,1))+'</div><div class="tx" data-go="list" data-arg="'+l.id+'"><b>'+esc(l.name)+'</b>'+(l.shared?'<span class="shr">共享</span>':'')+'<i>'+l.items.length+' 部'+(l.desc?' · '+esc(l.desc):'')+'</i></div><div class="mv"><button data-mv="'+i+'" data-d="-1">▲</button><button data-mv="'+i+'" data-d="1">▼</button></div></div>'}).join('')+'<button class="btn o" style="width:100%;margin-top:6px" id="nl">新建片单</button>';
  el.onclick=function(e){var b=e.target.closest('[data-mv]');if(!b)return;var L=lists(),i=+b.dataset.mv,j=i+(+b.dataset.d);if(j<0||j>=L.length)return;var t=L[i];L[i]=L[j];L[j]=t;saveLists(L);R.lists(el)};
  $('#nl').onclick=function(){listEdit(null)}};
 function listEdit(id){var L=lists(),l=id?L.filter(function(x){return x.id===id})[0]:{name:'',desc:'',cover:COV[0],shared:false};var cv=l.cover,sh=l.shared;
@@ -605,7 +606,7 @@ function listEdit(id){var L=lists(),l=id?L.filter(function(x){return x.id===id})
  $('#lOk').onclick=function(){var n=$('#lN').value.trim();if(!n)return toast('起个名字');var L=lists();if(id){var x=L.filter(function(y){return y.id===id})[0];x.name=n;x.desc=$('#lD').value.trim();x.cover=cv;x.shared=sh}else L.push({id:uid(),name:n,desc:$('#lD').value.trim(),cover:cv,shared:sh,items:[]});saveLists(L);closeSheet();go(V,CURARG,true)};
  var d=$('#lDel');if(d)d.onclick=function(){if(!d.dataset.c){d.dataset.c=1;d.textContent='确认删除';d.style.color='var(--rd)';return}saveLists(lists().filter(function(y){return y.id!==id}));closeSheet();back()}}
 R.list=function(el,id){var l=listById(id);if(!l){el.innerHTML='';return}
- var h='<div style="display:flex;gap:14px;align-items:center;margin-bottom:16px"><div class="cv" style="width:70px;height:70px;border-radius:16px;background:linear-gradient(150deg,'+l.cover+',#0d0c0b 140%);display:grid;place-items:center;font-family:var(--serif);font-size:26px">'+esc(l.name.slice(0,1))+'</div><div style="flex:1"><b style="font-family:var(--serif);font-size:19px">'+esc(l.name)+'</b>'+(l.shared?'<span class="shr">共享</span>':'')+'<div class="mu" style="font-size:12px;margin-top:4px">'+l.items.length+' 部'+(l.desc?' · '+esc(l.desc):'')+'</div></div><button class="ib" id="lE"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e6cf9f" stroke-width="1.6"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>';
+ var h='<div style="display:flex;gap:14px;align-items:center;margin-bottom:16px"><div class="cv" style="width:70px;height:70px;border-radius:16px;background:linear-gradient(150deg,'+l.cover+',#ffffff 160%);display:grid;place-items:center;font-family:var(--serif);font-size:26px">'+esc(l.name.slice(0,1))+'</div><div style="flex:1"><b style="font-family:var(--serif);font-size:19px">'+esc(l.name)+'</b>'+(l.shared?'<span class="shr">共享</span>':'')+'<div class="mu" style="font-size:12px;margin-top:4px">'+l.items.length+' 部'+(l.desc?' · '+esc(l.desc):'')+'</div></div><button class="ib" id="lE"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e2125" stroke-width="1.6"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>';
  h+=l.items.length?l.items.map(function(fid,i){var f=FILMS[fid];if(!f)return'';return'<div class="li" data-film="'+esc(fid)+'">'+pstH(f)+'<div class="tx"><b>'+esc(f.t)+'</b><i>'+f.y+' · '+esc(f.d)+'</i></div><button class="x" data-x="up" data-i="'+i+'">▲</button><button class="x" data-x="rm" data-i="'+i+'">移除</button></div>'}).join(''):'<div class="empty">这个片单还是空的</div>';
  if(l.shared)h+='<button class="btn o" style="width:100%;margin-top:16px" id="lAsk">请 '+esc(cur.name)+' 往里加一部</button>';
  el.innerHTML=h;$('#lE').onclick=function(){listEdit(id)};
@@ -616,9 +617,9 @@ R.list=function(el,id){var l=listById(id);if(!l){el.innerHTML='';return}
 
 /* ---------- BLIND BOX ---------- */
 function blind(){if(!needApi())return;var m=me(),seen=logs().map(function(x){return(FILMS[x.film]||{}).t}).filter(Boolean).join('、');
- openSheet('<h4>电影盲盒</h4><div style="text-align:center;padding:24px 0"><div style="width:120px;height:120px;margin:0 auto;border-radius:20px;background:linear-gradient(150deg,#3a2f20,#0d0c0b);border:1px solid rgba(201,169,110,.4);display:grid;place-items:center;font-family:var(--en);font-size:54px;color:var(--au2);animation:bob 1s ease-in-out infinite" id="bx">?</div><div class="mu" style="margin-top:14px;font-size:12px;letter-spacing:2px">正在抽取…</div></div><style>@keyframes bob{50%{transform:rotate(6deg) scale(1.04)}}</style>');
+ openSheet('<h4>电影盲盒</h4><div style="text-align:center;padding:24px 0"><div style="width:120px;height:120px;margin:0 auto;border-radius:20px;background:linear-gradient(150deg,#ffffff,#eef0f2);border:1px solid rgba(30,33,37,.08);box-shadow:0 10px 30px -10px rgba(30,40,50,.18);display:grid;place-items:center;font-family:var(--en);font-size:54px;color:var(--au2);animation:bob 1s ease-in-out infinite" id="bx">?</div><div class="mu" style="margin-top:14px;font-size:12px;letter-spacing:2px">正在抽取…</div></div><style>@keyframes bob{50%{transform:rotate(6deg) scale(1.04)}}</style>');
  ai([{role:'user',content:'随机抽一部真实存在、值得一看但不那么大众的电影，作为'+m.name+'和'+cur.name+'的观影挑战。避开：'+(seen||'无')+'。随机性要强，类型不限。返回 JSON：{"film":'+FILMJSON+',"challenge":"一句挑战说明，如：全程不许看手机 / 看完各自猜导演想说什么，20 字内"}'}],true,1.1)
- .then(function(r){var f=addFilm(r.film);if(!f)throw new Error('抽空了');$('#sheetC').innerHTML='<h4>电影盲盒</h4><div style="display:flex;gap:14px;margin-bottom:14px"><div style="width:100px;flex:none">'+pstH(f)+'</div><div><b style="font-family:var(--serif);font-size:19px">'+esc(f.t)+'</b><div class="mu" style="font-size:12px;margin:4px 0 8px">'+f.y+' · '+esc(f.d)+'</div><div style="font-size:13px;line-height:1.7;color:#d9cfc0">'+esc(f.s||'')+'</div></div></div><div class="alt">挑战：'+esc(r.challenge||'一起看完它')+'</div><div class="row" style="margin-top:16px"><button class="btn g" id="bOk">接受挑战</button><button class="btn o" id="bRe">再抽一次</button></div>';
+ .then(function(r){var f=addFilm(r.film);if(!f)throw new Error('抽空了');$('#sheetC').innerHTML='<h4>电影盲盒</h4><div style="display:flex;gap:14px;margin-bottom:14px"><div style="width:100px;flex:none">'+pstH(f)+'</div><div><b style="font-family:var(--serif);font-size:19px">'+esc(f.t)+'</b><div class="mu" style="font-size:12px;margin:4px 0 8px">'+f.y+' · '+esc(f.d)+'</div><div style="font-size:13px;line-height:1.7;color:#3c4046">'+esc(f.s||'')+'</div></div></div><div class="alt">挑战：'+esc(r.challenge||'一起看完它')+'</div><div class="row" style="margin-top:16px"><button class="btn g" id="bOk">接受挑战</button><button class="btn o" id="bRe">再抽一次</button></div>';
   $('#bOk').onclick=function(){invite(f.id,true)};$('#bRe').onclick=blind}).catch(function(e){closeSheet();toast(e.message)})}
 
 /* ---------- MIDNIGHT ---------- */
@@ -684,7 +685,7 @@ function bindComm(el,m){var sc=0;$('#pS').onclick=function(e){var b=e.target.clo
   R.comm(el);if(cfg())charComment(p.id,el,cur)}}
 R.comm=function(el){var P=J('mc_posts',[]),m=me();
  var h='<div class="card" style="padding:14px"><div class="fld" style="margin-bottom:10px"><input id="pF" placeholder="关于哪部电影（片名）"></div><div class="fld" style="margin-bottom:10px"><textarea id="pT" placeholder="写影评、推荐或想讨论的话题…" style="min-height:70px"></textarea></div><div style="display:flex;align-items:center;justify-content:space-between"><span class="stars" id="pS" style="font-size:20px">'+starRow(0)+'</span><button class="btn g" style="height:36px;font-size:13px" id="pGo">发布</button></div></div>';
- h+='<div class="seg" style="display:flex;gap:18px;margin:16px 4px 10px;font-size:14px"><button data-cv="all" style="'+(CV==='all'?'color:#d8b675;font-weight:600':'opacity:.55')+'">全站动态</button><button data-cv="me" style="'+(CV==='me'?'color:#d8b675;font-weight:600':'opacity:.55')+'">我的</button></div>';
+ h+='<div class="seg" style="display:flex;gap:18px;margin:16px 4px 10px;font-size:14px"><button data-cv="all" style="'+(CV==='all'?'color:#1e2125;font-weight:600':'opacity:.55')+'">全站动态</button><button data-cv="me" style="'+(CV==='me'?'color:#1e2125;font-weight:600':'opacity:.55')+'">我的</button></div>';
  if(CV==='all'){h+='<div id="gAll"><div class="empty">加载中…</div></div>';P=null}
  h+='<div class="note" style="margin:4px 2px 12px">'+esc(cur.name)+' 等通讯录里的角色会来评论；你发的动态也会出现在全站动态里。</div>';
  h+=P===null?'':P.length?P.map(function(p){var f=FILMS[p.film];return'<div class="card pt" data-pid="'+p.id+'"><div class="h">'+avH(m,1)+'<div><b>'+esc(p.by||m.name)+'</b><i>'+p.date+'</i></div></div>'+(f?'<div class="fc" data-film="'+esc(f.id)+'">'+pstH(f)+'<div><b>《'+esc(f.t)+'》</b><i>'+f.y+' · '+esc(f.d)+(p.score?' · 评分 '+p.score*2:'')+'</i></div></div>':'')+'<p>'+esc(p.text)+'</p><div class="ft"><button data-pl class="'+(p.liked?'on':'')+'">♥ '+(p.likes||0)+'</button><button data-pc>评论 '+(p.comments||[]).length+'</button><button data-pr>请角色来评论</button><button data-pd style="margin-left:auto">删除</button></div>'+((p.comments||[]).length?'<div class="cm">'+p.comments.map(function(c){return'<div><b>'+esc(c.who)+'</b>：'+esc(c.text)+'</div>'}).join('')+'</div>':'')+'</div>'}).join(''):'<div class="empty">还没有动态</div>';
@@ -693,7 +694,7 @@ R.comm=function(el){var P=J('mc_posts',[]),m=me();
   var P=J('mc_posts',[]);var p={id:uid(),by:m.name,film:f?f.id:'',text:t,score:sc,date:today(),likes:0,comments:[]};P.unshift(p);S('mc_posts',P);R.comm(el);if(cfg())charComment(p.id,el,cur)};}
  el.onclick=function(e){var cv=e.target.closest('[data-cv]');if(cv){CV=cv.dataset.cv;R.comm(el);return}var gl=e.target.closest('[data-gl]');if(gl){if(gl.classList.contains('on'))return;gl.classList.add('on');gl.innerHTML='♥ '+(+gl.dataset.n+1);gfetch('rpc/like_post',{method:'POST',body:{p_id:+gl.dataset.gl}}).catch(function(){});return}var card=e.target.closest('[data-pid]');if(!card)return;var id=card.dataset.pid,P=J('mc_posts',[]),p=P.filter(function(x){return x.id===id})[0];if(!p)return;var b;
   if(e.target.closest('[data-pl]')){p.liked=!p.liked;p.likes=(p.likes||0)+(p.liked?1:-1);S('mc_posts',P);R.comm(el)}
-  if(e.target.closest('[data-pc]')){if(card.querySelector('.inp'))return;card.insertAdjacentHTML('beforeend','<div class="inp"><input placeholder="写评论…"><button data-cs><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a140c" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>');var ip=card.querySelector('.inp input');ip.focus();ip.onkeydown=function(ev){if(ev.key==='Enter'){ev.preventDefault();card.querySelector('[data-cs]').click()}};return}
+  if(e.target.closest('[data-pc]')){if(card.querySelector('.inp'))return;card.insertAdjacentHTML('beforeend','<div class="inp"><input placeholder="写评论…"><button data-cs><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>');var ip=card.querySelector('.inp input');ip.focus();ip.onkeydown=function(ev){if(ev.key==='Enter'){ev.preventDefault();card.querySelector('[data-cs]').click()}};return}
   if(e.target.closest('[data-cs]')){var t=card.querySelector('.inp input').value.trim();if(!t)return;p.comments.push({who:m.name,text:t});S('mc_posts',P);R.comm(el);if(cfg())charComment(id,el,cur,t);return}
   if(e.target.closest('[data-pr]')){if(!needApi())return;var others=CH.filter(function(c){return!(p.comments||[]).some(function(x){return x.who===c.name})});var who=others[Math.floor(Math.random()*others.length)]||CH[Math.floor(Math.random()*CH.length)];charComment(id,el,who)}
   if(b=e.target.closest('[data-pd]')){if(!b.dataset.c){b.dataset.c=1;b.textContent='确认删除';b.style.color='var(--rd)';return}S('mc_posts',P.filter(function(x){return x.id!==id}));R.comm(el)}}};
