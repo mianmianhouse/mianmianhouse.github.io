@@ -202,7 +202,7 @@ html,body{height:100%;min-height:100vh;overflow:hidden;font-family:-apple-system
 #cpg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 16px}#cpg div{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#f3f2f3;display:flex;align-items:center;justify-content:center;font-size:34px;color:#bbb}#cpg img{width:100%;height:100%;object-fit:cover}#cpg i{position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font:13px/20px sans-serif;text-align:center;font-style:normal}
 #cploc{border:0;border-top:1px solid #eee;padding:12px 0;font:15px inherit;font-family:inherit;outline:0;background:transparent}
 .mqk i img{width:100%;height:100%;object-fit:cover;border-radius:12px}
-</style></head><body><div id="sbs"></div>
+.zzie{outline:0;border-bottom:1.5px solid #07c160;-webkit-user-select:text;user-select:text;min-width:1em;display:inline-block}</style></head><body><div id="sbs"></div>
 <div id="wp"></div>
 <div id="sc">
 <div class="pg"><div class="in"><div class="ly">
@@ -267,7 +267,7 @@ html,body{height:100%;min-height:100vh;overflow:hidden;font-family:-apple-system
 <div id="tip">长按图标、照片、文字或空白处，就能换成自己的 ♡</div>
 <input type="file" id="fi" accept="image/*" style="display:none">
 <script>
-var VER='20261211o';
+var VER='20261211p';
 (function(){var R=document.documentElement.style;var pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;bottom:0;left:0;width:1px;visibility:hidden;pointer-events:none';document.documentElement.appendChild(pr);function sz(){var w=window.innerWidth,h=Math.max(window.innerHeight,pr.offsetHeight||0,document.documentElement.clientHeight||0);R.setProperty('--H',h+'px');var u=w/390,v=h/844;R.setProperty('--u',u+'px');R.setProperty('--v',v+'px');R.setProperty('--s',Math.min(u,v)+'px')}sz();window.addEventListener('resize',sz);window.addEventListener('orientationchange',function(){setTimeout(sz,300)})})();
 function upd(){try{fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var v=(h.match(/var VER='([^']+)'/)||[])[1];if(!v||v===VER)return;var k='upd_'+v,n=+(sessionStorage.getItem(k)||0);if(n>=2)return;sessionStorage.setItem(k,n+1);location.replace(location.pathname+'?v='+v)}).catch(function(){})}catch(e){}}
 upd();setInterval(upd,300000);document.addEventListener('visibilitychange',function(){if(!document.hidden)upd()});
@@ -365,19 +365,29 @@ function moAct(e){var d=e.target.closest('#mol .mp');if(!d)return false;var L=mo
 function meL(){try{return JSON.parse(get('me_l')||'{}')}catch(e){return{}}}
 function renderMe(){var p=meP(),ml=meL();document.querySelectorAll('#me .med').forEach(function(a){var k=a.dataset.k,o=ml[k]||{};a.querySelector('span').textContent=o.n||k;var i=a.querySelector('i');if(i){if(!i.dataset.o)i.dataset.o=i.innerHTML;i.innerHTML=o.i?'<img src="'+o.i+'">':i.dataset.o}});if(get('me_stk'))$('#mestk').src=get('me_stk');$('#mebg').src=get('me_bg')||MOI.mebg;$('#men').textContent=p.n;$('#meid').textContent=p.id;$('#mesig span').textContent=p.sig;$('#ms0').textContent=p.dt||moL().filter(function(x){return x.me}).length;[1,2,3].forEach(function(i){$('#ms'+i).textContent=p.st[i-1]})}
 
-function bkOut(){var o={};for(var k in LS)if(LS.hasOwnProperty(k))o[k]=LS.getItem(k);var t=JSON.stringify({mmw:1,at:Date.now(),d:o}),n='绵绵屋备份.json';try{var f=new File([t],n,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:n}).catch(function(){});return}}catch(e){}var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=n;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},1000);alert('备份文件已生成，存到「文件」里，到新链接点 7 恢复')}
+function bkOut(){var o={};for(var k in LS)if(LS.hasOwnProperty(k))o[k]=LS.getItem(k);var t=JSON.stringify({mmw:1,at:Date.now(),d:o}),n='绵绵屋备份.json';try{var f=new File([t],n,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:n}).catch(function(){});return}}catch(e){}var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=n;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},1000);alert('备份文件已生成，存到「文件」里，到新链接点「从备份恢复」')}
 function bkIn(){var i=document.createElement('input');i.type='file';i.accept='.json,application/json,text/plain';i.onchange=function(){var f=i.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);if(!j.mmw||!j.d)throw 0;if(!confirm('用备份覆盖现在的内容？'))return;LS.clear();for(var k in j.d)LS.setItem(k,j.d[k]);alert('恢复好了！');location.reload()}catch(e){alert('这不是绵绵屋的备份文件，或者太大存不下')}};r.readAsText(f)};document.body.appendChild(i);i.click();setTimeout(function(){i.remove()},60000)}
 function meStore(){var n=0;for(var k in LS)if(LS.hasOwnProperty(k))n+=(LS[k]||'').length+k.length;alert('已用约 '+(n*2/1048576).toFixed(2)+' MB（上限约 5 MB）')}
-function meAct(e){var p=meP(),v;if(e.target.closest('#men')){v=prompt('名字',p.n);if(v&&v.trim()){p.n=v.trim().slice(0,16);meSave(p);renderMe()}return}
- if(e.target.closest('.mid')){v=prompt('ID',p.id);if(v&&v.trim()){p.id=v.trim().slice(0,20);meSave(p);renderMe()}return}
- if(e.target.closest('#mesig')){v=prompt('个性签名',p.sig);if(v!==null){p.sig=v.trim().slice(0,30);meSave(p);renderMe()}return}
- var st=e.target.closest('.mst a');if(st){var i=+st.dataset.s;if(!i)return goTab('mo');v=prompt('改成多少？',p.st[i-1]);if(v!==null&&v.trim()){p.st[i-1]=v.trim().slice(0,8);meSave(p);renderMe()}return}
- if(e.target.closest('.med'))return;
- if(e.target.closest('#meset')){v=prompt('设置\n1 换顶部背景图\n2 换小贴纸\n3 换朋友圈封面\n4 换我的头像\n5 「我的」恢复默认\n6 备份全部内容\n7 从备份恢复','1');if(v==='6')return bkOut();if(v==='7')return bkIn();if(v==='1')pick(1000,function(d){if(put('me_bg',d))renderMe()});else if(v==='2')pick(400,function(d){if(put('me_stk',d))renderMe()});else if(v==='3')pick(1000,function(d){put('mo_cv',d)});else if(v==='4')pick(300,function(d){put('mo_av',d)});else if(v==='5'&&confirm('名字、签名、图标、背景都恢复默认？')){['me_p','me_l','me_bg','me_stk'].forEach(function(k){put(k,null)});renderMe()}return}
- if(e.target.closest('#mescan,#meqr'))return alert('名片：'+p.n+'\nID：'+p.id);
+function meIE(el,max,cb,num){if(!el||el.isContentEditable)return;var o=el.textContent;el.contentEditable='true';el.classList.add('zzie');if(num)el.setAttribute('inputmode','numeric');el.focus();try{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}
+ function fin(save){el.removeEventListener('blur',bl);el.removeEventListener('keydown',kd);el.contentEditable='false';el.classList.remove('zzie');var v=el.textContent.replace(/\s+/g,' ').trim().slice(0,max);if(save&&v)cb(v);else el.textContent=o;renderMe()}
+ function bl(){fin(true)}function kd(ev){if(ev.key==='Enter'){ev.preventDefault();el.blur()}if(ev.key==='Escape'){fin(false)}}
+ el.addEventListener('blur',bl);el.addEventListener('keydown',kd)}
+function meAct(e){var p=meP();if(e.target.isContentEditable)return;
+ if(e.target.closest('#men'))return meIE($('#men'),16,function(v){p.n=v;meSave(p)});
+ if(e.target.closest('.mid'))return meIE($('#meid'),20,function(v){p.id=v;meSave(p)});
+ if(e.target.closest('#mesig'))return meIE($('#mesig span'),30,function(v){p.sig=v;meSave(p)});
+ var st=e.target.closest('.mst a');if(st){var i=+st.dataset.s;return meIE($('#ms'+i),8,function(v){if(i)p.st[i-1]=v;else p.dt=v;meSave(p)},1)}
+ var md=e.target.closest('.med');if(md){var k=md.dataset.k,ml=meL(),o=ml[k]||{};if(e.target.closest('i'))return pick(200,function(d){o.i=d;ml[k]=o;if(put('me_l',JSON.stringify(ml)))renderMe()});return meIE(md.querySelector('span'),8,function(v){o.n=v;ml[k]=o;put('me_l',JSON.stringify(ml))})}
+ if(e.target.closest('#meset')){$('#eb').innerHTML='';$('#et').textContent='设置';
+  btn('换顶部背景图',function(){pick(1000,function(d){if(put('me_bg',d))renderMe()})});
+  btn('换小贴纸',function(){pick(400,function(d){if(put('me_stk',d))renderMe()})});
+  btn('换朋友圈封面',function(){pick(1000,function(d){put('mo_cv',d)})});
+  btn('换我的头像',function(){pick(300,function(d){put('mo_av',d)})});
+  btn('备份全部内容',bkOut);btn('从备份恢复',bkIn);
+  btn('「我的」恢复默认',function(){['me_p','me_l','me_bg','me_stk'].forEach(function(k){put(k,null)});renderMe()});
+  $('#ed').classList.add('on');return}
+ if(e.target.closest('#mescan,#meqr'))return;
  if(e.target.closest('#mestk'))return pick(400,function(d){if(put('me_stk',d))renderMe()});
- if(e.target.closest('.mst a')&&!+e.target.closest('.mst a').dataset.s){v=prompt('1 去朋友圈看\n2 直接改数字','1');if(v==='2'){var q=prompt('动态数',$('#ms0').textContent);if(q!==null&&q.trim()){p.dt=q.trim().slice(0,8);meSave(p);renderMe()}return}if(v==='1')goTab('mo');return}
- if(false){var n=0;for(var k in LS)if(LS.hasOwnProperty(k))n+=(LS[k]||'').length+k.length;}
  if(e.target.closest('.mtop')&&!e.target.closest('i'))return pick(1000,function(d){if(put('me_bg',d))renderMe();else alert('图片太大了')})}
 function goTab(n){['ct','mo','me'].forEach(function(k){$('#'+k).classList.toggle('on',k===n)});if(n==='ct')renderCt();if(n==='mo')renderMo();if(n==='me')renderMe();if(n==='msg')renderX();history.replaceState(n==='msg'?{wx:1}:{wx:1,ct:1},'')}
 document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g&&e.target.closest('#wx')){e.stopPropagation();return goTab(g.dataset.go)}if(e.target.closest('#wxmo'))return goTab('mo');if(e.target.closest('#wxme'))return goTab('me');
