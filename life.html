@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0e0f12">
+<title>人生模拟器</title>
+<style>
+:root{--bg:#0e0f12;--bg2:#15171c;--card:#181a20;--iv:#ece6da;--mu:#8a8579;--ln:rgba(236,230,218,.1);--am:#d6a65c;--rs:#c7675a;--sg:#7fa58a;--serif:"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif;--en:"Didot","Bodoni 72",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--iv);font-family:-apple-system,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased;font-size:15px}
+button,input,textarea{font:inherit;color:inherit;background:none;border:0;outline:0}
+input,textarea{-webkit-user-select:text;user-select:text}
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .9s;overflow:hidden}
+#intro.out{opacity:0;pointer-events:none}
+#intro svg{width:280px;height:80px}
+#intro path{stroke:var(--am);stroke-width:1.6;fill:none;stroke-dasharray:600;stroke-dashoffset:600;animation:hb 2s cubic-bezier(.5,0,.3,1) .3s forwards}
+@keyframes hb{to{stroke-dashoffset:0}}
+.in-y{font-family:var(--en);font-size:12px;letter-spacing:6px;color:var(--mu);margin-top:18px;opacity:0;animation:fu .8s ease 1.6s forwards}
+.in-t{font-family:var(--serif);font-size:26px;letter-spacing:14px;text-indent:14px;margin-top:12px;opacity:0;animation:fu 1s ease 2s forwards}
+.in-s{font-family:var(--en);font-style:italic;font-size:12px;letter-spacing:3px;color:var(--mu);margin-top:10px;opacity:0;animation:fu 1s ease 2.3s forwards}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* shell */
+.app{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.hd{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;flex:none}
+.ib{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ln);background:var(--bg2)}
+.ttl{text-align:center}
+.ttl b{display:block;font-family:var(--serif);font-weight:600;font-size:16px;letter-spacing:6px;text-indent:6px}
+.ttl i{display:block;font-style:normal;font-family:var(--en);font-size:9px;letter-spacing:4px;color:var(--mu);margin-top:2px}
+.sc{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 20px calc(52px + env(safe-area-inset-bottom));scroll-behavior:smooth}
+.v{display:none;animation:fi .4s ease}.v.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.mu{color:var(--mu)}
+.eb{font-family:var(--en);font-size:10px;letter-spacing:4px;color:var(--am)}
+/* home */
+.hero{padding:30px 0 10px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:30px;letter-spacing:3px;line-height:1.45;margin-top:12px}
+.hero p{font-family:var(--serif);font-size:14px;color:var(--mu);line-height:1.95;margin-top:12px}
+.fl{margin-top:24px}
+.fl label{display:block;font-size:11px;letter-spacing:3px;color:var(--mu);margin-bottom:10px}
+.cp{display:flex;flex-wrap:wrap;gap:8px}
+.cp button{height:34px;padding:0 14px;border:1px solid var(--ln);border-radius:17px;font-size:13px;font-family:var(--serif);color:#c9c3b6}
+.cp button.on{border-color:var(--am);color:var(--am);background:rgba(214,166,92,.08)}
+.fl input{width:100%;border-bottom:1px solid rgba(236,230,218,.18);padding:9px 0;font-family:var(--serif);font-size:15px}
+.fl input::placeholder{color:#5f5b53}
+.go{width:100%;height:54px;margin-top:30px;border-radius:2px;background:var(--iv);color:var(--bg);font-family:var(--serif);letter-spacing:6px;text-indent:6px;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
+.go[disabled]{opacity:.6}
+.go.dk{background:none;color:var(--iv);border:1px solid rgba(236,230,218,.3);font-weight:400}
+.note{font-size:11.5px;color:var(--mu);text-align:center;margin-top:10px;line-height:1.7}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:40px 0 14px}
+.sec b{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:3px}
+.sec b small{font-family:var(--en);font-style:italic;font-weight:400;font-size:11px;letter-spacing:2px;color:var(--mu);margin-left:8px}
+.lv{display:block;width:100%;text-align:left;padding:18px 0;border-top:1px solid var(--ln);position:relative}
+.lv:last-child{border-bottom:1px solid var(--ln)}
+.lv .yrs{font-family:var(--en);font-size:12px;letter-spacing:2px;color:var(--mu)}
+.lv b{display:block;font-family:var(--serif);font-size:18px;font-weight:600;margin-top:4px;letter-spacing:1px}
+.lv em{display:block;font-style:normal;font-family:var(--serif);font-size:13px;color:#b9b2a4;margin-top:5px;line-height:1.7}
+.lv .tg{position:absolute;right:0;top:20px;font-size:10.5px;letter-spacing:2px;padding:2px 8px;border:1px solid currentColor;border-radius:2px}
+.empty{text-align:center;color:var(--mu);font-family:var(--serif);font-size:13.5px;line-height:1.9;padding:22px 10px}
+/* life */
+.idc{background:var(--card);border-radius:3px;padding:22px 20px 18px;position:relative;margin-top:8px;border:1px solid var(--ln)}
+.idc .top{display:flex;justify-content:space-between;align-items:flex-start}
+.idc h2{font-family:var(--serif);font-size:24px;letter-spacing:3px;font-weight:600}
+.idc .sub{font-size:12px;color:var(--mu);margin-top:6px;line-height:1.7;font-family:var(--serif)}
+.age{text-align:right}
+.age b{display:block;font-family:var(--en);font-weight:400;font-size:52px;line-height:.9;color:var(--am)}
+.age i{font-style:normal;font-size:10px;letter-spacing:3px;color:var(--mu)}
+.job{display:inline-block;margin-top:12px;font-size:12px;padding:3px 10px;border:1px solid var(--ln);border-radius:12px;color:#cfc8ba;font-family:var(--serif)}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin-top:18px;padding-top:16px;border-top:1px solid var(--ln)}
+.bar span{display:flex;justify-content:space-between;font-size:11px;color:var(--mu);letter-spacing:1px}
+.bar span b{font-family:var(--en);font-weight:400;color:var(--iv);font-size:12px}
+.bar i{display:block;height:2px;background:rgba(236,230,218,.1);margin-top:6px;position:relative;overflow:hidden}
+.bar i:after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--c,var(--iv));transition:width .8s cubic-bezier(.3,0,.2,1)}
+.bar .dl{font-family:var(--en);font-size:10px;margin-left:4px}
+.ppl{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:16px -20px 0;padding:2px 20px}
+.ppl::-webkit-scrollbar{display:none}
+.pp{flex:none;min-width:84px;padding:10px 12px;border:1px solid var(--ln);border-radius:3px;background:var(--bg2)}
+.pp b{display:block;font-family:var(--serif);font-size:13.5px;font-weight:600}
+.pp i{display:block;font-style:normal;font-size:10.5px;color:var(--mu);margin-top:3px}
+.pp em{display:inline-block;font-style:normal;font-size:10px;margin-top:6px;padding:1px 6px;border-radius:8px;border:1px solid currentColor}
+.pp.gone{opacity:.45}
+.ch{display:flex;gap:16px;margin-top:30px;animation:fi .6s ease}
+.ch .ag{flex:none;width:46px;text-align:right;padding-top:2px}
+.ch .ag b{display:block;font-family:var(--en);font-weight:400;font-size:30px;line-height:1}
+.ch .ag i{font-style:normal;font-size:10px;color:var(--mu);letter-spacing:2px}
+.ch .bd{flex:1;min-width:0;border-left:1px solid var(--ln);padding-left:16px;padding-bottom:6px}
+.ch h3{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:1px;line-height:1.45}
+.ch .yr{font-family:var(--en);font-size:10.5px;letter-spacing:2px;color:var(--mu);margin-top:3px}
+.ch p{font-family:var(--serif);font-size:15px;line-height:2;color:#d9d3c6;margin-top:10px;white-space:pre-wrap}
+.ch .dx{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ch .dx span{font-size:11px;font-family:var(--en);padding:2px 7px;border-radius:2px;background:rgba(236,230,218,.06)}
+.ch .dx span.p{color:var(--sg)}.ch .dx span.n{color:var(--rs)}
+.ch .pk{margin-top:12px;font-size:13px;color:var(--am);font-family:var(--serif);line-height:1.7;padding-left:10px;border-left:2px solid var(--am)}
+.cz{margin-top:30px;padding:20px 18px;background:var(--card);border:1px solid rgba(214,166,92,.35);border-radius:3px;animation:fi .6s ease}
+.cz .q{font-family:var(--serif);font-size:16px;line-height:1.8;letter-spacing:.5px}
+.op{display:block;width:100%;text-align:left;margin-top:12px;padding:14px 16px;border:1px solid var(--ln);border-radius:2px;font-family:var(--serif);font-size:14.5px;line-height:1.7;background:var(--bg2);position:relative;padding-left:40px}
+.op:before{content:attr(data-l);position:absolute;left:15px;top:14px;font-family:var(--en);color:var(--am);font-size:14px}
+.op:active{border-color:var(--am)}
+.own{display:flex;gap:8px;margin-top:12px;border-top:1px solid var(--ln);padding-top:12px}
+.own input{flex:1;font-family:var(--serif);font-size:14px;padding:8px 0}
+.own input::placeholder{color:#5f5b53}
+.own button{flex:none;height:36px;padding:0 14px;border-radius:2px;background:var(--iv);color:var(--bg);font-size:13px}
+.wait{margin-top:30px;text-align:center;color:var(--mu);font-family:var(--serif);font-size:13px;letter-spacing:2px;padding:20px 0}
+.ld{display:inline-flex;gap:5px;margin-right:6px;vertical-align:middle}.ld i{width:5px;height:5px;border-radius:50%;background:currentColor;animation:lp 1.2s infinite}.ld i:nth-child(2){animation-delay:.2s}.ld i:nth-child(3){animation-delay:.4s}
+@keyframes lp{50%{opacity:.2}}
+/* ending */
+.end{padding:40px 4px 10px;text-align:center}
+.end .eb{letter-spacing:8px}
+.end .ys{font-family:var(--en);font-size:15px;letter-spacing:4px;color:var(--mu);margin-top:22px}
+.end h2{font-family:var(--serif);font-size:30px;letter-spacing:6px;text-indent:6px;margin-top:10px}
+.end .rk{display:inline-block;margin-top:16px;font-size:11px;letter-spacing:3px;padding:4px 12px;border:1px solid var(--am);color:var(--am);border-radius:2px}
+.ep{margin:34px auto 0;max-width:300px;font-family:var(--serif);font-size:16px;line-height:2.1;color:#e8e1d3;position:relative;padding:22px 0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.ep small{display:block;font-size:10px;letter-spacing:4px;color:var(--mu);margin-bottom:8px;font-family:var(--en)}
+.es{font-family:var(--serif);font-size:14.5px;line-height:2.05;color:#cfc8ba;text-align:left;margin-top:28px;white-space:pre-wrap}
+.ach{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.ach span{font-size:12px;font-family:var(--serif);padding:5px 12px;border:1px solid var(--ln);border-radius:14px;color:#d4cdbf}
+.toast{position:fixed;left:50%;top:44%;transform:translate(-50%,6px);background:rgba(236,230,218,.96);color:var(--bg);font-size:13px;padding:9px 16px;border-radius:6px;opacity:0;pointer-events:none;transition:all .22s;z-index:120;max-width:82vw;text-align:center;line-height:1.5}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="intro"><svg viewBox="0 0 280 80"><path d="M0 40h90l10-22 14 46 12-52 12 40 8-12h134"/></svg><div class="in-y">BORN · LIVE · CHOOSE</div><div class="in-t">人生模拟器</div><div class="in-s">another life, another ending</div></div>
+<div class="app">
+ <div class="hd"><button class="ib" id="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ece6da" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="ttl"><b id="tB">人生模拟器</b><i id="tI">LIFE SIMULATOR</i></div><div style="width:38px"></div></div>
+ <div class="sc" id="sc"><section class="v on" id="v-home"></section><section class="v" id="v-life"></section><section class="v" id="v-end"></section></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+var LS=localStorage;
+function $(s){return document.querySelector(s)}
+function g(k){return LS.getItem(k)||''}
+function J(k,d){try{var v=JSON.parse(LS.getItem(k));return v==null?d:v}catch(e){return d}}
+function S(k,v){try{LS.setItem(k,JSON.stringify(v))}catch(e){toast('存储空间满了')}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(t,ms){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},ms||2000)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+(function(){function end(){$('#intro').classList.add('out');setTimeout(function(){$('#intro').style.display='none'},950)}var k=setTimeout(end,3700);$('#intro').onclick=function(){clearTimeout(k);end()}})();
+
+var STATS=[['health','健康','#7fa58a'],['mind','智识','#8ea2c4'],['charm','魅力','#c99aa6'],['wealth','财富','#d6a65c'],['joy','幸福','#ece6da']];
+var ERA=['随机','1930 年代','1960 年代','1990 年代','2010 年代','近未来'],REG=['随机','中国城市','中国乡村','海外','小岛或边地'],SEX=['随机','男','女'],TONE=['随机','温柔','现实','跌宕','荒诞'];
+var opt={era:0,reg:0,sex:0,tone:0};
+
+function cfg(){var u=g('st_api_url').trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,''),k=g('st_api_key').trim();return u&&k?{u:u,k:k,m:g('st_api_model').trim()||'gpt-4o-mini'}:null}
+function ai(content){var c=cfg();if(!c)return Promise.reject(new Error('先在「设置 › 聊天 API」填好地址、Key 和模型'));
+ return fetch(c.u+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.k},body:JSON.stringify({model:c.m,temperature:1,messages:[{role:'system',content:'你是一位擅长写人生故事的小说家兼游戏主持人。只输出合法 JSON，不要解释，不要代码块。'},{role:'user',content:content}]})})
+ .then(function(r){return r.ok?r.json():r.text().then(function(){throw new Error('API 出错（'+r.status+'）')})})
+ .then(function(j){var t=String(j.choices[0].message.content||'').replace(/```(json)?/gi,'').trim();var a=t.indexOf('{'),b=t.lastIndexOf('}');try{return JSON.parse(t.slice(a,b+1))}catch(e){throw new Error('故事格式出错了，再试一次')}})}
+
+var LIVES=J('ls_lives',[]);function saveAll(){S('ls_lives',LIVES)}
+function cur(){return LIVES.filter(function(l){return l.id===CUR})[0]}
+var CUR=null,V='home';
+function go(v){V=v;document.querySelectorAll('.v').forEach(function(e){e.classList.remove('on')});var el=$('#v-'+v);el.classList.add('on');R[v](el);if(v!=='life')$('#sc').scrollTop=0}
+$('#back').onclick=function(){if(V!=='home'){go('home')}else{try{parent.closeLife&&parent.closeLife()}catch(e){}}};
+function head(a,b){$('#tB').textContent=a;$('#tI').textContent=b}
+var R={};
+
+R.home=function(el){head('人生模拟器','LIFE SIMULATOR');
+ var h='<div class="hero"><div class="eb">A NEW LIFE · NO.'+(LIVES.length+1)+'</div><h1>如果重新出生一次，<br>你会成为谁？</h1><p>随机的出身，随机的家庭与命运。每一个路口由你来选，每一次模拟都是一段只属于这一回的人生。</p></div>';
+ h+=chipH('出生年代','era',ERA)+chipH('出生地','reg',REG)+chipH('性别','sex',SEX)+chipH('人生基调','tone',TONE);
+ h+='<div class="fl"><label>给命运一个暗示（可不填）</label><input id="hint" placeholder="如：想当一次画家 / 生在海边 / 双胞胎"></div>';
+ h+='<button class="go" id="start">投胎</button><div class="note">'+(cfg()?'大约十个人生章节，途中会遇到重大选择':'需要先在「设置 › 聊天 API」填好地址、Key 和模型')+'</div>';
+ var on=LIVES.filter(function(l){return!l.ending}),done=LIVES.filter(function(l){return l.ending});
+ if(on.length)h+='<div class="sec"><b>正在进行<small>IN PROGRESS</small></b></div>'+on.slice().reverse().map(lvH).join('');
+ h+='<div class="sec"><b>过往人生<small>PAST LIVES</small></b></div>'+(done.length?done.slice().reverse().map(lvH).join(''):'<div class="empty">还没有走完的人生<br>每一段结束后，都会收在这里</div>');
+ el.innerHTML=h;
+ el.onclick=function(e){var b;if(b=e.target.closest('[data-o]')){opt[b.dataset.o]=+b.dataset.i;b.parentNode.querySelectorAll('button').forEach(function(z){z.classList.toggle('on',z===b)});return}
+  if(b=e.target.closest('[data-l]')){CUR=b.dataset.l;var l=cur();go(l.ending?'end':'life')}};
+ $('#start').onclick=start};
+function chipH(lab,k,arr){return'<div class="fl"><label>'+lab+'</label><div class="cp">'+arr.map(function(x,i){return'<button data-o="'+k+'" data-i="'+i+'" class="'+(opt[k]===i?'on':'')+'">'+x+'</button>'}).join('')+'</div></div>'}
+function lvH(l){var b=l.birth||{};return'<button class="lv" data-l="'+l.id+'"><div class="yrs">'+esc(b.year||'')+' — '+(l.ending?esc(l.ending.deathYear||''):'今')+'</div><b>'+esc(b.name||'无名')+'</b><em>'+esc(l.ending?l.ending.epitaph:(b.place||'')+' · '+(l.age||0)+' 岁 · '+(l.job||''))+'</em><span class="tg" style="color:'+(l.ending?'var(--mu)':'var(--am)')+'">'+(l.ending?'已终章':'继续')+'</span></button>'}
+
+function start(){if(!cfg())return toast('先在「设置 › 聊天 API」填好地址、Key 和模型',2600);var b=$('#start');b.disabled=true;b.innerHTML='<span class="ld"><i></i><i></i><i></i></span>正在降生';
+ var r=function(k,arr){return opt[k]?arr[opt[k]]:'随机（请大胆、出人意料，避免俗套）'};
+ ai('为一个人生模拟游戏生成一个随机出生的角色。\n出生年代：'+r('era',ERA)+'\n出生地：'+r('reg',REG)+'\n性别：'+r('sex',SEX)+'\n人生基调：'+r('tone',TONE)+'\n'+(($('#hint').value||'').trim()?'玩家给的暗示：'+$('#hint').value.trim()+'\n':'')+'随机种子：'+Math.random().toString(36).slice(2,8)+'\n\n要求：出身、家庭、地点要具体可信、各不相同，有时代质感。返回 JSON：{"name":"中文姓名（海外可用译名）","gender":"男或女","year":出生年份数字,"place":"具体出生地","family":"家庭背景 40 字内","people":[{"name":"","role":"如 母亲/父亲/外婆/哥哥","status":"如 亲密/疏离/严厉","alive":true}]（2~4 人）,"stats":{"health":0-100,"mind":0-100,"charm":0-100,"wealth":0-100,"joy":0-100},"title":"出生这一章的标题 10 字内","text":"出生的场景与家庭，第二人称「你」，有画面感，150 字左右"}')
+ .then(function(d){var l={id:uid(),ct:Date.now(),opt:JSON.parse(JSON.stringify(opt)),birth:{name:d.name,gender:d.gender,year:+d.year||1990,place:d.place,family:d.family},age:0,job:'婴儿',stats:norm(d.stats),people:(d.people||[]).map(function(p){p.alive=p.alive!==false;return p}),chapters:[{age:0,year:+d.year,title:d.title||'降生',text:d.text,dx:{}}],choice:null};
+  LIVES.push(l);saveAll();CUR=l.id;go('life');next()})
+ .catch(function(e){toast(e.message,2600);b.disabled=false;b.textContent='投胎'})}
+function norm(s){var o={};STATS.forEach(function(k){var v=+((s||{})[k[0]]);o[k[0]]=isNaN(v)?50:Math.max(0,Math.min(100,Math.round(v)))});return o}
+
+function story(l){return l.chapters.map(function(c){return c.age+'岁《'+c.title+'》'+String(c.text).slice(0,70)+(c.picked?'（选择：'+c.picked+'）':'')}).join('\n')}
+function next(picked){var l=cur();if(!l)return;var el=$('#v-life');l.busy=1;R.life(el);
+ var n=l.chapters.length,last=l.chapters[n-1];
+ var want=n>=9?'这一章之后应进入晚年或结局，可以写死亡。':n>=6?'进入人生中后段。':'';
+ ai('继续这个人生模拟。\n主角：'+l.birth.name+'，'+l.birth.gender+'，'+l.birth.year+' 年生于'+l.birth.place+'。家庭：'+l.birth.family+'\n人生基调：'+(l.opt.tone?TONE[l.opt.tone]:'随机')+'\n当前：'+l.age+' 岁，身份/职业：'+l.job+'\n属性(0-100)：'+JSON.stringify(l.stats)+'\n人物关系：'+l.people.map(function(p){return p.name+'('+p.role+'，'+p.status+(p.alive?'':'，已离世')+')'}).join('；')+'\n至今的人生：\n'+story(l)+'\n'+(picked?'玩家在上一个路口选择了：'+picked+'\n':'')+want+'\n\n写下一章。年龄要跳跃到下一个重要阶段（通常 4~10 年），注意真实的时代背景。整段人生大约 10 章。结果要符合属性与选择的因果，不要总是好结局，可以有失去、意外、转机。有一定概率出现重大选择（升学、职业、爱情、迁徙、背叛、家庭变故等），但不是每章都有。\n返回 JSON：{"age":数字,"title":"章节标题 12 字内","text":"第二人称「你」，具体、有细节和情绪，180 字左右","job":"现在的身份或职业","dx":{"health":变化,"mind":变化,"charm":变化,"wealth":变化,"joy":变化}（每项 -25 到 25，没变化写 0）,"people":[{"name":"","role":"","status":"","alive":true}]（完整的当前人物关系，新认识的人加进来，离世的 alive=false，最多 6 人）,"choice":null 或 {"q":"面临的选择，一句话","options":["选项 A","选项 B","选项 C"]}（2~3 个，各有代价）,"dead":false}。如果主角在这一章去世，dead=true 且 choice=null。')
+ .then(function(d){var l=cur();delete l.busy;var dx={};STATS.forEach(function(k){var v=+((d.dx||{})[k[0]])||0;dx[k[0]]=v;l.stats[k[0]]=Math.max(0,Math.min(100,l.stats[k[0]]+v))});
+  if(last&&picked)last.picked=picked;l.age=Math.max(l.age,+d.age||l.age+5);l.job=d.job||l.job;if(d.people&&d.people.length)l.people=d.people.map(function(p){p.alive=p.alive!==false;return p});
+  l.chapters.push({age:l.age,year:l.birth.year+l.age,title:d.title,text:d.text,dx:dx});
+  l.choice=d.choice&&d.choice.options&&d.choice.options.length?d.choice:null;
+  if(d.dead||l.stats.health<=0||l.chapters.length>=13)l.over=1;saveAll();R.life($('#v-life'));
+  if(!l.choice&&!l.over){}})
+ .catch(function(e){var l=cur();delete l.busy;l.err=e.message;saveAll();R.life($('#v-life'));toast(e.message,2600)})}
+
+R.life=function(el){var l=cur();if(!l)return go('home');var b=l.birth;head(b.name,'LIFE · '+b.year);
+ var h='<div class="idc"><div class="top"><div><h2>'+esc(b.name)+'</h2><div class="sub">'+esc(b.gender)+' · '+esc(b.year)+' 年生于'+esc(b.place)+'<br>'+esc(b.family)+'</div></div><div class="age"><b>'+l.age+'</b><i>AGE</i></div></div><span class="job">'+esc(l.job)+'</span>';
+ var lastDx=(l.chapters[l.chapters.length-1]||{}).dx||{};
+ h+='<div class="bars">'+STATS.map(function(s){var v=l.stats[s[0]],d=lastDx[s[0]]||0;return'<div class="bar"><span>'+s[1]+'<b>'+v+(d?'<span class="dl" style="color:'+(d>0?'var(--sg)':'var(--rs)')+'">'+(d>0?'+':'')+d+'</span>':'')+'</b></span><i style="--w:'+v+'%;--c:'+s[2]+'"></i></div>'}).join('')+'</div></div>';
+ if(l.people.length)h+='<div class="ppl">'+l.people.map(function(p){var c=/亲密|相爱|挚|好|依赖|信任/.test(p.status)?'var(--sg)':/疏|冷|恨|决裂|紧张|敌|严/.test(p.status)?'var(--rs)':'var(--mu)';return'<div class="pp'+(p.alive?'':' gone')+'"><b>'+esc(p.name)+'</b><i>'+esc(p.role)+'</i><em style="color:'+c+'">'+(p.alive?esc(p.status):'已离世')+'</em></div>'}).join('')+'</div>';
+ h+=l.chapters.map(chH).join('');
+ if(l.busy)h+='<div class="wait"><span class="ld"><i></i><i></i><i></i></span>时间在流逝</div>';
+ else if(l.over)h+='<button class="go" id="fin" style="margin-top:34px">走向终章</button>';
+ else if(l.choice)h+='<div class="cz"><div class="eb" style="margin-bottom:8px">CROSSROADS · 人生路口</div><div class="q">'+esc(l.choice.q)+'</div>'+l.choice.options.map(function(o,i){return'<button class="op" data-l="'+'ABC'[i]+'" data-p="'+i+'">'+esc(o)+'</button>'}).join('')+'<div class="own"><input id="ownI" placeholder="或者，写下你自己的选择"><button id="ownB">就这样</button></div></div>';
+ else h+='<button class="go" id="nx" style="margin-top:34px">'+(l.err?'再试一次':'继续生活')+'</button>'+(l.chapters.length>=4?'<button class="go dk" id="fin" style="margin-top:10px">就此终章</button>':'');
+ el.innerHTML=h;
+ var sc=$('#sc');requestAnimationFrame(function(){sc.scrollTop=sc.scrollHeight});
+ el.onclick=function(e){var b=e.target.closest('[data-p]');if(b){var l=cur(),o=l.choice.options[+b.dataset.p];l.choice=null;delete l.err;next(o)}};
+ var ob=$('#ownB');if(ob)ob.onclick=function(){var v=$('#ownI').value.trim();if(!v)return toast('写下你的选择');var l=cur();l.choice=null;delete l.err;next(v)};
+ var nx=$('#nx');if(nx)nx.onclick=function(){var l=cur();delete l.err;next()};
+ var fn=$('#fin');if(fn)fn.onclick=finish};
+function chH(c,i){var dx=c.dx||{},ds=STATS.filter(function(s){return dx[s[0]]}).map(function(s){var v=dx[s[0]];return'<span class="'+(v>0?'p':'n')+'">'+s[1]+' '+(v>0?'+':'')+v+'</span>'}).join('');
+ return'<div class="ch"><div class="ag"><b>'+c.age+'</b><i>岁</i></div><div class="bd"><h3>'+esc(c.title)+'</h3><div class="yr">'+esc(c.year||'')+'</div><p>'+esc(c.text)+'</p>'+(ds?'<div class="dx">'+ds+'</div>':'')+(c.picked?'<div class="pk">你选择了：'+esc(c.picked)+'</div>':'')+'</div></div>'}
+
+function finish(){var l=cur(),b=$('#fin');b.disabled=true;b.innerHTML='<span class="ld"><i></i><i></i><i></i></span>正在落幕';
+ ai('为这段模拟人生写结局。\n主角：'+l.birth.name+'，'+l.birth.gender+'，'+l.birth.year+' 年生于'+l.birth.place+'。最终年龄约 '+l.age+' 岁，身份：'+l.job+'\n最终属性：'+JSON.stringify(l.stats)+'\n人物关系：'+l.people.map(function(p){return p.name+'('+p.role+'，'+p.status+(p.alive?'':'，已离世')+')'}).join('；')+'\n人生经过：\n'+story(l)+'\n\n根据这一生的选择和属性写一个合理的结局（可以是长寿安详、遗憾、传奇、平凡、悲剧等，不必圆满）。返回 JSON：{"deathAge":数字（不小于 '+l.age+'）,"title":"结局名 8 字内","rank":"人生评价 4~6 字，如 平凡而完整 / 未竟的天才","epitaph":"墓志铭，一句话，30 字内","summary":"用第二人称回顾这一生，280 字左右，提到关键选择和重要的人","achievements":["人生成就/标签 3~5 个，每个 8 字内"]}')
+ .then(function(d){var l=cur();var da=Math.max(+d.deathAge||l.age,l.age);l.ending={deathAge:da,deathYear:l.birth.year+da,title:d.title,rank:d.rank,epitaph:d.epitaph,summary:d.summary,ach:d.achievements||[]};saveAll();go('end')})
+ .catch(function(e){toast(e.message,2600);b.disabled=false;b.textContent='走向终章'})}
+
+R.end=function(el){var l=cur();if(!l||!l.ending)return go('home');var b=l.birth,e=l.ending;head('终章','EPILOGUE');
+ var h='<div class="end"><div class="eb">EPILOGUE · 终章</div><div class="ys">'+esc(b.year)+' — '+esc(e.deathYear)+'</div><h2>'+esc(b.name)+'</h2><div class="mu" style="font-family:var(--serif);font-size:13px;margin-top:8px">'+esc(b.place)+' · 享年 '+esc(e.deathAge)+' 岁 · '+esc(l.job)+'</div><div class="rk">'+esc(e.title)+' · '+esc(e.rank)+'</div><div class="ep"><small>EPITAPH</small>'+esc(e.epitaph)+'</div>'+(e.ach&&e.ach.length?'<div class="ach">'+e.ach.map(function(a){return'<span>'+esc(a)+'</span>'}).join('')+'</div>':'')+'<div class="es">'+esc(e.summary)+'</div></div>';
+ h+='<div class="idc" style="margin-top:30px"><div class="eb" style="margin-bottom:2px">FINAL STATE</div><div class="bars" style="border:0;margin-top:6px;padding-top:6px">'+STATS.map(function(s){var v=l.stats[s[0]];return'<div class="bar"><span>'+s[1]+'<b>'+v+'</b></span><i style="--w:'+v+'%;--c:'+s[2]+'"></i></div>'}).join('')+'</div></div>';
+ h+='<div class="sec"><b>这一生<small>CHAPTERS</small></b></div>'+l.chapters.map(chH).join('');
+ h+='<button class="go" id="again" style="margin-top:36px">再活一次</button><button class="go dk" id="shr" style="margin-top:10px">分享这一生</button><button class="go dk" id="dl" style="margin-top:10px;border-color:rgba(199,103,90,.4);color:var(--rs)">删除这段人生</button>';
+ el.innerHTML=h;$('#sc').scrollTop=0;
+ $('#again').onclick=function(){go('home')};
+ $('#shr').onclick=function(){var t=b.name+'（'+b.year+'—'+e.deathYear+'）\n'+e.title+' · '+e.rank+'\n「'+e.epitaph+'」\n\n'+e.summary;if(navigator.share)navigator.share({title:'人生模拟器',text:t}).catch(function(){});else{try{navigator.clipboard.writeText(t)}catch(x){}toast('已复制')}};
+ var dl=$('#dl');dl.onclick=function(){if(!dl._c){dl._c=1;dl.textContent='再点一次确认删除';return}LIVES=LIVES.filter(function(x){return x.id!==l.id});saveAll();go('home')}};
+
+/* resume busy flags left from reload */
+LIVES.forEach(function(l){delete l.busy});
+go('home');
+})();
+</script>
+</body>
+</html>
