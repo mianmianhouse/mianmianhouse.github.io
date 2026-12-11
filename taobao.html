@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f5f4f1"><title>淘宝</title>
+<style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{-webkit-font-smoothing:antialiased;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif}
+button,input,textarea{font:inherit;color:inherit;background:none;border:0;outline:0;-webkit-appearance:none}
+input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
+img{display:block}
+i,em{font-style:normal}
+.av{display:inline-grid;place-items:center;border-radius:50%;overflow:hidden;background:#e9e7e3;flex:none;width:32px;height:32px;vertical-align:middle}
+.av img{width:100%;height:100%;object-fit:cover}
+.av b{font-weight:500;font-size:13px;color:#77736b}
+.ld{display:inline-flex;gap:4px;vertical-align:middle}.ld i{width:5px;height:5px;border-radius:50%;background:currentColor;animation:lp 1.2s infinite}.ld i:nth-child(2){animation-delay:.2s}.ld i:nth-child(3){animation-delay:.4s}
+@keyframes lp{50%{opacity:.2}}
+#toast{position:fixed;left:50%;top:46%;transform:translate(-50%,6px);background:rgba(20,20,20,.92);color:#fff;font-size:13px;padding:9px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:all .22s;z-index:999;max-width:80vw;text-align:center;line-height:1.5}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;animation:shin .32s cubic-bezier(.2,.8,.2,1)}
+.sheet.on{display:flex}
+@keyframes shin{from{transform:translateY(24px);opacity:0}}
+.scr{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pb{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+
+:root{--bg:#f5f4f1;--cd:#fff;--ink:#1c1b19;--mu:#9b978f;--ln:#ebe8e2;--or:#ff5000;--serif:"Songti SC","Noto Serif SC",Georgia,serif;--lat:Georgia,"Times New Roman",serif}
+body{background:var(--bg);color:var(--ink);font-size:15px}
+.main{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.ib{width:40px;height:40px;display:grid;place-items:center;flex:none;color:var(--ink);position:relative}
+#hd{flex:none;background:var(--bg)}
+.hrow{height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 8px}
+.logo{display:flex;align-items:baseline;gap:7px;font-size:20px;font-weight:700;letter-spacing:1px}
+.logo i{width:6px;height:6px;border-radius:50%;background:var(--or);align-self:center;margin-left:-3px}
+.logo span{font-family:var(--lat);font-style:italic;font-weight:400;font-size:14px;color:var(--mu);letter-spacing:0}
+.ttl{font-size:17px;font-weight:600}
+.ttl small{font-size:12px;color:var(--mu);font-weight:400;margin-left:6px}
+.tbtn{height:40px;padding:0 12px;font-size:14px;color:#55524b}
+.sbox{margin:2px 14px 10px;height:40px;border-radius:20px;background:var(--cd);display:flex;align-items:center;gap:8px;padding:0 5px 0 14px;color:var(--mu);font-size:14px;border:1px solid var(--ln)}
+.sbox span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbox b{height:30px;padding:0 16px;border-radius:15px;background:var(--ink);color:#fff;font-size:13px;font-weight:500;display:grid;place-items:center}
+.sbox input{flex:1;height:38px;font-size:15px;color:var(--ink);min-width:0}
+.sbox input::placeholder{color:#bdb9b1}
+.cats{display:flex;gap:22px;overflow-x:auto;padding:4px 18px 12px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;font-size:14.5px;color:#7d7970;height:30px;position:relative}
+.cats button.on{color:var(--ink);font-weight:600}
+.cats button.on:after{content:"";position:absolute;left:50%;bottom:0;width:14px;height:2px;margin-left:-7px;border-radius:1px;background:var(--or)}
+.ban{margin:2px 12px 16px;border-radius:18px;background:#1d1c1a;color:#f3efe8;padding:20px 20px 18px;position:relative;overflow:hidden;display:block;width:calc(100% - 24px);text-align:left}
+.ban:after{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;border:1px solid rgba(243,239,232,.12)}
+.ban:before{content:"";position:absolute;right:30px;bottom:-70px;width:130px;height:130px;border-radius:50%;border:1px solid rgba(243,239,232,.08)}
+.ban small{font-family:var(--lat);font-size:11px;letter-spacing:3px;color:var(--or)}
+.ban h2{font-family:var(--serif);font-weight:500;font-size:22px;margin-top:8px;letter-spacing:1px}
+.ban p{font-size:12px;opacity:.6;margin-top:6px}
+.sec{display:flex;align-items:center;justify-content:space-between;padding:0 16px 10px}
+.sec b{font-size:16px;font-weight:600}
+.sec button{font-size:12.5px;color:#55524b;display:flex;align-items:center;gap:4px;height:32px;padding:0 12px;border-radius:16px;background:var(--cd);border:1px solid var(--ln)}
+.feed{column-count:2;column-gap:9px;padding:0 10px}
+.it{break-inside:avoid;-webkit-column-break-inside:avoid;margin-bottom:9px;background:var(--cd);border-radius:14px;overflow:hidden;display:block;width:100%;text-align:left}
+.im svg{display:block;width:100%;height:auto}
+.it .tx{padding:9px 10px 11px}
+.it h4{font-size:13.5px;font-weight:500;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.it h4 em{display:inline-block;font-size:10px;color:var(--or);border:1px solid rgba(255,80,0,.4);border-radius:3px;padding:0 3px;margin-right:4px;line-height:15px;vertical-align:1px}
+.tgs{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.tgs i{font-size:10.5px;color:#8a867d;background:var(--bg);padding:2px 6px;border-radius:4px}
+.pr{display:flex;align-items:baseline;gap:5px;margin-top:7px;color:var(--or)}
+.pr b{font-family:var(--lat);font-size:19px;font-weight:400}
+.pr b em{font-size:12px;margin-right:1px}
+.pr b small{font-size:12px}
+.pr span{font-size:11px;color:var(--mu)}
+.it .sh{font-size:11px;color:var(--mu);margin-top:5px;display:flex;align-items:center;gap:3px;white-space:nowrap;overflow:hidden}
+.tabs{flex:none;display:flex;background:var(--cd);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;color:#a19d95;position:relative}
+.tabs button.on{color:var(--ink);font-weight:600}
+.tabs button.on:before{content:"";position:absolute;top:5px;left:50%;margin-left:13px;width:5px;height:5px;border-radius:50%;background:var(--or)}
+.bdg{position:absolute;top:4px;left:50%;margin-left:8px;min-width:16px;height:16px;border-radius:8px;background:var(--or);color:#fff;font-size:10px;line-height:16px;padding:0 4px;font-weight:600;text-align:center}
+.empty{text-align:center;color:var(--mu);font-size:13px;padding:50px 20px;line-height:1.9}
+.empty button{margin-top:14px;height:38px;padding:0 22px;border-radius:19px;border:1px solid var(--ink);color:var(--ink);font-size:13.5px}
+.pd{padding-bottom:24px}
+/* cart */
+.grp{background:var(--cd);border-radius:16px;margin:0 12px 10px;padding:4px 14px}
+.gh{display:flex;align-items:center;gap:10px;height:46px;font-size:14px;font-weight:600}
+.gh svg{color:#55524b}
+.ck{width:22px;height:22px;border-radius:50%;border:1.5px solid #cfcbc3;display:grid;place-items:center;flex:none;color:#fff}
+.ck.on{background:var(--or);border-color:var(--or)}
+.ln{display:flex;gap:10px;align-items:center;padding:10px 0 14px}
+.th{width:84px;height:84px;border-radius:10px;overflow:hidden;flex:none;background:var(--bg)}
+.th svg{width:100%;height:100%;display:block}
+.ln .tx{flex:1;min-width:0}
+.ln h5{font-size:13.5px;font-weight:500;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.spc{display:inline-block;font-size:11.5px;color:#7d7970;background:var(--bg);border-radius:5px;padding:3px 8px;margin-top:5px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lr{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.lr .pr{margin-top:0}
+.stp{display:flex;align-items:center;border:1px solid var(--ln);border-radius:8px;height:30px}
+.stp button{width:32px;height:30px;display:grid;place-items:center;color:#55524b}
+.stp span{min-width:26px;text-align:center;font-size:13px;font-family:var(--lat)}
+.cbar{position:sticky;bottom:0;background:var(--cd);border-top:1px solid var(--ln);display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;margin-top:10px}
+.cbar .al{display:flex;align-items:center;gap:7px;font-size:13px;color:#55524b}
+.cbar .sm{flex:1;text-align:right;font-size:12.5px;color:#55524b}
+.cbar .sm b{font-family:var(--lat);font-size:20px;font-weight:400;color:var(--or)}
+.btn{height:44px;padding:0 24px;border-radius:22px;background:var(--ink);color:#fff;font-size:14.5px;font-weight:500;flex:none}
+.btn.o{background:none;color:var(--ink);border:1px solid var(--ink)}
+.btn.or{background:var(--or)}
+.btn[disabled]{opacity:.45}
+/* layers */
+.layer{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);animation:lin .3s cubic-bezier(.2,.8,.2,1)}
+.layer.out{animation:lout .22s forwards}
+@keyframes lin{from{transform:translateX(30px);opacity:0}}
+@keyframes lout{to{transform:translateX(30px);opacity:0}}
+.lh{height:50px;display:flex;align-items:center;padding:0 6px;flex:none}
+.lh b{flex:1;text-align:center;font-size:16px;font-weight:600;margin-right:40px}
+.fb{position:absolute;top:calc(env(safe-area-inset-top) + 6px);left:10px;z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.hero svg{display:block;width:100%;height:auto}
+.blk{background:var(--cd);border-radius:16px;margin:10px 12px 0;padding:16px}
+.dpr{display:flex;align-items:baseline;gap:8px;color:var(--or)}
+.dpr b{font-family:var(--lat);font-size:30px;font-weight:400}
+.dpr b em{font-size:16px;margin-right:2px}
+.dpr s{color:var(--mu);font-size:13px;font-family:var(--lat)}
+.dpr span{margin-left:auto;font-size:12px;color:var(--mu)}
+.dn{font-size:17px;font-weight:600;line-height:1.5;margin-top:8px}
+.ens{display:flex;gap:14px;margin-top:10px;font-size:11.5px;color:#7d7970}
+.ens i{display:flex;align-items:center;gap:3px}
+.lb{font-size:13px;color:var(--mu);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chips:last-child{margin-bottom:0}
+.chips button{min-height:34px;padding:0 14px;border-radius:9px;background:var(--bg);font-size:13px;color:#3b3934;border:1px solid transparent}
+.chips button.on{border-color:var(--ink);background:var(--cd);color:var(--ink);font-weight:500}
+.shop{display:flex;align-items:center;gap:12px}
+.shop .lg{width:44px;height:44px;border-radius:12px;background:var(--ink);color:#f3efe8;display:grid;place-items:center;font-family:var(--serif);font-size:18px;flex:none}
+.shop div{flex:1;min-width:0}
+.shop h5{font-size:15px;font-weight:600}
+.shop p{font-size:11.5px;color:var(--mu);margin-top:3px}
+.shop button{height:32px;padding:0 14px;border-radius:16px;border:1px solid var(--ln);font-size:12.5px}
+.desc{font-size:14px;line-height:1.85;color:#3b3934}
+.kv{display:flex;font-size:13px;padding:7px 0;border-bottom:1px solid var(--ln)}
+.kv:last-child{border-bottom:0}
+.kv span{width:76px;color:var(--mu);flex:none}
+.kv em{flex:1;min-width:0;word-break:break-all}
+.who{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.who::-webkit-scrollbar{display:none}
+.who button{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:#7d7970;width:54px}
+.who .av{width:44px;height:44px;transition:box-shadow .2s}
+.who button.on .av{box-shadow:0 0 0 2px var(--cd),0 0 0 3.5px var(--ink)}
+.who button.on{color:var(--ink);font-weight:600}
+.who span.nm{max-width:54px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.say{display:flex;gap:10px;margin-top:12px;animation:lin .3s}
+.say .av{width:34px;height:34px}
+.say p{flex:1;font-size:14px;line-height:1.7;background:var(--bg);border-radius:4px 14px 14px 14px;padding:10px 13px}
+.ask{height:38px;width:100%;margin-top:10px;border-radius:19px;border:1px solid var(--ln);font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:6px}
+.dbar{flex:none;display:flex;align-items:center;gap:6px;background:var(--cd);border-top:1px solid var(--ln);padding:8px 12px calc(8px + env(safe-area-inset-bottom)) 6px}
+.dbar .mi{width:48px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:#55524b;position:relative;height:44px;justify-content:center}
+.dbar .mi.on{color:var(--or)}
+.dbar .mi .bdg{top:0;margin-left:4px}
+.dbar .gr{flex:1;display:flex;gap:8px;justify-content:flex-end}
+.dbar .btn{padding:0 18px;flex:1;max-width:140px}
+.sbar{flex:none;display:flex;align-items:center;gap:12px;background:var(--cd);border-top:1px solid var(--ln);padding:8px 12px calc(8px + env(safe-area-inset-bottom)) 18px}
+.sbar .sm{flex:1;font-size:13px;color:#55524b}
+.sbar .sm b{font-family:var(--lat);font-size:22px;font-weight:400;color:var(--or)}
+.adr{display:flex;gap:12px;align-items:flex-start}
+.adr>svg{flex:none;margin-top:3px;color:var(--or)}
+.adr .f{flex:1;min-width:0}
+.adr .n{display:flex;gap:12px;align-items:baseline;font-size:15.5px;font-weight:600}
+.ed{outline:0;min-width:40px;display:inline-block;border-bottom:1px dashed transparent}
+.ed:focus{border-bottom-color:var(--or)}
+.ed:empty:before{content:attr(data-ph);color:#c3bfb7;font-weight:400}
+.adr .a{font-size:13.5px;color:#3b3934;margin-top:6px;line-height:1.6;display:block}
+.adr small{display:block;font-size:11px;color:var(--mu);margin-top:8px}
+.oln{display:flex;gap:10px;padding:8px 0}
+.oln .th{width:70px;height:70px}
+.oln .tx{flex:1;min-width:0}
+.oln h5{font-size:13.5px;font-weight:500;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.oln .rt{text-align:right;font-family:var(--lat);font-size:14px;flex:none}
+.oln .rt i{display:block;color:var(--mu);font-size:12px;margin-top:4px}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;height:36px;border-radius:9px;font-size:13.5px;color:#7d7970}
+.seg button.on{background:var(--cd);color:var(--ink);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.src{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--ln)}
+.src:last-child{border-bottom:0}
+.src .si{width:36px;height:36px;border-radius:10px;background:var(--bg);display:grid;place-items:center;flex:none;color:#3b3934}
+.src div{flex:1;min-width:0}
+.src b{display:block;font-size:14px;font-weight:500}
+.src i{display:block;font-size:11.5px;color:var(--mu);margin-top:2px}
+.src.lo b,.src.lo i{opacity:.5}
+.inp{width:100%;min-height:44px;font-size:14px;border-bottom:1px solid var(--ln);padding:10px 0;resize:none;line-height:1.5}
+.inp::placeholder{color:#c3bfb7}
+.done{text-align:center;padding:40px 24px 10px}
+.done .c{width:60px;height:60px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;margin:0 auto}
+.done h3{font-size:18px;font-weight:600;margin-top:16px}
+.done .m{font-family:var(--lat);font-size:34px;margin-top:6px}
+.done .bt{display:flex;gap:10px;justify-content:center;margin-top:26px}
+/* me / orders */
+.prof{display:flex;align-items:center;gap:14px;padding:8px 18px 18px}
+.prof .av{width:58px;height:58px}
+.prof .av b{font-size:20px}
+.prof h3{font-size:19px;font-weight:600}
+.prof p{font-size:12px;color:var(--mu);margin-top:4px;display:flex;align-items:center;gap:4px}
+.ost{display:grid;grid-template-columns:repeat(4,1fr);background:var(--cd);border-radius:16px;margin:0 12px 12px;padding:14px 4px}
+.ost button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#55524b;position:relative}
+.ost button.on{color:var(--ink);font-weight:600}
+.ost button.on:after{content:"";width:14px;height:2px;border-radius:1px;background:var(--or);position:absolute;bottom:-8px}
+.ost .bdg{top:-4px;margin-left:6px}
+.oc{background:var(--cd);border-radius:16px;margin:0 12px 10px;padding:4px 14px 12px;display:block;width:calc(100% - 24px);text-align:left}
+.oc .oh{display:flex;align-items:center;gap:8px;height:44px;font-size:13.5px;font-weight:600}
+.oc .oh .av{width:22px;height:22px}.oc .oh .av b{font-size:10px}
+.oc .oh span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oc .oh em{font-size:12.5px;font-weight:500;color:var(--mu)}
+.oc .oh em.a{color:var(--or)}
+.oc .lg{display:flex;gap:8px;align-items:center;background:var(--bg);border-radius:10px;padding:9px 11px;font-size:12px;color:#55524b;margin-top:6px}
+.oc .lg span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oc .of{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:10px;font-size:12.5px;color:#55524b}
+.oc .of b{font-family:var(--lat);font-size:16px;font-weight:400;color:var(--ink);margin-right:auto}
+.sb{height:32px;padding:0 14px;border-radius:16px;border:1px solid var(--ln);font-size:12.5px;color:#3b3934}
+.sb.k{border-color:var(--or);color:var(--or)}
+.note{font-family:var(--serif);font-size:14px;line-height:1.8;color:#3b3934;border-left:2px solid var(--or);padding:2px 0 2px 12px;margin:10px 0 2px}
+.stt{padding:12px 18px 6px}
+.stt h2{font-size:24px;font-weight:600}
+.stt p{font-size:13px;color:#55524b;margin-top:6px;line-height:1.6}
+.tl{position:relative;padding-left:22px}
+.tl .st{position:relative;padding:0 0 16px}
+.tl .st:before{content:"";position:absolute;left:-17px;top:6px;width:7px;height:7px;border-radius:50%;background:#d6d2ca}
+.tl .st:after{content:"";position:absolute;left:-14px;top:16px;bottom:-4px;width:1px;background:var(--ln)}
+.tl .st:last-child:after{display:none}
+.tl .st:first-child:before{background:var(--or);box-shadow:0 0 0 4px rgba(255,80,0,.15)}
+.tl .st p{font-size:13.5px;line-height:1.6;color:#7d7970}
+.tl .st:first-child p{color:var(--ink);font-weight:500}
+.tl .st i{display:block;font-size:11.5px;color:var(--mu);margin-top:2px;font-family:var(--lat)}
+.stars{display:flex;gap:6px;margin-bottom:8px}
+.stars button{color:#d6d2ca;width:32px;height:32px;display:grid;place-items:center}
+.stars button.on{color:var(--or)}
+.stars button.on svg{fill:currentColor}
+.rv{font-size:14px;line-height:1.75}
+.tah{display:flex;align-items:center;gap:14px;padding:4px 18px 16px}
+.tah .av{width:56px;height:56px}
+.tah h3{font-family:var(--serif);font-size:22px;font-weight:500}
+.tah p{font-size:12px;color:var(--mu);margin-top:4px}
+.gen{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;margin:0 12px 14px;width:calc(100% - 24px);border-radius:22px;background:var(--ink);color:#fff;font-size:14px}
+.tc{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--ln)}
+.tc:last-child{border-bottom:0}
+.tc .th{width:64px;height:64px}
+.tc .tx{flex:1;min-width:0}
+.tc h5{font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc p{font-size:12.5px;color:#7d7970;margin-top:5px;line-height:1.55;font-family:var(--serif)}
+.tc .pr{margin-top:4px}
+.hist{display:flex;flex-wrap:wrap;gap:8px;padding:6px 16px 16px}
+.hist button{height:32px;padding:0 14px;border-radius:16px;background:var(--cd);font-size:13px;color:#3b3934}
+.mh{font-size:13px;color:var(--mu);padding:8px 16px 8px;display:flex;justify-content:space-between}
+.aib{display:flex;align-items:center;gap:6px;margin:0 12px 12px;width:calc(100% - 24px);height:46px;border-radius:14px;background:var(--cd);font-size:13.5px;padding:0 14px;color:#3b3934}
+.aib svg{color:var(--or)}
+.fav{display:flex;gap:10px;overflow-x:auto;padding:0 12px 14px;scrollbar-width:none}
+.fav::-webkit-scrollbar{display:none}
+.fav button{flex:none;width:96px;text-align:left}
+.fav .th{width:96px;height:96px;border-radius:12px}
+.fav i{display:block;font-family:var(--lat);color:var(--or);font-size:13px;margin-top:5px}
+</style></head><body>
+<div class="main">
+ <div id="hd"></div>
+ <div class="scr" id="view"></div>
+ <nav class="tabs" id="tabs"></nav>
+</div>
+<script>var LS=localStorage;
+function $(s){return document.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function g(k){return LS.getItem(k)||''}
+function J(k,d){try{var v=JSON.parse(LS.getItem(k));return v==null?d:v}catch(e){return d}}
+function S(k,v){try{LS.setItem(k,JSON.stringify(v));return true}catch(e){toast('存储空间满了，删掉一些图片试试');return false}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(t,ms){var e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},ms||2000)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function LD(t){return'<span class="ld"><i></i><i></i><i></i></span>'+(t?' '+t:'')}
+function me(){var n=g('st_name')||'我',a=g('st_av');try{var cid=g('me_cur');if(cid){var mi=J('me_ids',[]).filter(function(x){return x.id===cid})[0];if(mi){n=mi.name||n;a=mi.img||a}}}catch(e){}return{name:n,img:a}}
+function chars(){var R=[],seen={};
+ try{if(parent!==window&&parent.ctRows)parent.ctRows().forEach(function(r){if(r&&r.name&&!seen[r.name]){seen[r.name]=1;R.push({name:r.name,img:r.img||'',desc:''})}})}catch(e){}
+ J('wx_extra',[]).forEach(function(c){if(!c||!c.id)return;var nm=g('t_wrx'+c.id+'n')||c.name;var d=c.desc||c.persona||c.setting||'';if(seen[nm]){R.forEach(function(x){if(x.name===nm)x.desc=x.desc||d});return}seen[nm]=1;R.push({name:nm,img:c.img||'',desc:d})});
+ return R}
+function avH(p,cls){return'<span class="av'+(cls?' '+cls:'')+'">'+(p&&p.img?'<img src="'+esc(p.img)+'">':'<b>'+esc(((p&&p.name)||'?').slice(0,1))+'</b>')+'</span>'}
+function cfg(){var u=g('st_api_url').trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,''),k=g('st_api_key').trim();return u&&k?{u:u,k:k,m:g('st_api_model').trim()||'gpt-4o-mini'}:null}
+function aiRaw(messages,temp){var c=cfg();if(!c)return Promise.reject(new Error('先在「设置 › 聊天 API」填好地址、Key 和模型'));
+ return fetch(c.u+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.k},body:JSON.stringify({model:c.m,temperature:temp==null?.9:temp,messages:messages})})
+ .then(function(r){return r.ok?r.json():r.text().then(function(t){var m=t;try{var j=JSON.parse(t);m=(j.error&&(j.error.message||j.error))||t}catch(e){}throw new Error('API 出错（'+r.status+'）'+String(m).slice(0,80))})})
+ .then(function(j){return String(j.choices[0].message.content||'')})}
+function ai(content,temp){return aiRaw([{role:'system',content:'你是内容生成器。只输出合法 JSON，不要解释，不要代码块。'},{role:'user',content:content}],temp).then(function(t){t=t.replace(/```(json)?/gi,'').trim();var a=t.search(/[\[{]/),b=Math.max(t.lastIndexOf('}'),t.lastIndexOf(']'));try{return JSON.parse(t.slice(a,b+1))}catch(e){throw new Error('生成的格式出错了，再试一次')}})}
+function pickImg(max,cb,multi){var i=document.createElement('input');i.type='file';i.accept='image/*';if(multi)i.multiple=true;i.onchange=function(){var fs=[].slice.call(i.files||[]);var out=[];var n=0;if(!fs.length)return;fs.forEach(function(f,k){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);out[k]=c.toDataURL('image/jpeg',.78);if(++n===fs.length)cb(multi?out:out[0])};im.onerror=function(){if(++n===fs.length)cb(multi?out.filter(Boolean):out[0])};im.src=r.result};r.readAsDataURL(f)})};i.click()}
+function ago(t){var d=(Date.now()-t)/1000;if(d<60)return'刚刚';if(d<3600)return Math.floor(d/60)+' 分钟前';if(d<86400)return Math.floor(d/3600)+' 小时前';if(d<86400*7)return Math.floor(d/86400)+' 天前';var x=new Date(t);return(x.getMonth()+1)+'-'+x.getDate()}
+function num(n){n=+n||0;return n>=10000?(n/10000).toFixed(1).replace(/\.0$/,'')+'万':String(n)}
+function persona(c){return c&&c.desc?'人设：'+String(c.desc).slice(0,500):''}
+function goBack(){try{parent.closeApp&&parent.closeApp()}catch(e){}}
+/* 钱包（与支付宝 pay.html 共用 ap_data） */
+function wallet(){var A=J('ap_data',null);if(!A){A={bal:8888,hide:0,bills:[],qin:[],jars:[]}}if(!A.cards)A.cards=[{id:'c1',bank:'招商银行',type:'储蓄卡',last4:'8866',bal:52000}];return A}
+function walletSave(A){A.bills=(A.bills||[]).slice(0,400);return S('ap_data',A)}
+function paySrcs(){var A=wallet();return[{id:'bal',name:'账户余额',bal:A.bal}].concat(A.cards.map(function(c){return{id:c.id,name:c.bank+c.type+'（'+c.last4+'）',bal:c.bal}}))}
+/* amt>0 收入, amt<0 支出；src 为 'bal' 或卡 id；返回 false 表示余额不足 */
+function payMove(src,amt,title,cat,who,note){var A=wallet();amt=+(+amt).toFixed(2);var acc=src&&src!=='bal'?A.cards.filter(function(c){return c.id===src})[0]:null;var cur=acc?acc.bal:A.bal;if(amt<0&&cur+amt<0)return false;if(acc)acc.bal=+(acc.bal+amt).toFixed(2);else A.bal=+(A.bal+amt).toFixed(2);A.bills.unshift({id:uid(),t:Date.now(),title:title,amt:amt,cat:cat||'其他',who:who||'',note:(note||'')+(acc?(note?' · ':'')+acc.bank+'('+acc.last4+')':''),src:src||'bal'});walletSave(A);return true}
+
+(function(){
+var ME=me(),CH=chars(),TA0=CH.length?CH:[{name:'TA',img:'',desc:''}];
+function ic(d,s,w){s=s||22;return'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(w||1.6)+'" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'}
+var P={back:'<path d="M15 4l-8 8 8 8"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',home:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>',gift:'<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9zM12 9c2-4 6-4 6-1.5S14 9 12 9z"/>',cart:'<path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/>',user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',store:'<path d="M4 10h16M5 10l1.5-5h11L19 10M5 10v10h14V10M10 20v-5h4v5"/>',spark:'<path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',truck:'<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/>',chev:'<path d="M9 5l7 7-7 7"/>',star:'<path d="M12 3.8l2.5 5.2 5.6.7-4.1 3.9 1 5.6L12 16.5l-5 2.7 1-5.6-4.1-3.9 5.6-.7z"/>',box:'<path d="M4 7.5L12 4l8 3.5v9L12 20l-8-3.5z"/><path d="M4 7.5l8 3.5 8-3.5M12 11v9"/>',list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',wallet:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14.5h2"/>',card:'<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 9.5h18M7 15h4"/>',shield:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',refresh:'<path d="M20 11a8 8 0 0 0-14.5-4.5M4 4v3h3M4 13a8 8 0 0 0 14.5 4.5M20 20v-3h-3"/>'};
+/* 商品线描图 */
+var SH={mug:'<path d="M62 74h62v58a22 22 0 0 1-22 22H84a22 22 0 0 1-22-22z"/><path d="M124 88h10a14 14 0 0 1 0 28h-10"/><path d="M82 56c0-8 8-8 8-16M100 56c0-8 8-8 8-16"/>',bag:'<path d="M54 80h92l-8 82H62z"/><path d="M78 80v-10a22 22 0 0 1 44 0v10"/><path d="M70 104h60"/>',lip:'<rect x="82" y="104" width="36" height="58" rx="3"/><path d="M87 104V80l26-18v42"/><path d="M82 124h36"/>',phones:'<path d="M54 124v-18a46 46 0 0 1 92 0v18"/><rect x="46" y="118" width="22" height="40" rx="9"/><rect x="132" y="118" width="22" height="40" rx="9"/>',candle:'<rect x="68" y="98" width="64" height="64" rx="6"/><path d="M68 112h64"/><path d="M100 98V84"/><path d="M100 82c-9-9-2-20 0-26 2 6 9 17 0 26z"/>',perfume:'<rect x="64" y="94" width="72" height="68" rx="10"/><rect x="88" y="74" width="24" height="20"/><rect x="82" y="58" width="36" height="16" rx="3"/><path d="M84 126h32"/>',shoe:'<path d="M40 146c0-16 6-32 14-42l18 10 14-6 30 22c12 8 26 8 38 10 6 1 8 6 8 12v6H40z"/><path d="M40 146h122"/><path d="M80 116l6 8M92 111l6 8M104 117l5 7"/>',book:'<path d="M48 66h46a8 8 0 0 1 8 8v88a8 8 0 0 0-8-8H48z"/><path d="M152 66h-46a8 8 0 0 0-4 8v88a8 8 0 0 1 8-8h42z"/><path d="M60 88h28M60 100h22M114 88h26"/>',vase:'<path d="M86 56h28M90 56c0 18-28 28-28 62 0 26 16 44 38 44s38-18 38-44c0-34-28-44-28-62"/><path d="M100 56c0-16 8-26 20-32M100 48c-4-10-14-14-24-14"/>',tee:'<path d="M76 54l-32 16 11 23 15-7v76h60V86l15 7 11-23-32-16c-2 10-12 16-24 16s-22-6-24-16z"/>',watch:'<rect x="82" y="40" width="36" height="28" rx="4"/><rect x="82" y="132" width="36" height="28" rx="4"/><circle cx="100" cy="100" r="34"/><path d="M100 82v18l12 8"/>',tea:'<rect x="70" y="66" width="60" height="96" rx="4"/><rect x="66" y="54" width="68" height="14" rx="3"/><circle cx="100" cy="114" r="16"/><path d="M92 114c4-6 12-6 16 0"/>',plant:'<path d="M72 124h56l-7 38H79z"/><path d="M100 124V74M100 102c-18 0-28-12-30-28 16 0 28 10 30 28zM100 92c16 0 26-12 28-28-16 0-26 10-28 28z"/>',lamp:'<path d="M72 60h56l16 44H56z"/><path d="M100 104v52M74 158h52"/>',glasses:'<circle cx="70" cy="108" r="23"/><circle cx="130" cy="108" r="23"/><path d="M93 104c4-5 10-5 14 0M47 100l-12-9M153 100l12-9"/>',ring:'<circle cx="100" cy="118" r="34"/><circle cx="100" cy="118" r="27"/><path d="M88 84l12-18 12 18z"/>',gift:'<rect x="56" y="86" width="88" height="72" rx="5"/><path d="M50 86h100M100 86v72M100 86c-12-20-34-16-24-2M100 86c12-20 34-16 24-2"/>',phone:'<rect x="72" y="42" width="56" height="116" rx="12"/><path d="M92 52h16M94 146h12"/>',food:'<path d="M50 112h100a50 50 0 0 1-100 0z"/><path d="M78 96c0-10 8-10 8-20M100 96c0-10 8-10 8-20M122 96c0-10 8-10 8-20"/>'};
+var KEYS=Object.keys(SH),CATK={'服饰':'tee','美妆':'lip','数码':'phones','家居':'vase','食品':'food','书籍':'book','运动':'shoe'};
+var PAL=['#ebe4d8','#dfe3d8','#ead8d3','#d9dce1','#e9e0d2','#d8dfe0','#e6ddd0','#e4e2dc','#dcd6cd','#dfe4d6','#e7e1e6','#e3e1dd','#efe6dc'];
+function art(p,h,sq){h=sq?200:(h||p.h||220);var dk=p.dk,st=dk?'#f3efe8':'#1d1c1a',dy=(h-200)/2;
+ return'<svg viewBox="0 0 200 '+h+'" preserveAspectRatio="xMidYMid slice"><rect width="200" height="'+h+'" fill="'+(p.c||'#ebe4d8')+'"/><g transform="translate(0 '+dy+')" fill="'+(dk?'rgba(255,255,255,.05)':'rgba(255,255,255,.5)')+'" stroke="'+st+'" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity=".82">'+(SH[p.k]||SH.gift)+'</g>'+(sq?'':'<text x="14" y="22" font-family="Georgia,serif" font-size="8.5" letter-spacing="1.6" fill="'+st+'" opacity=".5">'+esc(p.no||'')+'</text><text x="186" y="'+(h-14)+'" text-anchor="end" font-family="Georgia,serif" font-style="italic" font-size="12" fill="'+st+'" opacity=".6">'+esc(p.e||'')+'</text>')+'</svg>'}
+function B(id,n,p,o,s,sold,cat,k,c,h,e,sp,d,tg,dk){return{id:id,n:n,p:p,o:o,s:s,sold:sold,cat:cat,k:k,c:c,h:h,e:e,sp:sp,d:d,tg:tg||['包邮'],dk:dk,no:'N°'+id.slice(1).padStart(2,'0')}}
+var BUILT=[
+B('b1','哑光釉陶瓷手冲咖啡杯 手作粗陶马克杯',89,129,'一隅器物',23000,'家居','mug','#ebe4d8',230,'ceramic',[['颜色',['燕麦白','雾霾蓝','炭黑']],['容量',['300ml','450ml']]],'手拉坯成型，哑光釉面摸起来像细沙。杯壁加厚，冬天捂在手里刚刚好。可进洗碗机与微波炉。',['包邮','回头客 3万+']),
+B('b2','重磅帆布托特包 大容量通勤单肩包',129,0,'Plain Studio',11000,'服饰','bag','#dfe3d8',260,'canvas',[['颜色',['本白','橄榄绿','墨黑']]],'16 安士重磅帆布，内置拉链袋与笔插，可放 14 寸电脑。越用越软，越旧越好看。',['包邮','7天无理由']),
+B('b3','丝绒雾面唇膏 冷调玫瑰豆沙色',239,0,'MUSE 官方旗舰店',56000,'美妆','lip','#ead8d3',240,'velvet',[['色号',['#12 玫瑰木','#08 焦糖奶茶','#21 正红']]],'丝绒雾面但不拔干，一笔显色。薄涂是日常豆沙，厚涂是复古玫瑰。附赠管身刻字。',['官方正品','可刻字']),
+B('b4','主动降噪头戴式耳机 无线蓝牙 长续航',1299,1599,'声学研究所',8600,'数码','phones','#d9dce1',220,'silence',[['颜色',['月岩灰','午夜黑','燕麦色']]],'自适应降噪，地铁里也能听见自己的呼吸。40 小时续航，记忆棉耳罩久戴不压耳。',['顺丰包邮','12期免息']),
+B('b5','无花果香薰蜡烛 大豆蜡 220g',168,0,'慢火 SLOW FIRE',32000,'家居','candle','#e9e0d2',250,'slow fire',[['香型',['无花果','雪松苔藓','白茶']]],'天然大豆蜡，燃烧约 45 小时。前调是青涩的无花果叶，后调像晒过太阳的木头。',['包邮','礼盒装']),
+B('b6','木质调淡香水 雨后雪松 中性香',560,0,'野地香氛',19000,'美妆','perfume','#2b2a27',230,'after rain',[['规格',['30ml','50ml','100ml']]],'雪松、岩兰草与一点点潮湿的泥土。留香约 6 小时，像一件洗过很多次的白衬衫。',['官方正品','赠小样'],1),
+B('b7','复古德训鞋 软牛皮 百搭小白鞋',399,499,'步履 STEP',27000,'运动','shoe','#ecebe6',200,'classic',[['颜色',['奶白灰','奶白棕']],['尺码',['35','36','37','38','39','40']]],'头层软牛皮与生胶大底，脚感柔软不磨脚。经典 T 字鞋头，配什么都不出错。',['运费险','7天无理由']),
+B('b8','《夜航西飞》精装纪念版 散文经典',59,0,'理想国书店',64000,'书籍','book','#d8dfe0',240,'west with the night',[['版本',['精装纪念版','平装版']]],'关于非洲草原、飞行与孤独的散文经典。精装烫金，适合放在床头慢慢读。',['包邮']),
+B('b9','手作陶土花瓶 侘寂风 小口细颈',145,0,'一隅器物',4300,'家居','vase','#e6ddd0',260,'wabi',[['款式',['高颈款','圆肚款']]],'每一只的釉色都不一样，底部留着手指按过的痕迹。插一枝干花就很好看。',['手作','易碎包赔']),
+B('b10','260g 重磅纯棉短袖 T 恤 宽松落肩',99,0,'Plain Studio',98000,'服饰','tee','#e4e2dc',230,'daily',[['颜色',['白','燕麦','黑']],['尺码',['S','M','L','XL']]],'新疆长绒棉，挺括不透，洗二十次也不变形。',['包邮','回头客 9万+']),
+B('b11','极简石英腕表 小表盘 真皮表带',890,1180,'TEMPO',7700,'服饰','watch','#dcd6cd',220,'tempo',[['表带',['焦糖棕','黑色']]],'32mm 小表盘，蓝宝石镜面。没有多余的刻度，只是安静地走。',['顺丰包邮','可刻字']),
+B('b12','明前龙井 2026 新茶 罐装',268,0,'西湖茶舍',21000,'食品','tea','#dfe4d6',240,'longjing',[['规格',['100g 罐装','250g 礼盒']]],'核心产区明前采摘，豆花香，汤色嫩绿。',['包邮','产地直发']),
+B('b13','龟背竹 中型绿植 带陶盆',79,0,'绿植小院',15000,'家居','plant','#d9e2d6',260,'monstera',[['规格',['小号','中号','大号']]],'好养活的大叶子，放在窗边一个月就会冒新叶。',['包活','包邮']),
+B('b14','黄铜台灯 床头氛围灯 三档调光',459,0,'光的器',3900,'家居','lamp','#3c352e',250,'lumière',[['光色',['暖光 2700K','自然光 4000K']]],'实心黄铜灯杆，会随时间慢慢氧化出自己的颜色。',['包邮','两年质保'],1),
+B('b15','板材圆框眼镜 复古文艺 可配近视',328,0,'目所及',12000,'服饰','glasses','#e7e1e6',220,'frame',[['颜色',['玳瑁','透茶','黑']]],'意大利板材，鼻托贴合亚洲脸型，戴一整天也不压鼻梁。',['可配镜','运费险']),
+B('b16','925 银素圈戒指 可刻字 情侣款',199,0,'月下银饰',41000,'服饰','ring','#e3e1dd',240,'moon',[['尺码',['10号','12号','14号','16号']],['刻字',['不刻字','内侧刻字']]],'磨砂素圈，内侧可免费刻字，戴久了会有自己的光泽。',['包邮','可刻字'])];
+var MAP={};function reg(it){if(it&&it.id)MAP[it.id]=it;return it}
+BUILT.forEach(reg);
+var EXTRA=J('tb_items',[]);EXTRA.forEach(reg);
+var CART=J('tb_cart',[]),ORD=J('tb_orders',[]),ADDR=J('tb_addr',{name:ME.name,phone:'',addr:''}),FAV=J('tb_fav',[]),TAC=J('tb_tacart',{}),HIST=J('tb_hist',[]);
+function sv(){S('tb_cart',CART);S('tb_orders',ORD.slice(0,120));S('tb_fav',FAV);S('tb_tacart',TAC);S('tb_hist',HIST.slice(0,12))}
+function svItems(){EXTRA=EXTRA.slice(0,80);S('tb_items',EXTRA)}
+function f2(n){return(+n).toFixed(2)}
+function prH(p){var s=f2(p).split('.');return'<em>¥</em>'+s[0]+(s[1]!=='00'?'<small>.'+s[1]+'</small>':'')}
+function soldT(n){return n>=10000?(n/10000).toFixed(1).replace(/\.0$/,'')+'万+人付款':n+'人付款'}
+function snap(it){return{id:it.id,n:it.n,p:it.p,s:it.s,k:it.k,c:it.c,dk:it.dk,e:it.e,h:it.h,no:it.no,cat:it.cat,sp:it.sp,d:it.d,tg:it.tg,sold:it.sold,o:it.o}}
+function chBy(n){return CH.filter(function(c){return c.name===n})[0]||TA0.filter(function(c){return c.name===n})[0]||{name:n,img:'',desc:''}}
+function norm(x,q){var cat=['服饰','美妆','数码','家居','食品','书籍','运动'].indexOf(x.cat)>=0?x.cat:'家居';var k=SH[x.k]?x.k:(CATK[cat]||'gift');var sp=[];(x.specs||[]).forEach(function(s){if(s&&s.name&&s.opts&&s.opts.length)sp.push([String(s.name).slice(0,6),s.opts.slice(0,6).map(function(o){return String(o).slice(0,14)})])});
+ var it={id:'a'+uid(),n:String(x.name||'好物').slice(0,40),p:Math.max(1,+(+x.price||99).toFixed(2)),o:+x.orig>+x.price?+x.orig:0,s:String(x.shop||'好物小店').slice(0,16),sold:Math.max(0,Math.round(+x.sales||Math.random()*20000)),cat:cat,k:k,c:PAL[Math.floor(Math.random()*PAL.length)],h:[200,220,240,260][Math.floor(Math.random()*4)],e:String(x.en||'new').slice(0,18),sp:sp.length?sp:[['规格',['默认']]],d:String(x.desc||''),tg:(x.tags||['包邮']).slice(0,2).map(String),no:'N°'+Math.floor(10+Math.random()*89),ai:1};if(q)it.q=q;return reg(it)}
+var GENP=function(n,q){return'为淘宝生成'+n+'件'+(q?'和「'+q+'」相关的':'风格各异、适合推荐给年轻女生的')+'商品，真实具体、有质感，像精品店铺里卖的。返回 JSON 数组，每项：{"name":"商品标题（12-24字）","price":数字,"orig":原价数字或0,"shop":"店铺名","sales":月销数字,"cat":"服饰|美妆|数码|家居|食品|书籍|运动 之一","specs":[{"name":"颜色","opts":["…","…"]}],"desc":"60字以内的商品描述","tags":["包邮"],"en":"一个英文小词","k":"从 '+KEYS.join('/')+' 里选最接近的图标"}'};
+function noApi(){toast('先在设置里填好聊天 API',2400)}
+/* 物流 */
+var EXP=['顺丰速运','中通快递','京东物流','圆通速递'],CITY=['杭州','上海','广州','深圳','苏州','义乌','成都','北京'],MAN=['王师傅','李师傅','陈师傅','周师傅'];
+var STEPS=[[0,'订单已提交，商家正在打包'],[3,'商家已发货，{exp}已揽件'],[20,'快件已到达【{A}转运中心】'],[60,'快件已离开【{A}】，发往【{B}】'],[240,'快件已到达【{B}转运中心】'],[420,'{man}正在为你派送，请保持电话畅通'],[480,'已签收，放在了门口，感谢使用{exp}']];
+function stepsOf(o){var now=Date.now(),R=[];function fill(x){return x.replace('{exp}',o.exp).replace('{A}',o.A).replace('{B}',o.B).replace('{man}',o.man)}
+ STEPS.forEach(function(s){var at=o.t+s[0]*6e4;if(at<=now)R.push({t:at,x:fill(s[1])})});
+ if(o.done&&R.length<STEPS.length)R.push({t:Math.max(o.done,R[R.length-1].t),x:'你已确认收货，交易完成'});
+ return R.reverse()}
+function stOf(o){return o.done?'done':(Date.now()-o.t>=3*6e4?'recv':'ship')}
+var STN={ship:'待发货',recv:'待收货',done:'已完成'};
+function tm(t){var d=new Date(t);return(d.getMonth()+1)+'-'+('0'+d.getDate()).slice(-2)+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function cityOf(a){var m=String(a||'').match(/([\u4e00-\u9fa5]{2,3})市/);return m?m[1]:(String(a||'').slice(0,2)||'本市')}
+function mkOrder(lines,pay,note,from,t){var tot=lines.reduce(function(s,l){return s+l.it.p*l.qty},0);var o={id:uid(),no:String(Date.now()).slice(-10)+Math.floor(1000+Math.random()*9000),t:t||Date.now(),items:lines.map(function(l){return{it:snap(l.it),spec:l.spec,qty:l.qty}}),total:+tot.toFixed(2),addr:{name:ADDR.name,phone:ADDR.phone,addr:ADDR.addr},pay:pay,note:note||'',from:from||'',done:0,rev:null,exp:EXP[Math.floor(Math.random()*4)],A:CITY[Math.floor(Math.random()*CITY.length)],B:cityOf(ADDR.addr),man:MAN[Math.floor(Math.random()*4)]};ORD.unshift(o);sv();return o}
+/* 首次示例数据 */
+if(!g('tb_seed')){LS.setItem('tb_seed','1');var c0=TA0[0];
+ CART=[{cid:uid(),it:snap(MAP.b1),spec:'燕麦白 · 300ml',qty:1,sel:true},{cid:uid(),it:snap(MAP.b10),spec:'燕麦 · M',qty:2,sel:true}];
+ var o1=mkOrder([{it:MAP.b8,spec:'精装纪念版',qty:1}],{src:'账户余额'},'', '',Date.now()-864e5*6);o1.done=Date.now()-864e5*4;o1.rev={star:5,text:'纸张很好，烫金很克制。睡前读两页，刚刚好。'};
+ mkOrder([{it:MAP.b13,spec:'中号',qty:1}],{src:'账户余额'},'','',Date.now()-36e5*2);
+ mkOrder([{it:MAP.b5,spec:'无花果',qty:1}],{by:c0.name,say:''},'冬天你的手总是冰的，点上它房间会暖一点。别问为什么突然买。',c0.name,Date.now()-50*6e4);
+ TAC[c0.name]=[{it:snap(MAP.b11),why:'想送你，又怕你嫌贵……先放着，等个理由。'},{it:snap(MAP.b16),why:'尺码还没问到，得找个机会偷偷量一下。'}];
+ sv()}
+/* 状态 */
+var TAB='home',CAT='推荐',ORDF='all',GC=TA0[0].name,CM=false,HINT=['复古德训鞋','香薰蜡烛','冬日围巾','手冲咖啡杯','银戒指'][Math.floor(Math.random()*5)];
+function cartN(){return CART.reduce(function(s,l){return s+l.qty},0)}
+function tabs(){var T=[['home','首页',P.home],['ta','给你买的',P.gift],['cart','购物车',P.cart],['me','我的',P.user]];var n=cartN();
+ $('#tabs').innerHTML=T.map(function(t){return'<button data-t="'+t[0]+'" class="'+(TAB===t[0]?'on':'')+'">'+ic(t[2],22,TAB===t[0]?1.8:1.5)+t[1]+(t[0]==='cart'&&n?'<span class="bdg">'+(n>99?'99+':n)+'</span>':'')+'</button>'}).join('')}
+$('#tabs').onclick=function(e){var b=e.target.closest('[data-t]');if(!b)return;if(TAB===b.dataset.t){$('#view').scrollTop=0;return}TAB=b.dataset.t;CM=false;render();$('#view').scrollTop=0};
+function render(){({home:vHome,ta:vTa,cart:vCart,me:vMe})[TAB]();tabs()}
+function cardH(it){return'<button class="it" data-a="item" data-id="'+it.id+'"><div class="im">'+art(it)+'</div><div class="tx"><h4>'+(it.ai?'<em>AI 推荐</em>':(it.o?'<em>直降</em>':''))+esc(it.n)+'</h4>'+(it.tg&&it.tg.length?'<div class="tgs">'+it.tg.slice(0,2).map(function(t){return'<i>'+esc(t)+'</i>'}).join('')+'</div>':'')+'<div class="pr"><b>'+prH(it.p)+'</b><span>'+soldT(it.sold)+'</span></div><div class="sh">'+ic(P.store,12,1.6)+esc(it.s)+'</div></div></button>'}
+function feedH(L){var a=[],b=[];return'<div class="feed">'+L.map(cardH).join('')+'</div>'}
+function vHome(){$('#hd').innerHTML='<div class="hrow"><button class="ib" data-a="back">'+ic(P.back,22,1.7)+'</button><div class="logo">淘宝<i></i><span>Taobao</span></div><button class="ib" data-a="tab" data-v="cart">'+ic(P.cart,22,1.5)+'</button></div><div class="sbox" data-a="search">'+ic(P.search,17,1.7)+'<span>'+HINT+'</span><b>搜索</b></div>';
+ var C=['推荐','服饰','美妆','数码','家居','食品','书籍','运动'];var L=EXTRA.filter(function(x){return!x.q}).concat(BUILT);if(CAT!=='推荐')L=EXTRA.concat(BUILT).filter(function(x){return x.cat===CAT});
+ var h='<div class="cats">'+C.map(function(c){return'<button data-a="cat" data-v="'+c+'" class="'+(c===CAT?'on':'')+'">'+c+'</button>'}).join('')+'</div>';
+ if(CAT==='推荐')h+='<button class="ban" data-a="cat" data-v="家居"><small>12.12 · WINTER EDIT</small><h2>冬日慢生活提案</h2><p>蜡烛、陶杯与一本好书 · 年终好价</p></button>';
+ h+='<div class="sec"><b>猜你喜欢</b><button data-a="more">'+ic(P.spark,14,1.6)+'AI 换一批</button></div>';
+ h+=L.length?feedH(L):'<div class="empty">这个分类还没有商品<br><button data-a="more">让 AI 上新</button></div>';
+ $('#view').innerHTML='<div class="pd">'+h+'</div>'}
+function vCart(){$('#hd').innerHTML='<div class="hrow" style="padding-left:16px"><div class="ttl">购物车<small>'+(CART.length?cartN()+' 件':'')+'</small></div><button class="tbtn" data-a="cm">'+(CM?'完成':'管理')+'</button></div>';
+ if(!CART.length){$('#view').innerHTML='<div class="empty">购物车还是空的<br><button data-a="tab" data-v="home">去逛逛</button></div>';return}
+ var G={},order=[];CART.forEach(function(l){if(!G[l.it.s]){G[l.it.s]=[];order.push(l.it.s)}G[l.it.s].push(l)});
+ var h=order.map(function(s){var all=G[s].every(function(l){return l.sel});return'<div class="grp"><div class="gh"><button class="ck'+(all?' on':'')+'" data-a="gsel" data-v="'+esc(s)+'">'+ic(P.check,13,2.4)+'</button>'+ic(P.store,16,1.6)+esc(s)+'</div>'+G[s].map(function(l){return'<div class="ln"><button class="ck'+(l.sel?' on':'')+'" data-a="sel" data-v="'+l.cid+'">'+ic(P.check,13,2.4)+'</button><div class="th" data-a="itemS" data-v="'+l.cid+'">'+art(l.it,0,1)+'</div><div class="tx"><h5 data-a="itemS" data-v="'+l.cid+'">'+esc(l.it.n)+'</h5><span class="spc">'+esc(l.spec)+'</span><div class="lr"><div class="pr"><b>'+prH(l.it.p)+'</b></div><div class="stp"><button data-a="qty" data-v="'+l.cid+'" data-d="-1">'+ic(P.minus,14)+'</button><span>'+l.qty+'</span><button data-a="qty" data-v="'+l.cid+'" data-d="1">'+ic(P.plus,14)+'</button></div></div></div></div>'}).join('')+'</div>'}).join('');
+ var sel=CART.filter(function(l){return l.sel}),tot=sel.reduce(function(s,l){return s+l.it.p*l.qty},0),all=sel.length===CART.length;
+ h+='<div class="cbar"><button class="al" data-a="all"><span class="ck'+(all?' on':'')+'">'+ic(P.check,13,2.4)+'</span>全选</button>'+(CM?'<span class="sm"></span><button class="btn o" data-a="del"'+(sel.length?'':' disabled')+'>删除</button>':'<span class="sm">合计 <b>¥'+f2(tot)+'</b></span><button class="btn or" data-a="pay"'+(sel.length?'':' disabled')+'>结算'+(sel.length?'('+sel.reduce(function(s,l){return s+l.qty},0)+')':'')+'</button>')+'</div>';
+ $('#view').innerHTML='<div style="padding-top:2px">'+h+'</div>'}
+function ordH(o){var st=stOf(o),S2=stepsOf(o)[0],c=o.from?chBy(o.from):null,f=o.items[0];
+ return'<div class="oc" data-a="ord" data-v="'+o.id+'"><div class="oh">'+(c?avH(c)+'<span>'+esc(c.name)+' 送你的</span>':ic(P.store,16,1.6)+'<span>'+esc(f.it.s)+'</span>')+'<em class="'+(st==='recv'?'a':'')+'">'+STN[st]+'</em></div>'+o.items.map(function(l){return'<div class="oln"><div class="th">'+art(l.it,0,1)+'</div><div class="tx"><h5>'+esc(l.it.n)+'</h5><span class="spc">'+esc(l.spec)+'</span></div><div class="rt">¥'+f2(l.it.p)+'<i>×'+l.qty+'</i></div></div>'}).join('')+(o.from&&o.note?'<div class="note">'+esc(o.note)+'</div>':'')+(st!=='done'&&S2?'<div class="lg">'+ic(P.truck,16,1.5)+'<span>'+esc(S2.x)+'</span></div>':'')+'<div class="of"><b>¥'+f2(o.total)+'</b>'+(st==='recv'?'<button class="sb k" data-a="recv" data-v="'+o.id+'">确认收货</button>':'')+(st==='done'&&!o.rev&&!o.from?'<button class="sb" data-a="ord" data-v="'+o.id+'">评价</button>':'')+'<button class="sb" data-a="ord" data-v="'+o.id+'">'+(st==='done'?'订单详情':'查看物流')+'</button></div></div>'}
+function vMe(){var w=paySrcs()[0];$('#hd').innerHTML='<div class="hrow"><button class="ib" data-a="back">'+ic(P.back,22,1.7)+'</button><div class="ttl">我的淘宝</div><div style="width:40px"></div></div>';
+ var cnt={ship:0,recv:0,done:0};ORD.forEach(function(o){cnt[stOf(o)]++});
+ var F=[['all','全部订单',P.list],['ship','待发货',P.box],['recv','待收货',P.truck],['done','已完成',P.check]];
+ var h='<div class="prof">'+avH(ME)+'<div><h3>'+esc(ME.name)+'</h3><p>'+ic(P.wallet,13,1.6)+'账户余额 ¥'+f2(w.bal)+'</p></div></div>';
+ h+='<div class="ost">'+F.map(function(f){var n=f[0]==='all'?0:cnt[f[0]];return'<button data-a="of" data-v="'+f[0]+'" class="'+(ORDF===f[0]?'on':'')+'">'+ic(f[2],22,1.5)+f[1]+(n&&f[0]!=='done'?'<span class="bdg">'+n+'</span>':'')+'</button>'}).join('')+'</div>';
+ var fv=FAV.map(function(id){return MAP[id]}).filter(Boolean);
+ if(fv.length&&ORDF==='all')h+='<div class="mh"><span>收藏的宝贝</span><span>'+fv.length+'</span></div><div class="fav">'+fv.map(function(it){return'<button data-a="item" data-id="'+it.id+'"><div class="th">'+art(it,0,1)+'</div><i>¥'+f2(it.p)+'</i></button>'}).join('')+'</div>';
+ var L=ORD.filter(function(o){return ORDF==='all'||stOf(o)===ORDF});
+ h+=L.length?L.map(ordH).join(''):'<div class="empty">这里还没有订单</div>';
+ $('#view').innerHTML='<div class="pd">'+h+'</div>'}
+function vTa(){var c=chBy(GC);$('#hd').innerHTML='<div class="hrow"><button class="ib" data-a="back">'+ic(P.back,22,1.7)+'</button><div class="ttl">TA 的购物车</div><div style="width:40px"></div></div>';
+ var gifts=ORD.filter(function(o){return o.from===GC}),tc=TAC[GC]||[];
+ var h=TA0.length>1?'<div class="who" style="padding:4px 16px 14px">'+TA0.map(function(x){return'<button data-a="gc" data-v="'+esc(x.name)+'" class="'+(x.name===GC?'on':'')+'">'+avH(x)+'<span class="nm">'+esc(x.name)+'</span></button>'}).join('')+'</div>':'';
+ h+='<div class="tah">'+avH(c)+'<div><h3>'+esc(c.name)+'</h3><p>偷偷给你下单了 '+gifts.length+' 次 · 购物车里还有 '+tc.length+' 件</p></div></div>';
+ h+='<button class="gen" data-a="peek">'+ic(P.spark,16,1.6)+'偷看 TA 最近又买了什么</button>';
+ h+='<div class="mh"><span>给你买的</span></div>'+(gifts.length?gifts.map(ordH).join(''):'<div class="empty" style="padding:24px">TA 还没有偷偷给你买东西</div>');
+ h+='<div class="mh"><span>TA 购物车里还在犹豫的</span></div><div class="grp">'+(tc.length?tc.map(function(x,i){return'<button class="tc" data-a="tcit" data-v="'+i+'"><div class="th">'+art(x.it,0,1)+'</div><div class="tx"><h5>'+esc(x.it.n)+'</h5><div class="pr"><b>'+prH(x.it.p)+'</b></div><p>“'+esc(x.why)+'”</p></div></button>'}).join(''):'<div class="empty" style="padding:24px">空空的</div>')+'</div>';
+ $('#view').innerHTML='<div class="pd">'+h+'</div>'}
+/* 主视图事件 */
+function onMain(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,v=b.dataset.v;
+ if(a==='back')return goBack();
+ if(a==='tab'){TAB=v;CM=false;render();$('#view').scrollTop=0;return}
+ if(a==='search')return search('');
+ if(a==='sq')return search(v,1);
+ if(a==='cat'){CAT=v;render();return}
+ if(a==='item')return detail(MAP[b.dataset.id]);
+ if(a==='more')return more(b);
+ if(a==='cm'){CM=!CM;render();return}
+ var L=CART.filter(function(l){return l.cid===v})[0];
+ if(a==='itemS'&&L)return detail(reg(L.it));
+ if(a==='sel'&&L){L.sel=!L.sel;sv();render();return}
+ if(a==='gsel'){var G=CART.filter(function(l){return l.it.s===v}),on=!G.every(function(l){return l.sel});G.forEach(function(l){l.sel=on});sv();render();return}
+ if(a==='all'){var on2=!CART.every(function(l){return l.sel});CART.forEach(function(l){l.sel=on2});sv();render();return}
+ if(a==='qty'&&L){L.qty=Math.max(1,Math.min(99,L.qty+(+b.dataset.d)));sv();render();return}
+ if(a==='del'){CART=CART.filter(function(l){return!l.sel});sv();CM=false;render();toast('已删除');return}
+ if(a==='pay'){var sel=CART.filter(function(l){return l.sel});if(sel.length)checkout(sel,true);return}
+ if(a==='of'){ORDF=v;render();return}
+ if(a==='recv'){e.stopPropagation();var o=ORD.filter(function(x){return x.id===v})[0];if(o){o.done=Date.now();sv();render();toast('已确认收货')}return}
+ if(a==='ord'){var o2=ORD.filter(function(x){return x.id===v})[0];if(o2)orderDetail(o2);return}
+ if(a==='gc'){GC=v;render();return}
+ if(a==='peek')return peek(b);
+ if(a==='tcit'){var x=(TAC[GC]||[])[+v];if(x)detail(reg(x.it),x);return}}
+$('#view').onclick=onMain;$('#hd').onclick=onMain;
+function more(b){if(!cfg())return noApi();var o=b.innerHTML;b.disabled=true;b.innerHTML=LD();
+ var ctx=CART.slice(0,4).map(function(l){return l.it.n}).join('、');
+ ai(GENP(6,CAT!=='推荐'?CAT+'类':'')+(ctx?'\n用户购物车里有：'+ctx+'，可参考 TA 的品味。':'')).then(function(arr){if(!Array.isArray(arr))arr=arr.items||[];var N=arr.map(function(x){return norm(x)});if(CAT!=='推荐')N.forEach(function(x){x.cat=CAT});EXTRA=N.concat(EXTRA);svItems();render();toast('上新了 '+N.length+' 件')}).catch(function(err){toast(err.message,2600);b.disabled=false;b.innerHTML=o})}
+/* 图层 */
+function push(html){var el=document.createElement('div');el.className='layer';el.style.zIndex=60+$$('.layer').length;el.innerHTML=html;document.body.appendChild(el);return el}
+function pop(el){el.classList.add('out');setTimeout(function(){el.remove()},210);render()}
+function popAll(){$$('.layer').forEach(function(l){l.remove()});render()}
+function lh(t,r){return'<div class="lh"><button class="ib" data-x="1">'+ic(P.back,22,1.7)+'</button><b>'+t+'</b>'+(r||'')+'</div>'}
+/* 搜索 */
+function search(q,go){var el=push('<div class="hrow" style="padding:0 8px 0 4px"><button class="ib" data-x="1">'+ic(P.back,22,1.7)+'</button><div class="sbox" style="flex:1;margin:0 0 0 2px">'+ic(P.search,17,1.7)+'<input id="sq" enterkeyhint="search" placeholder="'+HINT+'" value="'+esc(q)+'"><b data-a="go">搜索</b></div></div><div class="scr" id="sr"></div>');
+ var inp=el.querySelector('#sq'),sr=el.querySelector('#sr'),cur='';
+ function idle(){sr.innerHTML=(HIST.length?'<div class="mh"><span>搜索历史</span><span data-a="clr">清空</span></div><div class="hist">'+HIST.map(function(h){return'<button data-a="h">'+esc(h)+'</button>'}).join('')+'</div>':'')+'<div class="mh"><span>大家都在搜</span></div><div class="hist">'+['德训鞋','香薰蜡烛','陶瓷杯','素圈戒指','降噪耳机','龙井','托特包','台灯'].map(function(h){return'<button data-a="h">'+h+'</button>'}).join('')+'</div>'}
+ function run(t){t=t.trim();if(!t){idle();return}cur=t;inp.value=t;inp.blur();HIST=[t].concat(HIST.filter(function(x){return x!==t}));sv();
+  var all=EXTRA.concat(BUILT),seen={},R=all.filter(function(x){if(seen[x.id])return false;seen[x.id]=1;return x.q===t||(x.n+x.s+x.cat+(x.d||'')).indexOf(t)>=0||t.split('').filter(function(ch){return(x.n+x.cat).indexOf(ch)>=0}).length>=Math.min(t.length,Math.max(2,Math.ceil(t.length*.6)))});
+  sr.innerHTML='<button class="aib" data-a="ais">'+ic(P.spark,17,1.6)+'让 AI 帮你找「'+esc(t)+'」<span style="margin-left:auto;color:var(--mu)">'+ic(P.chev,15)+'</span></button>'+(R.length?'<div class="mh"><span>找到 '+R.length+' 件</span></div>'+feedH(R):'<div class="empty">没有找到「'+esc(t)+'」<br>试试上面的 AI 搜索</div>')+'<div style="height:30px"></div>'}
+ inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();run(inp.value)}};
+ el.onclick=function(e){if(e.target.closest('[data-x]'))return pop(el);var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
+  if(a==='go')run(inp.value);if(a==='h')run(b.textContent);if(a==='clr'){HIST=[];sv();idle()}if(a==='item')detail(MAP[b.dataset.id]);
+  if(a==='ais'){if(!cfg())return noApi();b.innerHTML=LD('正在为你挑选');ai(GENP(6,cur)).then(function(arr){if(!Array.isArray(arr))arr=arr.items||[];var N=arr.map(function(x){return norm(x,cur)});EXTRA=N.concat(EXTRA);svItems();run(cur)}).catch(function(err){toast(err.message,2600);run(cur)})}};
+ if(go||q)run(q);else{idle();setTimeout(function(){inp.focus()},300)}}
+/* 详情 */
+function detail(it,ta){if(!it)return;var sel=(it.sp||[]).map(function(s){return 0}),qty=1,askC=TA0[0].name;
+ var el=push('<button class="fb" data-x="1">'+ic(P.back,22,1.7)+'</button><div class="scr" id="ds"></div><div class="dbar"><button class="mi" data-a="shop">'+ic(P.store,21,1.5)+'店铺</button><button class="mi'+(FAV.indexOf(it.id)>=0?' on':'')+'" data-a="fav">'+ic(P.heart,21,1.5)+'收藏</button><button class="mi" data-a="cartgo">'+ic(P.cart,21,1.5)+'购物车<span class="bdg" id="cb"'+(cartN()?'':' style="display:none"')+'>'+cartN()+'</span></button><div class="gr"><button class="btn o" data-a="add">加入购物车</button><button class="btn" data-a="buy">立即购买</button></div></div>');
+ function spec(){return(it.sp||[]).map(function(s,i){return s[1][sel[i]]}).join(' · ')||'默认'}
+ function draw(){var c=chBy(askC);el.querySelector('#ds').innerHTML='<div class="hero">'+art(it,0,1)+'</div>'
+  +'<div class="blk"><div class="dpr"><b>'+prH(it.p)+'</b>'+(it.o?'<s>¥'+f2(it.o)+'</s>':'')+'<span>'+soldT(it.sold||0)+'</span></div><div class="dn">'+esc(it.n)+'</div><div class="ens">'+ic(P.shield,13,1.6).replace('<svg','<svg style="vertical-align:-2px"')+(it.tg||['包邮']).concat(['7天无理由']).slice(0,3).map(function(t){return'<i>'+esc(t)+'</i>'}).join('')+'</div>'+(ta?'<div class="note">'+esc(ta.why)+'</div>':'')+'</div>'
+  +'<div class="blk">'+(it.sp||[]).map(function(s,i){return'<div class="lb"><span>'+esc(s[0])+'</span></div><div class="chips">'+s[1].map(function(o,j){return'<button data-a="sp" data-i="'+i+'" data-j="'+j+'" class="'+(sel[i]===j?'on':'')+'">'+esc(o)+'</button>'}).join('')+'</div>'}).join('')+'<div class="lb" style="margin:0"><span>数量</span><div class="stp"><button data-a="q" data-d="-1">'+ic(P.minus,14)+'</button><span>'+qty+'</span><button data-a="q" data-d="1">'+ic(P.plus,14)+'</button></div></div></div>'
+  +'<div class="blk"><div class="lb"><span>问问 TA</span><span style="font-size:11.5px">发链接给 TA，听听 TA 怎么说</span></div>'+(TA0.length>1?'<div class="who">'+TA0.map(function(x){return'<button data-a="askc" data-v="'+esc(x.name)+'" class="'+(x.name===askC?'on':'')+'">'+avH(x)+'<span class="nm">'+esc(x.name)+'</span></button>'}).join('')+'</div>':'')+'<div id="askr"></div><button class="ask" data-a="ask">'+ic(P.spark,15,1.6)+'问 '+esc(c.name)+' 觉得怎么样</button></div>'
+  +'<div class="blk"><div class="shop"><span class="lg">'+esc(it.s.slice(0,1))+'</span><div><h5>'+esc(it.s)+'</h5><p>宝贝描述 4.9 · 物流 4.8 · 服务 4.9</p></div><button data-a="shop">进店</button></div></div>'
+  +'<div class="blk"><div class="lb"><span>宝贝详情</span></div><p class="desc">'+esc(it.d||'')+'</p><div style="margin-top:12px"><div class="kv"><span>品类</span><em>'+esc(it.cat||'')+'</em></div>'+(it.sp||[]).map(function(s){return'<div class="kv"><span>'+esc(s[0])+'</span><em>'+s[1].map(esc).join(' / ')+'</em></div>'}).join('')+'<div class="kv"><span>发货</span><em>48 小时内 · 包邮</em></div></div></div><div style="height:20px"></div>'}
+ draw();
+ el.onclick=function(e){if(e.target.closest('[data-x]'))return pop(el);var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
+  if(a==='sp'){sel[+b.dataset.i]=+b.dataset.j;var sc=el.querySelector('#ds').scrollTop;draw();el.querySelector('#ds').scrollTop=sc}
+  if(a==='q'){qty=Math.max(1,Math.min(99,qty+(+b.dataset.d)));b.parentNode.querySelector('span').textContent=qty}
+  if(a==='askc'){askC=b.dataset.v;var s2=el.querySelector('#ds').scrollTop;draw();el.querySelector('#ds').scrollTop=s2}
+  if(a==='fav'){var i=FAV.indexOf(it.id);if(i>=0)FAV.splice(i,1);else{FAV.unshift(it.id);if(it.ai&&!EXTRA.some(function(x){return x.id===it.id})){EXTRA.push(it);svItems()}}sv();b.classList.toggle('on',i<0);toast(i<0?'已收藏':'已取消收藏')}
+  if(a==='shop')toast(it.s+' · 店铺装修中');
+  if(a==='cartgo'){popAll();TAB='cart';render();return}
+  if(a==='add'){var sp=spec(),ex=CART.filter(function(l){return l.it.id===it.id&&l.spec===sp})[0];if(ex)ex.qty+=qty;else CART.unshift({cid:uid(),it:snap(it),spec:sp,qty:qty,sel:true});sv();var cb=el.querySelector('#cb');cb.style.display='';cb.textContent=cartN();toast('已加入购物车')}
+  if(a==='buy')checkout([{it:snap(it),spec:spec(),qty:qty}],false);
+  if(a==='ask'){if(!cfg())return noApi();var c=chBy(askC),r=el.querySelector('#askr');b.disabled=true;b.innerHTML=LD();
+   aiRaw([{role:'system',content:'你是'+c.name+'。'+persona(c)+'\n你在和'+ME.name+'用微信聊天。用口语回复一两句（20-60字），完全符合你的人设和你们的关系，不要旁白、不要引号。'},{role:'user',content:'[淘宝链接] '+it.n+' ¥'+f2(it.p)+'（'+spec()+'）\n'+(it.d||'')+'\n你觉得这个怎么样？要不要买？'}],.95).then(function(t){r.innerHTML='<div class="say">'+avH(c)+'<p>'+esc(t.trim())+'</p></div>';b.disabled=false;b.innerHTML=ic(P.spark,15,1.6)+'再问问'}).catch(function(err){toast(err.message,2600);b.disabled=false;b.innerHTML=ic(P.spark,15,1.6)+'问 '+esc(c.name)+' 觉得怎么样'})}};}
+/* 结算 */
+function checkout(lines,fromCart){var tot=+lines.reduce(function(s,l){return s+l.it.p*l.qty},0).toFixed(2);var SR=paySrcs(),src=(SR.filter(function(s){return s.bal>=tot})[0]||SR[0]).id,mode='self',taC=TA0[0].name,busy=false;
+ var el=push(lh('确认订单')+'<div class="scr" id="cs"></div><div class="sbar"><span class="sm">合计 <b>¥'+f2(tot)+'</b></span><button class="btn or" id="sub">提交订单</button></div>');
+ var cs=el.querySelector('#cs');
+ function draw(){var c=chBy(taC);SR=paySrcs();cs.querySelectorAll('.ed').forEach(function(d){ADDR[d.dataset.k]=d.textContent.trim()});
+  cs.innerHTML='<div class="blk"><div class="adr">'+ic(P.pin,20,1.6)+'<div class="f"><div class="n"><span class="ed" contenteditable="true" data-k="name" data-ph="收货人">'+esc(ADDR.name)+'</span><span class="ed" contenteditable="true" data-k="phone" data-ph="手机号" inputmode="tel" style="font-weight:400;color:#55524b;font-size:14px">'+esc(ADDR.phone)+'</span></div><span class="ed a" contenteditable="true" data-k="addr" data-ph="点这里填写详细收货地址">'+esc(ADDR.addr)+'</span><small>点击文字即可修改</small></div></div></div>'
+  +'<div class="blk">'+lines.map(function(l){return'<div class="oln"><div class="th">'+art(l.it,0,1)+'</div><div class="tx"><h5>'+esc(l.it.n)+'</h5><span class="spc">'+esc(l.spec)+'</span></div><div class="rt">¥'+f2(l.it.p)+'<i>×'+l.qty+'</i></div></div>'}).join('')+'<div class="kv" style="margin-top:6px"><span>配送</span><em>快递 · 免邮</em></div><div class="kv"><span>备注</span><em><input class="inp" id="nt" placeholder="选填，给商家留言" style="min-height:0;padding:0;border:0;height:22px"></em></div></div>'
+  +'<div class="blk"><div class="seg"><button data-a="m" data-v="self" class="'+(mode==='self'?'on':'')+'">自己付</button><button data-a="m" data-v="ta" class="'+(mode==='ta'?'on':'')+'">找 TA 代付</button></div>'
+  +(mode==='self'?SR.map(function(s){var lo=s.bal<tot;return'<button class="src'+(lo?' lo':'')+'" data-a="src" data-v="'+s.id+'"><span class="si">'+ic(s.id==='bal'?P.wallet:P.card,18,1.5)+'</span><div><b>'+esc(s.name)+'</b><i>'+(lo?'余额不足 · ':'')+'可用 ¥'+f2(s.bal)+'</i></div><span class="ck'+(src===s.id?' on':'')+'">'+ic(P.check,13,2.4)+'</span></button>'}).join('')
+   :'<div class="who">'+TA0.map(function(x){return'<button data-a="tac" data-v="'+esc(x.name)+'" class="'+(x.name===taC?'on':'')+'">'+avH(x)+'<span class="nm">'+esc(x.name)+'</span></button>'}).join('')+'</div><textarea class="inp" id="tam" rows="1" placeholder="想对 '+esc(c.name)+' 说点什么（选填）"></textarea><div id="tar"></div>')+'</div><div style="height:20px"></div>';
+  el.querySelector('#sub').textContent=mode==='self'?'提交订单':'请 TA 代付';
+  $$('.ed').forEach(function(d){d.onblur=function(){ADDR[d.dataset.k]=d.textContent.trim();S('tb_addr',ADDR)};d.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();d.blur()}}})}
+ draw();
+ function okAddr(){$$('.ed').forEach(function(d){ADDR[d.dataset.k]=d.textContent.trim()});S('tb_addr',ADDR);if(!ADDR.name||!ADDR.addr){toast('先填写收货人和地址');var d=el.querySelector('.ed[data-k="'+(ADDR.name?'addr':'name')+'"]');d&&d.focus();return false}return true}
+ function after(){if(fromCart){var ids=lines.map(function(l){return l.cid});CART=CART.filter(function(l){return ids.indexOf(l.cid)<0});sv()}}
+ function noteV(){var n=el.querySelector('#nt');return n?n.value.trim():''}
+ el.onclick=function(e){if(e.target.closest('[data-x]'))return pop(el);var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
+  if(a==='m'){mode=b.dataset.v;draw()}
+  if(a==='src'){src=b.dataset.v;draw()}
+  if(a==='tac'){taC=b.dataset.v;var m=el.querySelector('#tam'),mv=m?m.value:'';draw();el.querySelector('#tam').value=mv}};
+ el.querySelector('#sub').onclick=function(){if(busy||!okAddr())return;var nt=noteV();
+  if(mode==='self'){var s=paySrcs().filter(function(x){return x.id===src})[0]||paySrcs()[0];var ttl='淘宝 · '+lines[0].it.n.slice(0,14)+(lines.length>1?' 等'+lines.length+'件':'');
+   if(!payMove(s.id,-tot,ttl,'购物','','淘宝')){toast('「'+s.name+'」余额不足，换一种付款方式吧',2600);return}
+   var o=mkOrder(lines,{src:s.name},nt);after();success(el,o);return}
+  if(!cfg())return noApi();var c=chBy(taC),msg=(el.querySelector('#tam')||{}).value||'',btn=this,r=el.querySelector('#tar');busy=true;btn.innerHTML=LD();
+  var list=lines.map(function(l){return l.it.n+'（'+l.spec+'）×'+l.qty+' ¥'+f2(l.it.p*l.qty)}).join('；');
+  ai('你是'+c.name+'。'+persona(c)+'\n'+ME.name+'在淘宝上想买：'+list+'，合计 ¥'+f2(tot)+'，发来了代付请求。'+(msg?'TA 附言：「'+msg+'」':'')+'\n请完全按照你的人设、你们的关系、你的经济状况和这笔花销是否合理，决定是否帮 TA 付。返回 JSON：{"pay":true或false,"say":"你回复 TA 的一句话，口语，40字内，符合人设"}',.95).then(function(j){busy=false;btn.textContent='请 TA 代付';var ok=j.pay===true||j.pay==='true';
+   r.innerHTML='<div class="say">'+avH(c)+'<p>'+esc(j.say||(ok?'付好了。':'这次不行。'))+'</p></div>';
+   if(ok){var o=mkOrder(lines,{by:c.name,say:String(j.say||'')},nt);after();busy=true;setTimeout(function(){success(el,o)},1300)}
+   else toast(c.name+' 没有同意，可以换个人或自己付',2600)}).catch(function(err){busy=false;btn.textContent='请 TA 代付';toast(err.message,2600)})}}
+function success(prev,o){prev.remove();var c=o.pay.by?chBy(o.pay.by):null;
+ var el=push(lh('')+'<div class="scr"><div class="done"><div class="c">'+ic(P.check,28,2)+'</div><h3>'+(c?esc(c.name)+' 已为你付款':'支付成功')+'</h3><div class="m">¥'+f2(o.total)+'</div><p style="font-size:12.5px;color:var(--mu);margin-top:6px">'+(c?'没有从你的账户扣款':'已从「'+esc(o.pay.src)+'」付款')+' · 商家将尽快发货</p>'+(c&&o.pay.say?'<div class="say" style="text-align:left;margin-top:22px">'+avH(c)+'<p>'+esc(o.pay.say)+'</p></div>':'')+'<div class="bt"><button class="btn o" data-a="o">查看订单</button><button class="btn" data-a="h">继续逛</button></div></div></div>');
+ el.onclick=function(e){if(e.target.closest('[data-x]'))return pop(el);var b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='h'){TAB='home';popAll()}else{popAll();TAB='me';ORDF='all';render();orderDetail(o)}}}
+/* 订单详情 */
+function orderDetail(o){var star=5;var el=push(lh('订单详情')+'<div class="scr" id="os"></div>');var os=el.querySelector('#os');
+ function draw(){var st=stOf(o),S2=stepsOf(o),c=o.from?chBy(o.from):(o.pay.by?chBy(o.pay.by):null);
+  var h='<div class="stt"><h2>'+(st==='ship'?'等待商家发货':st==='recv'?'快件正在路上':'交易完成')+'</h2><p>'+(st==='recv'?esc(S2[0].x):st==='ship'?'商家正在为你打包，一般 3 分钟内发货':'感谢你的信任，期待再次光临')+'</p></div>';
+  if(o.from)h+='<div class="blk"><div class="say" style="margin:0">'+avH(c)+'<p><b style="font-size:12px;color:var(--mu);font-weight:500;display:block;margin-bottom:3px">'+esc(c.name)+' 偷偷给你买的</b>'+esc(o.note||'没有留言，但心意都在里面了。')+'</p></div></div>';
+  h+='<div class="blk"><div class="lb"><span>'+esc(o.exp)+' · '+'运单号 '+o.no.slice(-12)+'</span></div><div class="tl">'+S2.map(function(s){return'<div class="st"><p>'+esc(s.x)+'</p><i>'+tm(s.t)+'</i></div>'}).join('')+'</div></div>';
+  h+='<div class="blk"><div class="adr">'+ic(P.pin,20,1.6)+'<div class="f"><div class="n"><span>'+esc(o.addr.name||ME.name)+'</span><span style="font-weight:400;color:#55524b;font-size:14px">'+esc(o.addr.phone||'')+'</span></div><span class="a">'+esc(o.addr.addr||'（未填写地址）')+'</span></div></div></div>';
+  h+='<div class="blk">'+o.items.map(function(l){return'<div class="oln" data-a="it" data-v="'+l.it.id+'"><div class="th">'+art(l.it,0,1)+'</div><div class="tx"><h5>'+esc(l.it.n)+'</h5><span class="spc">'+esc(l.spec)+'</span></div><div class="rt">¥'+f2(l.it.p)+'<i>×'+l.qty+'</i></div></div>'}).join('')+'<div class="kv" style="margin-top:6px"><span>实付款</span><em style="font-family:var(--lat)">¥'+f2(o.total)+'</em></div><div class="kv"><span>订单编号</span><em>'+o.no+'</em></div><div class="kv"><span>下单时间</span><em>'+tm(o.t)+'</em></div><div class="kv"><span>支付方式</span><em>'+(o.pay.by?esc(o.pay.by)+(o.from?' 付款':' 代付'):esc(o.pay.src||''))+'</em></div>'+(o.pay.by&&!o.from&&o.pay.say?'<div class="kv"><span>TA 的留言</span><em>'+esc(o.pay.say)+'</em></div>':'')+(o.note&&!o.from?'<div class="kv"><span>备注</span><em>'+esc(o.note)+'</em></div>':'')+'</div>';
+  if(st==='recv')h+='<div style="padding:18px 12px 0"><button class="btn or" style="width:100%" data-a="recv">确认收货</button></div>';
+  if(st==='done'){if(o.rev)h+='<div class="blk"><div class="lb"><span>我的评价</span><span>'+'★★★★★'.slice(0,o.rev.star)+'</span></div><p class="rv">'+esc(o.rev.text)+'</p></div>';
+   else h+='<div class="blk"><div class="lb"><span>评价一下宝贝</span></div><div class="stars">'+[1,2,3,4,5].map(function(i){return'<button data-a="star" data-v="'+i+'" class="'+(i<=star?'on':'')+'">'+ic(P.star,24,1.4)+'</button>'}).join('')+'</div><textarea class="inp" id="rvt" rows="3" placeholder="宝贝怎么样？说说你的感受"></textarea><button class="btn" style="width:100%;margin-top:14px" data-a="rv">发布评价</button></div>'}
+  os.innerHTML=h+'<div class="pb"></div>'}
+ draw();el._r=function(){if(!el.querySelector('#rvt')||!el.querySelector('#rvt').value){var s=os.scrollTop;draw();os.scrollTop=s}};
+ el.onclick=function(e){if(e.target.closest('[data-x]'))return pop(el);var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
+  if(a==='recv'){o.done=Date.now();sv();draw();toast('已确认收货')}
+  if(a==='star'){star=+b.dataset.v;el.querySelectorAll('.stars button').forEach(function(x,i){x.classList.toggle('on',i<star)})}
+  if(a==='rv'){var t=el.querySelector('#rvt').value.trim();if(!t)return toast('写一句评价吧');o.rev={star:star,text:t};sv();draw();toast('评价已发布')}
+  if(a==='it'){var l=o.items.filter(function(x){return x.it.id===b.dataset.v})[0];if(l)detail(reg(l.it))}}}
+/* TA 偷偷买 */
+function peek(b){if(!cfg())return noApi();var c=chBy(GC),o=b.innerHTML;b.disabled=true;b.innerHTML=LD('正在偷看');
+ var past=ORD.filter(function(x){return x.from===GC}).slice(0,6).map(function(x){return x.items[0].it.n}).join('、');
+ ai('你是'+c.name+'。'+persona(c)+'\n你在淘宝上偷偷给'+ME.name+'买了礼物，还没告诉 TA。根据你的人设、你们的关系、你对 TA 的了解和最近的季节（'+(new Date().getMonth()+1)+'月），生成 JSON：{"gifts":[1-2件 {"name":"商品标题（12-24字）","price":数字,"shop":"店铺名","spec":"你选的规格","desc":"商品描述40字内","cat":"服饰|美妆|数码|家居|食品|书籍|运动","k":"从 '+KEYS.join('/')+' 选最接近的图标","en":"一个英文小词","note":"你写在礼物卡/订单备注里给 TA 的话，符合人设，40字内"}],"cart":[2-3件你购物车里还在犹豫要不要给 TA 买的 {"name":"…","price":数字,"shop":"…","cat":"…","k":"…","en":"…","desc":"…","why":"你加购时心里的想法，第一人称，30字内"}]}'+(past?'\n之前已经买过：'+past+'，不要重复。':''),.95).then(function(j){
+  (j.gifts||[]).slice(0,2).forEach(function(x,i){var it=norm(x);var o2=mkOrder([{it:it,spec:String(x.spec||'默认'),qty:1}],{by:c.name,say:''},String(x.note||''),c.name,Date.now()-Math.floor(Math.random()*300)*6e4);ORD.splice(ORD.indexOf(o2),1);ORD.unshift(o2)});
+  if(j.cart&&j.cart.length)TAC[GC]=j.cart.slice(0,3).map(function(x){return{it:snap(norm(x)),why:String(x.why||'')}});
+  sv();render();toast('发现 '+((j.gifts||[]).length)+' 个 TA 偷偷下的单')}).catch(function(err){toast(err.message,2600);b.disabled=false;b.innerHTML=o})}
+/* 物流自动推进 */
+setInterval(function(){var top=$$('.layer').pop();if(top&&top._r)top._r();else if(!top&&(TAB==='me'||TAB==='ta')){var v=$('#view'),s=v.scrollTop;render();v.scrollTop=s}},30000);
+render();
+})();
+</script></body></html>

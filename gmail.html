@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff"><title>Gmail</title>
+<style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{-webkit-font-smoothing:antialiased;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif}
+button,input,textarea{font:inherit;color:inherit;background:none;border:0;outline:0;-webkit-appearance:none}
+input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
+img{display:block}
+i,em{font-style:normal}
+.av{display:inline-grid;place-items:center;border-radius:50%;overflow:hidden;background:#e9e7e3;flex:none;width:32px;height:32px;vertical-align:middle}
+.av img{width:100%;height:100%;object-fit:cover}
+.av b{font-weight:500;font-size:13px;color:#77736b}
+.ld{display:inline-flex;gap:4px;vertical-align:middle}.ld i{width:5px;height:5px;border-radius:50%;background:currentColor;animation:lp 1.2s infinite}.ld i:nth-child(2){animation-delay:.2s}.ld i:nth-child(3){animation-delay:.4s}
+@keyframes lp{50%{opacity:.2}}
+#toast{position:fixed;left:50%;top:46%;transform:translate(-50%,6px);background:rgba(20,20,20,.92);color:#fff;font-size:13px;padding:9px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:all .22s;z-index:999;max-width:80vw;text-align:center;line-height:1.5}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;animation:shin .32s cubic-bezier(.2,.8,.2,1)}
+.sheet.on{display:flex}
+@keyframes shin{from{transform:translateY(24px);opacity:0}}
+.scr{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pb{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+
+:root{--ink:#1f1f1f;--mu:#80868b;--ln:#eef0f2;--soft:#f5f6f7;--rd:#d93025;--serif:"Songti SC","Noto Serif CJK SC",Georgia,serif}
+body{background:#fff;color:var(--ink);font-size:15px}
+.main{position:fixed;inset:0;display:flex;flex-direction:column}
+.top{padding-top:env(safe-area-inset-top);flex:none;background:#fff}
+.sr{display:flex;align-items:center;gap:6px;padding:8px 12px 6px}
+.ib{width:40px;height:40px;display:grid;place-items:center;flex:none;border-radius:50%;color:var(--ink)}
+.ib:active{background:var(--soft)}
+.pill{flex:1;height:48px;border-radius:24px;background:var(--soft);display:flex;align-items:center;padding:0 4px 0 4px;min-width:0}
+.pill input{flex:1;min-width:0;height:48px;font-size:15px;padding:0 4px}
+.pill input::placeholder{color:#8a8f94}
+.pill .av{width:32px;height:32px;margin-right:4px}
+.fh{display:flex;align-items:baseline;justify-content:space-between;padding:10px 20px 2px}
+.fh b{font-size:11px;letter-spacing:1.6px;color:var(--mu);font-weight:600}
+.fh span{font-size:11px;color:var(--mu)}
+.cats{display:flex;padding:0 8px;border-bottom:1px solid var(--ln)}
+.cats button{flex:1;height:46px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;color:var(--mu);position:relative}
+.cats button.on{color:var(--ink);font-weight:600}
+.cats button.on:after{content:"";position:absolute;left:22%;right:22%;bottom:-1px;height:2px;border-radius:2px 2px 0 0;background:var(--rd)}
+.cats em{font-size:10px;font-weight:600;color:var(--rd);background:#fce8e6;border-radius:8px;padding:1px 6px}
+#ls{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.ro{display:flex;gap:14px;padding:14px 16px 14px 18px;width:100%;text-align:left;align-items:flex-start;position:relative}
+.ro:active{background:var(--soft)}
+.ro .av{width:40px;height:40px;margin-top:2px}
+.ro .av b{font-size:15px}
+.av.sq{border-radius:12px;background:#f1f3f4}
+.ro .tx{flex:1;min-width:0}
+.ro .l1{display:flex;align-items:baseline;gap:8px}
+.ro .nm{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3c4043}
+.ro .tm{font-size:11.5px;color:var(--mu);flex:none}
+.ro .sj{font-size:14px;color:#3c4043;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.ro .sn{font-size:13.5px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;display:flex;gap:6px;align-items:center}
+.ro .sn i{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ro.u .nm,.ro.u .sj{font-weight:700;color:var(--ink)}
+.ro.u .tm{color:var(--ink);font-weight:600}
+.ro.u:before{content:"";position:absolute;left:7px;top:28px;width:5px;height:5px;border-radius:50%;background:var(--rd)}
+.ro .stb{width:40px;height:40px;margin:-6px -10px 0 0;display:grid;place-items:center;flex:none;color:#b0b4b8;align-self:center}
+.ro .stb.on{color:var(--rd)}
+.ro .stb.on svg{fill:var(--rd)}
+.tag{font-size:10.5px;color:var(--mu);border:1px solid #e3e5e8;border-radius:4px;padding:0 5px;flex:none;line-height:16px}
+.tag.r{color:var(--rd);border-color:#f3c9c4}
+.empty{text-align:center;color:var(--mu);font-size:13px;line-height:1.9;padding:80px 30px}
+.empty b{display:block;font-family:var(--serif);font-size:22px;color:var(--ink);font-weight:400;margin-bottom:6px}
+.fab{position:fixed;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));height:56px;padding:0 22px 0 18px;border-radius:18px;background:#fff;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 28px -8px rgba(0,0,0,.22);z-index:10;color:var(--ink)}
+/* drawer */
+#dr{z-index:60;flex-direction:row;animation:none;background:rgba(0,0,0,.28)}
+#dr .pn{width:82%;max-width:330px;background:#fff;height:100%;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);animation:dri .28s cubic-bezier(.2,.8,.2,1);border-radius:0 22px 22px 0}
+@keyframes dri{from{transform:translateX(-100%)}}
+#dr .sp{flex:1}
+.wmk{display:flex;align-items:center;gap:10px;padding:18px 22px 14px;font-size:21px;color:#5f6368;letter-spacing:.2px}
+.wmk b{font-weight:400}
+.mi{display:flex;align-items:center;gap:12px;margin:6px 16px 14px;padding:12px;border-radius:16px;background:var(--soft)}
+.mi .av{width:40px;height:40px}
+.mi div{flex:1;min-width:0}
+.mi strong{display:block;font-size:14.5px;font-weight:600}
+.mi span{display:block;font-size:12px;color:var(--mu);margin-top:2px;outline:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl{display:flex;align-items:center;gap:18px;height:48px;padding:0 18px 0 22px;margin-right:12px;border-radius:0 24px 24px 0;width:calc(100% - 12px);font-size:14.5px;color:#3c4043;text-align:left}
+.fl.on{background:#fce8e6;color:#a50e0e;font-weight:600}
+.fl span{flex:1}
+.fl em{font-size:12px;color:var(--mu);font-weight:500}
+.fl.on em{color:#a50e0e}
+.dv{height:1px;background:var(--ln);margin:8px 22px}
+.dsub{font-size:11px;letter-spacing:1.5px;color:var(--mu);padding:10px 22px 6px}
+/* reading */
+.sh{background:#fff}
+.hd{display:flex;align-items:center;height:56px;padding:0 6px;margin-top:env(safe-area-inset-top);flex:none}
+.hd .sp{flex:1}
+.hd .ib.on{color:var(--rd)}
+.hd .ib.on svg{fill:var(--rd)}
+.hd .ttl{flex:1;font-size:16px;font-weight:600;padding-left:6px}
+.rdw{padding:6px 20px calc(120px + env(safe-area-inset-bottom))}
+.rsj{font-size:22px;line-height:1.4;font-weight:500;letter-spacing:.2px}
+.rsj .tag{vertical-align:middle;margin-left:8px;font-size:11px}
+.snd{display:flex;align-items:center;gap:12px;margin:22px 0 18px}
+.snd .av{width:42px;height:42px}
+.snd .tx{flex:1;min-width:0}
+.snd b{font-size:15px;font-weight:600}
+.snd b small{font-weight:400;font-size:12px;color:var(--mu);margin-left:6px}
+.snd i{display:block;font-size:12.5px;color:var(--mu);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd{font-size:15.5px;line-height:1.85;white-space:pre-wrap;word-break:break-word;color:#2b2b2b}
+.paper{background:#fdfbf7;border:1px solid #efe9df;border-radius:6px;padding:28px 22px 26px;position:relative;margin-top:6px}
+.paper .bd{font-family:var(--serif);font-size:16px;line-height:2.05;color:#2a2622}
+.paper .pm{position:absolute;right:16px;top:-14px;width:64px;height:64px;border-radius:50%;border:1.2px solid var(--rd);color:var(--rd);display:grid;place-items:center;text-align:center;font-size:9.5px;line-height:1.3;letter-spacing:1px;background:#fdfbf7;transform:rotate(-12deg)}
+.paper .sg{text-align:right;font-family:var(--serif);margin-top:22px;color:#5a534a;font-size:14.5px}
+.meta{font-size:11.5px;color:var(--mu);margin:0 0 16px;letter-spacing:.5px}
+.bill{border:1px solid var(--ln);border-radius:16px;padding:18px;margin-top:22px}
+.bill .l{font-size:12px;color:var(--mu)}
+.bill .n{font-family:Georgia,var(--serif);font-size:34px;margin:6px 0 14px}
+.bill .n small{font-size:16px;margin-right:3px}
+.srcs{display:flex;flex-direction:column;gap:8px}
+.src{display:flex;align-items:center;justify-content:space-between;height:46px;padding:0 14px;border:1px solid var(--ln);border-radius:12px;font-size:13.5px;text-align:left}
+.src i{font-size:12px;color:var(--mu)}
+.src.on{border-color:var(--ink)}
+.pbtn{margin-top:14px;width:100%;height:48px;border-radius:24px;background:var(--ink);color:#fff;font-size:15px;font-weight:600}
+.paid{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#3c4043}
+.rbar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;background:linear-gradient(rgba(255,255,255,0),#fff 30%)}
+.rbar button{flex:1;height:46px;border-radius:23px;border:1px solid #dadce0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14.5px;font-weight:500;background:#fff}
+/* compose */
+.cf{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 20px;border-bottom:1px solid var(--ln);font-size:15px}
+.cf label{color:var(--mu);font-size:14px;width:44px;flex:none}
+.cf input{flex:1;height:52px;font-size:15px;min-width:0}
+.cf .me{font-size:14.5px}
+.chips{flex:1;display:flex;flex-wrap:wrap;gap:6px;padding:10px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px 0 3px;border-radius:15px;border:1px solid #dadce0;font-size:13px}
+.chip .av{width:24px;height:24px}.chip .av b{font-size:10px}
+.chips .ph{color:#b5b9bd;font-size:14px;line-height:30px}
+.who{display:flex;gap:14px;overflow-x:auto;padding:14px 20px 12px;scrollbar-width:none;border-bottom:1px solid var(--ln)}
+.who::-webkit-scrollbar{display:none}
+.who button{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:#5f6368;width:56px}
+.who .av{width:46px;height:46px;transition:box-shadow .2s}
+.who button span{max-width:56px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who button.on .av{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--rd)}
+.who button.on{color:var(--ink);font-weight:600}
+.who .slf{background:#fdfbf7;border:1px dashed #d8d0c2}
+.who .slf b{font-family:var(--serif);color:#5a534a}
+.ta{display:block;width:100%;min-height:42vh;padding:18px 20px calc(40px + env(safe-area-inset-bottom));font-size:15.5px;line-height:1.85;resize:none}
+.ta::placeholder,.cf input::placeholder{color:#b5b9bd}
+.sendb{height:40px;padding:0 18px;border-radius:20px;background:var(--rd);color:#fff;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;margin-right:6px}
+.sendb.ink{background:var(--ink)}
+.hint{font-size:12px;color:var(--mu);padding:12px 20px;line-height:1.7}
+/* slow */
+.sl{padding:4px 20px calc(120px + env(safe-area-inset-bottom))}
+.hero{padding:26px 22px 22px;border-radius:22px;background:#fdfbf7;border:1px solid #f0ebe2;margin:8px 0 6px;position:relative;overflow:hidden}
+.hero h3{font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:1px}
+.hero p{font-size:13px;color:#7b746a;line-height:1.8;margin-top:8px}
+.hero .pm{position:absolute;right:-18px;top:-18px;width:96px;height:96px;border-radius:50%;border:1px solid #f1c3bd}
+.hero .pm:after{content:"";position:absolute;inset:8px;border-radius:50%;border:1px dashed #f1c3bd}
+.hero button{margin-top:16px;height:44px;padding:0 20px;border-radius:22px;background:var(--ink);color:#fff;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.st{display:flex;align-items:baseline;justify-content:space-between;margin:30px 0 8px}
+.st b{font-size:16px;font-weight:600}
+.st span{font-size:11.5px;color:var(--mu)}
+.lt{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--ln);width:100%;text-align:left}
+.lt .av{width:38px;height:38px}
+.lt .tx{flex:1;min-width:0}
+.lt b{display:block;font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lt i{display:block;font-size:12px;color:var(--mu);margin-top:3px}
+.lt em{font-size:12px;color:var(--rd);flex:none;font-family:Georgia,var(--serif)}
+.lt em.d{color:var(--mu)}
+.lt .x{width:36px;height:36px;display:grid;place-items:center;color:#b5b9bd;flex:none}
+.lw .who{border:0;padding:6px 0 10px}
+.ask{width:100%;height:48px;border-radius:24px;border:1px solid #dadce0;font-size:14.5px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px}
+.ask:disabled{color:var(--mu)}
+.dts{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px 4px}
+.dts button{height:34px;padding:0 14px;border-radius:17px;border:1px solid #dadce0;font-size:13px;color:#3c4043}
+.dts button.on{border-color:var(--rd);color:var(--rd);background:#fef6f5}
+.dpk{display:flex;align-items:center;gap:10px;padding:10px 20px 14px;border-bottom:1px solid var(--ln);font-size:13px;color:var(--mu)}
+.dpk input{height:38px;border:1px solid #dadce0;border-radius:10px;padding:0 10px;font-size:14px;color:var(--ink)}
+.dpk b{color:var(--ink);font-weight:500;margin-left:auto}
+.lined{background:#fdfbf7;background-image:repeating-linear-gradient(transparent 0,transparent 33px,#efe9df 33px,#efe9df 34px);background-position:0 17px;font-family:var(--serif);line-height:34px!important;padding-top:17px!important;min-height:46vh}
+</style></head><body>
+<div class="main">
+ <div class="top">
+  <div class="sr"><button class="ib" id="back" aria-label="返回"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button>
+   <div class="pill"><button class="ib" id="menu" aria-label="菜单"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><input id="q" placeholder="在邮件中搜索" autocomplete="off"><button class="ib" id="qx" style="display:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span id="mav"></span></div></div>
+  <div id="fhd"></div>
+ </div>
+ <div class="scr" id="sc"><div id="ls"></div></div>
+</div>
+<button class="fab" id="fab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d93025" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg><span>写邮件</span></button>
+<div class="sheet" id="dr"><div class="pn" id="drp"></div><div class="sp" id="drx"></div></div>
+<div class="sheet sh" id="rd"></div>
+<div class="sheet sh" id="cp"></div>
+<div class="sheet sh" id="sw"></div>
+<script>var LS=localStorage;
+function $(s){return document.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function g(k){return LS.getItem(k)||''}
+function J(k,d){try{var v=JSON.parse(LS.getItem(k));return v==null?d:v}catch(e){return d}}
+function S(k,v){try{LS.setItem(k,JSON.stringify(v));return true}catch(e){toast('存储空间满了，删掉一些图片试试');return false}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(t,ms){var e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},ms||2000)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function LD(t){return'<span class="ld"><i></i><i></i><i></i></span>'+(t?' '+t:'')}
+function me(){var n=g('st_name')||'我',a=g('st_av');try{var cid=g('me_cur');if(cid){var mi=J('me_ids',[]).filter(function(x){return x.id===cid})[0];if(mi){n=mi.name||n;a=mi.img||a}}}catch(e){}return{name:n,img:a}}
+function chars(){var R=[],seen={};
+ try{if(parent!==window&&parent.ctRows)parent.ctRows().forEach(function(r){if(r&&r.name&&!seen[r.name]){seen[r.name]=1;R.push({name:r.name,img:r.img||'',desc:''})}})}catch(e){}
+ J('wx_extra',[]).forEach(function(c){if(!c||!c.id)return;var nm=g('t_wrx'+c.id+'n')||c.name;var d=c.desc||c.persona||c.setting||'';if(seen[nm]){R.forEach(function(x){if(x.name===nm)x.desc=x.desc||d});return}seen[nm]=1;R.push({name:nm,img:c.img||'',desc:d})});
+ return R}
+function avH(p,cls){return'<span class="av'+(cls?' '+cls:'')+'">'+(p&&p.img?'<img src="'+esc(p.img)+'">':'<b>'+esc(((p&&p.name)||'?').slice(0,1))+'</b>')+'</span>'}
+function cfg(){var u=g('st_api_url').trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,''),k=g('st_api_key').trim();return u&&k?{u:u,k:k,m:g('st_api_model').trim()||'gpt-4o-mini'}:null}
+function aiRaw(messages,temp){var c=cfg();if(!c)return Promise.reject(new Error('先在「设置 › 聊天 API」填好地址、Key 和模型'));
+ return fetch(c.u+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.k},body:JSON.stringify({model:c.m,temperature:temp==null?.9:temp,messages:messages})})
+ .then(function(r){return r.ok?r.json():r.text().then(function(t){var m=t;try{var j=JSON.parse(t);m=(j.error&&(j.error.message||j.error))||t}catch(e){}throw new Error('API 出错（'+r.status+'）'+String(m).slice(0,80))})})
+ .then(function(j){return String(j.choices[0].message.content||'')})}
+function ai(content,temp){return aiRaw([{role:'system',content:'你是内容生成器。只输出合法 JSON，不要解释，不要代码块。'},{role:'user',content:content}],temp).then(function(t){t=t.replace(/```(json)?/gi,'').trim();var a=t.search(/[\[{]/),b=Math.max(t.lastIndexOf('}'),t.lastIndexOf(']'));try{return JSON.parse(t.slice(a,b+1))}catch(e){throw new Error('生成的格式出错了，再试一次')}})}
+function pickImg(max,cb,multi){var i=document.createElement('input');i.type='file';i.accept='image/*';if(multi)i.multiple=true;i.onchange=function(){var fs=[].slice.call(i.files||[]);var out=[];var n=0;if(!fs.length)return;fs.forEach(function(f,k){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);out[k]=c.toDataURL('image/jpeg',.78);if(++n===fs.length)cb(multi?out:out[0])};im.onerror=function(){if(++n===fs.length)cb(multi?out.filter(Boolean):out[0])};im.src=r.result};r.readAsDataURL(f)})};i.click()}
+function ago(t){var d=(Date.now()-t)/1000;if(d<60)return'刚刚';if(d<3600)return Math.floor(d/60)+' 分钟前';if(d<86400)return Math.floor(d/3600)+' 小时前';if(d<86400*7)return Math.floor(d/86400)+' 天前';var x=new Date(t);return(x.getMonth()+1)+'-'+x.getDate()}
+function num(n){n=+n||0;return n>=10000?(n/10000).toFixed(1).replace(/\.0$/,'')+'万':String(n)}
+function persona(c){return c&&c.desc?'人设：'+String(c.desc).slice(0,500):''}
+function goBack(){try{parent.closeApp&&parent.closeApp()}catch(e){}}
+/* 钱包（与支付宝 pay.html 共用 ap_data） */
+function wallet(){var A=J('ap_data',null);if(!A){A={bal:8888,hide:0,bills:[],qin:[],jars:[]}}if(!A.cards)A.cards=[{id:'c1',bank:'招商银行',type:'储蓄卡',last4:'8866',bal:52000}];return A}
+function walletSave(A){A.bills=(A.bills||[]).slice(0,400);return S('ap_data',A)}
+function paySrcs(){var A=wallet();return[{id:'bal',name:'账户余额',bal:A.bal}].concat(A.cards.map(function(c){return{id:c.id,name:c.bank+c.type+'（'+c.last4+'）',bal:c.bal}}))}
+/* amt>0 收入, amt<0 支出；src 为 'bal' 或卡 id；返回 false 表示余额不足 */
+function payMove(src,amt,title,cat,who,note){var A=wallet();amt=+(+amt).toFixed(2);var acc=src&&src!=='bal'?A.cards.filter(function(c){return c.id===src})[0]:null;var cur=acc?acc.bal:A.bal;if(amt<0&&cur+amt<0)return false;if(acc)acc.bal=+(acc.bal+amt).toFixed(2);else A.bal=+(A.bal+amt).toFixed(2);A.bills.unshift({id:uid(),t:Date.now(),title:title,amt:amt,cat:cat||'其他',who:who||'',note:(note||'')+(acc?(note?' · ':'')+acc.bank+'('+acc.last4+')':''),src:src||'bal'});walletSave(A);return true}
+
+(function(){
+var CH=chars(),ME=me(),NO='先在设置里填好聊天 API',DAY=864e5,MIN=6e4;
+function sv(p,w){return'<svg width="'+(w||20)+'" height="'+(w||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
+var P_={star:'<path d="M12 3.6l2.6 5.2 5.8.9-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.6 9.7l5.8-.9z"/>',arch:'<path d="M4 5h16v4H4z"/><path d="M5.5 9v10h13V9"/><path d="M10 13h4"/>',trash:'<path d="M5 7h14"/><path d="M9.5 7V4.5h5V7"/><path d="M7 7l.9 13h8.2L17 7"/>',unread:'<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>',back:'<path d="M15 4l-8 8 8 8"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',send:'<path d="M4.5 12L20 4.5 15.5 20l-3.2-6.3z"/><path d="M12.3 13.7L20 4.5"/>',inbox:'<path d="M4 13.5L6.5 5h11l2.5 8.5V19H4z"/><path d="M4 13.5h5l1 2h4l1-2h5"/>',draft:'<path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',ppl:'<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><path d="M15.5 5.8a3 3 0 0 1 0 5.4"/><path d="M17.5 14.2c1.6.7 2.6 2.4 3 4.8"/>',promo:'<path d="M3.5 12.5V4h8.5l8.5 8.5-8 8z"/><circle cx="8" cy="8.5" r="1.4"/>',reply:'<path d="M10 7.5L4.5 12.5l5.5 5"/><path d="M4.5 12.5H14a5.5 5.5 0 0 1 5.5 5.5v1"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',letter:'<path d="M4 6.5h16v11H4z"/><path d="M4 7l8 6 8-6"/><path d="M15 17.5l5-4"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',home:'<path d="M4 11l8-6.5 8 6.5"/><path d="M6.5 9.5V19.5h11V9.5"/>'};
+function I(n,w){return sv(P_[n],w)}
+var D=J('gm_data',null);
+function save(){D.m=D.m.slice(0,300);S('gm_data',D)}
+function chBy(n){for(var i=0;i<CH.length;i++)if(CH[i].name===n)return CH[i];return null}
+function addr(n){n=String(n||'');if(/^[\x00-\x7f]+$/.test(n)&&n.trim())return n.toLowerCase().replace(/[^a-z0-9]+/g,'.').replace(/^\.|\.$/g,'')+'@mian.mail';var h=7;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%99991;return'hi'+h+'@mian.mail'}
+function myAddr(){return J('gm_addr','')||addr(ME.name)}
+function P(o){o.id=o.id||uid();o.rd=o.rd||0;o.st=o.st||0;o.box=o.box||'in';o.cat=o.cat||'pri';o.t=o.t||Date.now();D.m.unshift(o);return o}
+if(!D){D={m:[],slow:[]};var t=Date.now(),c1=CH[0],c2=CH[1];
+ P({f:{n:'纸上旅行 Paper Trip',a:'hello@papertrip.mail',sq:1},sub:'年终特价｜去一座下雪的城市，往返 ¥699 起',body:'冬天最适合去的不是热闹的地方，而是安静的。\n\n我们挑了 6 座会下雪的小城：有温泉、有旧书店、有只开到晚上九点的面馆。\n年终特价往返 ¥699 起，12 月 31 日截止。\n\n—— 纸上旅行，带你去没去过的地方。\n\n不想再收到此类邮件？点此退订。',t:t-3*DAY-5*3600e3,cat:'pro',kind:'news',rd:1});
+ P({f:{n:'北岸花店',a:'studio@northshore.flower',sq:1},sub:'圣诞花礼预订开启 · 老客 8 折',body:'你好，\n\n今年的圣诞花礼是冬青、白松和一点点尤加利，用牛皮纸和麻绳包起来，像从森林里刚带回来的。\n\n12 月 20 日前预订享老客 8 折，可写手写卡片，同城当日送达。\n\n北岸花店 · 每一束都只做一次',t:t-2*DAY-2*3600e3,cat:'pro',kind:'news'});
+ P({f:{n:'慢读周刊',a:'issue@slowread.mail',sq:1},sub:'Issue 108｜在冬天学会什么都不做',body:'本期目录\n\n01 什么都不做，是一种需要练习的能力\n02 一个人吃饭的十种方式\n03 为什么我们总在深夜想念一个人\n04 本周书单：薄薄的、适合睡前读完的书\n\n我们下周四见。',t:t-DAY-4*3600e3,cat:'pro',kind:'news'});
+ P({f:{n:'Lumen 日落电台',a:'radio@lumen.fm',sq:1},sub:'第 42 期：在下班路上听的 9 首歌',body:'今天的日落时间是 17:02。\n\n这期歌单写给所有在地铁上、在公交最后一排、在走回家路上的人。\n第一首是钢琴，最后一首是雨声。\n\n收听时长 38 分钟，刚好够你走完那段路。',t:t-5*3600e3,cat:'pro',kind:'news'});
+ P({f:{n:'小红书',a:'notify@xhs.mail',sq:1},sub:'有 12 位新朋友赞了你的笔记',body:'你的笔记「冬天的第一杯热可可」收到了 12 个赞和 3 条评论。\n\n最新评论：「这个杯子在哪里买的！」\n\n打开 App 查看全部互动。',t:t-7*3600e3,cat:'soc',kind:'news',rd:1});
+ P({f:{n:'观影小组',a:'group@cinema.club',sq:1},sub:'本周六放映：《一个下雪的夜晚》+ 映后聊天',body:'本周六 19:30，老地方。\n片长 104 分钟，映后有热红酒和 30 分钟的自由聊天。\n\n回复「报名」即可预留座位，名额 20 位。',t:t-26*3600e3,cat:'soc',kind:'news'});
+ if(c2)P({f:{n:c2.name,a:addr(c2.name)},ch:c2.name,sub:c2.name+' 邀请你加入共享相册「最近」',body:c2.name+' 与你共享了一个相册。\n\n相册「最近」里有 14 张照片，最新的一张拍于昨天傍晚。\n\n留言：「有几张拍到你了，自己挑。」',t:t-30*3600e3,cat:'soc',kind:'char'});
+ P({f:{n:'绵绵屋公共事业',a:'bill@mian.utility',sq:1},sub:'12 月水电燃气账单已出 · ¥236.50',body:'尊敬的用户：\n\n你本期（11 月）水电燃气费用合计 ¥236.50，其中电费 ¥158.20，水费 ¥41.30，燃气 ¥37.00。\n\n请于 12 月 25 日前缴纳，逾期将产生滞纳金。\n天冷了，记得关好窗。',t:t-9*3600e3,cat:'pri',kind:'bill',bill:{amt:236.5,paid:0}});
+ P({f:{n:'北岸银行信用卡',a:'estatement@northbank.mail',sq:1},sub:'你的 12 月电子账单 · 本期应还 ¥1,286.40',body:'本期账单周期：11/12 — 12/11\n本期应还金额：¥1,286.40\n最低还款额：¥128.64\n到期还款日：12 月 29 日\n\n本期最大一笔消费：「深夜便利店」¥86.00（凌晨 1:24）。\n照顾好自己。',t:t-20*3600e3,cat:'pri',kind:'bill',bill:{amt:1286.4,paid:0}});
+ if(c1)P({f:{n:c1.name,a:addr(c1.name)},ch:c1.name,sub:'路过一家很安静的书店',body:'今天路过一家书店，门口挂着一块写着「慢慢看」的小木牌。\n\n进去转了一圈，在最里面的架子上看到一本旧书，扉页上有人用铅笔写了一句：「给以后的你。」\n\n不知道为什么，第一个想到的是你。\n就想写封邮件告诉你一声，不用急着回。',t:t-38*MIN,cat:'pri',kind:'char'});
+ P({f:{n:'绵绵屋邮局',a:'post@mian.mail',sq:1},sub:'欢迎来到你的新信箱',body:'你好，'+ME.name+'。\n\n这里是只属于你的信箱：\n· 写邮件给通讯录里的人，TA 会按自己的样子回信；\n· 「慢递信」可以寄给某个人或未来的自己，到了那天才会送达；\n· 也可以在慢递信里，请 TA 给你写一封长长的信。\n\n左上角的菜单里有星标、已发送、草稿、归档和已删除。\n祝收信愉快。',t:t-2*MIN,cat:'pri',kind:'news'});
+ save()}
+D.slow=D.slow||[];
+var FD='in',CAT='pri',Q='',CUR=null,CP=null,SC=null;
+function vis(m){return!m.due||m.due<=Date.now()}
+function pad(n){return(n<10?'0':'')+n}
+function fmt(t){var d=new Date(t),n=new Date();if(d.toDateString()===n.toDateString())return pad(d.getHours())+':'+pad(d.getMinutes());if(d.getFullYear()===n.getFullYear())return(d.getMonth()+1)+'月'+d.getDate()+'日';return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()}
+function full(t){var d=new Date(t);return(d.getFullYear()!==new Date().getFullYear()?d.getFullYear()+'年':'')+(d.getMonth()+1)+'月'+d.getDate()+'日 '+pad(d.getHours())+':'+pad(d.getMinutes())}
+function dstr(t){var d=new Date(t);return d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())}
+function left(ts){var d=ts-Date.now();if(d<=0)return'即将送达';if(d<3600e3)return Math.max(1,Math.ceil(d/MIN))+' 分钟后送达';if(d<DAY)return Math.ceil(d/3600e3)+' 小时后送达';return Math.ceil(d/DAY)+' 天后送达'}
+function sender(m){if(m.f==='me')return ME;var c=m.ch&&chBy(m.ch);return c||{name:m.f.n,img:''}}
+function avOf(m){if(m.f==='me'){var c=m.to&&m.to[0]&&chBy(m.to[0]);return avH(c||{name:(m.to&&m.to[0])||ME.name,img:''})}if(m.self)return avH(ME);return avH(sender(m),m.f.sq?'sq':'')}
+function snip(s){return String(s||'').replace(/\s+/g,' ').slice(0,80)}
+/* ---------- list ---------- */
+var FN={in:'收件箱',star:'已加星标',sent:'已发送',draft:'草稿',slow:'慢递信',arch:'归档',trash:'已删除'};
+function inF(m){if(!vis(m))return false;if(FD==='in')return m.box==='in'&&m.cat===CAT;if(FD==='star')return m.st&&m.box!=='trash'&&m.box!=='draft';return m.box===FD}
+function unr(cat){return D.m.filter(function(m){return m.box==='in'&&m.cat===cat&&!m.rd&&vis(m)}).length}
+function row(m){var nm;if(m.f==='me'||m.box==='draft'){nm=m.box==='draft'?'<span style="color:var(--rd)">草稿</span> '+esc((m.to||[]).join('、')):'发给 '+esc((m.to||[]).join('、')||'（无收件人）')}else nm=esc(m.f.n);
+ var tg='';if(Q||FD==='star'){tg=m.box!=='in'?'<em class="tag">'+FN[m.box]+'</em>':''}if(m.kind==='letter'||m.kind==='slow')tg+='<em class="tag r">'+(m.kind==='slow'?'慢递':'来信')+'</em>';if(m.bill&&!m.bill.paid)tg+='<em class="tag r">待缴</em>';
+ return'<button class="ro'+(m.rd||m.f==='me'||m.box==='draft'?'':' u')+'" data-id="'+m.id+'">'+avOf(m)+'<div class="tx"><div class="l1"><span class="nm">'+nm+'</span><span class="tm">'+fmt(m.t)+'</span></div><div class="sj">'+esc(m.sub||'（无主题）')+'</div><div class="sn"><i>'+esc(snip(m.body))+'</i>'+tg+'</div></div><span class="stb'+(m.st?' on':'')+'" data-st="'+m.id+'">'+I('star',19)+'</span></button>'}
+function render(){
+ $('#fab').style.display=FD==='slow'&&!Q?'none':'';
+ var h='';
+ if(Q){h='<div class="fh"><b>搜索结果</b><span>“'+esc(Q)+'”</span></div>'}
+ else if(FD==='in'){h='<div class="cats" id="cats">'+[['pri','主要','inbox'],['soc','社交','ppl'],['pro','推广','promo']].map(function(c){var n=unr(c[0]);return'<button data-c="'+c[0]+'" class="'+(CAT===c[0]?'on':'')+'">'+I(c[2],17)+c[1]+(n&&CAT!==c[0]?'<em>'+n+'</em>':'')+'</button>'}).join('')+'</div>'}
+ else h='<div class="fh"><b>'+FN[FD].split('').join(' ')+'</b><span></span></div>';
+ $('#fhd').innerHTML=h;
+ if(!Q&&FD==='slow')return renderSlow();
+ var L;if(Q){var q=Q.toLowerCase();L=D.m.filter(function(m){return vis(m)&&m.box!=='trash'&&((m.sub||'')+(m.body||'')+(m.f==='me'?(m.to||[]).join(''):m.f.n+m.f.a)).toLowerCase().indexOf(q)>-1})}else L=D.m.filter(inF);
+ L.sort(function(a,b){return b.t-a.t});
+ var e={in:['一切安好','这里暂时没有新邮件'],star:['还没有星标','给重要的信点亮一颗星'],sent:['还没寄过信','点右下角「写邮件」，写给通讯录里的人'],draft:['没有草稿','没写完的信会存在这里'],arch:['归档是空的','读过但想留着的信，可以放在这里'],trash:['已删除是空的','删除的邮件会在这里']}[FD];
+ $('#ls').innerHTML=L.length?L.map(row).join('')+(FD==='trash'?'<div class="hint" style="text-align:center">在已删除中再次删除将彻底移除</div>':''):'<div class="empty"><b>'+(Q?'没有找到':e[0])+'</b>'+(Q?'换个关键词试试':e[1])+'</div>';
+}
+$('#ls').onclick=function(ev){var s=ev.target.closest('[data-st]');if(s){ev.stopPropagation();var m=byId(s.dataset.st);if(m){m.st=m.st?0:1;save();render()}return}
+ var b=ev.target.closest('[data-id]');if(b){var m2=byId(b.dataset.id);if(!m2)return;if(m2.box==='draft')openCp({id:m2.id,to:(m2.to||[]).slice(),sub:m2.sub||'',body:m2.body||''});else openRd(m2)}
+ var a=ev.target.closest('[data-act]');if(a)slowAct(a)};
+$('#fhd').onclick=function(ev){var b=ev.target.closest('[data-c]');if(b){CAT=b.dataset.c;render();$('#sc').scrollTop=0}};
+function byId(id){for(var i=0;i<D.m.length;i++)if(D.m[i].id===id)return D.m[i];return null}
+$('#back').onclick=goBack;
+$('#mav').innerHTML=avH(ME);
+$('#q').oninput=function(){Q=this.value.trim();$('#qx').style.display=Q?'':'none';$('#mav').style.display=Q?'none':'';render()};
+$('#qx').onclick=function(){$('#q').value='';Q='';this.style.display='none';$('#mav').style.display='';render()};
+$('#fab').onclick=function(){openCp({to:[],sub:'',body:''})};
+/* ---------- drawer ---------- */
+$('#menu').onclick=function(){var dr=$('#dr');
+ var it=[['in','收件箱','inbox'],['star','已加星标','star'],['sent','已发送','send'],['draft','草稿','draft']],it2=[['slow','慢递信','letter'],['arch','归档','arch'],['trash','已删除','trash']];
+ function li(x){var n=x[0]==='in'?D.m.filter(function(m){return m.box==='in'&&!m.rd&&vis(m)}).length:x[0]==='draft'?D.m.filter(function(m){return m.box==='draft'}).length:x[0]==='slow'?D.slow.filter(function(s){return!s.done}).length:0;return'<button class="fl'+(FD===x[0]?' on':'')+'" data-f="'+x[0]+'">'+I(x[2],20)+'<span>'+x[1]+'</span><em>'+(n||'')+'</em></button>'}
+ $('#drp').innerHTML='<div class="wmk"><svg width="30" height="24" viewBox="0 0 30 24" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M3 21V5l12 9 12-9v16" stroke="#d93025" stroke-width="1.8"/><path d="M3 5h24" stroke="#e8eaed" stroke-width="1"/></svg><b>Gmail</b></div><div class="mi">'+avH(ME)+'<div><strong>'+esc(ME.name)+'</strong><span id="adr" contenteditable="true" spellcheck="false">'+esc(myAddr())+'</span></div></div>'+it.map(li).join('')+'<div class="dv"></div><div class="dsub">更 多</div>'+it2.map(li).join('')+'<div class="dv"></div><button class="fl" id="home">'+I('home',20)+'<span>返回主屏</span></button>';
+ dr.classList.add('on');
+ $('#adr').onblur=function(){var v=this.textContent.trim();S('gm_addr',v);if(!v)this.textContent=myAddr()};
+ $('#adr').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();this.blur()}};
+ $('#drp').onclick=function(e){var b=e.target.closest('[data-f]');if(b){FD=b.dataset.f;if(Q){$('#qx').onclick()}dr.classList.remove('on');render();$('#sc').scrollTop=0}if(e.target.closest('#home'))goBack()}};
+$('#drx').onclick=function(){$('#dr').classList.remove('on')};
+/* ---------- reading ---------- */
+function openRd(m){CUR=m;if(!m.rd){m.rd=1;save()}drawRd();$('#rd').classList.add('on');render()}
+function drawRd(){var m=CUR,el=$('#rd'),s=sender(m),isL=m.kind==='letter'||m.kind==='slow';
+ var who=m.f==='me'?'<b>'+esc(ME.name)+'<small>我</small></b><i>发给 '+esc((m.to||[]).join('、'))+'</i>':'<b>'+esc(m.self?'过去的我':m.f.n)+'<small>'+fmt(m.t)+'</small></b><i>'+esc(m.f.a)+' · 发给 我</i>';
+ var body=isL?'<div class="paper"><div class="pm">'+(m.kind==='slow'?'慢递<br>'+dstr(m.sentAt||m.t).slice(2):'寄 自<br>'+esc(String(s.name).slice(0,4)))+'</div>'+(m.kind==='slow'?'<div class="meta">写于 '+dstr(m.sentAt)+' · 送达于 '+dstr(m.t)+'</div>':'')+'<div class="bd">'+esc(m.body)+'</div>'+'</div>':'<div class="bd">'+esc(m.body)+'</div>';
+ var bill='';if(m.bill){if(m.bill.paid)bill='<div class="bill"><div class="paid">'+I('check',18)+'已于 '+full(m.bill.paidAt)+' 缴清 ¥'+m.bill.amt.toFixed(2)+'<br>'+esc(m.bill.srcName||'')+'</div></div>';else{var ss=paySrcs();bill='<div class="bill"><div class="l">本期应缴</div><div class="n"><small>¥</small>'+m.bill.amt.toFixed(2)+'</div><div class="srcs" id="srcs">'+ss.map(function(x,i){return'<button class="src'+(i===0?' on':'')+'" data-s="'+x.id+'"><span>'+esc(x.name)+'</span><i>可用 ¥'+(+x.bal).toFixed(2)+'</i></button>'}).join('')+'</div><button class="pbtn" id="pay">确认缴费</button></div>'}}
+ var tr=m.box==='trash';
+ el.innerHTML='<div class="hd"><button class="ib" id="rx">'+I('back',21)+'</button><span class="sp"></span>'+(tr?'':'<button class="ib" id="ra" title="归档">'+(m.box==='arch'?I('inbox'):I('arch'))+'</button>')+'<button class="ib" id="rdl">'+I('trash')+'</button><button class="ib" id="ru">'+I('unread')+'</button><button class="ib'+(m.st?' on':'')+'" id="rs">'+I('star')+'</button></div><div class="scr"><div class="rdw"><div class="rsj">'+esc(m.sub||'（无主题）')+'<span class="tag">'+(m.box==='in'?{pri:'主要',soc:'社交',pro:'推广'}[m.cat]:FN[m.box])+'</span></div><div class="snd">'+avOf(m)+'<div class="tx">'+who+'</div></div>'+body+bill+'<div class="hint" style="padding:22px 0 0">'+full(m.t)+'</div></div></div>'+(tr?'<div class="rbar"><button id="rest">'+I('inbox',18)+'移回收件箱</button></div>':'<div class="rbar"><button id="rr">'+I('reply',18)+'回复</button>'+(m.ch&&m.f!=='me'?'<button id="rl">'+I('letter',18)+'请 TA 写长信</button>':'')+'</div>');
+ $('#rx').onclick=function(){el.classList.remove('on');CUR=null;render()};
+ var ra=$('#ra');if(ra)ra.onclick=function(){m.box=m.box==='arch'?'in':'arch';save();toast(m.box==='arch'?'已归档':'已移回收件箱');$('#rx').onclick()};
+ $('#rdl').onclick=function(){if(m.box==='trash'){if(this.dataset.c){D.m=D.m.filter(function(x){return x!==m});save();toast('已彻底删除');$('#rx').onclick()}else{this.dataset.c=1;this.style.color='#d93025';toast('再点一次彻底删除')}return}m.pbox=m.box;m.box='trash';save();toast('已移至已删除');$('#rx').onclick()};
+ $('#ru').onclick=function(){m.rd=0;save();toast('已标为未读');$('#rx').onclick()};
+ $('#rs').onclick=function(){m.st=m.st?0:1;save();this.classList.toggle('on',!!m.st)};
+ var rest=$('#rest');if(rest)rest.onclick=function(){m.box=(m.pbox&&m.pbox!=='trash')?m.pbox:'in';save();toast('已恢复');$('#rx').onclick()};
+ var rr=$('#rr');if(rr)rr.onclick=function(){var to=m.f==='me'?(m.to||[]).filter(chBy):(m.ch&&chBy(m.ch)?[m.ch]:[]);if(m.f!=='me'&&!m.ch&&!m.self)toast('这是一封系统邮件，回复不会有人回信');openCp({to:to,sub:/^Re[:：]/i.test(m.sub||'')?m.sub:'Re: '+(m.sub||''),body:'',re:m.id})};
+ var rl=$('#rl');if(rl)rl.onclick=function(){var c=chBy(m.ch);if(c)askLetter(c,rl)};
+ var sr=$('#srcs');if(sr){var SEL=paySrcs()[0].id;sr.onclick=function(e){var b=e.target.closest('[data-s]');if(!b)return;SEL=b.dataset.s;$$('#srcs .src').forEach(function(x){x.classList.toggle('on',x===b)})};
+  $('#pay').onclick=function(){var src=paySrcs().filter(function(x){return x.id===SEL})[0];if(!payMove(SEL,-m.bill.amt,m.sub.split('·')[0].trim()||'账单缴费','其他',m.f.n,'Gmail 账单'))return toast('余额不足，换一个付款方式');m.bill.paid=1;m.bill.paidAt=Date.now();m.bill.srcName=src?src.name:'';save();toast('缴费成功');drawRd()}}
+}
+/* ---------- compose ---------- */
+function whoRow(sel,self){if(!CH.length&&!self)return'<div class="hint">通讯录里还没有角色，先去微信添加吧。</div>';return'<div class="who" id="who">'+(self?'<button data-w="__self" class="'+(sel.indexOf('__self')>-1?'on':'')+'"><span class="av slf"><b>我</b></span><span>未来的我</span></button>':'')+CH.map(function(c){return'<button data-w="'+esc(c.name)+'" class="'+(sel.indexOf(c.name)>-1?'on':'')+'">'+avH(c)+'<span>'+esc(c.name)+'</span></button>'}).join('')+'</div>'}
+function chip(n){var c=chBy(n);return'<span class="chip">'+avH(c||{name:n})+esc(n)+'</span>'}
+function openCp(o){CP=o;var el=$('#cp');
+ el.innerHTML='<div class="hd"><button class="ib" id="cx">'+I('x',21)+'</button><span class="ttl">写邮件</span><button class="sendb" id="cs">'+I('send',17)+'发送</button></div><div class="scr"><div class="cf"><label>发件人</label><span class="me">'+esc(myAddr())+'</span></div><div class="cf"><label>收件人</label><div class="chips" id="chs"></div></div>'+whoRow(CP.to)+'<div class="cf"><label>主题</label><input id="csj" placeholder="主题" value="'+esc(CP.sub)+'"></div><textarea class="ta" id="cbd" placeholder="写点什么……">'+esc(CP.body)+'</textarea></div>';
+ function chs(){$('#chs').innerHTML=CP.to.length?CP.to.map(chip).join(''):'<span class="ph">在下方选择收件人</span>'}chs();
+ var w=$('#who');if(w)w.onclick=function(e){var b=e.target.closest('[data-w]');if(!b)return;var n=b.dataset.w,i=CP.to.indexOf(n);if(i>-1)CP.to.splice(i,1);else CP.to.push(n);b.classList.toggle('on',i<0);chs()};
+ $('#csj').oninput=function(){CP.sub=this.value};$('#cbd').oninput=function(){CP.body=this.value};
+ $('#cx').onclick=function(){var has=CP.to.length||CP.sub.trim()||CP.body.trim();if(CP.id){var d=byId(CP.id);if(has&&d){d.to=CP.to;d.sub=CP.sub;d.body=CP.body;d.t=Date.now()}else D.m=D.m.filter(function(x){return x.id!==CP.id})}else if(has){P({f:'me',box:'draft',to:CP.to,sub:CP.sub,body:CP.body,rd:1,re:CP.re})}if(has)toast('已存为草稿');save();el.classList.remove('on');CP=null;render()};
+ $('#cs').onclick=function(){if(!CP.to.length)return toast('选一位收件人');if(!CP.sub.trim()&&!CP.body.trim())return toast('写点内容再发送');if(CP.id)D.m=D.m.filter(function(x){return x.id!==CP.id});
+  var m=P({f:'me',box:'sent',to:CP.to.slice(),sub:CP.sub.trim(),body:CP.body,rd:1});save();el.classList.remove('on');CP=null;
+  if(cfg()){toast('已发送');m.to.forEach(function(n){var c=chBy(n);if(c)reply(c,m)})}else toast('已发送 · '+NO+'，TA 才能回信',2600);
+  if(CUR){$('#rd').classList.remove('on');CUR=null}render()};
+ el.classList.add('on');if(!CP.to.length&&!CH.length)setTimeout(function(){$('#csj').focus()},300)}
+function thread(c){return D.m.filter(function(m){return vis(m)&&m.box!=='draft'&&(m.ch===c.name||(m.f==='me'&&(m.to||[]).indexOf(c.name)>-1))}).sort(function(a,b){return a.t-b.t})}
+function chatCtx(c){try{var r=parent.ctRows().filter(function(x){return x.name===c.name})[0];if(!r)return'';var M=parent.mmMsgs(r.k)||[];return M.slice(-14).map(function(x){return(x[0]==1?ME.name:x[0]==0?c.name:'系统')+'：'+String(x[1]).slice(0,80)}).join('\n')}catch(e){return''}}
+function hist(c,skip){var T=thread(c).filter(function(m){return m!==skip}).slice(-5);return T.length?'你们之前的邮件往来（由旧到新）：\n'+T.map(function(m){return(m.f==='me'?ME.name:c.name)+' 写道《'+(m.sub||'无主题')+'》：'+String(m.body).slice(0,220)}).join('\n'):''}
+function reply(c,m){var cx=chatCtx(c);
+ ai('你是「'+c.name+'」。'+persona(c)+'\n你和「'+ME.name+'」关系亲近。'+(cx?'\n你们最近的微信聊天（参考语气与近况）：\n'+cx:'')+'\n'+hist(c,m)+'\n\n现在 '+ME.name+' 给你发了一封邮件：\n主题：'+(m.sub||'（无主题）')+'\n正文：'+(m.body||'（空）')+'\n\n请以你的身份、人设与说话方式回一封邮件。像真的在写邮件：可以有称呼和落款，口吻贴合人设，有具体细节和情绪，回应对方写的内容，150~400 字，自然分段（用 \\n）。返回 JSON：{"sub":"回信主题（通常是 Re: 原主题，也可以自己改）","body":"正文"}',.95)
+ .then(function(r){var dl=(20+Math.floor(Math.random()*60))*1000;P({f:{n:c.name,a:addr(c.name)},ch:c.name,sub:String(r.sub||('Re: '+(m.sub||''))),body:String(r.body||''),t:Date.now()+dl,due:Date.now()+dl,kind:'char',cat:'pri'});save()})
+ .catch(function(e){toast(c.name+' 的回信没能寄出：'+e.message,2600)})}
+/* ---------- slow letters ---------- */
+var BUSY={};
+function renderSlow(){var on=D.slow.filter(function(s){return!s.done}).sort(function(a,b){return a.due-b.due}),dn=D.slow.filter(function(s){return s.done}).sort(function(a,b){return b.due-a.due});
+ function li(s){var c=s.to==='__self'?null:chBy(s.to);return'<div class="lt">'+(s.to==='__self'?'<span class="av slf" style="background:#fdfbf7;border:1px dashed #d8d0c2"><b style="font-family:var(--serif)">我</b></span>':avH(c||{name:s.to}))+'<div class="tx"><b>'+esc(s.sub||'无题')+'</b><i>写给 '+esc(s.to==='__self'?'未来的我':s.to)+' · 寄出于 '+dstr(s.t)+'</i></div>'+(s.done?'<em class="d">'+dstr(s.due)+' 已送达</em>':'<em>'+left(s.due)+'</em><button class="x" data-act="del" data-i="'+s.id+'">'+I('x',16)+'</button>')+'</div>'}
+ var L=D.m.filter(function(m){return vis(m)&&(m.kind==='letter'||m.kind==='slow')&&m.box!=='trash'}).sort(function(a,b){return b.t-a.t});
+ $('#ls').innerHTML='<div class="sl"><div class="hero"><span class="pm"></span><h3>慢递信</h3><p>写给某个人，或写给未来的自己。<br>信会被好好收着，到了那一天，才出现在收件箱里。</p><button data-act="new">'+I('pen',17)+'写一封慢递信</button></div>'
+ +'<div class="st"><b>TA 的来信</b><span>请 TA 按自己的样子写一封长信</span></div><div class="lw">'+(CH.length?whoRow([SC||'']).replace('id="who"','id="lwho"')+'<button class="ask" data-act="ask" id="askb"'+(SC?'':' disabled')+'>'+I('letter',18)+(SC?'请 '+esc(SC)+' 写一封信给我':'先选一位')+'</button>':'<div class="hint" style="padding:0">通讯录里还没有角色。</div>')+'</div>'
+ +(on.length?'<div class="st"><b>在路上</b><span>'+on.length+' 封</span></div>'+on.map(li).join(''):'')
+ +(L.length?'<div class="st"><b>收到的信</b><span>'+L.length+' 封</span></div>'+L.map(function(m){return'<button class="lt" data-id="'+m.id+'">'+avOf(m)+'<div class="tx"><b>'+(m.rd?'':'<span style="color:var(--rd)">● </span>')+esc(m.sub||'无题')+'</b><i>'+esc(m.self?'过去的我':m.f.n)+' · '+fmt(m.t)+'</i></div></button>'}).join(''):'')
+ +(dn.length?'<div class="st"><b>已送达</b><span></span></div>'+dn.map(li).join(''):'')+'</div>';
+ var lw=$('#lwho');if(lw)lw.onclick=function(e){var b=e.target.closest('[data-w]');if(!b)return;SC=b.dataset.w;render()}}
+function slowAct(a){var k=a.dataset.act;if(k==='new')openSlow();
+ if(k==='del'){if(!a.dataset.c){a.dataset.c=1;a.style.color='#d93025';toast('再点一次撤回这封信');return}D.slow=D.slow.filter(function(s){return s.id!==a.dataset.i});save();render()}
+ if(k==='ask'){var c=chBy(SC);if(c)askLetter(c,a)}}
+function askLetter(c,btn){if(!cfg())return toast(NO,2400);if(BUSY[c.name])return toast('TA 正在写了，别催');BUSY[c.name]=1;var o=btn.innerHTML;btn.disabled=true;btn.innerHTML=LD(c.name+' 正在写信');var cx=chatCtx(c);
+ ai('你是「'+c.name+'」。'+persona(c)+'\n你和「'+ME.name+'」关系亲近。'+(cx?'\n你们最近的微信聊天：\n'+cx:'')+'\n'+hist(c)+'\n\n现在请你主动给 '+ME.name+' 写一封长长的信（像手写信那样）。要完全符合你的人设、身份、说话方式和你们的关系：写最近的生活细节、想说却没当面说出口的话、对 TA 的观察和在意、一些回忆或小秘密，情绪真诚克制，不要空泛煽情。600~1000 字，有称呼、自然分段（用 \\n），结尾落款。返回 JSON：{"sub":"信的标题（有意境，15 字内）","body":"正文"}',1)
+ .then(function(r){P({f:{n:c.name,a:addr(c.name)},ch:c.name,sub:String(r.sub||'给你的信'),body:String(r.body||''),t:Date.now()+12000,due:Date.now()+12000,kind:'letter',cat:'pri'});save();toast('信已寄出，正在路上……')})
+ .catch(function(e){toast(e.message,2600)}).then(function(){BUSY[c.name]=0;if(document.body.contains(btn)){btn.disabled=false;btn.innerHTML=o}})}
+function openSlow(){var el=$('#sw'),O={to:'__self',sub:'',body:'',due:0,q:''};
+ var QK=[['3 分钟后',3*MIN],['明天',DAY],['一周后',7*DAY],['一个月后',30*DAY],['一年后',365*DAY]];
+ el.innerHTML='<div class="hd"><button class="ib" id="sx">'+I('x',21)+'</button><span class="ttl">慢递信</span><button class="sendb ink" id="ss">'+I('send',17)+'封缄寄出</button></div><div class="scr"><div class="cf"><label>写给</label><div class="chips" id="sto"></div></div>'+whoRow(['__self'],1).replace('id="who"','id="swho"')+'<div class="dts" id="dts">'+QK.map(function(q,i){return'<button data-q="'+i+'">'+q[0]+'</button>'}).join('')+'</div><div class="dpk">或指定日期 <input type="date" id="sdt" min="'+new Date(Date.now()+DAY).toISOString().slice(0,10)+'"><b id="sdl">未选择送达日期</b></div><div class="cf"><label>标题</label><input id="ssj" placeholder="给这封信起个名字"></div><textarea class="ta lined" id="sbd" placeholder="见字如面……"></textarea></div>';
+ function sto(){$('#sto').innerHTML=O.to==='__self'?'<span class="chip"><span class="av slf"><b>我</b></span>未来的我</span>':chip(O.to)}sto();
+ function sdl(){$('#sdl').textContent=O.due?'送达：'+full(O.due):'未选择送达日期'}
+ $('#swho').onclick=function(e){var b=e.target.closest('[data-w]');if(!b)return;O.to=b.dataset.w;$$('#swho button').forEach(function(x){x.classList.toggle('on',x===b)});sto()};
+ $('#dts').onclick=function(e){var b=e.target.closest('[data-q]');if(!b)return;var q=QK[+b.dataset.q];O.due=q[1]<DAY?Date.now()+q[1]:new Date(new Date(Date.now()+q[1]).toDateString()).getTime()+9*3600e3;$$('#dts button').forEach(function(x){x.classList.toggle('on',x===b)});$('#sdt').value='';sdl()};
+ $('#sdt').onchange=function(){if(!this.value)return;var p=this.value.split('-');O.due=new Date(+p[0],+p[1]-1,+p[2],9,0).getTime();$$('#dts button').forEach(function(x){x.classList.remove('on')});sdl()};
+ $('#sx').onclick=function(){el.classList.remove('on')};
+ $('#ss').onclick=function(){var sub=$('#ssj').value.trim(),bd=$('#sbd').value;if(!bd.trim())return toast('信还是空的');if(!O.due)return toast('选一个送达日期');if(O.due<=Date.now())return toast('送达日期要在未来');
+  D.slow.unshift({id:uid(),to:O.to,sub:sub||'一封慢递信',body:bd,t:Date.now(),due:O.due,done:0});save();el.classList.remove('on');toast('已封缄，'+left(O.due));render()};
+ el.classList.add('on')}
+function deliver(){var ch=0,now=Date.now();D.slow.forEach(function(s){if(s.done||s.due>now)return;s.done=1;ch=1;
+  if(s.to==='__self')P({f:{n:'过去的我',a:myAddr()},self:1,sub:s.sub,body:s.body,t:s.due,due:s.due,sentAt:s.t,kind:'slow',cat:'pri'});else s.need=1});
+ D.slow.forEach(function(s){if(!s.need||!cfg()||BUSY['s'+s.id])return;var c=chBy(s.to);if(!c){s.need=0;return}BUSY['s'+s.id]=1;
+  ai('你是「'+c.name+'」。'+persona(c)+'\n'+ME.name+' 在 '+dstr(s.t)+' 给你写了一封「慢递信」，指定今天（'+dstr(s.due)+'）才送到你手里。\n标题：'+s.sub+'\n正文：'+s.body+'\n\n你刚读完。请以你的人设和口吻给 TA 回一封信：先说收到这封隔了些时间才到的信的感受，再认真回应信里的内容，写写这段时间你的变化。300~700 字，自然分段（用 \\n），结尾落款。返回 JSON：{"sub":"回信标题","body":"正文"}',.95)
+  .then(function(r){s.need=0;P({f:{n:c.name,a:addr(c.name)},ch:c.name,sub:String(r.sub||'回信：'+s.sub),body:String(r.body||''),t:Date.now()+20000,due:Date.now()+20000,kind:'letter',cat:'pri'});save();toast(c.name+' 收到了你的慢递信')})
+  .catch(function(){}).then(function(){BUSY['s'+s.id]=0})});
+ if(ch){save();if(!CP)render()}}
+function tick(){deliver();var nw=D.m.filter(function(m){return m.due&&!m.ntf&&m.due<=Date.now()});if(nw.length){nw.forEach(function(m){m.ntf=1});save();toast('新邮件 · '+(nw[0].self?'来自过去的我':nw[0].f.n)+(nw[0].kind==='slow'?'（慢递信）':''));if(!$('#cp').classList.contains('on')&&!$('#sw').classList.contains('on'))render()}}
+render();tick();setInterval(tick,3000);
+})();
+</script>
+</body></html>

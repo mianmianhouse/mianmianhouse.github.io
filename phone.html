@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f7f6f3"><title>电话</title>
+<style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{-webkit-font-smoothing:antialiased;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif}
+button,input,textarea{font:inherit;color:inherit;background:none;border:0;outline:0;-webkit-appearance:none}
+input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
+img{display:block}
+i,em{font-style:normal}
+.av{display:inline-grid;place-items:center;border-radius:50%;overflow:hidden;background:#e9e7e3;flex:none;width:32px;height:32px;vertical-align:middle}
+.av img{width:100%;height:100%;object-fit:cover}
+.av b{font-weight:500;font-size:13px;color:#77736b}
+.ld{display:inline-flex;gap:4px;vertical-align:middle}.ld i{width:5px;height:5px;border-radius:50%;background:currentColor;animation:lp 1.2s infinite}.ld i:nth-child(2){animation-delay:.2s}.ld i:nth-child(3){animation-delay:.4s}
+@keyframes lp{50%{opacity:.2}}
+#toast{position:fixed;left:50%;top:46%;transform:translate(-50%,6px);background:rgba(20,20,20,.92);color:#fff;font-size:13px;padding:9px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:all .22s;z-index:999;max-width:80vw;text-align:center;line-height:1.5}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;animation:shin .32s cubic-bezier(.2,.8,.2,1)}
+.sheet.on{display:flex}
+@keyframes shin{from{transform:translateY(24px);opacity:0}}
+.scr{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pb{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+
+:root{--bg:#f7f6f3;--cd:#fff;--ink:#141414;--mu:#8e8c87;--ln:#ebe9e4;--gr:#2fb15c;--rd:#e2483c;--se:"Songti SC","Noto Serif CJK SC",Georgia,serif}
+body{background:var(--bg);color:var(--ink);font-size:15px}
+.main{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.hd{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;flex:none}
+.hd .hr{display:flex;align-items:center;gap:2px}
+.ib{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;flex:none}
+.ib:active{background:#ecebe6}
+.tl{height:42px;padding:0 12px;font-size:15px;color:var(--ink)}
+.lt{font-size:33px;font-weight:700;letter-spacing:.2px;padding:0 20px 14px;line-height:1.15}
+.lt small{display:block;font-size:12px;font-weight:400;color:var(--mu);letter-spacing:2px;margin-bottom:4px;font-family:var(--se)}
+#view{padding-bottom:24px}
+.tabs{flex:none;display:flex;border-top:1px solid var(--ln);background:var(--bg);padding:4px 4px env(safe-area-inset-bottom)}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;color:#b3b1ab;position:relative;height:52px;letter-spacing:.3px}
+.tabs button.on{color:var(--ink)}
+.bd{position:absolute;top:3px;left:calc(50% + 5px);min-width:17px;height:17px;border-radius:9px;background:var(--rd);color:#fff;font-size:10.5px;line-height:17px;padding:0 5px;font-weight:600}
+.grp{margin:0 16px;background:var(--cd);border-radius:18px;padding:0 16px}
+.mh{font-size:12px;color:var(--mu);letter-spacing:1px;margin:24px 22px 8px;display:flex;justify-content:space-between;align-items:center}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln);width:100%;text-align:left}
+.row:last-child{border-bottom:0}
+.row .av{width:42px;height:42px}
+.row .tx{flex:1;min-width:0}
+.row .tx b{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .tx b.miss{color:var(--rd)}
+.row .tx i{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--mu);margin-top:3px;white-space:nowrap;overflow:hidden}
+.row .tx q{display:block;font-family:var(--se);font-size:12.5px;color:#6d6b66;margin-top:6px;line-height:1.55;quotes:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row .wh{font-size:13px;color:var(--mu);flex:none;align-self:flex-start;margin-top:2px}
+.row .inf{width:40px;height:40px;display:grid;place-items:center;flex:none;margin-right:-8px}
+.seg{display:flex;margin:0 16px 14px;background:#ecebe6;border-radius:11px;padding:3px}
+.seg button{flex:1;height:34px;border-radius:9px;font-size:13.5px;color:#55534e}
+.seg button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.empty{text-align:center;color:var(--mu);font-size:13px;padding:40px 20px;line-height:1.9}
+/* favorites */
+.waitc{margin:0 16px 18px;background:var(--ink);color:#f4f2ec;border-radius:20px;padding:18px 18px 18px 20px;display:flex;align-items:center;gap:14px;width:calc(100% - 32px);text-align:left;position:relative;overflow:hidden}
+.waitc:after{content:"";position:absolute;right:-36px;top:-36px;width:130px;height:130px;border-radius:50%;border:1px solid rgba(255,255,255,.1)}
+.waitc:before{content:"";position:absolute;right:-6px;top:-66px;width:130px;height:130px;border-radius:50%;border:1px solid rgba(255,255,255,.07)}
+.waitc .tx{flex:1}
+.waitc b{display:block;font-size:16px;font-weight:600}
+.waitc .tx>i{display:block;font-size:12px;opacity:.6;margin-top:4px;min-height:16px}
+.waitc .go{width:44px;height:44px;border-radius:50%;background:var(--gr);display:grid;place-items:center;flex:none}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 8px;padding:4px 16px}
+.ft{display:flex;flex-direction:column;align-items:center;gap:8px;position:relative}
+.ft .av{width:78px;height:78px}
+.ft .av b{font-size:26px;font-weight:300;font-family:var(--se)}
+.ft span{font-size:13.5px;font-weight:500;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ft em{font-size:11px;color:var(--mu);margin-top:-5px}
+.ft .rm{position:absolute;top:-2px;left:calc(50% - 42px);width:24px;height:24px;border-radius:50%;background:var(--rd);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px var(--bg)}
+.ft.add .av{background:none;border:1px dashed #c9c6bf}
+.pick{display:flex;gap:14px;overflow-x:auto;padding:8px 18px 4px;scrollbar-width:none}
+.pick::-webkit-scrollbar{display:none}
+.pick button{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:#55534e;width:58px}
+.pick .av{width:50px;height:50px}
+.pick button.on .av{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
+/* contacts */
+.srch{margin:0 16px 14px;height:38px;border-radius:11px;background:#ecebe6;display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--mu)}
+.srch input{flex:1;height:100%;font-size:15px;color:var(--ink)}
+.srch input::placeholder{color:#a19f99}
+.mecard{display:flex;align-items:center;gap:14px;margin:0 16px 8px;padding:14px 16px;background:var(--cd);border-radius:18px}
+.mecard .av{width:58px;height:58px}
+.mecard b{font-size:18px;font-weight:600;display:block}
+.mecard i{font-size:12px;color:var(--mu);display:block;margin-top:3px}
+/* keypad */
+.kp{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 14px}
+.num{height:64px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:300;letter-spacing:1px;padding:0 24px;white-space:nowrap;overflow:hidden;max-width:100%}
+.sug{height:30px;font-size:13.5px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.sug .av{width:22px;height:22px}.sug .av b{font-size:10px}
+.sug em{color:var(--mu)}
+.keys{display:grid;grid-template-columns:repeat(3,78px);gap:16px 26px;margin-top:14px}
+.key{width:78px;height:78px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #ebe9e4 inset,0 1px 2px rgba(0,0,0,.03);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .12s}
+.key:active{background:#e6e4de}
+.key b{font-size:33px;font-weight:300;line-height:1;font-family:-apple-system,"Helvetica Neue",sans-serif}
+.key i{font-size:9px;letter-spacing:2.4px;color:#8e8c87;margin-top:3px;height:10px;font-weight:600}
+.key.s b{font-size:30px;margin-top:6px}
+.kc{width:78px;height:78px;border-radius:50%;background:var(--gr);display:grid;place-items:center;box-shadow:0 6px 18px -8px rgba(47,177,92,.7)}
+.kc:active{filter:brightness(.92)}
+.kd{width:78px;height:78px;display:grid;place-items:center}
+/* voicemail */
+.vm{padding:14px 0;border-bottom:1px solid var(--ln)}
+.vm:last-child{border-bottom:0}
+.vm .h{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.vm .h .av{width:42px;height:42px}
+.vm .dot{width:8px;height:8px;border-radius:50%;background:#2a6be0;flex:none;margin-left:-4px}
+.vm .h .tx{flex:1;min-width:0}
+.vm .h b{display:block;font-size:16px;font-weight:600}
+.vm .h i{display:block;font-size:12.5px;color:var(--mu);margin-top:3px}
+.vm .h em{font-size:13px;color:var(--mu)}
+.vm .bd2{display:none;padding:12px 0 2px 54px}
+.vm.op .bd2{display:block}
+.pl{display:flex;align-items:center;gap:12px}
+.pl .pb{width:38px;height:38px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
+.pl .tr{flex:1;height:3px;background:#e7e5df;border-radius:2px;overflow:hidden}
+.pl .tr i{display:block;height:100%;width:0;background:var(--ink)}
+.pl span{font-size:12px;color:var(--mu);font-variant-numeric:tabular-nums;width:36px;text-align:right}
+.trs{font-family:var(--se);font-size:14px;line-height:1.85;color:#3a3935;margin-top:12px;background:var(--bg);border-radius:4px 14px 14px 14px;padding:12px 14px}
+.trs small{display:block;font-family:-apple-system,"PingFang SC",sans-serif;font-size:10.5px;color:var(--mu);letter-spacing:1px;margin-bottom:4px}
+.acts{display:flex;gap:8px;margin-top:12px}
+.acts button{flex:1;height:40px;border-radius:20px;border:1px solid var(--ln);font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:6px}
+.acts button.k{background:var(--ink);color:#f7f6f3;border-color:var(--ink)}
+.acts button.r{color:var(--rd)}
+/* sheet */
+.sh{background:var(--bg);padding-top:env(safe-area-inset-top)}
+.sh .shd{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;flex:none}
+.prof{text-align:center;padding:4px 20px 18px}
+.prof .av{width:104px;height:104px}
+.prof .av b{font-size:38px;font-weight:300;font-family:var(--se)}
+.prof h2{font-size:27px;font-weight:600;margin-top:14px;letter-spacing:.3px}
+.prof p{font-size:13px;color:var(--mu);margin-top:5px;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.qa{display:flex;gap:10px;margin:0 16px}
+.qa button{flex:1;background:var(--cd);border-radius:16px;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#3b3a36}
+.qa button.on{color:var(--gr)}
+.card{margin:12px 16px 0;background:var(--cd);border-radius:18px;padding:16px}
+.card h4{font-size:12px;color:var(--mu);font-weight:500;letter-spacing:1px;margin-bottom:8px}
+.card p.d{font-size:14px;line-height:1.75;color:#3a3935}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{height:34px;padding:0 16px;border-radius:17px;border:1px solid var(--ln);font-size:13.5px}
+.chips button.on{background:var(--ink);color:#f7f6f3;border-color:var(--ink)}
+.sumc{margin:12px 16px 0;background:var(--cd);border-radius:18px;padding:20px 20px 18px;position:relative}
+.sumc small{font-size:11px;color:var(--mu);letter-spacing:2px}
+.sumc h3{font-family:var(--se);font-size:21px;font-weight:600;margin-top:6px}
+.sumc p{font-family:var(--se);font-size:14.5px;line-height:1.9;color:#3a3935;margin-top:10px}
+.sumc .md{display:inline-block;font-size:11px;border:1px solid var(--ln);border-radius:10px;padding:2px 9px;margin-top:12px;color:#6d6b66}
+.ts{font-size:14px;line-height:1.7}
+.ts div{margin-top:8px;display:flex;gap:8px}
+.ts div span{flex:none;font-size:11.5px;color:var(--mu);width:44px;text-align:right;padding-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ts div p{flex:1}
+.ts div.me p{color:#6d6b66}
+.sr{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--ln);font-size:15px;gap:12px}
+.sr:last-child{border-bottom:0}
+.sr i{display:block;font-size:12px;color:var(--mu);margin-top:3px}
+.sw{width:51px;height:31px;border-radius:16px;background:#e3e1db;position:relative;transition:background .2s;flex:none}
+.sw:after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.15);transition:transform .2s}
+.sw.on{background:var(--gr)}.sw.on:after{transform:translateX(20px)}
+.tip{font-size:12px;color:var(--mu);padding:14px 24px;line-height:1.8;text-align:center}
+.del{display:block;width:calc(100% - 32px);margin:18px 16px 0;height:48px;border-radius:16px;background:var(--cd);color:var(--rd);font-size:15px}
+/* call screen */
+.call{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;background:#0d0e0f;color:#f3f2ee;overflow:hidden}
+.call.on{display:flex;animation:cin .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes cin{from{opacity:0;transform:scale(1.04)}}
+.cbg{position:absolute;inset:-40px;z-index:0;opacity:.42}
+.cbg img{width:100%;height:100%;object-fit:cover;filter:blur(38px) saturate(.8)}
+.cbg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,14,15,.25),rgba(13,14,15,.9) 70%)}
+.cw{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;min-height:0;padding-top:env(safe-area-inset-top)}
+.ctop{display:flex;justify-content:space-between;align-items:center;height:48px;padding:0 10px;flex:none}
+.vp{height:32px;padding:0 13px;border-radius:16px;border:1px solid rgba(255,255,255,.18);font-size:12.5px;color:rgba(255,255,255,.85);display:flex;align-items:center;gap:6px}
+.cinf{text-align:center;flex:none;padding-top:4px}
+.cinf .av{width:92px;height:92px;background:#2a2b2d}
+.cinf .av b{color:#cfcdc6;font-size:34px;font-weight:300;font-family:var(--se)}
+.cav{display:inline-block;position:relative;border-radius:50%}
+.cav:before,.cav:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);opacity:0}
+.cav.talk:before{animation:pulse 1.6s infinite}
+.cav.talk:after{animation:pulse 1.6s .8s infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
+.cinf h2{font-size:30px;font-weight:500;margin-top:16px;letter-spacing:.5px}
+.cinf p{font-size:14px;color:rgba(255,255,255,.6);margin-top:6px;font-variant-numeric:tabular-nums;letter-spacing:1px;min-height:20px}
+.subs{flex:1;overflow-y:auto;padding:20px 28px 10px;display:flex;flex-direction:column;gap:12px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%);mask-image:linear-gradient(180deg,transparent,#000 22%)}
+.subs .sp{flex:1}
+.ln{font-size:15px;line-height:1.65;color:rgba(255,255,255,.42);transition:color .4s,font-size .3s}
+.ln.c{text-align:center;font-family:var(--se)}
+.ln.c.now{color:#fbfaf6;font-size:19px;line-height:1.7}
+.ln.me{text-align:center;font-size:13px;color:rgba(255,255,255,.4)}
+.ln.me:before{content:"你 · "}
+.ln.sys{text-align:center;font-size:12px;letter-spacing:1px;color:rgba(255,255,255,.35)}
+.cctl{display:flex;justify-content:center;align-items:flex-start;gap:34px;padding:14px 0 8px;flex:none}
+.cb{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11.5px;color:rgba(255,255,255,.75)}
+.cb i{width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.13);display:grid;place-items:center;transition:background .2s}
+.cb.on i{background:#f3f2ee}
+.cb.end i{width:70px;height:70px;background:var(--rd)}
+.cb.end{margin-top:-4px}
+.cin{display:flex;align-items:center;gap:10px;margin:8px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.1);border-radius:24px;padding:4px 4px 4px 16px;flex:none}
+.cin input{flex:1;height:40px;font-size:15px;color:#fff;min-width:0}
+.cin input::placeholder{color:rgba(255,255,255,.4)}
+.cin button{width:40px;height:40px;border-radius:50%;background:#f3f2ee;display:grid;place-items:center;flex:none}
+.cin button[disabled]{opacity:.3}
+.cend{flex:1;overflow-y:auto;padding:10px 0 calc(24px + env(safe-area-inset-bottom))}
+.cend .sumc{background:#1b1c1e;color:#eeece6}
+.cend .sumc p{color:rgba(238,236,230,.82)}
+.cend .sumc .md{border-color:rgba(255,255,255,.15);color:rgba(255,255,255,.6)}
+.cend .acts{margin:16px 16px 0}
+.cend .acts button{border-color:rgba(255,255,255,.18);color:#eeece6;height:48px;border-radius:24px}
+.cend .acts button.k{background:#f3f2ee;color:#111}
+/* incoming */
+.inc{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;background:#0d0e0f;color:#f3f2ee;overflow:hidden}
+.inc.on{display:flex;animation:cin .4s}
+.inc .cinf{margin-top:8vh}
+.inc .cinf .av{width:118px;height:118px}
+.inc .cinf h2{font-size:34px}
+.inc .sp{flex:1}
+.ia{display:flex;justify-content:space-around;padding:0 30px calc(46px + env(safe-area-inset-bottom))}
+.ia .cb i{width:74px;height:74px}
+.ia .no i{background:var(--rd)}
+.ia .ok i{background:var(--gr);animation:bob 1.4s infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.ia .cb{font-size:13px}
+.rings{position:relative;display:inline-block}
+.rings:before,.rings:after{content:"";position:absolute;inset:-2px;border-radius:50%;border:1px solid rgba(255,255,255,.3);animation:pulse 2.2s infinite}
+.rings:after{animation-delay:1.1s}
+</style></head><body>
+<div class="main">
+ <div class="scr" id="view"></div>
+ <nav class="tabs" id="tabs"></nav>
+</div>
+<div class="sheet sh" id="sh"></div>
+<div class="call" id="call"></div>
+<div class="inc" id="inc"></div>
+<script>var LS=localStorage;
+function $(s){return document.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function g(k){return LS.getItem(k)||''}
+function J(k,d){try{var v=JSON.parse(LS.getItem(k));return v==null?d:v}catch(e){return d}}
+function S(k,v){try{LS.setItem(k,JSON.stringify(v));return true}catch(e){toast('存储空间满了，删掉一些图片试试');return false}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(t,ms){var e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},ms||2000)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function LD(t){return'<span class="ld"><i></i><i></i><i></i></span>'+(t?' '+t:'')}
+function me(){var n=g('st_name')||'我',a=g('st_av');try{var cid=g('me_cur');if(cid){var mi=J('me_ids',[]).filter(function(x){return x.id===cid})[0];if(mi){n=mi.name||n;a=mi.img||a}}}catch(e){}return{name:n,img:a}}
+function chars(){var R=[],seen={};
+ try{if(parent!==window&&parent.ctRows)parent.ctRows().forEach(function(r){if(r&&r.name&&!seen[r.name]){seen[r.name]=1;R.push({name:r.name,img:r.img||'',desc:''})}})}catch(e){}
+ J('wx_extra',[]).forEach(function(c){if(!c||!c.id)return;var nm=g('t_wrx'+c.id+'n')||c.name;var d=c.desc||c.persona||c.setting||'';if(seen[nm]){R.forEach(function(x){if(x.name===nm)x.desc=x.desc||d});return}seen[nm]=1;R.push({name:nm,img:c.img||'',desc:d})});
+ return R}
+function avH(p,cls){return'<span class="av'+(cls?' '+cls:'')+'">'+(p&&p.img?'<img src="'+esc(p.img)+'">':'<b>'+esc(((p&&p.name)||'?').slice(0,1))+'</b>')+'</span>'}
+function cfg(){var u=g('st_api_url').trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,''),k=g('st_api_key').trim();return u&&k?{u:u,k:k,m:g('st_api_model').trim()||'gpt-4o-mini'}:null}
+function aiRaw(messages,temp){var c=cfg();if(!c)return Promise.reject(new Error('先在「设置 › 聊天 API」填好地址、Key 和模型'));
+ return fetch(c.u+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.k},body:JSON.stringify({model:c.m,temperature:temp==null?.9:temp,messages:messages})})
+ .then(function(r){return r.ok?r.json():r.text().then(function(t){var m=t;try{var j=JSON.parse(t);m=(j.error&&(j.error.message||j.error))||t}catch(e){}throw new Error('API 出错（'+r.status+'）'+String(m).slice(0,80))})})
+ .then(function(j){return String(j.choices[0].message.content||'')})}
+function ai(content,temp){return aiRaw([{role:'system',content:'你是内容生成器。只输出合法 JSON，不要解释，不要代码块。'},{role:'user',content:content}],temp).then(function(t){t=t.replace(/```(json)?/gi,'').trim();var a=t.search(/[\[{]/),b=Math.max(t.lastIndexOf('}'),t.lastIndexOf(']'));try{return JSON.parse(t.slice(a,b+1))}catch(e){throw new Error('生成的格式出错了，再试一次')}})}
+function pickImg(max,cb,multi){var i=document.createElement('input');i.type='file';i.accept='image/*';if(multi)i.multiple=true;i.onchange=function(){var fs=[].slice.call(i.files||[]);var out=[];var n=0;if(!fs.length)return;fs.forEach(function(f,k){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);out[k]=c.toDataURL('image/jpeg',.78);if(++n===fs.length)cb(multi?out:out[0])};im.onerror=function(){if(++n===fs.length)cb(multi?out.filter(Boolean):out[0])};im.src=r.result};r.readAsDataURL(f)})};i.click()}
+function ago(t){var d=(Date.now()-t)/1000;if(d<60)return'刚刚';if(d<3600)return Math.floor(d/60)+' 分钟前';if(d<86400)return Math.floor(d/3600)+' 小时前';if(d<86400*7)return Math.floor(d/86400)+' 天前';var x=new Date(t);return(x.getMonth()+1)+'-'+x.getDate()}
+function num(n){n=+n||0;return n>=10000?(n/10000).toFixed(1).replace(/\.0$/,'')+'万':String(n)}
+function persona(c){return c&&c.desc?'人设：'+String(c.desc).slice(0,500):''}
+function goBack(){try{parent.closeApp&&parent.closeApp()}catch(e){}}
+/* 钱包（与支付宝 pay.html 共用 ap_data） */
+function wallet(){var A=J('ap_data',null);if(!A){A={bal:8888,hide:0,bills:[],qin:[],jars:[]}}if(!A.cards)A.cards=[{id:'c1',bank:'招商银行',type:'储蓄卡',last4:'8866',bal:52000}];return A}
+function walletSave(A){A.bills=(A.bills||[]).slice(0,400);return S('ap_data',A)}
+function paySrcs(){var A=wallet();return[{id:'bal',name:'账户余额',bal:A.bal}].concat(A.cards.map(function(c){return{id:c.id,name:c.bank+c.type+'（'+c.last4+'）',bal:c.bal}}))}
+/* amt>0 收入, amt<0 支出；src 为 'bal' 或卡 id；返回 false 表示余额不足 */
+function payMove(src,amt,title,cat,who,note){var A=wallet();amt=+(+amt).toFixed(2);var acc=src&&src!=='bal'?A.cards.filter(function(c){return c.id===src})[0]:null;var cur=acc?acc.bal:A.bal;if(amt<0&&cur+amt<0)return false;if(acc)acc.bal=+(acc.bal+amt).toFixed(2);else A.bal=+(A.bal+amt).toFixed(2);A.bills.unshift({id:uid(),t:Date.now(),title:title,amt:amt,cat:cat||'其他',who:who||'',note:(note||'')+(acc?(note?' · ':'')+acc.bank+'('+acc.last4+')':''),src:src||'bal'});walletSave(A);return true}
+
+(function(){
+var ME=me(),CH=chars();
+if(!CH.length)CH=[
+ {name:'沈既白',img:'',desc:'28 岁，建筑设计师。话少、温柔、克制，嘴硬心软，习惯叫对方「小朋友」，加班到很晚也会记得打电话。'},
+ {name:'陆以安',img:'',desc:'24 岁，乐队主唱。热烈直白，黏人爱撒娇，说话带笑，一天不联系就会委屈。'},
+ {name:'程述',img:'',desc:'31 岁，外科医生。冷静、理性、作息混乱，关心人的方式是叮嘱和说教，偶尔会突然温柔。'}];
+function chBy(n){return CH.filter(function(c){return c.name===n})[0]||{name:n,img:'',desc:''}}
+function isCh(n){return CH.some(function(c){return c.name===n})}
+var SET=J('ph2_set',{});if(SET.tts==null)SET.tts=1;if(!SET.rate)SET.rate=1;if(SET.freq==null)SET.freq=1;if(!SET.def)SET.def='m';if(!SET.vg)SET.vg={};
+function saveSet(){S('ph2_set',SET)}
+var LOG=J('ph2_log',null),VM=J('ph2_vm',null),FAV=J('ph2_fav',null);
+var H=3600e3,now0=Date.now();
+if(!LOG){var a=CH[0].name,b=(CH[1]||CH[0]).name,c3=(CH[2]||CH[0]).name;LOG=[
+ {id:uid(),name:a,dir:'out',t:now0-1.6*H,dur:437,title:'加班的夜里',sum:'你打给 TA 时，TA 还在工作室改图。TA 说今天的方案被推翻了两次，声音有点哑，却一直问你吃饭没有。挂断前 TA 说，周末想带你去看那座新开的美术馆。',mood:'温柔',lines:[['c','喂，还没睡？'],['me','在等你下班呀'],['c','……傻不傻。我这边还有一会儿，你先吃点东西。'],['me','你吃了吗'],['c','吃了。……好吧，没吃。等下就吃，别念我。']]},
+ {id:uid(),name:b,dir:'miss',t:now0-5*H,dur:0,lines:[],seen:1},
+ {id:uid(),name:c3,dir:'in',t:now0-27*H,dur:192,title:'一句叮嘱',sum:'TA 刚下手术，打来只为了确认你有没有按时吃药。语气还是很严肃，说到最后却轻轻笑了一下，让你早点睡。',mood:'安心',lines:[['c','药吃了吗？'],['me','吃了吃了'],['c','嗯。那就好。……早点睡，别熬夜。']]}];}
+if(!VM)VM=[{id:uid(),name:(CH[1]||CH[0]).name,t:now0-5*H+60e3,read:0,text:'喂？怎么不接我电话呀……我今天排练完了，路过你楼下那家面包店，买了你上次说好吃的那个。明天给你带过去，记得想我。'}];
+if(!FAV)FAV=CH.slice(0,Math.min(3,CH.length)).map(function(c){return c.name});
+function save(){S('ph2_log',LOG.slice(0,200));S('ph2_vm',VM.slice(0,60));S('ph2_fav',FAV)}
+save();
+var TAB=g('ph2_tab')||'rec',RF='all',FEDIT=false,FADD=false,NUM='',QS='',WAIT=null,CALL=null,RING=null;
+/* ---------- utils ---------- */
+function pad(n){return(n<10?'0':'')+n}
+function hm(t){var d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())}
+var WK=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+function day0(t){var d=new Date(t);d.setHours(0,0,0,0);return d.getTime()}
+function when(t){var dd=Math.round((day0(Date.now())-day0(t))/864e5);if(dd<=0)return hm(t);if(dd===1)return'昨天';if(dd<7)return WK[new Date(t).getDay()];var d=new Date(t);return(d.getMonth()+1)+'/'+d.getDate()}
+function full(t){var d=new Date(t);return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 '+WK[d.getDay()]+' '+hm(t)}
+function mmss(s){s=Math.max(0,Math.round(s));return s>=3600?Math.floor(s/3600)+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60):pad(Math.floor(s/60))+':'+pad(s%60)}
+function durCN(s){s=Math.round(s);if(s<60)return s+'秒';var m=Math.floor(s/60);return m>=60?Math.floor(m/60)+'小时'+(m%60)+'分钟':m+'分钟'+(s%60?(s%60)+'秒':'')}
+function hs(s){var h=7;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function pnum(n){var h=hs(n),p=['138','139','158','186','177','135','189'][h%7],r=String(1e8+(h*7919)%1e8).slice(1);return p+' '+r.slice(0,4)+' '+r.slice(4)}
+function fmtNum(s){if(/^1\d{10}$/.test(s))return s.slice(0,3)+' '+s.slice(3,7)+' '+s.slice(7);if(s.length>7&&/^\d+$/.test(s))return s.slice(0,3)+' '+s.slice(3,7)+' '+s.slice(7);return s}
+function nowStr(){var d=new Date();return(d.getMonth()+1)+'月'+d.getDate()+'日 '+WK[d.getDay()]+' '+hm(Date.now())}
+function clean(t,n){t=String(t||'').replace(/[（(][^）)]{0,40}[）)]/g,'').replace(/\*[^*]{0,40}\*/g,'').replace(/【[^】]*】/g,'').trim();if(n&&t.indexOf(n+'：')===0)t=t.slice(n.length+1);if(n&&t.indexOf(n+':')===0)t=t.slice(n.length+1);return t.replace(/^["“「]|["”」]$/g,'').trim().slice(0,220)}
+function noApi(){toast('先在设置里填好聊天 API',2400)}
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+/* ---------- icons ---------- */
+var P={
+ back:'<path d="M15 4l-8 8 8 8"/>',
+ star:'<path d="M12 3.6l2.55 5.2 5.75.85-4.15 4.05.98 5.72L12 16.72l-5.13 2.7.98-5.72L3.7 9.65l5.75-.85z"/>',
+ clock:'<circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2"/>',
+ user:'<circle cx="12" cy="8.2" r="3.7"/><path d="M4.6 20.2c1.2-3.9 4.2-5.6 7.4-5.6s6.2 1.7 7.4 5.6"/>',
+ pad:'<circle cx="6" cy="5" r="1.5"/><circle cx="12" cy="5" r="1.5"/><circle cx="18" cy="5" r="1.5"/><circle cx="6" cy="11" r="1.5"/><circle cx="12" cy="11" r="1.5"/><circle cx="18" cy="11" r="1.5"/><circle cx="6" cy="17" r="1.5"/><circle cx="12" cy="17" r="1.5"/><circle cx="18" cy="17" r="1.5"/><circle cx="12" cy="22" r="1.1"/>',
+ vm:'<circle cx="6.5" cy="12" r="3.6"/><circle cx="17.5" cy="12" r="3.6"/><path d="M6.5 15.6h11"/>',
+ phone:'<path d="M5.2 3.8h3.3l1.7 4.4-2.2 1.4a11.2 11.2 0 0 0 6.4 6.4l1.4-2.2 4.4 1.7v3.3a1.6 1.6 0 0 1-1.7 1.6A16.6 16.6 0 0 1 3.6 5.5a1.6 1.6 0 0 1 1.6-1.7z"/>',
+ info:'<circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.2M12 7.7v.2"/>',
+ mic:'<path d="M12 3.4a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3zM5.6 11a6.4 6.4 0 0 0 12.8 0M12 17.4v3.2"/><path d="M4 4l16 16"/>',
+ spk:'<path d="M4 9.4h3.4L12 5.6v12.8l-4.6-3.8H4z"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6M17.9 6.6a7.6 7.6 0 0 1 0 10.8"/>',
+ wave:'<path d="M4 10v4M8 7v10M12 4.5v15M16 7v10M20 10v4"/>',
+ send:'<path d="M12 19V5.5M6.2 11l5.8-5.8 5.8 5.8"/>',
+ bs:'<path d="M9 5.5h11v13H9l-6-6.5z"/><path d="M12.3 9.3l5 5M17.3 9.3l-5 5"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ minus:'<path d="M6 12h12"/>',
+ set:'<path d="M4 7h9.5M18.5 7H20M4 17h3.5M12.5 17H20"/><circle cx="16" cy="7" r="2.3"/><circle cx="10" cy="17" r="2.3"/>',
+ srch:'<circle cx="11" cy="11" r="6.4"/><path d="M20 20l-4.4-4.4"/>',
+ out:'<path d="M7 17L17 7M9.5 7H17v7.5"/>',
+ inn:'<path d="M17 7L7 17M14.5 17H7V9.5"/>',
+ bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5a2.2 2.2 0 0 0 4 0"/>',
+ chev:'<path d="M9 5l7 7-7 7"/>'};
+function ic(n,s,c,w,f){return'<svg width="'+(s||22)+'" height="'+(s||22)+'" viewBox="0 0 24 24" fill="'+(f?(c||'#141414'):'none')+'" stroke="'+(f?'none':(c||'#141414'))+'" stroke-width="'+(w||1.6)+'" stroke-linecap="round" stroke-linejoin="round">'+P[n]+'</svg>'}
+function hang_ic(s,c){return'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" style="transform:rotate(135deg)" fill="'+c+'">'+P.phone+'</svg>'}
+var PLAY='<svg width="14" height="14" viewBox="0 0 24 24" fill="#f7f6f3"><path d="M7 4.5v15l12.5-7.5z"/></svg>',PAUSE='<svg width="14" height="14" viewBox="0 0 24 24" fill="#f7f6f3"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+/* ---------- audio ---------- */
+var AC=null;
+function actx(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')try{AC.resume()}catch(e){}return AC}
+function tone(fs,dur,vol){var a=actx();if(!a)return;try{var gn=a.createGain(),t=a.currentTime;gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(vol||.05,t+.02);gn.gain.setValueAtTime(vol||.05,t+dur-.04);gn.gain.linearRampToValueAtTime(0,t+dur);gn.connect(a.destination);fs.forEach(function(f){var o=a.createOscillator();o.type='sine';o.frequency.value=f;o.connect(gn);o.start(t);o.stop(t+dur)})}catch(e){}}
+var DT={'1':[697,1209],'2':[697,1336],'3':[697,1477],'4':[770,1209],'5':[770,1336],'6':[770,1477],'7':[852,1209],'8':[852,1336],'9':[852,1477],'*':[941,1209],'0':[941,1336],'#':[941,1477]};
+var TONE=null;
+function ringback(){stopTone();tone([440,480],1.4,.035);TONE=setInterval(function(){tone([440,480],1.4,.035)},4000)}
+function ringtone(){stopTone();var f=function(){tone([1046],.12,.05);setTimeout(function(){tone([1318],.12,.05)},160);setTimeout(function(){tone([1568],.22,.05)},320);try{navigator.vibrate&&navigator.vibrate([500,300,500])}catch(e){}};f();TONE=setInterval(f,2600)}
+function stopTone(){clearInterval(TONE);TONE=null;try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
+/* ---------- speech ---------- */
+var SY=window.speechSynthesis||null;
+function vg(c){return SET.vg[c.name]||(/她|女孩|女生|姐姐|少女/.test(c.desc||'')?'f':/他|男/.test(c.desc||'')?'m':SET.def)}
+function pickVoice(gd){if(!SY)return null;var vs=SY.getVoices().filter(function(v){return/zh|cmn/i.test(v.lang)});if(!vs.length)return null;var M=/li-?mu|yu-?shu|kang|yunxi|yunyang|yunjian|male|男|han/i,F=/ting|mei-?jia|sin-?ji|xiaoxiao|xiaoyi|huihui|yaoyao|female|女/i;var m=vs.filter(function(v){return gd==='m'?M.test(v.name):F.test(v.name)&&!/male/i.test(v.name.replace(/female/i,''))});return m[0]||vs.filter(function(v){return/zh-?CN|cmn/i.test(v.lang)})[0]||vs[0]}
+if(SY&&SY.onvoiceschanged!==undefined)SY.onvoiceschanged=function(){};
+function speak(text,gd,vol,onS,onE){if(!SY||!SET.tts||gd==='off'){onE&&onE();return null}try{SY.cancel();var u=new SpeechSynthesisUtterance(String(text).replace(/……|…/g,'，'));u.lang='zh-CN';var v=pickVoice(gd);if(v)u.voice=v;var isM=v&&/li-?mu|yu-?shu|kang|yunxi|yunyang|yunjian|male|男|han/i.test(v.name)&&!/female/i.test(v.name);u.pitch=gd==='m'?(isM?.95:.55):1.15;u.rate=SET.rate;u.volume=vol==null?1:vol;u.onstart=function(){onS&&onS()};u.onend=u.onerror=function(){onE&&onE()};SY.speak(u);return u}catch(e){onE&&onE();return null}}
+function hush(){try{SY&&SY.cancel()}catch(e){}}
+/* ---------- context ---------- */
+function wxCtx(c){try{var r=parent.ctRows().filter(function(x){return x.name===c.name})[0];if(!r)return'';var m=parent.mmMsgs(r.k)||[];return m.slice(-8).map(function(x){return(x[0]==1?ME.name:x[0]==0?c.name:'系统')+'：'+String(x[1]||'').slice(0,60)}).join('\n')}catch(e){return''}}
+function pastCtx(c){var L=LOG.filter(function(l){return l.name===c.name&&l.sum}).slice(0,2);return L.length?'你们之前的通话：\n'+L.map(function(l){return'- '+when(l.t)+'：'+l.sum}).join('\n'):''}
+function sysPrompt(c,extra){var w=wxCtx(c),p=pastCtx(c);return'你是「'+c.name+'」，正在和「'+ME.name+'」打电话（语音通话）。'+persona(c)+'\n现在是 '+nowStr()+'。\n'+(extra?extra+'\n':'')+(w?'你们最近的微信聊天：\n'+w+'\n':'')+(p?p+'\n':'')+'规则：只说你在电话里真正说出口的话，口语化，像真人打电话，可以有语气词和停顿（用……）；每次 1~3 句，不超过 60 字；绝对不要写动作、神态、旁白、括号或表情符号；不要替对方说话；始终保持你的人设和你们的关系。'}
+var GREET=['喂？怎么突然打给我。','嗯，我在。','喂——想我了？','刚好想给你打电话，你就打过来了。'];
+var REPLY=['嗯，我在听。','然后呢？你慢慢说。','真的假的……你别逗我。','……我也是。','好，听你的。','那你现在在干嘛？','笑什么，我认真的。','嗯，知道了。早点休息，好不好？'];
+var INCS=[{reason:'想你了',opener:'喂……没什么事，就是想听听你的声音。',voicemail:'是我。打你电话没接，应该在忙吧。没什么要紧事，就是突然很想你。看到了回我一下，好吗？'},
+ {reason:'提醒吃饭',opener:'吃饭了没有？别又说忘了。',voicemail:'……又不接电话。到饭点了，记得好好吃饭，别只喝咖啡。我晚点再打给你。'},
+ {reason:'下雨了',opener:'你那边下雨了吗？出门带伞了没。',voicemail:'喂，是我。天气预报说今晚有雨，出门记得带伞。到家了给我发个消息，我等你。'},
+ {reason:'睡不着',opener:'你睡了吗……我有点睡不着。',voicemail:'睡了吧应该。那就不吵你了……晚安。明天醒了第一个给我打电话，好不好。'}];
+/* ---------- tabs ---------- */
+var TABS=[['fav','个人收藏','star'],['rec','最近通话','clock'],['ct','通讯录','user'],['kp','拨号键盘','pad'],['vm','语音留言','vm']];
+function badges(){return{rec:LOG.filter(function(l){return(l.dir==='miss'||l.dir==='rej')&&!l.seen}).length,vm:VM.filter(function(v){return!v.read}).length}}
+function tabs(){var B=badges();$('#tabs').innerHTML=TABS.map(function(t){var on=TAB===t[0];return'<button data-tab="'+t[0]+'" class="'+(on?'on':'')+'">'+ic(t[2],25,on?'#141414':'#b3b1ab',on?1.8:1.5)+t[1]+(B[t[0]]?'<span class="bd">'+B[t[0]]+'</span>':'')+'</button>'}).join('')}
+$('#tabs').onclick=function(e){var b=e.target.closest('[data-tab]');if(!b)return;TAB=b.dataset.tab;LS.setItem('ph2_tab',TAB);FEDIT=false;FADD=false;render();$('#view').scrollTop=0};
+function hdr(title,right,sub){return'<div class="hd"><button class="ib" data-act="back">'+ic('back',21,'#141414',1.7)+'</button><div class="hr">'+(right||'')+'</div></div><h1 class="lt">'+(sub?'<small>'+sub+'</small>':'')+title+'</h1>'}
+function render(){if(TAB==='rec'){var ch=false;LOG.forEach(function(l){if((l.dir==='miss'||l.dir==='rej')&&!l.seen){l.seen=1;ch=true}});if(ch)save()}
+ var v=$('#view');v.style.display=TAB==='kp'?'flex':'';v.style.flexDirection='column';
+ v.innerHTML=({fav:vFav,rec:vRec,ct:vCt,kp:vKp,vm:vVm})[TAB]();tabs();
+ if(TAB==='ct'){var si=$('#qs');if(si){si.oninput=function(){QS=si.value;var l=$('#clist');if(l)l.innerHTML=ctList()}}}}
+/* favorites */
+function vFav(){var F=FAV.filter(isCh).map(chBy);
+ var h=hdr('个人收藏','<button class="tl" data-act="favedit">'+(FEDIT?'完成':'编辑')+'</button>','FAVOURITES');
+ h+='<button class="waitc" data-act="wait"><div class="tx"><b>'+(WAIT?'正在等 TA 想起你…':'等 TA 来电')+'</b><i>'+(WAIT?LD():'也许下一秒，就是 TA 的名字')+'</i></div><span class="go">'+ic('phone',20,'#fff',1.7)+'</span></button>';
+ h+='<div class="fg">'+F.map(function(c){return'<div class="ft" data-call="'+esc(c.name)+'">'+(FEDIT?'<span class="rm" data-unfav="'+esc(c.name)+'">'+ic('minus',14,'#fff',2.2)+'</span>':'')+avH(c)+'<span>'+esc(c.name)+'</span><em>手机</em></div>'}).join('')+'<div class="ft add" data-act="favadd">'+'<span class="av">'+ic('plus',24,'#9a978f',1.4)+'</span><span style="color:var(--mu)">添加</span></div></div>';
+ if(FADD){var rest=CH.filter(function(c){return FAV.indexOf(c.name)<0});h+='<div class="mh"><span>轻点添加到个人收藏</span></div>'+(rest.length?'<div class="pick">'+rest.map(function(c){return'<button data-fav="'+esc(c.name)+'">'+avH(c)+'<span>'+esc(c.name.slice(0,5))+'</span></button>'}).join('')+'</div>':'<div class="tip">通讯录里的人都已经在收藏里了</div>')}
+ if(!F.length&&!FADD)h+='<div class="tip">还没有收藏的人，轻点「添加」</div>';
+ return h}
+/* recents */
+function dirH(l){var m={out:['out','呼出'],in:['inn','来电'],miss:['inn','未接来电'],rej:['inn','已拒接'],nc:['out','未接通']}[l.dir]||['out',''];return ic(m[0],13,l.dir==='miss'||l.dir==='rej'?'#e2483c':'#8e8c87',1.8)+'<span>'+m[1]+(l.dur?' · '+durCN(l.dur):'')+'</span>'}
+function vRec(){var L=LOG.filter(function(l){return RF==='all'||l.dir==='miss'||l.dir==='rej'});
+ var h=hdr('最近通话','<button class="ib" data-act="set">'+ic('set',22,'#141414',1.6)+'</button>','RECENTS');
+ h+='<div class="seg"><button data-rf="all" class="'+(RF==='all'?'on':'')+'">全部</button><button data-rf="miss" class="'+(RF!=='all'?'on':'')+'">未接</button></div>';
+ h+=L.length?'<div class="grp">'+L.map(function(l){var c=chBy(l.name),miss=l.dir==='miss'||l.dir==='rej';return'<div class="row" data-call="'+esc(l.name)+'">'+avH(c)+'<div class="tx"><b class="'+(miss?'miss':'')+'">'+esc(l.name)+'</b><i>'+dirH(l)+'</i>'+(l.sum?'<q>'+esc(l.sum)+'</q>':'')+'</div><span class="wh">'+when(l.t)+'</span><button class="inf" data-info="'+l.id+'">'+ic('info',22,'#141414',1.4)+'</button></div>'}).join('')+'</div>':'<div class="empty">'+(RF==='all'?'还没有通话记录':'没有未接来电')+'</div>';
+ return h}
+/* contacts */
+function ctList(){var q=QS.trim(),L=CH.filter(function(c){return!q||c.name.indexOf(q)>=0||pnum(c.name).replace(/ /g,'').indexOf(q.replace(/ /g,''))>=0}).slice().sort(function(a,b){return a.name.localeCompare(b.name,'zh')});
+ return L.length?'<div class="grp">'+L.map(function(c){return'<button class="row" data-ct="'+esc(c.name)+'">'+avH(c)+'<div class="tx"><b>'+esc(c.name)+'</b><i>'+pnum(c.name)+'</i></div>'+(FAV.indexOf(c.name)>=0?ic('star',15,'#c9c6bf',1.5):'')+'</button>'}).join('')+'</div>':'<div class="empty">没有找到「'+esc(q)+'」</div>'}
+function vCt(){return hdr('通讯录','',CH.length+' 位联系人')+'<div class="srch">'+ic('srch',17,'#8e8c87',1.7)+'<input id="qs" placeholder="搜索" value="'+esc(QS)+'"></div><div class="mecard">'+avH(ME)+'<div><b>'+esc(ME.name)+'</b><i>我的名片 · '+pnum(ME.name+'·me')+'</i></div></div><div class="mh"><span>联系人</span></div><div id="clist">'+ctList()+'</div>'}
+/* keypad */
+var KEYS=[['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ'],['*',''],['0','+'],['#','']];
+function match(){var n=NUM.replace(/\D/g,'');if(!n)return null;var ex=CH.filter(function(c){return pnum(c.name).replace(/ /g,'')===n})[0];if(ex)return{c:ex,ex:1};if(n.length>=2){var p=CH.filter(function(c){return pnum(c.name).replace(/ /g,'').indexOf(n)===0})[0];if(p)return{c:p,ex:0}}return null}
+function sugH(){var m=match();if(!m)return NUM?'<em>'+(NUM.length>=11?'未知号码':'')+'</em>':'';return'<span data-pick="'+esc(m.c.name)+'" style="display:flex;align-items:center;gap:8px">'+avH(m.c)+esc(m.c.name)+(m.ex?'':' <em>'+pnum(m.c.name)+'</em>')+'</span>'}
+function vKp(){return'<div class="hd"><button class="ib" data-act="back">'+ic('back',21,'#141414',1.7)+'</button></div><div class="kp"><div class="num" id="num">'+esc(fmtNum(NUM))+'</div><div class="sug" id="sug">'+sugH()+'</div><div class="keys">'+KEYS.map(function(k){return'<button class="key'+(k[0]==='*'||k[0]==='#'?' s':'')+'" data-k="'+k[0]+'"><b>'+k[0]+'</b><i>'+k[1]+'</i></button>'}).join('')+'<span></span><button class="kc" data-act="dial">'+ic('phone',32,'#fff',0,1)+'</button><button class="kd" data-act="bs" style="visibility:'+(NUM?'visible':'hidden')+'">'+ic('bs',26,'#8e8c87',1.5)+'</button></div></div>'}
+function kpUpd(){var n=$('#num');if(!n)return;n.textContent=fmtNum(NUM);n.style.fontSize=NUM.length>13?'28px':'';$('#sug').innerHTML=sugH();var d=$('[data-act="bs"]');if(d)d.style.visibility=NUM?'visible':'hidden'}
+/* voicemail */
+function vVm(){var h=hdr('语音留言','','VOICEMAIL');
+ h+=VM.length?'<div class="grp">'+VM.map(function(v){var c=chBy(v.name),d=estDur(v.text);return'<div class="vm" id="vm'+v.id+'"><button class="h" data-vm="'+v.id+'">'+(v.read?'':'<span class="dot"></span>')+avH(c)+'<div class="tx"><b>'+esc(v.name)+'</b><i>'+full(v.t).replace(/^\d+年/,'')+'</i></div><em>'+mmss(d)+'</em></button><div class="bd2"><div class="pl"><button class="pb" data-play="'+v.id+'">'+PLAY+'</button><div class="tr"><i id="pt'+v.id+'"></i></div><span id="ps'+v.id+'">'+mmss(d)+'</span></div><div class="trs"><small>转写文字</small>'+esc(v.text)+'</div><div class="acts"><button class="k" data-call="'+esc(v.name)+'">'+ic('phone',15,'#f7f6f3',1.7)+'回拨</button><button class="r" data-vdel="'+v.id+'">删除</button></div></div></div>'}).join('')+'</div>':'<div class="empty">没有语音留言<br>拒接 TA 的来电时，TA 也许会留下几句话</div>';
+ return h}
+function estDur(t){return Math.max(4,Math.round(String(t||'').length*.24))}
+var VP=null;
+function stopVm(){if(!VP)return;clearInterval(VP.iv);hush();var b=document.querySelector('[data-play="'+VP.id+'"]');if(b)b.innerHTML=PLAY;var tr=$('#pt'+VP.id);if(tr)tr.style.width='0';var s=$('#ps'+VP.id);if(s)s.textContent=mmss(VP.d);VP=null}
+function playVm(id){var v=VM.filter(function(x){return x.id===id})[0];if(!v)return;if(VP&&VP.id===id)return stopVm();stopVm();var d=estDur(v.text),c=chBy(v.name);VP={id:id,d:d,t0:Date.now()};var b=document.querySelector('[data-play="'+id+'"]');if(b)b.innerHTML=PAUSE;
+ tone([1400],.12,.03);
+ setTimeout(function(){if(!VP||VP.id!==id)return;var spoke=speak(v.text,vg(c),1,null,function(){if(VP&&VP.id===id&&SET.tts&&SY)stopVm()});VP.t0=Date.now()},350);
+ VP.iv=setInterval(function(){if(!VP)return;var e=(Date.now()-VP.t0)/1000,p=Math.min(1,e/d);var tr=$('#pt'+id);if(tr)tr.style.width=(p*100)+'%';var s=$('#ps'+id);if(s)s.textContent='-'+mmss(d-e);if(p>=1&&(!SET.tts||!SY))stopVm()},200)}
+/* ---------- view clicks ---------- */
+$('#view').onclick=function(e){var b,t=e.target;
+ if(b=t.closest('[data-unfav]')){FAV=FAV.filter(function(n){return n!==b.dataset.unfav});save();render();return}
+ if(b=t.closest('[data-info]')){openRec(b.dataset.info);return}
+ if(b=t.closest('[data-vdel]')){if(!b._c){b._c=1;b.textContent='确认删除';return}stopVm();VM=VM.filter(function(v){return v.id!==b.dataset.vdel});save();render();return}
+ if(b=t.closest('[data-play]')){playVm(b.dataset.play);return}
+ if(b=t.closest('[data-vm]')){var el=$('#vm'+b.dataset.vm),v=VM.filter(function(x){return x.id===b.dataset.vm})[0];el.classList.toggle('op');if(v&&!v.read){v.read=1;save();var dt=b.querySelector('.dot');if(dt)dt.remove();tabs()}if(!el.classList.contains('op')&&VP&&VP.id===b.dataset.vm)stopVm();return}
+ if(b=t.closest('[data-call]')){if(FEDIT)return;dial(chBy(b.dataset.call));return}
+ if(b=t.closest('[data-ct]')){openCt(b.dataset.ct);return}
+ if(b=t.closest('[data-fav]')){FAV.push(b.dataset.fav);save();if(!CH.filter(function(c){return FAV.indexOf(c.name)<0}).length)FADD=false;render();return}
+ if(b=t.closest('[data-rf]')){RF=b.dataset.rf;render();return}
+ if(b=t.closest('[data-pick]')){NUM=pnum(b.dataset.pick).replace(/ /g,'');kpUpd();return}
+ if(b=t.closest('[data-k]')){if(NUM.length>=15)return;NUM+=b.dataset.k;tone(DT[b.dataset.k],.14,.045);kpUpd();return}
+ if(b=t.closest('[data-act]')){var a=b.dataset.act;
+  if(a==='back')goBack();
+  else if(a==='favedit'){FEDIT=!FEDIT;FADD=false;render()}
+  else if(a==='favadd'){FADD=!FADD;FEDIT=false;render()}
+  else if(a==='wait')waitCall();
+  else if(a==='set')openSet();
+  else if(a==='bs'){NUM=NUM.slice(0,-1);kpUpd()}
+  else if(a==='dial'){if(!NUM){var last=LOG.filter(function(l){return l.dir==='out'||l.dir==='nc'})[0];if(last){NUM=isCh(last.name)?pnum(last.name).replace(/ /g,''):last.name.replace(/\D/g,'');kpUpd()}return}var m=match();if(m&&m.ex)dial(m.c);else if(NUM.replace(/\D/g,'').length<3)toast('号码太短了');else dialUnknown(NUM)}}};
+var lpT=null;$('#view').addEventListener('touchstart',function(e){var b=e.target.closest('[data-act="bs"]');if(!b)return;lpT=setTimeout(function(){NUM='';kpUpd()},600)},{passive:true});
+$('#view').addEventListener('touchend',function(){clearTimeout(lpT)},{passive:true});
+/* ---------- sheets ---------- */
+function sheet(body,right){var el=$('#sh');el.innerHTML='<div class="shd"><button class="ib" id="sx">'+ic('back',21,'#141414',1.7)+'</button><div>'+(right||'')+'</div></div><div class="scr pb" id="sb">'+body+'</div>';el.classList.add('on');$('#sx').onclick=closeSh;return el}
+function closeSh(){$('#sh').classList.remove('on');render()}
+function tsH(lines,c){return'<div class="ts">'+lines.map(function(l){return'<div class="'+(l[0]==='me'?'me':'')+'"><span>'+(l[0]==='me'?'你':esc(c.name))+'</span><p>'+esc(l[1])+'</p></div>'}).join('')+'</div>'}
+function openCt(n){var c=chBy(n),fav=FAV.indexOf(n)>=0,L=LOG.filter(function(l){return l.name===n}).slice(0,5),g0=vg(c);
+ var h='<div class="prof">'+avH(c)+'<h2>'+esc(c.name)+'</h2><p>手机 '+pnum(c.name)+'</p></div><div class="qa"><button data-a="call">'+ic('phone',22,'#2fb15c',1.6)+'呼叫</button><button data-a="fav" class="'+(fav?'on':'')+'">'+(fav?ic('star',22,'#2fb15c',0,1):ic('star',22,'#141414',1.5))+(fav?'已收藏':'收藏')+'</button><button data-a="wait">'+ic('bell',22,'#141414',1.5)+'等 TA 来电</button></div>';
+ if(c.desc)h+='<div class="card"><h4>关于 TA</h4><p class="d">'+esc(String(c.desc).slice(0,160))+(c.desc.length>160?'…':'')+'</p></div>';
+ h+='<div class="card"><h4>TA 在电话里的声音</h4><div class="chips" id="vgc"><button data-g="f" class="'+(g0==='f'?'on':'')+'">女声</button><button data-g="m" class="'+(g0==='m'?'on':'')+'">男声</button><button data-g="t">试听</button></div></div>';
+ h+='<div class="card"><h4>通话记录</h4>'+(L.length?L.map(function(l){return'<div class="sr" data-r="'+l.id+'"><div>'+full(l.t).replace(/^\d+年/,'')+'<i>'+dirH(l).replace(/<svg[\s\S]*?<\/svg>/,'')+(l.title?' · '+esc(l.title):'')+'</i></div>'+ic('chev',16,'#c9c6bf',1.6)+'</div>'}).join(''):'<p class="d" style="color:var(--mu)">还没有和 TA 通过电话</p>')+'</div>';
+ sheet(h);
+ $('#sb').onclick=function(e){var b;
+  if(b=e.target.closest('[data-a]')){var a=b.dataset.a;if(a==='call'){$('#sh').classList.remove('on');dial(c)}else if(a==='fav'){if(fav)FAV=FAV.filter(function(x){return x!==n});else FAV.push(n);save();openCt(n)}else if(a==='wait'){closeSh();waitCall(c)}return}
+  if(b=e.target.closest('[data-g]')){var gg=b.dataset.g;if(gg==='t'){speak(rnd(['喂，是我。','在干嘛呢？','嗯，我听着呢。']),vg(c));if(!SY)toast('这台设备不支持朗读');else if(!SET.tts)toast('朗读已关闭，可在最近通话右上角打开');return}SET.vg[n]=gg;saveSet();$$('#vgc [data-g]').forEach(function(x){x.classList.toggle('on',x.dataset.g===gg)});return}
+  if(b=e.target.closest('[data-r]'))openRec(b.dataset.r,n)}}
+function openRec(id,back){var l=LOG.filter(function(x){return x.id===id})[0];if(!l)return;var c=chBy(l.name);
+ var h='<div class="prof" style="padding-bottom:12px">'+avH(c)+'<h2>'+esc(l.name)+'</h2><p>'+(isCh(l.name)?'手机 '+pnum(l.name):'未知号码')+'</p></div>';
+ h+='<div class="card"><h4>'+full(l.t)+'</h4><div style="display:flex;align-items:center;gap:6px;font-size:14px;color:#3a3935">'+dirH(l)+'</div></div>';
+ if(l.sum)h+='<div class="sumc"><small>通话摘要</small><h3>'+esc(l.title||'一通电话')+'</h3><p>'+esc(l.sum)+'</p>'+(l.mood?'<span class="md">'+esc(l.mood)+'</span>':'')+'</div>';
+ else if(l.dur&&l.lines&&l.lines.length)h+='<div class="sumc" id="gsum"><small>通话摘要</small><p style="color:var(--mu)">还没有摘要</p><div class="acts"><button data-a="gen">生成摘要</button></div></div>';
+ if(l.lines&&l.lines.length)h+='<div class="card"><h4>通话字幕</h4>'+tsH(l.lines,c)+'</div>';
+ h+='<div class="acts" style="margin:16px 16px 0">'+(isCh(l.name)?'<button class="k" data-a="call" style="height:48px;border-radius:24px">'+ic('phone',16,'#f7f6f3',1.7)+'回拨</button>':'')+'</div><button class="del" data-a="del">删除这条记录</button>';
+ sheet(h);if(back)$('#sx').onclick=function(){openCt(back)};
+ $('#sb').onclick=function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
+  if(a==='call'){$('#sh').classList.remove('on');dial(c)}
+  else if(a==='del'){if(!b._c){b._c=1;b.textContent='再点一次确认删除';return}LOG=LOG.filter(function(x){return x.id!==id});save();if(back)openCt(back);else closeSh()}
+  else if(a==='gen'){if(!cfg())return noApi();b.innerHTML=LD();b.disabled=true;summarize(l).then(function(){openRec(id,back)})}}}
+function openSet(){var h='<h1 class="lt" style="padding-top:4px"><small>SETTINGS</small>电话设置</h1><div class="grp">'+
+ '<div class="sr"><div>朗读 TA 说的话<i>用系统语音读出角色台词，字幕始终显示</i></div><button class="sw'+(SET.tts?' on':'')+'" data-s="tts"></button></div>'+
+ '<div class="sr"><div>默认声音<i>未单独设置的角色使用</i></div><div class="chips"><button data-def="f" class="'+(SET.def==='f'?'on':'')+'">女声</button><button data-def="m" class="'+(SET.def==='m'?'on':'')+'">男声</button></div></div>'+
+ '<div class="sr"><div>语速</div><div class="chips">'+[[.85,'慢'],[1,'正常'],[1.2,'快']].map(function(r){return'<button data-rate="'+r[0]+'" class="'+(SET.rate==r[0]?'on':'')+'">'+r[1]+'</button>'}).join('')+'</div></div>'+
+ '<div class="sr"><div>TA 主动来电<i>打开电话时，TA 可能会打给你</i></div><div class="chips">'+[[0,'关闭'],[1,'偶尔'],[2,'常常']].map(function(r){return'<button data-fq="'+r[0]+'" class="'+(SET.freq==r[0]?'on':'')+'">'+r[1]+'</button>'}).join('')+'</div></div></div>'+
+ '<div class="tip">'+(SY?'声音取决于设备自带的中文语音；没有男声时会用低音调代替。':'这台设备不支持语音朗读，通话时只显示字幕。')+'<br>通话内容由聊天 API 生成'+(cfg()?'':'（未配置，将使用内置示例台词）')+'。</div>'+
+ '<button class="del" data-clr="1">清空全部通话记录</button>';
+ sheet(h);
+ $('#sb').onclick=function(e){var b;
+  if(b=e.target.closest('[data-s]')){SET.tts=SET.tts?0:1;saveSet();b.classList.toggle('on',!!SET.tts);if(!SET.tts)hush();return}
+  if(b=e.target.closest('[data-def]')){SET.def=b.dataset.def;saveSet();openSet();return}
+  if(b=e.target.closest('[data-rate]')){SET.rate=+b.dataset.rate;saveSet();openSet();speak('这是现在的语速。',SET.def);return}
+  if(b=e.target.closest('[data-fq]')){SET.freq=+b.dataset.fq;saveSet();openSet();return}
+  if(b=e.target.closest('[data-clr]')){if(!b._c){b._c=1;b.textContent='再点一次确认清空';return}LOG=[];save();closeSh();toast('已清空')}}}
+/* ---------- calling ---------- */
+function callShell(c,status){var el=$('#call');el.innerHTML='<div class="cbg">'+(c.img?'<img src="'+esc(c.img)+'">':'')+'</div><div class="cw" id="cw"><div class="ctop"><span></span><button class="vp" id="vpb"></button></div><div class="cinf"><span class="cav" id="cav">'+avH(c)+'</span><h2>'+esc(c.name)+'</h2><p id="cst">'+status+'</p></div><div class="subs" id="subs"><div class="sp"></div></div><div class="cctl"><button class="cb" id="bmu"><i>'+ic('mic',26,'#fff',1.6)+'</i>静音</button><button class="cb end" id="bend"><i>'+hang_ic(32,'#fff')+'</i>挂断</button><button class="cb" id="bsp"><i>'+ic('spk',26,'#fff',1.6)+'</i>扬声器</button></div><div class="cin"><input id="cmsg" placeholder="对 TA 说点什么…" enterkeyhint="send" autocomplete="off"><button id="csend" disabled>'+ic('send',19,'#111',2)+'</button></div></div>';el.classList.add('on')}
+function vpLabel(){if(!CALL)return;var gd=CALL.silent?'off':vg(CALL.c);$('#vpb').innerHTML=ic('wave',14,'rgba(255,255,255,.85)',1.7)+(!SET.tts||!SY||gd==='off'?'只看字幕':gd==='f'?'女声':'男声')}
+function bindCall(){var C=CALL;
+ $('#bend').onclick=hang;
+ $('#bmu').onclick=function(){C.muted=!C.muted;this.classList.toggle('on',C.muted);this.querySelector('i').innerHTML=ic('mic',26,C.muted?'#111':'#fff',1.6);toast(C.muted?'已静音，TA 听不到你':'已取消静音',1200)};
+ $('#bsp').onclick=function(){C.spk=!C.spk;this.classList.toggle('on',C.spk);this.querySelector('i').innerHTML=ic('spk',26,C.spk?'#111':'#fff',1.6)};
+ $('#vpb').onclick=function(){if(!SY)return toast('这台设备不支持朗读');if(!SET.tts){SET.tts=1;saveSet();C.silent=false}else if(C.silent){C.silent=false;SET.vg[C.c.name]='f';saveSet()}else if(vg(C.c)==='f'){SET.vg[C.c.name]='m';saveSet()}else{C.silent=true;hush()}vpLabel();var gd=C.silent?'off':vg(C.c);if(gd!=='off')speak('嗯？','m'===gd?'m':'f',vol())};
+ var inp=$('#cmsg'),sb=$('#csend');
+ inp.oninput=function(){sb.disabled=!inp.value.trim()||!C.ts||C.busy};
+ inp.onkeydown=function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();sendLine()}};
+ sb.onclick=sendLine;vpLabel()}
+function vol(){return CALL&&CALL.spk?1:.8}
+function addLine(w,t){if(!CALL)return;var C=CALL;if(w!=='wait')C.lines.push([w,t]);var subs=$('#subs');if(!subs)return;var old=subs.querySelector('.wait');if(old)old.remove();
+ var el=document.createElement('div');el.className='ln '+(w==='wait'?'c wait now':w);
+ if(w==='c'){$$('#subs .ln.c.now').forEach(function(x){x.classList.remove('now')});el.classList.add('now');subs.appendChild(el);typeIn(el,t);
+  var cav=$('#cav');var gd=C.silent?'off':vg(C.c);var u=speak(t,gd,vol(),function(){cav&&cav.classList.add('talk')},function(){cav&&cav.classList.remove('talk')});if(!u){cav&&cav.classList.add('talk');setTimeout(function(){cav&&cav.classList.remove('talk')},Math.min(5000,t.length*160))}}
+ else if(w==='wait'){el.innerHTML=LD();subs.appendChild(el)}
+ else{el.textContent=t;subs.appendChild(el)}
+ subs.scrollTop=subs.scrollHeight}
+function typeIn(el,t){var i=0,subs=$('#subs');clearInterval(el._iv);el._iv=setInterval(function(){i+=1;el.textContent=t.slice(0,i);if(subs)subs.scrollTop=subs.scrollHeight;if(i>=t.length)clearInterval(el._iv)},70)}
+function setBusy(b){if(!CALL)return;CALL.busy=b;var inp=$('#cmsg'),sb=$('#csend');if(sb)sb.disabled=b||!inp.value.trim()}
+function connect(){var C=CALL;if(!C||C.ts)return;stopTone();C.ts=Date.now();tone([620],.08,.03);var st=$('#cst');C.tiv=setInterval(function(){if(CALL!==C)return clearInterval(C.tiv);st.textContent=mmss((Date.now()-C.ts)/1000)},1000);st.textContent='00:00';var inp=$('#cmsg');if(inp)inp.oninput()}
+function charSay(){var C=CALL;if(!C)return;setBusy(true);addLine('wait');
+ var done=function(t){if(CALL!==C)return;t=clean(t,C.c.name)||'……嗯。';C.hist.push({role:'assistant',content:t});addLine('c',t);setBusy(false)};
+ if(!cfg()){setTimeout(function(){done(C.hist.length<=2?rnd(GREET):REPLY[(C.ri=(C.ri||0)+1)%REPLY.length])},900+Math.random()*900);return}
+ aiRaw(C.hist,.92).then(done).catch(function(e){if(CALL!==C)return;var w=$('#subs .wait');if(w)w.remove();setBusy(false);addLine('sys','信号不太好 · '+e.message.slice(0,30))})}
+function sendLine(){var C=CALL;if(!C||!C.ts||C.busy)return;var inp=$('#cmsg'),t=inp.value.trim();if(!t)return;inp.value='';$('#csend').disabled=true;addLine('me',t);
+ if(C.muted){setBusy(true);setTimeout(function(){if(CALL!==C)return;var x=rnd(['喂？……喂？听得到吗？','怎么没声音了……你那边信号不好吗？','喂？你是不是按到静音了。']);C.hist.push({role:'assistant',content:x});addLine('c',x);setBusy(false)},1200);return}
+ C.hist.push({role:'user',content:t});charSay()}
+function dial(c){if(CALL||RING)return;stopVm();hush();CALL={c:c,dir:'out',t0:Date.now(),lines:[],hist:[{role:'system',content:sysPrompt(c,'是「'+ME.name+'」打给你的，你刚接起电话。')},{role:'user',content:'（电话接通了，你先开口说第一句。）'}],spk:false,muted:false};callShell(c,'正在呼叫…');bindCall();actx();ringback();
+ var C=CALL;C.ct=setTimeout(function(){if(CALL!==C)return;connect();charSay()},2600+Math.random()*2200)}
+function dialUnknown(n){if(CALL||RING)return;var c={name:fmtNum(n),img:'',desc:''};CALL={c:c,dir:'out',t0:Date.now(),lines:[],hist:[],unk:1,silent:false};callShell(c,'正在呼叫…');bindCall();$('#cmsg').placeholder='无法接通';actx();
+ var C=CALL;C.ct=setTimeout(function(){if(CALL!==C)return;tone([950],.33,.04);setTimeout(function(){tone([1400],.33,.04)},380);setTimeout(function(){tone([1800],.33,.04)},760);setTimeout(function(){if(CALL!==C)return;var t='您好，您拨打的号码是空号，请查证后再拨。';var e2=document.createElement('div');e2.className='ln c now';$('#subs').appendChild(e2);typeIn(e2,t);speak(t,'f',vol());C.ct=setTimeout(function(){if(CALL===C)hang()},5200)},1300)},1800)}
+function hang(){var C=CALL;if(!C)return;CALL=null;clearTimeout(C.ct);clearInterval(C.tiv);stopTone();hush();tone([480,620],.22,.035);
+ var d=C.ts?Math.round((Date.now()-C.ts)/1000):0;
+ var rec={id:uid(),name:C.c.name,dir:C.ts?C.dir:(C.dir==='out'?'nc':'miss'),t:C.t0,dur:d,lines:C.lines.filter(function(l){return l[0]==='c'||l[0]==='me'}),title:'',sum:'',seen:1};
+ if(C.unk)rec.dir='nc';
+ LOG.unshift(rec);save();
+ if(!d||C.unk){$('#cst').textContent=C.unk?'空号':'通话结束';setTimeout(closeCall,1100);return}
+ endScreen(rec,C.c)}
+function closeCall(){var el=$('#call');el.classList.remove('on');el.innerHTML='';render()}
+function endScreen(rec,c){var cw=$('#cw');cw.innerHTML='<div class="ctop"><span></span></div><div class="cinf">'+avH(c)+'<h2>'+esc(c.name)+'</h2><p>通话结束 · '+mmss(rec.dur)+'</p></div><div class="cend"><div class="sumc" id="esum"><small>通话摘要</small>'+(rec.lines.length?'<p>'+LD('TA 正在回想这通电话')+'</p>':'<h3>安静的一通电话</h3><p>你们没有说太多话，只是隔着电话，听了一会儿彼此的呼吸。</p>')+'</div><div class="acts"><button id="eagain">'+ic('phone',15,'#eeece6',1.7)+'再打一次</button><button class="k" id="edone">完成</button></div></div>';
+ $('#edone').onclick=closeCall;$('#eagain').onclick=function(){closeCall();setTimeout(function(){dial(c)},250)};
+ if(!rec.lines.length){rec.title='安静的一通电话';rec.sum='你们没有说太多话，只是隔着电话，听了一会儿彼此的呼吸。';save();return}
+ summarize(rec).then(function(){var b=$('#esum');if(!b)return;b.innerHTML='<small>通话摘要</small><h3>'+esc(rec.title)+'</h3><p>'+esc(rec.sum)+'</p>'+(rec.mood?'<span class="md">'+esc(rec.mood)+'</span>':'')})}
+function summarize(rec){var c=chBy(rec.name);var fb=function(){var lc=rec.lines.filter(function(l){return l[0]==='c'}).pop();rec.title=rec.title||(rec.dir==='in'?'TA 打来的电话':'一通电话');rec.sum='通话 '+durCN(rec.dur)+'，你们说了 '+rec.lines.length+' 句话。'+(lc?'挂断前，TA 说：「'+lc[1].slice(0,40)+'」':'');rec.mood=rec.mood||'';save()};
+ if(!cfg()){fb();return Promise.resolve()}
+ var tr=rec.lines.map(function(l){return(l[0]==='me'?ME.name:c.name)+'：'+l[1]}).join('\n');
+ return ai('下面是「'+ME.name+'」和「'+c.name+'」的一通电话（'+(rec.dir==='in'?c.name+' 打来':ME.name+' 打出')+'，时长 '+durCN(rec.dur)+'）。'+persona(c)+'\n'+tr.slice(-2500)+'\n\n用第二人称（称「'+ME.name+'」为「你」、称「'+c.name+'」为「TA」）写一段通话摘要，50~90 字，温柔克制，像一页备忘录，写出聊了什么和 TA 的语气。再起一个不超过 8 字的标题，和一个两字情绪词。返回 JSON：{"title":"","summary":"","mood":""}',.7)
+ .then(function(r){rec.title=String(r.title||'一通电话').slice(0,14);rec.sum=String(r.summary||'').slice(0,200);rec.mood=String(r.mood||'').slice(0,6);if(!rec.sum)fb();save()}).catch(function(e){toast(e.message);fb()})}
+/* ---------- incoming ---------- */
+function genInc(c){if(!cfg())return Promise.resolve(rnd(INCS));
+ var w=wxCtx(c),p=pastCtx(c);
+ return ai('你是「'+c.name+'」。'+persona(c)+'\n现在是 '+nowStr()+'。'+(w?'\n你们最近的微信聊天：\n'+w:'')+(p?'\n'+p:'')+'\n你决定主动给「'+ME.name+'」打一通电话。想一个符合你人设、此刻时间和你们关系的理由；写出电话接通后你说的第一句话；再写如果 TA 没接、你会在语音信箱里留的话。只写说出口的话，口语，不要动作旁白和括号。返回 JSON：{"reason":"10字内","opener":"15~40字","voicemail":"40~90字"}',.95)
+ .then(function(r){var f=rnd(INCS);return{reason:clean(r.reason)||f.reason,opener:clean(r.opener,c.name)||f.opener,voicemail:clean(r.voicemail,c.name)||f.voicemail}}).catch(function(){return rnd(INCS)})}
+function pickCaller(){var F=FAV.filter(isCh);return chBy(rnd(F.length&&Math.random()<.7?F:CH.map(function(c){return c.name})))}
+function waitCall(c){if(WAIT){toast('在等了，别急');return}if(CALL||RING)return;WAIT=setTimeout(function(){WAIT=null;incoming(c||pickCaller())},3500+Math.random()*7000);toast(c?'好，等 '+c.name+' 打给你':'放下手机，等 TA 想起你',1600);render()}
+function incoming(c){if(CALL||RING){render();return}stopVm();hush();S('ph2_lastin',Date.now());var R=RING={c:c,t:Date.now()};R.p=genInc(c).then(function(d){R.d=d;return d});
+ var el=$('#inc');el.innerHTML='<div class="cbg">'+(c.img?'<img src="'+esc(c.img)+'">':'')+'</div><div class="cw"><div class="cinf"><p style="font-size:13px;letter-spacing:2px;margin-bottom:22px">绵绵屋 · 语音来电</p><span class="rings">'+avH(c)+'</span><h2>'+esc(c.name)+'</h2><p>手机 '+pnum(c.name)+'</p></div><div class="sp"></div><div class="ia"><button class="cb no" id="ino"><i>'+hang_ic(34,'#fff')+'</i>拒绝</button><button class="cb ok" id="iok"><i>'+ic('phone',34,'#fff',0,1)+'</i>接听</button></div></div>';
+ el.classList.add('on');ringtone();
+ R.to=setTimeout(function(){if(RING===R)decline('miss')},30000);
+ $('#ino').onclick=function(){decline('rej')};
+ $('#iok').onclick=accept;render()}
+function accept(){var R=RING;if(!R)return;RING=null;clearTimeout(R.to);stopTone();$('#inc').classList.remove('on');var c=R.c;
+ CALL={c:c,dir:'in',t0:R.t,lines:[],hist:[],spk:false,muted:false};var C=CALL;callShell(c,'连接中…');bindCall();actx();connect();setBusy(true);addLine('wait');
+ R.p.then(function(d){if(CALL!==C)return;C.hist=[{role:'system',content:sysPrompt(c,'是你主动打给「'+ME.name+'」的，理由：'+d.reason+'。TA 刚接起电话。')},{role:'assistant',content:d.opener}];setTimeout(function(){if(CALL!==C)return;addLine('c',d.opener);setBusy(false)},500)})}
+function decline(kind){var R=RING;if(!R)return;RING=null;clearTimeout(R.to);stopTone();var el=$('#inc');el.classList.remove('on');el.innerHTML='';var c=R.c;
+ LOG.unshift({id:uid(),name:c.name,dir:kind,t:R.t,dur:0,lines:[],seen:kind==='rej'?1:0});save();render();
+ if(kind==='miss')toast('未接来电：'+c.name);
+ R.p.then(function(d){setTimeout(function(){VM.unshift({id:uid(),name:c.name,t:Date.now(),read:0,text:d.voicemail,reason:d.reason});save();toast(c.name+' 给你留了一条语音留言',2200);render()},kind==='rej'?2600:800)})}
+/* ---------- boot ---------- */
+render();
+setTimeout(function(){var p=[0,.2,.45][SET.freq]||0,last=+J('ph2_lastin',0)||0;if(!CALL&&!RING&&!WAIT&&Math.random()<p&&Date.now()-last>3*60e3)incoming(pickCaller())},2600);
+})();
+</script></body></html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f6f6f8"><title>Safari</title>
+<style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{-webkit-font-smoothing:antialiased;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif}
+button,input,textarea{font:inherit;color:inherit;background:none;border:0;outline:0;-webkit-appearance:none}
+input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
+img{display:block}
+i,em{font-style:normal}
+.av{display:inline-grid;place-items:center;border-radius:50%;overflow:hidden;background:#e9e7e3;flex:none;width:32px;height:32px;vertical-align:middle}
+.av img{width:100%;height:100%;object-fit:cover}
+.av b{font-weight:500;font-size:13px;color:#77736b}
+.ld{display:inline-flex;gap:4px;vertical-align:middle}.ld i{width:5px;height:5px;border-radius:50%;background:currentColor;animation:lp 1.2s infinite}.ld i:nth-child(2){animation-delay:.2s}.ld i:nth-child(3){animation-delay:.4s}
+@keyframes lp{50%{opacity:.2}}
+#toast{position:fixed;left:50%;top:46%;transform:translate(-50%,6px);background:rgba(20,20,20,.92);color:#fff;font-size:13px;padding:9px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:all .22s;z-index:999;max-width:80vw;text-align:center;line-height:1.5}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;animation:shin .32s cubic-bezier(.2,.8,.2,1)}
+.sheet.on{display:flex}
+@keyframes shin{from{transform:translateY(24px);opacity:0}}
+.scr{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pb{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+
+:root{--bg:#f6f6f8;--pg:#fff;--cd:#fff;--ink:#1c1c1e;--mu:#8e8e93;--ln:#e6e6ea;--ch:#f6f6f8;--fld:#fff;--bl:#0a84ff;--sh:0 1px 2px rgba(0,0,0,.05),0 6px 20px -8px rgba(0,0,0,.14);--serif:"Songti SC","Noto Serif CJK SC",Georgia,serif}
+body.pv{--bg:#1c1c1e;--pg:#1c1c1e;--cd:#2c2c2e;--ink:#f2f2f7;--mu:#8e8e93;--ln:#38383a;--ch:#161618;--fld:#2c2c2e;--sh:none}
+body{background:var(--bg);color:var(--ink);font-size:15px;transition:background .3s}
+.main{position:fixed;inset:0;display:flex;flex-direction:column}
+.tp{padding-top:env(safe-area-inset-top);flex:none;background:var(--pg)}
+.tp .r{height:38px;display:flex;align-items:center;padding:0 6px}
+.tp .r span{flex:1;text-align:center;font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:44px}
+.ib{width:44px;height:44px;display:grid;place-items:center;flex:none;color:var(--ink);border-radius:12px}
+.ib:disabled{opacity:.28}
+.hb{width:auto;padding:0 8px;gap:2px;display:flex;font-size:14px;color:var(--bl)}
+#vw{background:var(--pg)}
+.bot{flex:none;background:var(--ch);border-top:1px solid var(--ln);padding:8px 12px calc(2px + env(safe-area-inset-bottom))}
+.adr{height:48px;border-radius:14px;background:var(--fld);box-shadow:var(--sh);display:flex;align-items:center;padding:0 2px}
+.adr .ib{width:44px;height:44px}
+.adr .ax{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;font-size:15px;height:44px;color:var(--ink)}
+.adr .ax span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adr .ax.ph{color:var(--mu)}
+.tb{display:flex;justify-content:space-between;padding:4px 6px 0}
+.tb .ib{color:var(--bl)}
+.pvt{font-size:10px;letter-spacing:1.5px;color:var(--mu);text-align:center;margin-top:6px;display:none}
+body.pv .pvt{display:block}
+/* start */
+.stp{padding:18px 18px calc(40px + env(safe-area-inset-bottom))}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:26px 2px 12px}
+.sec:first-child{margin-top:6px}
+.sec b{font-size:20px;font-weight:700;letter-spacing:.2px}
+.sec button{font-size:14px;color:var(--bl);height:30px}
+.fv{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px}
+.fi{display:flex;flex-direction:column;align-items:center;gap:7px;position:relative;font-size:11.5px;color:var(--ink)}
+.fi span{max-width:72px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mg{width:62px;height:62px;border-radius:15px;display:grid;place-items:center;font-size:24px;font-weight:600;color:#4a4a4f;flex:none;font-family:Georgia,var(--serif)}
+body.pv .mg{filter:brightness(.62) saturate(.8);color:#fff}
+.fi .dx{position:absolute;left:2px;top:-6px;width:22px;height:22px;border-radius:50%;background:#c7c7cc;color:#fff;display:grid;place-items:center}
+.cd{background:var(--cd);border-radius:16px;box-shadow:var(--sh)}
+.fq{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fq button{display:flex;align-items:center;gap:10px;padding:12px;text-align:left;min-width:0}
+.fq .mg{width:38px;height:38px;border-radius:10px;font-size:16px}
+.fq div{min-width:0}
+.fq b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fq i{display:block;font-size:11px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.pr{display:flex;align-items:center;gap:14px;padding:16px}
+.pr b{font-family:Georgia,serif;font-size:26px;font-weight:400}
+.pr p{font-size:13px;line-height:1.55;color:var(--mu)}
+.rl{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px 8px}
+.rl::-webkit-scrollbar{display:none}
+.rc{flex:none;width:210px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:8px;min-height:150px}
+.rc em{font-size:11px;color:var(--mu);letter-spacing:.5px}
+.rc b{font-family:var(--serif);font-size:16.5px;font-weight:600;line-height:1.45}
+.rc i{font-size:12px;color:var(--mu);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.who{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:none}
+.who::-webkit-scrollbar{display:none}
+.who button{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;width:58px;color:var(--ink)}
+.who .av{width:52px;height:52px}
+.who span{max-width:58px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tah{padding:16px}
+.tah p{font-size:12.5px;color:var(--mu);line-height:1.6;margin-bottom:12px}
+.hint{font-size:12.5px;color:var(--mu);line-height:1.7}
+/* serp */
+.serp{padding:22px 18px calc(40px + env(safe-area-inset-bottom));background:var(--bg);min-height:100%}
+.sqh{font-size:11px;letter-spacing:2px;color:var(--mu)}
+.sqh+h2{font-size:26px;font-weight:700;margin:6px 0 14px;line-height:1.3;word-break:break-word}
+.real{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:20px;background:var(--cd);box-shadow:var(--sh);font-size:13px;color:var(--bl)}
+.res{display:block;width:100%;text-align:left;padding:16px;margin-top:12px}
+.res .sr{display:flex;align-items:center;gap:8px}
+.res .mg{width:26px;height:26px;border-radius:7px;font-size:12px}
+.res .sr div{min-width:0;flex:1}
+.res .sr b{display:block;font-size:12.5px;font-weight:600}
+.res .sr i{display:block;font-size:11px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res .ty{font-size:10.5px;color:var(--mu);border:1px solid var(--ln);border-radius:5px;padding:1px 6px;flex:none}
+.res h3{font-size:16.5px;line-height:1.45;font-weight:600;margin:10px 0 6px;color:var(--bl)}
+body.pv .res h3{color:#64a8ff}
+.res p{font-size:13.5px;line-height:1.65;color:var(--mu)}
+.res p em{color:var(--ink);opacity:.75;margin-right:6px}
+.rel{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.rel button{height:34px;padding:0 14px;border-radius:17px;background:var(--cd);box-shadow:var(--sh);font-size:13px}
+.ld2{padding:90px 0;text-align:center;color:var(--mu);font-size:13px}
+.skl{margin-top:12px;padding:16px}
+.skl i{display:block;height:10px;border-radius:5px;background:var(--ln);margin-top:10px;animation:lp 1.4s infinite}
+.skl i:nth-child(1){width:40%}.skl i:nth-child(2){width:86%;height:14px}.skl i:nth-child(3){width:96%}.skl i:nth-child(4){width:70%}
+.na{padding:110px 34px;text-align:center}
+.na b{display:block;font-size:20px;font-weight:600;margin-bottom:10px}
+.na p{font-size:13.5px;color:var(--mu);line-height:1.75;margin-bottom:22px}
+.na .real{display:inline-flex}
+/* article */
+.art{padding:26px 22px calc(60px + env(safe-area-inset-bottom));max-width:680px;margin:0 auto}
+.art .st{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1px;color:var(--mu);text-transform:uppercase}
+.art .st .mg{width:22px;height:22px;border-radius:6px;font-size:11px}
+.art h1{font-family:var(--serif);font-size:1.75em;line-height:1.35;font-weight:600;margin:16px 0 12px;letter-spacing:.3px}
+.art .mt{font-size:12px;color:var(--mu);display:flex;gap:10px;flex-wrap:wrap}
+.art .le{font-size:1.06em;line-height:1.8;color:var(--mu);margin:22px 0 4px;padding-bottom:22px;border-bottom:1px solid var(--ln)}
+.art .bd{font-size:1em;line-height:1.95;word-break:break-word}
+.art.sf .bd,.art.sf .le{font-family:var(--serif)}
+.art .bd p{margin-top:1.05em}
+.art .bd h2{font-size:1.15em;font-weight:700;margin-top:1.8em;line-height:1.5}
+.art .bd blockquote{margin:1.4em 0 .4em;padding:2px 0 2px 16px;border-left:2px solid var(--ink);font-family:var(--serif);font-style:italic;color:var(--ink);opacity:.85}
+.art .bd ul{margin-top:.9em;padding-left:1.2em}
+.art .bd li{margin-top:.4em}
+.art .ft{margin-top:40px;padding-top:20px;border-top:1px solid var(--ln);display:flex;flex-wrap:wrap;gap:10px}
+.who-bn{margin:0 0 18px;padding:10px 12px;border-radius:12px;background:var(--bg);display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mu)}
+.who-bn .av{width:24px;height:24px}
+/* sheets */
+.sh{background:var(--bg)}
+.hd{display:flex;align-items:center;height:52px;padding:0 8px;margin-top:env(safe-area-inset-top);flex:none}
+.hd b{flex:1;text-align:center;font-size:16px;font-weight:600}
+.hd .tx{min-width:60px;height:44px;font-size:16px;color:var(--bl);padding:0 8px}
+.hd .tx.r{text-align:right;font-weight:600}
+.seg{display:flex;margin:4px 18px 12px;background:var(--ln);border-radius:10px;padding:2px}
+.seg button{flex:1;height:34px;border-radius:8px;display:grid;place-items:center;color:var(--mu)}
+.seg button.on{background:var(--cd);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.lst{margin:0 18px 18px;overflow:hidden}
+.li{display:flex;align-items:center;gap:12px;padding:11px 6px 11px 14px;border-bottom:1px solid var(--ln);width:100%;text-align:left}
+.li:last-child{border-bottom:0}
+.li .mg{width:32px;height:32px;border-radius:8px;font-size:14px}
+.li .tx{flex:1;min-width:0}
+.li .tx b{display:block;font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;outline:0}
+.li .tx i{display:block;font-size:11.5px;color:var(--mu);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .x{width:38px;height:38px;display:grid;place-items:center;color:#c7c7cc;flex:none}
+.li .dot{width:8px;height:8px;border-radius:50%;background:var(--bl);flex:none}
+.gh{font-size:13px;font-weight:600;color:var(--mu);margin:16px 22px 8px}
+.emp{text-align:center;color:var(--mu);font-size:13px;padding:60px 30px;line-height:1.8}
+.hs{margin:0 18px 6px;height:38px;border-radius:10px;background:var(--ln);display:flex;align-items:center;gap:6px;padding:0 10px;color:var(--mu)}
+.hs input{flex:1;height:38px;color:var(--ink);font-size:14.5px}
+.clr{display:block;margin:8px auto 30px;height:40px;padding:0 20px;color:#ff3b30;font-size:14.5px}
+.pb2{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+/* tabs view */
+#tv{background:#e9e9ee}
+body.pv #tv{background:#111113}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;padding:14px 16px 30px}
+.tc{display:flex;flex-direction:column;gap:7px;text-align:left;position:relative}
+.tc .pv0{aspect-ratio:.74;border-radius:14px;background:var(--pg);overflow:hidden;box-shadow:0 4px 18px -6px rgba(0,0,0,.2);padding:14px 12px;display:flex;flex-direction:column;gap:6px;border:2px solid transparent}
+.tc.on .pv0{border-color:var(--bl)}
+.tc .pv0 em{font-size:9px;letter-spacing:1px;color:var(--mu)}
+.tc .pv0 b{font-family:var(--serif);font-size:14px;line-height:1.4;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tc .pv0 i{font-size:10px;color:var(--mu);line-height:1.6;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.tc .pv0 .gr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.tc .pv0 .gr span{aspect-ratio:1;border-radius:6px}
+.tc .nm{display:flex;align-items:center;gap:6px;font-size:12px;padding:0 4px;color:var(--ink)}
+.tc .nm span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc .cx{position:absolute;right:6px;top:6px;width:30px;height:30px;border-radius:50%;background:rgba(120,120,128,.28);color:#fff;display:grid;place-items:center}
+.tvb{flex:none;display:flex;align-items:center;justify-content:space-between;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--ch);border-top:1px solid var(--ln)}
+.tvb .seg{margin:0;flex:0 1 230px}
+.tvb .seg button{font-size:12.5px;padding:0 8px;color:var(--ink)}
+.tvb .tx{min-width:56px;height:44px;font-size:16px;color:var(--bl);font-weight:600}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.32);display:none;flex-direction:column;justify-content:flex-end}
+.ov.on{display:flex}
+.pan{background:var(--bg);border-radius:18px 18px 0 0;padding:10px 0 calc(14px + env(safe-area-inset-bottom));animation:shin .3s cubic-bezier(.2,.8,.2,1)}
+.pan .ph{display:flex;align-items:center;gap:12px;padding:10px 18px 14px}
+.pan .ph .mg{width:44px;height:44px;border-radius:11px;font-size:18px}
+.pan .ph b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pan .ph i{display:block;font-size:12px;color:var(--mu);margin-top:2px}
+.pan .ph div{flex:1;min-width:0}
+.act{display:flex;align-items:center;justify-content:space-between;width:100%;height:52px;padding:0 16px;font-size:15.5px;border-bottom:1px solid var(--ln);color:var(--ink)}
+.act:last-child{border-bottom:0}
+.act svg{color:var(--ink)}
+.aa{display:flex;align-items:center;margin:4px 18px 12px;height:52px}
+.aa button{flex:1;height:52px;display:grid;place-items:center;color:var(--ink)}
+.aa b{flex:1;text-align:center;font-size:15px;font-weight:500}
+.tg2{width:50px;height:30px;border-radius:15px;background:var(--ln);position:relative;transition:.2s}
+.tg2:after{content:"";position:absolute;left:2px;top:2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:.2s}
+.tg2.on{background:#34c759}.tg2.on:after{left:22px}
+/* address input */
+#ad{background:var(--bg)}
+.ain{display:flex;align-items:center;gap:8px;padding:8px 12px;margin-top:env(safe-area-inset-top)}
+.ain .f{flex:1;height:44px;border-radius:12px;background:var(--fld);box-shadow:var(--sh);display:flex;align-items:center;gap:6px;padding:0 10px;color:var(--mu)}
+.ain input{flex:1;height:44px;font-size:16px;color:var(--ink);min-width:0}
+.ain .tx{height:44px;color:var(--bl);font-size:16px;padding:0 4px}
+/* char history */
+.chp{display:flex;align-items:center;gap:14px;padding:6px 20px 16px}
+.chp .av{width:58px;height:58px}
+.chp b{display:block;font-size:19px;font-weight:700}
+.chp i{display:block;font-size:12.5px;color:var(--mu);margin-top:3px}
+.peek{margin:0 18px 6px;width:calc(100% - 36px);height:46px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:14.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
+.peek:disabled{opacity:.6}
+.hi2{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-bottom:1px solid var(--ln);width:100%;text-align:left}
+.hi2:last-child{border-bottom:0}
+.hi2 .tm{font-family:"SF Mono",Menlo,monospace;font-size:11.5px;color:var(--mu);width:38px;flex:none;padding-top:3px}
+.hi2 .ic{width:30px;height:30px;border-radius:8px;background:var(--bg);display:grid;place-items:center;flex:none;color:var(--mu)}
+.hi2 .tx{flex:1;min-width:0}
+.hi2 b{display:block;font-size:14.5px;font-weight:500;line-height:1.45}
+.hi2 i{display:block;font-size:11.5px;color:var(--mu);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hi2 em{display:inline-block;font-size:10px;color:#af52de;border:1px solid rgba(175,82,222,.4);border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px;font-weight:400}
+@keyframes shin{from{transform:translateY(24px);opacity:0}}
+</style></head><body>
+<div class="main">
+ <div class="tp"><div class="r"><button class="ib hb" id="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg>主屏</button><span id="dom"></span></div></div>
+ <div class="scr" id="vw"></div>
+ <div class="bot">
+  <div class="adr"><button class="ib" id="aab"></button><button class="ax" id="ax"></button><button class="ib" id="rfb"></button></div>
+  <div class="tb"><button class="ib" id="bk"></button><button class="ib" id="fw"></button><button class="ib" id="shb"></button><button class="ib" id="bmb"></button><button class="ib" id="tbb"></button></div>
+  <div class="pvt">无 痕 浏 览</div>
+ </div>
+</div>
+<div class="sheet" id="ad"></div>
+<div class="sheet sh" id="tv"></div>
+<div class="sheet sh" id="bm"></div>
+<div class="sheet sh" id="chs"></div>
+<div class="ov" id="ov"><div class="sp" style="flex:1" id="ovx"></div><div class="pan" id="pan"></div></div>
+<script>var LS=localStorage;
+function $(s){return document.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function g(k){return LS.getItem(k)||''}
+function J(k,d){try{var v=JSON.parse(LS.getItem(k));return v==null?d:v}catch(e){return d}}
+function S(k,v){try{LS.setItem(k,JSON.stringify(v));return true}catch(e){toast('存储空间满了，删掉一些图片试试');return false}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(t,ms){var e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},ms||2000)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function LD(t){return'<span class="ld"><i></i><i></i><i></i></span>'+(t?' '+t:'')}
+function me(){var n=g('st_name')||'我',a=g('st_av');try{var cid=g('me_cur');if(cid){var mi=J('me_ids',[]).filter(function(x){return x.id===cid})[0];if(mi){n=mi.name||n;a=mi.img||a}}}catch(e){}return{name:n,img:a}}
+function chars(){var R=[],seen={};
+ try{if(parent!==window&&parent.ctRows)parent.ctRows().forEach(function(r){if(r&&r.name&&!seen[r.name]){seen[r.name]=1;R.push({name:r.name,img:r.img||'',desc:''})}})}catch(e){}
+ J('wx_extra',[]).forEach(function(c){if(!c||!c.id)return;var nm=g('t_wrx'+c.id+'n')||c.name;var d=c.desc||c.persona||c.setting||'';if(seen[nm]){R.forEach(function(x){if(x.name===nm)x.desc=x.desc||d});return}seen[nm]=1;R.push({name:nm,img:c.img||'',desc:d})});
+ return R}
+function avH(p,cls){return'<span class="av'+(cls?' '+cls:'')+'">'+(p&&p.img?'<img src="'+esc(p.img)+'">':'<b>'+esc(((p&&p.name)||'?').slice(0,1))+'</b>')+'</span>'}
+function cfg(){var u=g('st_api_url').trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,''),k=g('st_api_key').trim();return u&&k?{u:u,k:k,m:g('st_api_model').trim()||'gpt-4o-mini'}:null}
+function aiRaw(messages,temp){var c=cfg();if(!c)return Promise.reject(new Error('先在「设置 › 聊天 API」填好地址、Key 和模型'));
+ return fetch(c.u+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.k},body:JSON.stringify({model:c.m,temperature:temp==null?.9:temp,messages:messages})})
+ .then(function(r){return r.ok?r.json():r.text().then(function(t){var m=t;try{var j=JSON.parse(t);m=(j.error&&(j.error.message||j.error))||t}catch(e){}throw new Error('API 出错（'+r.status+'）'+String(m).slice(0,80))})})
+ .then(function(j){return String(j.choices[0].message.content||'')})}
+function ai(content,temp){return aiRaw([{role:'system',content:'你是内容生成器。只输出合法 JSON，不要解释，不要代码块。'},{role:'user',content:content}],temp).then(function(t){t=t.replace(/```(json)?/gi,'').trim();var a=t.search(/[\[{]/),b=Math.max(t.lastIndexOf('}'),t.lastIndexOf(']'));try{return JSON.parse(t.slice(a,b+1))}catch(e){throw new Error('生成的格式出错了，再试一次')}})}
+function pickImg(max,cb,multi){var i=document.createElement('input');i.type='file';i.accept='image/*';if(multi)i.multiple=true;i.onchange=function(){var fs=[].slice.call(i.files||[]);var out=[];var n=0;if(!fs.length)return;fs.forEach(function(f,k){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);out[k]=c.toDataURL('image/jpeg',.78);if(++n===fs.length)cb(multi?out:out[0])};im.onerror=function(){if(++n===fs.length)cb(multi?out.filter(Boolean):out[0])};im.src=r.result};r.readAsDataURL(f)})};i.click()}
+function ago(t){var d=(Date.now()-t)/1000;if(d<60)return'刚刚';if(d<3600)return Math.floor(d/60)+' 分钟前';if(d<86400)return Math.floor(d/3600)+' 小时前';if(d<86400*7)return Math.floor(d/86400)+' 天前';var x=new Date(t);return(x.getMonth()+1)+'-'+x.getDate()}
+function num(n){n=+n||0;return n>=10000?(n/10000).toFixed(1).replace(/\.0$/,'')+'万':String(n)}
+function persona(c){return c&&c.desc?'人设：'+String(c.desc).slice(0,500):''}
+function goBack(){try{parent.closeApp&&parent.closeApp()}catch(e){}}
+/* 钱包（与支付宝 pay.html 共用 ap_data） */
+function wallet(){var A=J('ap_data',null);if(!A){A={bal:8888,hide:0,bills:[],qin:[],jars:[]}}if(!A.cards)A.cards=[{id:'c1',bank:'招商银行',type:'储蓄卡',last4:'8866',bal:52000}];return A}
+function walletSave(A){A.bills=(A.bills||[]).slice(0,400);return S('ap_data',A)}
+function paySrcs(){var A=wallet();return[{id:'bal',name:'账户余额',bal:A.bal}].concat(A.cards.map(function(c){return{id:c.id,name:c.bank+c.type+'（'+c.last4+'）',bal:c.bal}}))}
+/* amt>0 收入, amt<0 支出；src 为 'bal' 或卡 id；返回 false 表示余额不足 */
+function payMove(src,amt,title,cat,who,note){var A=wallet();amt=+(+amt).toFixed(2);var acc=src&&src!=='bal'?A.cards.filter(function(c){return c.id===src})[0]:null;var cur=acc?acc.bal:A.bal;if(amt<0&&cur+amt<0)return false;if(acc)acc.bal=+(acc.bal+amt).toFixed(2);else A.bal=+(A.bal+amt).toFixed(2);A.bills.unshift({id:uid(),t:Date.now(),title:title,amt:amt,cat:cat||'其他',who:who||'',note:(note||'')+(acc?(note?' · ':'')+acc.bank+'('+acc.last4+')':''),src:src||'bal'});walletSave(A);return true}
+
+(function(){
+var CH=chars(),ME=me(),NO='先在设置里填好聊天 API',DAY=864e5;
+function sv(p,w){return'<svg width="'+(w||22)+'" height="'+(w||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
+var P_={bk:'<path d="M15 4l-8 8 8 8"/>',fw:'<path d="M9 4l8 8-8 8"/>',sh:'<path d="M12 3.5v11"/><path d="M8 7.5l4-4 4 4"/><path d="M7 10.5H5.5v10h13v-10H17"/>',bm:'<path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5V20"/>',tb:'<rect x="3.5" y="7.5" width="13" height="13" rx="2.5"/><path d="M7.5 4.5h10.5a2.5 2.5 0 0 1 2.5 2.5v10.5"/>',rf:'<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/>',aa:'<path d="M3 17l3.5-9 3.5 9"/><path d="M4.3 14h4.4"/><path d="M12 17l4.5-12L21 17"/><path d="M13.6 13h5.8"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',srch:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',glb:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5z"/>',glass:'<circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/><path d="M10 14c.7-.8 3.3-.8 4 0"/><path d="M3 13l2-6.5M21 13l-2-6.5"/>',clk:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',star:'<path d="M12 3.6l2.6 5.2 5.8.9-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.6 9.7l5.8-.9z"/>',plus:'<path d="M12 5v14M5 12h14"/>',copy:'<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/>',out:'<path d="M14 4.5h5.5V10"/><path d="M19.5 4.5L11 13"/><path d="M17 13.5v5a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7H10.5"/>',shield:'<path d="M12 3.5l7 2.5v5.5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>',lock:'<rect x="6" y="11" width="12" height="8.5" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>',eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',hand:'<path d="M3 3l18 18"/><path d="M10.6 5.6c.5-.1.9-.1 1.4-.1 6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.6 3.4M6.6 6.6C4 8.3 2.5 12 2.5 12S6 18.5 12 18.5c1.8 0 3.3-.5 4.6-1.2"/>'};
+function I(n,w){return sv(P_[n],w)}
+['bk','fw','sh','bm','tb'].forEach(function(k){$('#'+k+(k==='sh'?'b':k==='bm'?'b':k==='tb'?'b':'')).innerHTML=I(k)});
+$('#aab').innerHTML=I('aa',21);$('#rfb').innerHTML=I('rf',19);
+var PAL=['#ece5da','#dde8e3','#e1e5ef','#f0e1dc','#e7e1ee','#e3ebdc','#efe8d6','#dbe6ec'];
+function hsh(s){s=String(s||'');var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%9973;return h}
+function mg(t,u){var s=String(t||u||'?').replace(/^www\./,'');return'<span class="mg" style="background:'+PAL[hsh(u||t)%PAL.length]+'">'+esc(s.slice(0,1).toUpperCase())+'</span>'}
+function dom(u){return String(u||'').replace(/^https?:\/\//,'').split('/')[0].replace(/^www\./,'')}
+/* ---------- built-in reading ---------- */
+var BI={'slowread.mail/issue/108':{site:'慢读周刊',ti:'在冬天，学会慢一点',au:'慢读编辑部',d:'Issue 108',rt:'4 分钟',lede:'冬天给了我们一个正当理由：天黑得早，路上的人少，什么都可以晚一点。',b:[{t:'p',x:'每到十二月，城市好像被调低了音量。早上七点的天还是灰蓝色，街角那家面包店的灯先亮起来，玻璃上蒙着一层水汽。我们习惯在这样的早晨赶路，低头看手机，把围巾往上拉一点，好像只要走得够快，冷就追不上。'},{t:'h',x:'把一件小事做完整'},{t:'p',x:'慢一点并不是拖延。它更像是：认真泡一壶茶，等它凉到可以入口；把一本书从头读到尾，而不是在第三十页放下；给一个人回消息时，多想一句，而不是只发一个表情。'},{t:'q',x:'所谓生活，大概就是在不重要的事情上，也花一点心思。'},{t:'h',x:'给自己留一段空白'},{t:'p',x:'试着在一天里留出二十分钟，什么也不安排。不刷短视频，不回工作群，只是坐着，看窗外的光从一面墙移到另一面墙。一开始会觉得不安，像是浪费；几天之后，你会发现那二十分钟里，会冒出很多平时被淹没的念头。'},{t:'li',x:'早晨不急着看手机，先喝一杯温水'},{t:'li',x:'走一段平时坐车的路'},{t:'li',x:'睡前写三行字，记下今天让你停下来的瞬间'},{t:'p',x:'冬天很长，但也正因为长，才来得及慢慢来。'}]},
+ 'papertrip.mail/notes/sea':{site:'纸上旅行',ti:'一个人去看冬天的海',au:'旅行札记',d:'12 月 3 日',rt:'5 分钟',lede:'没有什么特别的原因，只是某个周五下班后，突然很想看看海在冬天是什么样子。',b:[{t:'p',x:'绿皮车开了四个小时，车厢里暖气很足，对面坐着一位织毛衣的阿姨，偶尔抬头问我去哪里。我说去看海，她笑了一下：「冬天的海，风大。」'},{t:'h',x:'海边的早晨'},{t:'p',x:'第二天六点半醒来，拉开民宿的窗帘，海是铁灰色的，和天空几乎没有分界线。沙滩上只有一个遛狗的老人，狗在浪花前面来回跑，每次浪退下去，它都要追两步。'},{t:'q',x:'冬天的海不讨好任何人，所以它看起来格外诚实。'},{t:'p',x:'我沿着海岸线走了很久，捡到一块被磨圆的绿色玻璃，放进口袋里，一直握着，直到它变得和手心一样暖。'},{t:'h',x:'回程'},{t:'p',x:'回去的车上我睡着了，醒来时窗外已经是城市的灯。口袋里的那块玻璃还在。好像什么都没改变，又好像有一点点不一样了。'}]}};
+/* ---------- data ---------- */
+var D=J('sf_data',null),C=J('sf_cache',{});
+function save(){D.hist=D.hist.slice(0,300);S('sf_data',D)}
+function csave(){var ks=Object.keys(C);while(ks.length>36){delete C[ks.shift()]}S('sf_cache',C)}
+if(!D){var t0=Date.now();D={tabs:[{id:uid(),st:[{k:'start'}],i:0}],favs:[{ti:'绵绵百科',u:'wiki.mian.site'},{ti:'慢读周刊',u:'slowread.mail'},{ti:'天气',u:'weather.mian.site'},{ti:'深夜食堂',u:'kitchen.mian.site'},{ti:'纸上旅行',u:'papertrip.mail'},{ti:'Lumen 电台',u:'lumen.fm'},{ti:'灵感板',u:'moodboard.mian.site'},{ti:'城市地图',u:'map.mian.site'}],bms:[{id:uid(),ti:'冬季热饮的 12 种做法',u:'kitchen.mian.site/winter-drinks'},{id:uid(),ti:'适合睡前读完的薄书',u:'slowread.mail/books/thin'}],
+ read:[{id:uid(),ti:'在冬天，学会慢一点',u:'slowread.mail/issue/108',site:'慢读周刊',ex:BI['slowread.mail/issue/108'].lede,rd:0,t:t0-2*DAY},{id:uid(),ti:'一个人去看冬天的海',u:'papertrip.mail/notes/sea',site:'纸上旅行',ex:BI['papertrip.mail/notes/sea'].lede,rd:0,t:t0-4*DAY}],
+ hist:[],ch:{},fs:17,sf:1};
+ [['在冬天，学会慢一点','slowread.mail/issue/108',3600e3],['一个人去看冬天的海','papertrip.mail/notes/sea',5*3600e3],['绵绵百科','wiki.mian.site',DAY+3600e3],['在冬天，学会慢一点','slowread.mail/issue/108',DAY+7200e3],['Lumen 电台','lumen.fm',2*DAY]].forEach(function(h){D.hist.push({t:t0-h[2],ti:h[0],u:h[1],s:{k:'p',u:h[1],ti:h[0]}})});
+ D.hist.splice(1,0,{t:t0-2*3600e3,ti:'冬天适合去哪里看海 - 搜索',u:'',s:{k:'q',q:'冬天适合去哪里看海'}});
+ save()}
+D.ch=D.ch||{};
+var PV=false,PT={tabs:[{id:uid(),st:[{k:'start'}],i:0}],cur:null};PT.cur=PT.tabs[0].id;
+if(!D.cur||!D.tabs.some(function(t){return t.id===D.cur}))D.cur=D.tabs[0].id;
+var EDIT=false;
+function tabs(){return PV?PT.tabs:D.tabs}
+function curT(){var L=tabs(),c=PV?PT.cur:D.cur;for(var i=0;i<L.length;i++)if(L[i].id===c)return L[i];return L[0]}
+function cs(){var t=curT();return t.st[t.i]}
+function setCur(id){if(PV)PT.cur=id;else D.cur=id}
+function newTab(s){var t={id:uid(),st:[s||{k:'start'}],i:0};tabs().push(t);setCur(t.id);if(s)rec(s);save();draw();return t}
+function rec(s){if(PV||s.k==='start')return;D.hist.unshift({t:Date.now(),ti:s.k==='q'?s.q+' - 搜索':(s.ti||dom(s.u)),u:s.k==='q'?'':s.u,s:s})}
+function nav(s){var t=curT();t.st=t.st.slice(0,t.i+1);t.st.push(s);if(t.st.length>20)t.st.shift();t.i=t.st.length-1;rec(s);save();draw();$('#vw').scrollTop=0}
+function isUrl(x){return!/\s/.test(x)&&/^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(x)}
+function go(x){x=String(x||'').trim();if(!x)return;if(isUrl(x)){var u=x.replace(/^https?:\/\//,'').replace(/\/$/,'');nav({k:'p',u:u,ti:'',site:dom(u)})}else nav({k:'q',q:x})}
+function realOpen(s){s=s||cs();var q=s.k==='q'?s.q:(s.ti||s.u||'');if(!q)q=ME.name;try{window.open('https://www.bing.com/search?q='+encodeURIComponent(q),'_blank')}catch(e){toast('无法打开新窗口')}}
+function ckey(s){return s.k==='q'?'q:'+s.q:'p:'+s.u}
+var FAIL={};
+function failH(k,t){return'<div class="na"><b>'+t+'</b><p>'+esc(FAIL[k])+'</p><button class="real" data-a="retry">'+I('rf',16)+'重新载入</button> <button class="real" data-a="real">'+I('out',16)+'在真实网络打开</button></div>'}
+function art(s){if(s.k!=='p')return null;return BI[s.u]||C[ckey(s)]||null}
+/* ---------- draw ---------- */
+function draw(){var s=cs(),t=curT();document.body.classList.toggle('pv',PV);
+ $('#bk').disabled=t.i<=0;$('#fw').disabled=t.i>=t.st.length-1;
+ var lb=s.k==='start'?'':s.k==='q'?s.q:dom(s.u);
+ $('#ax').className='ax'+(lb?'':' ph');$('#ax').innerHTML=lb?(s.k==='p'?'<i style="color:var(--mu);display:flex">'+I('lock',13)+'</i>':'<i style="color:var(--mu);display:flex">'+I('srch',15)+'</i>')+'<span>'+esc(lb)+'</span>':I('srch',16)+'<span>'+(PV?'无痕浏览':'搜索或输入网站名称')+'</span>';
+ $('#dom').textContent=s.k==='p'?dom(s.u):s.k==='q'?'搜索':'';
+ var n=tabs().length;$('#tbb').innerHTML=n>1?'<span style="position:relative;display:grid;place-items:center">'+I('tb')+'<b style="position:absolute;left:4px;top:8px;width:13px;text-align:center;font-size:9px;font-weight:700">'+(n>99?'∞':n)+'</b></span>':I('tb');
+ var v=$('#vw');
+ if(s.k==='start')v.innerHTML=startH();else if(s.k==='q')v.innerHTML=serpH(s);else v.innerHTML=artH(s)}
+function startH(){var h='<div class="stp">';
+ h+='<div class="sec"><b>个人收藏</b><button data-a="edit">'+(EDIT?'完成':'编辑')+'</button></div><div class="fv">'+D.favs.map(function(f,i){return'<button class="fi" data-fav="'+i+'">'+mg(f.ti,f.u)+'<span>'+esc(f.ti)+'</span>'+(EDIT?'<i class="dx" data-fdel="'+i+'">'+sv('<path d="M7 12h10"/>',14)+'</i>':'')+'</button>'}).join('')+'</div>';
+ if(!PV){var cnt={},ord=[];D.hist.forEach(function(x){if(!x.u)return;if(!cnt[x.u]){cnt[x.u]={n:0,x:x};ord.push(x.u)}cnt[x.u].n++});ord.sort(function(a,b){return cnt[b].n-cnt[a].n});var fq=ord.slice(0,4);
+  if(fq.length)h+='<div class="sec"><b>经常访问</b></div><div class="fq">'+fq.map(function(u){var x=cnt[u].x;return'<button class="cd" data-hs="'+esc(u)+'">'+mg(x.ti,u)+'<div><b>'+esc(x.ti)+'</b><i>'+esc(dom(u))+'</i></div></button>'}).join('')+'</div>';
+  h+='<div class="sec"><b>隐私报告</b></div><div class="cd pr"><i style="color:var(--ink);display:flex">'+I('shield',30)+'</i><b>'+(31+hsh(new Date().toDateString())%40)+'</b><p>过去七天内，Safari 阻止了这么多跟踪器分析你的资料。</p></div>';
+  if(D.read.length)h+='<div class="sec"><b>阅读列表</b><button data-a="rl">全部</button></div><div class="rl">'+D.read.slice(0,6).map(function(r){return'<button class="cd rc" data-rd="'+r.id+'"><em>'+esc(r.site||dom(r.u))+(r.rd?'':' · 未读')+'</em><b>'+esc(r.ti)+'</b><i>'+esc(r.ex||'')+'</i></button>'}).join('')+'</div>';
+  h+='<div class="sec"><b>TA 的浏览记录</b></div><div class="cd tah"><p>选一个人，悄悄看看 TA 最近在 Safari 里搜了什么、看了什么。</p>'+(CH.length?'<div class="who">'+CH.map(function(c,i){return'<button data-ch="'+i+'">'+avH(c)+'<span>'+esc(c.name)+'</span></button>'}).join('')+'</div>':'<div class="hint">通讯录里还没有角色，先去微信添加吧。</div>')+'</div>'}
+ else h+='<div class="na" style="padding:60px 10px 0"><i style="display:inline-flex;color:var(--mu)">'+I('hand',40)+'</i><b style="margin-top:14px">无痕浏览</b><p>Safari 不会记住你访问过的页面、搜索历史，也不会把这些标签页同步到别处。<br>关闭无痕标签页后，一切都像没发生过。</p></div>';
+ return h+'</div>'}
+var PEND={};
+function serpH(s){var r=C[ckey(s)];
+ var head='<div class="serp"><div class="sqh">搜 索</div><h2>'+esc(s.q)+'</h2><button class="real" data-a="real">'+I('out',16)+'在真实网络中搜索</button>';
+ if(s.who)head+='<div class="who-bn" style="margin-top:14px">'+avH(chByN(s.who))+'来自 '+esc(s.who)+' 的搜索记录</div>';
+ if(!r&&FAIL[ckey(s)])return head+failH(ckey(s),'没能生成搜索结果')+'</div>';
+ if(!r){if(!cfg())return head+'<div class="na" style="padding:70px 14px"><b>无法生成搜索结果</b><p>'+NO+'，就能看到虚构的网页结果。<br>也可以点上方按钮，用真实网络搜索。</p></div></div>';gen(s);return head+[1,2,3,4].map(function(){return'<div class="cd skl"><i></i><i></i><i></i><i></i></div>'}).join('')+'</div>'}
+ var L=r.r||[];return head+L.map(function(x,i){return'<button class="cd res" data-res="'+i+'"><div class="sr">'+mg(x.site,x.u)+'<div><b>'+esc(x.site)+'</b><i>'+esc(x.u)+'</i></div>'+(x.ty?'<span class="ty">'+esc(x.ty)+'</span>':'')+'</div><h3>'+esc(x.ti)+'</h3><p>'+(x.d?'<em>'+esc(x.d)+'</em>':'')+esc(x.ex)+'</p></button>'}).join('')+((r.rel&&r.rel.length)?'<div class="sec"><b style="font-size:17px">相关搜索</b></div><div class="rel">'+r.rel.map(function(q){return'<button data-q="'+esc(q)+'">'+esc(q)+'</button>'}).join('')+'</div>':'')+'<button class="real" data-a="more" style="margin:22px auto 0">'+I('rf',16)+'换一批结果</button></div>'}
+function chByN(n){for(var i=0;i<CH.length;i++)if(CH[i].name===n)return CH[i];return{name:n||'?'}}
+function artH(s){var a=art(s);
+ if(!a&&FAIL[ckey(s)])return failH(ckey(s),'页面载入失败');
+ if(!a){if(!cfg())return'<div class="na"><b>Safari 无法生成此页面</b><p>'+NO+'，Safari 才能为「'+esc(s.ti||s.u)+'」生成网页正文。</p><button class="real" data-a="real">'+I('out',16)+'在真实网络打开</button></div>';gen(s);return'<div class="art"><div class="cd skl" style="box-shadow:none;background:none;padding:0"><i></i><i></i><i></i><i></i></div><div class="ld2">'+LD('正在载入 '+esc(dom(s.u)))+'</div></div>'}
+ var bd='',inL=false;(a.b||[]).forEach(function(x){var t=x.t;if(t==='li'){if(!inL){bd+='<ul>';inL=true}bd+='<li>'+esc(x.x)+'</li>';return}if(inL){bd+='</ul>';inL=false}if(t==='h')bd+='<h2>'+esc(x.x)+'</h2>';else if(t==='q')bd+='<blockquote>'+esc(x.x)+'</blockquote>';else bd+='<p>'+esc(x.x)+'</p>'});if(inL)bd+='</ul>';
+ return'<div class="art'+(D.sf?' sf':'')+'" style="font-size:'+D.fs+'px">'+(s.who?'<div class="who-bn">'+avH(chByN(s.who))+'这是 '+esc(s.who)+' 看过的页面</div>':'')+'<div class="st">'+mg(a.site||s.site,s.u)+'<span>'+esc(a.site||s.site||dom(s.u))+'</span></div><h1>'+esc(a.ti||s.ti)+'</h1><div class="mt">'+(a.au?'<span>'+esc(a.au)+'</span>':'')+(a.d?'<span>'+esc(a.d)+'</span>':'')+(a.rt?'<span>阅读 '+esc(String(a.rt).replace(/^阅读\s*/,''))+'</span>':'')+'</div>'+(a.lede?'<div class="le">'+esc(a.lede)+'</div>':'')+'<div class="bd">'+bd+'</div><div class="ft"><button class="real" data-a="addrl">'+I('glass',16)+'加入阅读列表</button><button class="real" data-a="real">'+I('out',16)+'在真实网络打开</button></div></div>'}
+function gen(s,force){var k=ckey(s);if(PEND[k])return;PEND[k]=1;var p,c=s.who?chByN(s.who):null;
+ if(s.k==='q')p='用户在搜索引擎里搜索：「'+s.q+'」。'+(c&&c.desc?'（这是「'+c.name+'」搜索的，'+persona(c).slice(0,160)+'，结果围绕搜索词本身即可。）':'')+'\n生成 8 条虚构但真实可信的中文搜索结果，类型多样（百科、新闻、论坛问答、个人博客、视频、攻略、购物等），网站名与域名都要虚构，不要用真实媒体或平台名称。返回 JSON：{"r":[{"ti":"标题","site":"网站名","u":"域名/路径，如 dawn-notes.cn/p/2381","ex":"摘要 60~90 字","d":"日期如 2026-11-03 或空","ty":"百科/问答/新闻/博客/视频/攻略/购物 之一"}],"rel":["6 个相关搜索词"]}';
+ else p='请虚构一个网页的完整正文。\n网址：'+s.u+'\n'+(s.site?'网站：'+s.site+'\n':'')+(s.ti?'标题：'+s.ti+'\n':'（没有标题，请根据网址推断网站性质，写它的首页或一篇代表文章）\n')+(s.ex?'摘要：'+s.ex+'\n':'')+(s.q?'用户是从搜索「'+s.q+'」点进来的。\n':'')+(c?'这是「'+c.name+'」浏览过的页面（'+persona(c).slice(0,160)+'）。页面本身是普通网页，但内容可以和 TA 的心事若有若无地呼应。\n':'')+'要求：像真实网站的高质量文章页，1000~1500 字中文，具体、有细节、有观点，不要空话，网站的语气要符合它的类型（百科客观、论坛口语、博客私人）。返回 JSON：{"site":"网站名","ti":"标题","au":"作者或栏目","d":"日期","rt":"如 6 分钟","lede":"导语 1~2 句","b":[{"t":"h 小标题 / p 段落 / q 引用 / li 列表项","x":"文本"}]}';
+ ai(p,.9).then(function(r){if(s.k==='q'){if(Array.isArray(r))r={r:r};r.r=(r.r||[]).filter(function(x){return x&&x.ti});if(!r.r.length)throw new Error('没有生成结果，再试一次')}else{if(!r||!r.b)throw new Error('页面生成失败，再试一次')}C[k]=r;csave();if(s.k==='p'&&!s.ti&&r.ti){s.ti=r.ti;s.site=r.site;D.hist.forEach(function(h){if(h.s===s)h.ti=r.ti});save()}})
+ .catch(function(e){FAIL[k]=e.message||'出错了';toast(e.message,2600)}).then(function(){PEND[k]=0;if(ckey(cs())===k){var y=$('#vw').scrollTop;draw();if(!force)$('#vw').scrollTop=y}})}
+/* ---------- view clicks ---------- */
+$('#vw').onclick=function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset,s=cs();
+ if(d.fdel!=null||e.target.closest('[data-fdel]')){var fi=+e.target.closest('[data-fdel]').dataset.fdel;D.favs.splice(fi,1);save();draw();return}
+ if(d.a==='edit'){EDIT=!EDIT;draw();return}
+ if(d.fav!=null){if(EDIT)return;var f=D.favs[+d.fav];nav({k:'p',u:f.u,ti:'',site:f.ti});return}
+ if(d.hs!=null){var hx=D.hist.filter(function(x){return x.u===d.hs})[0];if(hx)nav(JSON.parse(JSON.stringify(hx.s)));return}
+ if(d.rd!=null){openRead(d.rd);return}
+ if(d.a==='rl'){openBm(1);return}
+ if(d.ch!=null){openCh(CH[+d.ch]);return}
+ if(d.a==='real'){realOpen(s);return}
+ if(d.res!=null){var r=C[ckey(s)].r[+d.res];nav({k:'p',u:r.u,ti:r.ti,site:r.site,ex:r.ex,q:s.q,who:s.who});return}
+ if(d.q!=null){go(d.q);return}
+ if(d.a==='retry'){delete FAIL[ckey(s)];draw();return}
+ if(d.a==='more'){if(!cfg())return toast(NO);delete C[ckey(s)];draw();return}
+ if(d.a==='addrl'){addRead(s);return}};
+function openRead(id){var r=D.read.filter(function(x){return x.id===id})[0];if(!r)return;r.rd=1;save();nav({k:'p',u:r.u,ti:r.ti,site:r.site,ex:r.ex})}
+function addRead(s){if(s.k!=='p')return toast('只有网页可以加入阅读列表');if(D.read.some(function(r){return r.u===s.u}))return toast('已在阅读列表中');var a=art(s)||{};D.read.unshift({id:uid(),ti:a.ti||s.ti||dom(s.u),u:s.u,site:a.site||s.site||dom(s.u),ex:a.lede||s.ex||'',rd:0,t:Date.now()});save();toast('已加入阅读列表')}
+/* ---------- chrome ---------- */
+$('#home').onclick=goBack;
+$('#bk').onclick=function(){var t=curT();if(t.i>0){t.i--;save();draw()}};
+$('#fw').onclick=function(){var t=curT();if(t.i<t.st.length-1){t.i++;save();draw()}};
+$('#rfb').onclick=function(){var s=cs();if(s.k==='start')return draw();if(s.k==='p'&&BI[s.u])return draw();if(!cfg())return toast(NO);delete C[ckey(s)];delete FAIL[ckey(s)];draw()};
+$('#ax').onclick=openAd;
+function openAd(){var el=$('#ad'),s=cs(),v=s.k==='q'?s.q:s.k==='p'?s.u:'';
+ el.innerHTML='<div class="ain"><div class="f">'+I('srch',17)+'<input id="ai" enterkeyhint="go" placeholder="搜索或输入网站名称" autocomplete="off" value="'+esc(v)+'"></div><button class="tx" id="ac">取消</button></div><div class="scr pb2" id="sug"></div>';
+ el.classList.add('on');var ip=$('#ai');
+ function sug(){var q=ip.value.trim(),h='';
+  if(q){h+='<div class="cd lst" style="margin-top:8px"><button class="li" data-go="'+esc(q)+'">'+'<span class="mg" style="background:var(--bg);color:var(--mu)">'+I('srch',16)+'</span><div class="tx"><b>'+esc(q)+'</b><i>'+(isUrl(q)?'前往网站':'搜索')+'</i></div></button>';
+   var seen={},m=D.hist.filter(function(x){var k=x.ti+x.u;if(seen[k])return false;if((x.ti+' '+x.u).toLowerCase().indexOf(q.toLowerCase())>-1){seen[k]=1;return true}return false}).slice(0,6);
+   h+=m.map(function(x,i){return'<button class="li" data-hi="'+D.hist.indexOf(x)+'">'+mg(x.ti,x.u||x.ti)+'<div class="tx"><b>'+esc(x.ti)+'</b><i>'+esc(x.u?dom(x.u):'历史搜索')+'</i></div></button>'}).join('')+'</div>'}
+  else{h+='<div class="stp" style="padding-top:8px"><div class="sec"><b>个人收藏</b></div><div class="fv">'+D.favs.map(function(f,i){return'<button class="fi" data-fv="'+i+'">'+mg(f.ti,f.u)+'<span>'+esc(f.ti)+'</span></button>'}).join('')+'</div></div>'}
+  $('#sug').innerHTML=h}
+ sug();ip.oninput=sug;setTimeout(function(){ip.focus();ip.select()},280);
+ ip.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();var q=ip.value.trim();if(!q)return;el.classList.remove('on');ip.blur();go(q)}};
+ $('#ac').onclick=function(){el.classList.remove('on')};
+ $('#sug').onclick=function(e){var b=e.target.closest('button');if(!b)return;el.classList.remove('on');if(b.dataset.go!=null)go(b.dataset.go);else if(b.dataset.hi!=null){var x=D.hist[+b.dataset.hi];if(x)nav(JSON.parse(JSON.stringify(x.s)))}else if(b.dataset.fv!=null){var f=D.favs[+b.dataset.fv];nav({k:'p',u:f.u,ti:'',site:f.ti})}}}
+/* AA + share */
+function ovOpen(h,fn){$('#pan').innerHTML=h;$('#ov').classList.add('on');$('#pan').onclick=fn}
+function ovClose(){$('#ov').classList.remove('on')}
+$('#ovx').onclick=ovClose;
+$('#aab').onclick=function(){var s=cs();if(s.k!=='p')return toast('在网页里才能调整文字');
+ function h(){return'<div class="ph"><div><b>文字与阅读</b><i>只作用于网页正文</i></div></div><div class="cd aa"><button data-z="-1" style="font-size:13px">A</button><b>'+Math.round(D.fs/17*100)+'%</b><button data-z="1" style="font-size:21px">A</button></div><div class="cd lst"><button class="act" data-z="sf"><span>衬线字体</span><span class="tg2'+(D.sf?' on':'')+'"></span></button><button class="act" data-z="real"><span>在真实网络打开</span>'+I('out',20)+'</button></div>'}
+ ovOpen(h(),function(e){var b=e.target.closest('[data-z]');if(!b)return;var z=b.dataset.z;if(z==='real'){ovClose();return realOpen()}if(z==='sf')D.sf=D.sf?0:1;else D.fs=Math.max(13,Math.min(25,D.fs+(+z)));save();$('#pan').innerHTML=h();var y=$('#vw').scrollTop;draw();$('#vw').scrollTop=y})};
+$('#shb').onclick=function(){var s=cs();if(s.k==='start')return toast('打开一个网页后再分享');var a=art(s)||{},ti=s.k==='q'?s.q+' - 搜索':(a.ti||s.ti||dom(s.u)),u=s.k==='q'?'search?q='+s.q:s.u;
+ ovOpen('<div class="ph">'+mg(ti,u)+'<div><b>'+esc(ti)+'</b><i>'+esc(u)+'</i></div></div><div class="cd lst">'+(s.k==='p'?'<button class="act" data-s="bm"><span>添加书签</span>'+I('bm',20)+'</button><button class="act" data-s="rl"><span>添加到阅读列表</span>'+I('glass',20)+'</button><button class="act" data-s="fv"><span>添加到个人收藏</span>'+I('star',20)+'</button>':'')+'<button class="act" data-s="cp"><span>拷贝链接</span>'+I('copy',20)+'</button><button class="act" data-s="real"><span>在真实网络打开</span>'+I('out',20)+'</button></div>',function(e){var b=e.target.closest('[data-s]');if(!b)return;var k=b.dataset.s;ovClose();
+  if(k==='bm'){if(D.bms.some(function(x){return x.u===s.u}))return toast('已在书签中');D.bms.unshift({id:uid(),ti:ti,u:s.u});save();toast('已添加书签')}
+  if(k==='rl')addRead(s);
+  if(k==='fv'){if(D.favs.some(function(x){return x.u===s.u}))return toast('已在个人收藏中');D.favs.push({ti:(a.site||s.site||ti).slice(0,10),u:s.u});save();toast('已添加到个人收藏');}
+  if(k==='cp'){var full='https://'+u;try{navigator.clipboard.writeText(full).then(function(){toast('已拷贝')},function(){toast(full)})}catch(er){toast(full)}}
+  if(k==='real')realOpen(s)})};
+/* ---------- tabs view ---------- */
+$('#tbb').onclick=openTv;
+function tabPrev(t){var s=t.st[t.i];if(s.k==='start')return{em:'起始页',b:PV?'无痕浏览':'个人收藏',i:'',gr:1,nm:'起始页'};if(s.k==='q'){var r=C[ckey(s)];return{em:'搜 索',b:s.q,i:r&&r.r?r.r.slice(0,3).map(function(x){return x.ti}).join(' · '):'',nm:s.q}}var a=art(s)||{};return{em:dom(s.u),b:a.ti||s.ti||dom(s.u),i:a.lede||s.ex||'',nm:a.ti||s.ti||dom(s.u)}}
+function openTv(){var el=$('#tv');
+ function h(){var L=tabs(),c=curT();return'<div class="hd"><span class="tx"></span><b>'+(PV?'无痕浏览':'标签页')+'</b><span class="tx"></span></div><div class="scr"><div class="tg">'+L.map(function(t){var p=tabPrev(t);return'<button class="tc'+(t===c?' on':'')+'" data-t="'+t.id+'"><div class="pv0"><em>'+esc(p.em)+'</em><b>'+esc(p.b)+'</b>'+(p.gr?'<div class="gr">'+D.favs.slice(0,8).map(function(f){return'<span style="background:'+PAL[hsh(f.u)%PAL.length]+'"></span>'}).join('')+'</div>':'<i>'+esc(p.i)+'</i>')+'</div><div class="nm">'+mg(p.nm,t.st[t.i].u||p.nm).replace('class="mg"','class="mg" style="width:16px;height:16px;border-radius:4px;font-size:9px;background:'+PAL[hsh(t.st[t.i].u||p.nm)%PAL.length]+'"')+'<span>'+esc(p.nm)+'</span></div><span class="cx" data-x="'+t.id+'">'+I('x',14)+'</span></button>'}).join('')+'</div></div><div class="tvb"><button class="ib" id="tvn" style="color:var(--bl)">'+I('plus',24)+'</button><div class="seg"><button data-m="pv" class="'+(PV?'on':'')+'">无痕浏览</button><button data-m="n" class="'+(PV?'':'on')+'">'+D.tabs.length+' 个标签页</button></div><button class="tx" id="tvd">完成</button></div>'}
+ el.innerHTML=h();el.classList.add('on');
+ el.onclick=function(e){var x=e.target.closest('[data-x]');if(x){var L=tabs(),i=-1;L.forEach(function(t,j){if(t.id===x.dataset.x)i=j});if(i>-1)L.splice(i,1);if(!L.length)L.push({id:uid(),st:[{k:'start'}],i:0});if(!L.some(function(t){return t.id===(PV?PT.cur:D.cur)}))setCur(L[Math.max(0,i-1)].id);save();el.innerHTML=h();draw();return}
+  var t=e.target.closest('[data-t]');if(t){setCur(t.dataset.t);save();el.classList.remove('on');draw();return}
+  var m=e.target.closest('[data-m]');if(m){PV=m.dataset.m==='pv';document.body.classList.toggle('pv',PV);el.innerHTML=h();draw();return}
+  if(e.target.closest('#tvn')){el.classList.remove('on');newTab();EDIT=false;draw();setTimeout(openAd,200);return}
+  if(e.target.closest('#tvd')){el.classList.remove('on');draw()}}}
+/* ---------- bookmarks / reading / history ---------- */
+$('#bmb').onclick=function(){openBm(0)};
+var BT=0,HQ='';
+function dayLb(t){var d=new Date(t),n=new Date(),a=new Date(n.toDateString()).getTime(),x=new Date(d.toDateString()).getTime(),df=Math.round((a-x)/DAY);if(df===0)return'今天';if(df===1)return'昨天';var w='日一二三四五六';return(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+w[d.getDay()]}
+function hm(t){var d=new Date(t);return(d.getHours()<10?'0':'')+d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes()}
+function openBm(tab){BT=tab;HQ='';var el=$('#bm');el.classList.add('on');drawBm()}
+function drawBm(){var el=$('#bm'),h='<div class="hd"><span class="tx"></span><b>'+['书签','阅读列表','历史记录'][BT]+'</b><button class="tx r" id="bmd">完成</button></div><div class="seg">'+['bm','glass','clk'].map(function(k,i){return'<button data-bt="'+i+'" class="'+(BT===i?'on':'')+'">'+I(k,19)+'</button>'}).join('')+'</div><div class="scr pb2" id="bml">';
+ if(BT===0){h+='<div class="gh">个人收藏</div><div class="cd lst">'+(D.favs.map(function(f,i){return'<div class="li">'+mg(f.ti,f.u)+'<button class="tx" data-ofv="'+i+'" style="text-align:left"><b>'+esc(f.ti)+'</b><i>'+esc(f.u)+'</i></button><button class="x" data-dfv="'+i+'">'+I('x',15)+'</button></div>'}).join('')||'<div class="emp" style="padding:20px">空</div>')+'</div><div class="gh">书签 · 轻点标题可改名</div><div class="cd lst">'+(D.bms.map(function(f,i){return'<div class="li">'+mg(f.ti,f.u)+'<div class="tx"><b contenteditable="true" spellcheck="false" data-ebm="'+i+'">'+esc(f.ti)+'</b><i data-obm="'+i+'">'+esc(f.u)+' ›</i></div><button class="x" data-dbm="'+i+'">'+I('x',15)+'</button></div>'}).join('')||'<div class="emp" style="padding:24px">还没有书签<br>在网页里点分享按钮即可添加</div>')+'</div>'}
+ else if(BT===1){h+=D.read.length?'<div class="cd lst" style="margin-top:6px">'+D.read.map(function(r){return'<div class="li">'+(r.rd?'<span style="width:8px"></span>':'<span class="dot"></span>')+'<button class="tx" data-ord="'+r.id+'" style="text-align:left"><b>'+esc(r.ti)+'</b><i>'+esc((r.site||dom(r.u))+(r.ex?' · '+r.ex:''))+'</i></button><button class="x" data-drd="'+r.id+'">'+I('x',15)+'</button></div>'}).join('')+'</div>':'<div class="emp">阅读列表是空的<br>喜欢的文章可以留到以后再读</div>'}
+ else{h+='<div class="hs">'+I('srch',16)+'<input id="hq" placeholder="搜索历史记录" value="'+esc(HQ)+'"></div>';var L=D.hist.map(function(x,i){return{x:x,i:i}}).filter(function(o){return!HQ||(o.x.ti+o.x.u).toLowerCase().indexOf(HQ.toLowerCase())>-1}),g0='',out='';
+  L.forEach(function(o){var lb=dayLb(o.x.t);if(lb!==g0){if(g0)out+='</div>';out+='<div class="gh">'+lb+'</div><div class="cd lst">';g0=lb}out+='<div class="li">'+(o.x.u?mg(o.x.ti,o.x.u):'<span class="mg" style="background:var(--bg);color:var(--mu)">'+I('srch',15)+'</span>')+'<button class="tx" data-oh="'+o.i+'" style="text-align:left"><b>'+esc(o.x.ti)+'</b><i>'+hm(o.x.t)+' · '+esc(o.x.u?dom(o.x.u):'搜索')+'</i></button><button class="x" data-dh="'+o.i+'">'+I('x',15)+'</button></div>'});if(g0)out+='</div>';
+  h+=out||'<div class="emp">'+(HQ?'没有匹配的记录':'没有历史记录')+'</div>';if(D.hist.length&&!HQ)h+='<button class="clr" id="hclr">清除历史记录</button>'}
+ el.innerHTML=h+'</div>';
+ var hq=$('#hq');if(hq){hq.oninput=function(){HQ=this.value;var p=this.selectionStart;drawBm();var n=$('#hq');n.focus();try{n.setSelectionRange(p,p)}catch(e){}}}
+ $$('[data-ebm]').forEach(function(b){b.onblur=function(){var i=+b.dataset.ebm,v=b.textContent.trim();if(v&&D.bms[i]){D.bms[i].ti=v;save()}else b.textContent=D.bms[i]?D.bms[i].ti:''};b.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();b.blur()}}})}
+$('#bm').onclick=function(e){var el=$('#bm'),t=e.target.closest('[data-bt],[data-ofv],[data-dfv],[data-obm],[data-dbm],[data-ord],[data-drd],[data-oh],[data-dh],#bmd,#hclr');if(!t)return;var d=t.dataset;
+ if(t.id==='bmd'){el.classList.remove('on');return}
+ if(t.id==='hclr'){if(!t.dataset.c){t.dataset.c=1;t.textContent='再点一次，清除全部历史记录';return}D.hist=[];save();drawBm();toast('已清除');if(cs().k==='start')draw();return}
+ if(d.bt!=null){BT=+d.bt;HQ='';drawBm();return}
+ function op(s){el.classList.remove('on');nav(s)}
+ if(d.ofv!=null){var f=D.favs[+d.ofv];return op({k:'p',u:f.u,ti:'',site:f.ti})}
+ if(d.dfv!=null){D.favs.splice(+d.dfv,1);save();drawBm();draw();return}
+ if(d.obm!=null){var b=D.bms[+d.obm];return op({k:'p',u:b.u,ti:b.ti})}
+ if(d.dbm!=null){D.bms.splice(+d.dbm,1);save();drawBm();return}
+ if(d.ord!=null){el.classList.remove('on');return openRead(d.ord)}
+ if(d.drd!=null){D.read=D.read.filter(function(r){return r.id!==d.drd});save();drawBm();draw();return}
+ if(d.oh!=null){var x=D.hist[+d.oh];if(x)return op(JSON.parse(JSON.stringify(x.s)))}
+ if(d.dh!=null){D.hist.splice(+d.dh,1);save();drawBm();return}};
+/* ---------- TA 的浏览记录 ---------- */
+function sample(c){var n=ME.name,t=Date.now(),d0=new Date(new Date().toDateString()).getTime();function at(dd,h,m){var x=d0-dd*DAY+(h*60+m)*6e4;return Math.min(x,t-(dd===0?6e4*(5+m):0))}
+ return[{t:at(0,23,48),k:'q',q:'怎么不经意地问出对方想要什么礼物'},{t:at(0,23,41),k:'p',ti:'对方说「都行」的时候，到底在想什么？',site:'夜谈社',u:'yetan.cn/t/88213',pv:1},{t:at(0,22,15),k:'q',q:'「'+n+'」这个名字的寓意'},{t:at(0,19,2),k:'p',ti:'适合两个人去的安静餐厅 · 城南篇',site:'城市慢游',u:'slowcity.cn/food/south'},{t:at(0,13,30),k:'q',q:'第一次一起看电影选什么片不尴尬'},{t:at(1,1,12),k:'q',q:'睡不着 一直在想一个人 正常吗',pv:1},{t:at(1,20,40),k:'p',ti:'冬天手很冷的人，适合送什么样的手套',site:'好物研究所',u:'goodlab.cn/gloves'},{t:at(1,8,20),k:'p',ti:'今日天气 · 有小雨，记得带伞',site:'天气',u:'weather.mian.site'},{t:at(2,23,5),k:'q',q:'聊天记录 截图 怎么删得干净'},{t:at(2,17,46),k:'p',ti:'如何自然地约一个人出来散步',site:'夜谈社',u:'yetan.cn/t/77102'}]}
+var CC=null;
+function openCh(c){CC=c;var el=$('#chs');el.classList.add('on');drawCh()}
+function drawCh(){var c=CC,el=$('#chs'),L=D.ch[c.name],smp=!L;if(!L)L=sample(c);L=L.slice().sort(function(a,b){return b.t-a.t});
+ var g0='',out='';L.forEach(function(x,i){var lb=dayLb(x.t);if(lb!==g0){if(g0)out+='</div>';out+='<div class="gh">'+lb+'</div><div class="cd lst">';g0=lb}out+='<button class="hi2" data-ci="'+i+'"><span class="tm">'+hm(x.t)+'</span><span class="ic">'+I(x.k==='q'?'srch':'glb',16)+'</span><div class="tx"><b>'+esc(x.k==='q'?x.q:x.ti)+(x.pv?'<em>忘了开无痕</em>':'')+'</b><i>'+esc(x.k==='q'?'搜索':(x.site||'')+' · '+dom(x.u))+'</i></div></button>'});if(g0)out+='</div>';
+ el.innerHTML='<div class="hd"><button class="ib" id="chx" style="color:var(--bl)">'+I('bk',22)+'</button><b>TA 的浏览记录</b><span class="ib"></span></div><div class="scr pb2"><div class="chp">'+avH(c)+'<div><b>'+esc(c.name)+'</b><i>Safari · 最近 3 天 · '+L.length+' 条'+(smp?' · 示例':'')+'</i></div></div><button class="peek" id="peek">'+I('eye',18)+'偷看最新记录</button><div class="hint" style="padding:8px 22px 0">轻点任意一条，可以打开 TA 看过的页面。</div>'+out+'</div>';
+ el._L=L}
+$('#chs').onclick=function(e){var el=$('#chs');if(e.target.closest('#chx')){el.classList.remove('on');return}
+ var pk=e.target.closest('#peek');if(pk){if(!cfg())return toast(NO,2400);var c=CC;pk.disabled=true;pk.innerHTML=LD('正在翻看 '+esc(c.name)+' 的 Safari');var cx='';try{var r0=parent.ctRows().filter(function(x){return x.name===c.name})[0];if(r0)cx=(parent.mmMsgs(r0.k)||[]).slice(-12).map(function(x){return(x[0]==1?ME.name:x[0]==0?c.name:'系统')+'：'+String(x[1]).slice(0,60)}).join('\n')}catch(er){}
+  ai('你在为「'+c.name+'」虚构 TA 手机 Safari 最近 3 天的浏览与搜索历史。'+persona(c)+'\nTA 和「'+ME.name+'」关系亲近、有点暧昧。'+(cx?'\n他们最近的聊天（参考近况）：\n'+cx:'')+'\n要求：12~16 条，分布在今天、昨天、前天，时间真实（深夜的记录多一点）；大部分符合 TA 的身份、职业、爱好和日常；穿插 4~5 条带点暧昧的小秘密——和 '+ME.name+' 有关但不直说（比如偷偷搜关于 TA 的事、准备惊喜、纠结的心事、删了又搜的话题），含蓄有趣，不油腻；其中 1~2 条标记为忘了开无痕。网站名和域名虚构。返回 JSON 数组：[{"d":0 今天/1 昨天/2 前天,"tm":"HH:MM","k":"q 搜索 或 p 网页","q":"搜索词（k=q 时）","ti":"网页标题（k=p 时）","site":"网站名（k=p 时）","u":"域名/路径（k=p 时）","pv":true 或 false}]',1)
+  .then(function(r){if(!Array.isArray(r)||!r.length)throw new Error('没翻到记录，再试一次');var d0=new Date(new Date().toDateString()).getTime(),now=Date.now();D.ch[c.name]=r.map(function(x){var p=String(x.tm||'12:00').split(':'),t=d0-(+x.d||0)*DAY+((+p[0]||0)*60+(+p[1]||0))*6e4;if(t>now)t=now-Math.floor(Math.random()*30+3)*6e4;return{t:t,k:x.k==='p'?'p':'q',q:x.q||x.ti||'',ti:x.ti||x.q||'',site:x.site||'',u:String(x.u||'').replace(/^https?:\/\//,''),pv:!!x.pv}}).filter(function(x){return x.k==='q'?x.q:(x.ti&&x.u)});save();if(CC===c)drawCh()})
+  .catch(function(er){toast(er.message,2600);if(CC===c)drawCh()});return}
+ var b=e.target.closest('[data-ci]');if(b){var x=el._L[+b.dataset.ci];if(!x)return;el.classList.remove('on');if(PV){PV=false}var s=x.k==='q'?{k:'q',q:x.q,who:CC.name}:{k:'p',u:x.u,ti:x.ti,site:x.site,who:CC.name};newTab(s);$('#vw').scrollTop=0}};
+draw();
+})();
+</script>
+</body></html>
