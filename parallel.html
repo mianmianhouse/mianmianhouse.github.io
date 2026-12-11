@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#06070c">
+<title>平行世界</title>
+<style>
+:root{--serif:"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif;--en:"Didot","Bodoni 72","Times New Roman",Georgia,serif;--mono:"SF Mono",Menlo,monospace;--ink:#ecebf2;--mut:#8d8ca0;--ln:rgba(255,255,255,.08);--ac:#cfd8ff;--ac2:#f1d7bd}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#06070c}
+body{color:var(--ink);font-family:-apple-system,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased;font-size:15px}
+button{font:inherit;color:inherit;background:none;border:0}
+input,textarea{font:inherit;color:inherit}
+#cv{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 80% at 50% 110%,rgba(120,130,200,.10),transparent 60%),radial-gradient(140% 90% at 50% 50%,transparent 45%,rgba(0,0,0,.75))}
+/* intro */
+.op{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1s ease}
+.op.out{opacity:0;pointer-events:none}
+.op .kick{font-family:var(--mono);font-size:10px;letter-spacing:5px;color:#9fa3c4;opacity:0;transition:opacity 1.2s ease .2s}
+.op h1{font-family:var(--serif);font-weight:500;font-size:40px;letter-spacing:18px;padding-left:18px;margin-top:18px;background:linear-gradient(180deg,#fff 0%,#dfe3ff 45%,#b9b3d6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:translateY(10px);filter:blur(6px);transition:all 1.6s cubic-bezier(.2,.7,.2,1)}
+.op .en{font-family:var(--en);font-style:italic;font-size:17px;letter-spacing:6px;color:#c9c6dc;margin-top:12px;opacity:0;transition:opacity 1.4s ease .5s}
+.op .sub{font-family:var(--serif);font-size:13px;letter-spacing:4px;color:#8f8ea6;margin-top:34px;opacity:0;transition:opacity 1.4s ease .9s}
+.op .tap{position:absolute;bottom:calc(56px + env(safe-area-inset-bottom));font-family:var(--mono);font-size:10px;letter-spacing:6px;color:#77778f;opacity:0;transition:opacity 1s ease 1.6s}
+.op .tap:before,.op .tap:after{content:"";display:inline-block;width:26px;height:1px;background:#4a4a60;vertical-align:3px;margin:0 12px}
+.op.show .kick,.op.show .en,.op.show .sub,.op.show .tap{opacity:1}
+.op.show h1{opacity:1;transform:none;filter:none}
+.op.show .tap{animation:br 2.6s ease-in-out 2.6s infinite}
+@keyframes br{50%{opacity:.35}}
+/* app */
+.app{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);opacity:0;transition:opacity 1s ease .2s}
+.app.on{opacity:1}
+.hd{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;flex:none}
+.ib{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ln);background:rgba(10,11,18,.6)}
+.ib:active{background:rgba(255,255,255,.06)}
+.hd .t{font-family:var(--mono);font-size:10px;letter-spacing:4px;color:#8e8da4}
+.sc{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 18px calc(40px + env(safe-area-inset-bottom))}
+.hero{padding:22px 2px 26px}
+.hero .lb{font-family:var(--mono);font-size:10px;letter-spacing:3px;color:#7f7e96}
+.hero h2{font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:6px;margin-top:10px;background:linear-gradient(180deg,#fff,#c8c6de);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-family:var(--serif);font-size:13px;color:#9998ae;margin-top:10px;letter-spacing:1.5px;line-height:1.8}
+.meter{display:flex;align-items:baseline;gap:10px;margin-top:18px;font-family:var(--mono)}
+.meter b{font-size:26px;font-weight:300;letter-spacing:2px;color:#e8e8f6;text-shadow:0 0 18px rgba(190,200,255,.35)}
+.meter span{font-size:10px;letter-spacing:2px;color:#7f7e96}
+.ent{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.en{position:relative;border-radius:18px;padding:18px 16px 16px;min-height:150px;overflow:hidden;border:1px solid rgba(255,255,255,.09);background:linear-gradient(160deg,#141526,#0a0b13 70%);text-align:left;display:flex;flex-direction:column}
+.en:after{content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;background:radial-gradient(90% 60% at 100% 0%,rgba(207,216,255,.12),transparent 60%)}
+.en.b:after{background:radial-gradient(90% 60% at 100% 0%,rgba(241,215,189,.13),transparent 60%)}
+.en:active{transform:scale(.98)}
+.en svg{flex:none}
+.en small{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:#7f7e96;margin-top:auto}
+.en b{font-family:var(--serif);font-size:19px;font-weight:500;letter-spacing:3px;margin-top:6px}
+.en i{font-style:normal;font-size:12px;color:#8f8ea6;margin-top:5px;line-height:1.5}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:34px 2px 14px}
+.sec b{font-family:var(--serif);font-weight:500;font-size:17px;letter-spacing:4px}
+.sec span{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:#6f6e86}
+.wc{position:relative;display:block;width:100%;text-align:left;border-radius:18px;padding:18px 18px 16px;margin-bottom:12px;border:1px solid rgba(255,255,255,.08);background:#0c0d16;overflow:hidden;animation:rise .6s ease both}
+.wc:before{content:"";position:absolute;inset:0;background:var(--g);opacity:.9;pointer-events:none}
+.wc>*{position:relative}
+.wc:active{transform:scale(.99)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wc .c{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.55)}
+.wc h3{font-family:var(--serif);font-size:20px;font-weight:500;letter-spacing:3px;margin-top:12px}
+.wc .who{font-size:13px;color:rgba(255,255,255,.78);margin-top:6px}
+.wc p{font-family:var(--serif);font-size:13px;color:rgba(255,255,255,.55);margin-top:10px;line-height:1.75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.foot{text-align:center;font-family:var(--serif);font-size:11px;letter-spacing:2px;color:#56566c;margin-top:26px;line-height:1.8}
+/* overlay pages */
+.pg{position:fixed;inset:0;z-index:12;background:#06070c;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.pg.on{transform:none}
+.pg .bgg{position:absolute;inset:0;background:var(--g);opacity:.55;pointer-events:none}
+.pg>*{position:relative}
+/* form */
+.fm h2{font-family:var(--serif);font-size:26px;font-weight:500;letter-spacing:5px;margin:16px 0 6px}
+.fm .d{font-family:var(--serif);font-size:13px;color:#8f8ea6;letter-spacing:1px;line-height:1.8}
+.fld{margin-top:26px}
+.fld label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:3px;color:#7f7e96;margin-bottom:10px}
+.fld .row{display:flex;align-items:flex-start;gap:8px;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:10px}
+.fld .row em{font-style:normal;font-family:var(--serif);font-size:17px;color:#cfd0e6;flex:none;padding-top:2px}
+.fld textarea{flex:1;background:transparent;border:0;outline:0;resize:none;font-family:var(--serif);font-size:17px;line-height:1.6;min-height:56px;color:#fff}
+.fld textarea::placeholder{color:#55556a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{height:30px;padding:0 13px;border-radius:15px;border:1px solid rgba(255,255,255,.12);font-size:12px;color:#b9b8cc}
+.chip.on{border-color:#cfd8ff;color:#fff;background:rgba(207,216,255,.1)}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;margin-top:34px;border-radius:27px;background:linear-gradient(180deg,#f4f3fb,#cfd0e2);color:#0b0c14;font-family:var(--serif);font-size:16px;letter-spacing:6px;font-weight:600;box-shadow:0 10px 40px rgba(200,205,255,.18)}
+.go:active{transform:scale(.985)}
+.go[disabled]{opacity:.5}
+.note{font-family:var(--serif);font-size:11px;text-align:center;color:#5d5d74;letter-spacing:1.5px;margin-top:14px}
+/* travel ritual */
+.rt{position:fixed;inset:0;z-index:25;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(4,5,9,.92)}
+.rt.on{display:flex}
+.rt .ring{width:170px;height:170px;border-radius:50%;position:relative}
+.rt .ring i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(207,216,255,.28);animation:sp 6s linear infinite}
+.rt .ring i:nth-child(2){inset:18px;border-color:rgba(241,215,189,.3);animation-duration:4s;animation-direction:reverse;border-style:dashed}
+.rt .ring i:nth-child(3){inset:40px;border-color:rgba(255,255,255,.4);border-top-color:transparent;border-bottom-color:transparent;animation-duration:2.2s}
+.rt .ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:15px;letter-spacing:2px;color:#e9e9f7;text-shadow:0 0 14px rgba(200,210,255,.6)}
+@keyframes sp{to{transform:rotate(360deg)}}
+.rt p{font-family:var(--serif);font-size:13px;letter-spacing:5px;color:#9a99b0;margin-top:34px;min-height:20px;transition:opacity .5s}
+/* world detail */
+.wd .cover{padding:14px 2px 6px}
+.wd .code{font-family:var(--mono);font-size:10px;letter-spacing:3px;color:rgba(255,255,255,.55);display:flex;justify-content:space-between}
+.wd h1{font-family:var(--serif);font-size:32px;font-weight:500;letter-spacing:6px;margin-top:16px;line-height:1.35}
+.wd .if{font-family:var(--serif);font-size:14px;color:rgba(255,255,255,.65);margin-top:12px;line-height:1.8;letter-spacing:1px}
+.idc{margin-top:24px;border-radius:18px;padding:18px;border:1px solid rgba(255,255,255,.1);background:rgba(8,9,15,.72);display:flex;gap:14px;align-items:center}
+.idc .ph{width:58px;height:58px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-size:22px;border:1px solid rgba(255,255,255,.2);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.25),rgba(255,255,255,.02));overflow:hidden}
+.idc .ph img{width:100%;height:100%;object-fit:cover}
+.idc small{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:#8d8ca0}
+.idc b{display:block;font-family:var(--serif);font-size:17px;font-weight:500;margin-top:4px;letter-spacing:1px}
+.idc i{display:block;font-style:normal;font-size:12px;color:#a9a8bc;margin-top:5px;line-height:1.6}
+.h4{font-family:var(--mono);font-size:10px;letter-spacing:4px;color:#8d8ca0;margin:32px 2px 14px;display:flex;align-items:center;gap:10px}
+.h4:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.12),transparent)}
+.tl{position:relative;padding-left:20px}
+.tl:before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:1px;background:linear-gradient(180deg,rgba(207,216,255,.5),rgba(207,216,255,.05))}
+.tl div{position:relative;margin-bottom:16px}
+.tl div:before{content:"";position:absolute;left:-20px;top:6px;width:9px;height:9px;border-radius:50%;background:#06070c;border:1px solid #cfd8ff;box-shadow:0 0 10px rgba(207,216,255,.5)}
+.tl em{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:1px;color:#cfd8ff}
+.tl p{font-family:var(--serif);font-size:14px;line-height:1.75;color:#d7d6e4;margin-top:3px}
+.cast{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;margin:0 -18px;padding:0 18px}
+.cast::-webkit-scrollbar{display:none}
+.cc{flex:none;width:150px;border-radius:16px;padding:14px;border:1px solid rgba(255,255,255,.09);background:rgba(10,11,18,.8)}
+.cc .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:16px;border:1px solid rgba(255,255,255,.18);overflow:hidden;background:rgba(255,255,255,.04)}
+.cc .av img{width:100%;height:100%;object-fit:cover}
+.cc b{display:block;font-family:var(--serif);font-size:15px;font-weight:500;margin-top:10px}
+.cc .r{font-size:11px;color:var(--ac2);margin-top:3px}
+.cc p{font-size:12px;color:#a2a1b6;line-height:1.6;margin-top:7px}
+.cc .fr{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:1px;color:#cfd8ff;border:1px solid rgba(207,216,255,.3);border-radius:8px;padding:1px 6px;margin-top:8px}
+.ch{border-radius:18px;padding:20px 18px;border:1px solid rgba(255,255,255,.08);background:rgba(8,9,15,.78);margin-bottom:12px}
+.ch small{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:#8d8ca0}
+.ch h5{font-family:var(--serif);font-size:17px;font-weight:500;letter-spacing:2px;margin-top:6px}
+.ch .tx{font-family:var(--serif);font-size:15px;line-height:2;color:#dcdbe8;margin-top:12px;letter-spacing:.4px}
+.ch .tx p{margin-bottom:12px;text-indent:2em}
+.ch .tx p:last-child{margin-bottom:0}
+.btns{display:flex;gap:10px;margin-top:6px}
+.bt{flex:1;height:46px;border-radius:23px;border:1px solid rgba(255,255,255,.16);font-family:var(--serif);font-size:14px;letter-spacing:3px;background:rgba(8,9,15,.7)}
+.bt.pri{background:linear-gradient(180deg,#f4f3fb,#cfd0e2);color:#0b0c14;border:0;font-weight:600}
+.bt:active{transform:scale(.98)}
+.bt[disabled]{opacity:.5}
+.del{display:block;margin:30px auto 0;font-size:12px;color:#5d5d74;letter-spacing:2px}
+/* meet chat */
+.mt .msgs{flex:1;overflow-y:auto;padding:10px 16px 16px;-webkit-overflow-scrolling:touch}
+.mt .top{text-align:center;padding:10px 20px 22px}
+.mt .top .ph{width:64px;height:64px;border-radius:50%;margin:0 auto;display:grid;place-items:center;font-family:var(--serif);font-size:24px;border:1px solid rgba(255,255,255,.22);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.25),rgba(255,255,255,.02));overflow:hidden;box-shadow:0 0 40px rgba(200,210,255,.18)}
+.mt .top .ph img{width:100%;height:100%;object-fit:cover}
+.mt .top b{display:block;font-family:var(--serif);font-size:16px;font-weight:500;letter-spacing:2px;margin-top:12px}
+.mt .top i{display:block;font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:2px;color:#8d8ca0;margin-top:6px}
+.bb{display:flex;margin-bottom:14px}
+.bb div{max-width:78%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.bb.o div{background:rgba(20,21,34,.92);border:1px solid rgba(255,255,255,.08);border-top-left-radius:6px;font-family:var(--serif)}
+.bb.m{justify-content:flex-end}
+.bb.m div{background:linear-gradient(180deg,#eeeef8,#d3d4e6);color:#0b0c14;border-top-right-radius:6px}
+.bb.typ div{color:#8d8ca0;letter-spacing:4px}
+.ip{flex:none;display:flex;gap:10px;align-items:flex-end;padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.06);background:#07080d}
+.ip textarea{flex:1;min-height:42px;max-height:110px;border-radius:21px;border:1px solid rgba(255,255,255,.12);background:#0e0f18;padding:10px 16px;outline:0;resize:none;font-size:15px;line-height:1.45}
+.ip button{width:42px;height:42px;border-radius:50%;background:linear-gradient(180deg,#f4f3fb,#cfd0e2);display:grid;place-items:center;flex:none}
+.toast{position:fixed;left:50%;top:46%;transform:translate(-50%,6px);background:rgba(20,21,32,.96);border:1px solid rgba(255,255,255,.1);color:#fff;font-size:13px;padding:10px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:all .25s;z-index:40;max-width:82vw;text-align:center;line-height:1.5}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.cb{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center}
+.cb.on{display:flex}
+.cb>div{width:80vw;max-width:310px;border-radius:20px;padding:24px 20px 18px;background:#11121c;border:1px solid rgba(255,255,255,.1);text-align:center}
+.cb h3{font-family:var(--serif);font-weight:500;font-size:18px;letter-spacing:2px}
+.cb p{font-size:13px;color:#a2a1b6;line-height:1.7;margin-top:10px}
+.cb .r{display:flex;gap:10px;margin-top:20px}
+.cb .r button{flex:1;height:42px;border-radius:21px;border:1px solid rgba(255,255,255,.14);font-size:14px}
+.cb .r .p{background:linear-gradient(180deg,#f4f3fb,#cfd0e2);color:#0b0c14;border:0;font-weight:600}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div class="vig"></div>
+
+<div class="op" id="op">
+  <div class="kick">WORLD LINE · DIVERGENCE</div>
+  <h1>平行世界</h1>
+  <div class="en">Another Me</div>
+  <div class="sub">每一个选择 · 都分出一个世界</div>
+  <div class="tap">轻触进入</div>
+</div>
+
+<div class="app" id="app">
+  <div class="hd"><button class="ib" id="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8e8f6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="t">ANOTHER ME</div><span style="width:38px"></span></div>
+  <div class="sc" id="home">
+    <div class="hero">
+      <div class="lb">CURRENT WORLD LINE</div>
+      <h2>此世 · α</h2>
+      <p>你现在所在的，只是无数个你之中的一个。<br>在别处，另一个你正过着另一种人生。</p>
+      <div class="meter"><b id="dv">0.000000%</b><span>DIVERGENCE</span></div>
+    </div>
+    <div class="ent">
+      <button class="en" id="goIf"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#cfd8ff" stroke-width="1.2" stroke-linecap="round"><path d="M13 24V14M13 14C13 9 7 8 6 2M13 14c0-5 6-6 7-12"/><circle cx="13" cy="14" r="1.6" fill="#cfd8ff"/></svg><small>DIVERGE</small><b>如果当初</b><i>写下那个没选的选项</i></button>
+      <button class="en b" id="goRand"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#f1d7bd" stroke-width="1.2"><circle cx="13" cy="13" r="10"/><ellipse cx="13" cy="13" rx="10" ry="4"/><ellipse cx="13" cy="13" rx="4" ry="10"/></svg><small>DRIFT</small><b>随机跃迁</b><i>落进一个陌生的人生</i></button>
+    </div>
+    <div class="sec"><b>世界档案</b><span id="cnt"></span></div>
+    <div id="list"></div>
+    <div class="foot">由你在「设置 › 聊天 API」里填的模型推演<br>所有世界皆为虚构</div>
+  </div>
+</div>
+
+<!-- form -->
+<div class="pg fm" id="fm">
+  <div class="hd"><button class="ib" data-close="fm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8e8f6" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="t">DIVERGENCE POINT</div><span style="width:38px"></span></div>
+  <div class="sc">
+    <h2>分岔点</h2>
+    <div class="d">回到那个路口。这一次，走另一条路。</div>
+    <div class="fld"><label>IF · 如果当初</label><div class="row"><em>如果当初</em><textarea id="fIf" rows="2" placeholder="没有离开那座城市"></textarea></div>
+      <div class="chips" id="fChips"></div></div>
+    <div class="fld"><label>REALITY · 而这一世（选填）</label><div class="row"><textarea id="fReal" rows="2" placeholder="其实我选择了……"></textarea></div></div>
+    <div class="fld"><label>TONE · 那个世界的基调</label><div class="chips" id="fTone"></div></div>
+    <div class="fld" id="fCastW"><label>THEY · 也出现在那个世界的人（可多选）</label><div class="chips" id="fCast"></div></div>
+    <button class="go" id="fGo">跃 迁</button>
+    <div class="note">推演由 AI 生成 · 仅供想象</div>
+  </div>
+</div>
+
+<!-- world -->
+<div class="pg wd" id="wd"><div class="bgg" id="wbg"></div>
+  <div class="hd"><button class="ib" data-close="wd"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8e8f6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="t" id="wt"></div><span style="width:38px"></span></div>
+  <div class="sc" id="wsc"></div>
+</div>
+
+<!-- meet -->
+<div class="pg mt" id="mt"><div class="bgg" id="mbg"></div>
+  <div class="hd"><button class="ib" data-close="mt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8e8f6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><div class="t">ENCOUNTER</div><span style="width:38px"></span></div>
+  <div class="msgs" id="msgs"></div>
+  <div class="ip"><textarea id="mIn" rows="1" placeholder="对另一个自己说点什么"></textarea><button id="mGo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b0c14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+</div>
+
+<div class="rt" id="rt"><div class="ring"><i></i><i></i><i></i><b id="rtc">0.000000%</b></div><p id="rtp"></p></div>
+<div class="cb" id="cb"><div><h3 id="cbT"></h3><p id="cbP"></p><div class="r"><button id="cbN">取消</button><button class="p" id="cbY"></button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+var LS=localStorage,DPR=Math.min(window.devicePixelRatio||1,2);
+function $(s){return document.querySelector(s)}
+function g(k){return LS.getItem(k)||''}
+function J(k,d){try{var v=JSON.parse(LS.getItem(k));return v==null?d:v}catch(e){return d}}
+function S(k,v){try{LS.setItem(k,JSON.stringify(v));return true}catch(e){toast('存储空间满了');return false}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(t,ms){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},ms||2000)}
+function confirmBox(t,p,y,fn){$('#cbT').textContent=t;$('#cbP').textContent=p;$('#cbY').textContent=y;$('#cb').classList.add('on');$('#cbY').onclick=function(){$('#cb').classList.remove('on');fn&&fn()};$('#cbN').onclick=function(){$('#cb').classList.remove('on')}}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function paras(t){return String(t||'').split(/\n+/).filter(function(x){return x.trim()}).map(function(x){return'<p>'+esc(x.trim())+'</p>'}).join('')}
+
+/* ---------- canvas: branching world lines ---------- */
+var cv=$('#cv'),cx=cv.getContext('2d'),W,H,br=[],sparks=[],phase=0,t0=performance.now();
+function rs(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
+rs();addEventListener('resize',function(){rs();seedLines()});
+function seedLines(){br=[];sparks=[];var root={x:W/2,y:H+10,a:-Math.PI/2,len:0,max:H*.32,pts:[[W/2,H+10]],d:0,done:false,w:1.4};br.push(root)}
+seedLines();
+function grow(){var any=false;for(var i=0;i<br.length;i++){var b=br[i];if(b.done)continue;any=true;
+  var sp=2.6+b.d*.2;b.a+=(Math.random()-.5)*.07+(-Math.PI/2-b.a)*.015;var p=b.pts[b.pts.length-1];var nx=p[0]+Math.cos(b.a)*sp,ny=p[1]+Math.sin(b.a)*sp;b.pts.push([nx,ny]);b.len+=sp;
+  if(b.len>b.max||ny<-20||nx<-20||nx>W+20){b.done=true;
+   if(b.d<6&&br.length<90){var n=b.d<2?2:(Math.random()<.75?2:1);for(var k=0;k<n;k++){var da=(k===0?-1:1)*(.22+Math.random()*.35)+(n===1?(Math.random()-.5)*.6:0);br.push({x:nx,y:ny,a:b.a+da,len:0,max:(H*.22)*Math.pow(.8,b.d)*(.7+Math.random()*.6),pts:[[nx,ny]],d:b.d+1,done:false,w:Math.max(.35,b.w*.78)})}}}}
+ return any}
+function draw(now){var t=(now-t0)/1000;cx.clearRect(0,0,W,H);
+ if(phase<2){for(var s=0;s<3;s++)grow()}
+ var dim=phase>=2?.42:1;
+ cx.lineCap='round';cx.lineJoin='round';
+ for(var i=0;i<br.length;i++){var b=br[i];if(b.pts.length<2)continue;var hue=b.d%2?'241,215,189':'207,216,255';
+  cx.beginPath();cx.moveTo(b.pts[0][0],b.pts[0][1]);for(var j=1;j<b.pts.length;j++)cx.lineTo(b.pts[j][0],b.pts[j][1]);
+  cx.strokeStyle='rgba('+hue+','+(.10*dim)+')';cx.lineWidth=b.w*5;cx.stroke();
+  cx.strokeStyle='rgba(255,255,255,'+((.55-b.d*.05)*dim)+')';cx.lineWidth=b.w*.8;cx.stroke();
+  if(!b.done){var p=b.pts[b.pts.length-1];var gr=cx.createRadialGradient(p[0],p[1],0,p[0],p[1],10);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(1,'rgba(207,216,255,0)');cx.fillStyle=gr;cx.beginPath();cx.arc(p[0],p[1],10,0,7);cx.fill()}}
+ // sparks travel along finished branches
+ if(br.length&&Math.random()<(phase>=2?.08:.25)){var b2=br[Math.floor(Math.random()*br.length)];if(b2.done&&b2.pts.length>4)sparks.push({b:b2,i:0,sp:1+Math.random()*2})}
+ for(var k=sparks.length-1;k>=0;k--){var s2=sparks[k];s2.i+=s2.sp;var pt=s2.b.pts[Math.floor(s2.i)];if(!pt){sparks.splice(k,1);continue}var gg=cx.createRadialGradient(pt[0],pt[1],0,pt[0],pt[1],6);gg.addColorStop(0,'rgba(255,255,255,'+(.95*dim)+')');gg.addColorStop(1,'rgba(207,216,255,0)');cx.fillStyle=gg;cx.beginPath();cx.arc(pt[0],pt[1],6,0,7);cx.fill()}
+ // dust
+ for(var d=0;d<40;d++){var x=(Math.sin(d*12.9898)*43758.5453%1+1)%1*W,y=((Math.sin(d*78.233)*12345.678%1+1)%1*H+t*(4+d%5))%H;cx.fillStyle='rgba(220,224,255,'+(.08+.12*Math.abs(Math.sin(t*.8+d))) *dim+')';cx.fillRect(x,H-y,1,1)}
+ requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+
+/* intro */
+setTimeout(function(){$('#op').classList.add('show')},1400);
+var entered=false;
+function enter(){if(entered)return;entered=true;phase=2;$('#op').classList.add('out');$('#app').classList.add('on');setTimeout(function(){$('#op').style.display='none'},1100);runMeter()}
+$('#op').addEventListener('click',enter);
+function runMeter(){var v=0,tg=1.048596,st=performance.now();(function f(n){var p=Math.min(1,(n-st)/1600);v=tg*(1-Math.pow(1-p,3));$('#dv').textContent=v.toFixed(6)+'%';if(p<1)requestAnimationFrame(f)})(st)}
+
+/* ---------- identity & characters ---------- */
+function me(){var n=g('st_name')||'你',a=g('st_av'),d='';try{var cid=g('me_cur');if(cid){var mi=J('me_ids',[]).filter(function(x){return x.id===cid})[0];if(mi){n=mi.name||n;a=mi.img||a;d=mi.desc||''}}}catch(e){}return{name:n,img:a,desc:d}}
+function chars(){var R=[];try{if(parent!==window&&parent.ctRows)parent.ctRows().forEach(function(r){if(r&&r.name)R.push({name:r.name,img:r.img||'',desc:''})})}catch(e){}
+ J('wx_extra',[]).forEach(function(c){if(c&&c.name)R.push({name:c.name,img:c.img||'',desc:c.desc||c.persona||c.setting||''})});return R}
+function charBy(n){return chars().filter(function(c){return c.name===n})[0]}
+
+/* ---------- API ---------- */
+function cfg(){var u=g('st_api_url').trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,''),k=g('st_api_key').trim();return u&&k?{u:u,k:k,m:g('st_api_model').trim()||'gpt-4o-mini'}:null}
+function needApi(){confirmBox('还没连上 API','平行世界由你在「设置 › 聊天 API」里填的模型推演。先去填好地址、Key 和模型。','去设置',function(){try{parent.closePar&&parent.closePar();parent.openSt&&parent.openSt()}catch(e){}})}
+function call(msgs,temp){var c=cfg();if(!c)return Promise.reject(new Error('NOAPI'));
+ return fetch(c.u+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.k},body:JSON.stringify({model:c.m,temperature:temp||1,messages:msgs})})
+ .then(function(r){return r.ok?r.json():r.text().then(function(t){throw new Error('连线失败（'+r.status+'）'+t.slice(0,80))})})
+ .then(function(j){return j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content||''})}
+function parse(t){t=String(t).replace(/```(json)?/gi,'').trim();try{return JSON.parse(t)}catch(e){}var c=t.indexOf('{'),d=t.lastIndexOf('}');if(c>=0&&d>c){try{return JSON.parse(t.slice(c,d+1))}catch(e){}}throw new Error('模型返回的格式不对，再试一次')}
+function fail(e){if(e&&e.message==='NOAPI')return needApi();toast(e&&e.message||'出错了',2800)}
+
+/* ---------- worlds ---------- */
+var TH={dawn:'linear-gradient(160deg,rgba(255,196,170,.22),rgba(120,90,160,.10) 55%,transparent)',dusk:'linear-gradient(160deg,rgba(241,170,120,.24),rgba(90,40,80,.14) 55%,transparent)',neon:'linear-gradient(160deg,rgba(120,90,255,.26),rgba(255,80,160,.10) 55%,transparent)',snow:'linear-gradient(160deg,rgba(210,226,255,.22),rgba(140,160,200,.08) 55%,transparent)',sea:'linear-gradient(160deg,rgba(80,170,210,.24),rgba(30,60,120,.12) 55%,transparent)',ember:'linear-gradient(160deg,rgba(220,90,70,.24),rgba(90,30,30,.12) 55%,transparent)',forest:'linear-gradient(160deg,rgba(120,190,150,.22),rgba(30,70,60,.12) 55%,transparent)'};
+function th(m){return TH[m]||TH.snow}
+var GR='βγδεζηθκλμξπστφψω';
+function mkCode(){return GR[Math.floor(Math.random()*GR.length)]+'-'+String(1000+Math.floor(Math.random()*9000))}
+function mkDiv(){return(Math.random()*4.9+.05).toFixed(6)+'%'}
+var WL=J('pw_worlds',null);
+if(!WL){WL=[
+{id:'s1',code:'λ-2047',div:'1.130205%',mood:'snow',if:'没有离开那座北方小城',name:'雪落在旧电影院',title:'小城老电影院的放映员',line:'你留了下来，接手了外公的电影院，在每一个落雪的夜里，为三五个观众放一部老片。',tl:[{t:'18 岁',e:'志愿表交上去前的最后一晚，你把南方的大学划掉了。'},{t:'21 岁',e:'外公病倒，你第一次独自守着放映机，放的是《天堂电影院》。'},{t:'26 岁',e:'电影院差点被拆，你在门口贴了一张手写的告示，整条街的人都来了。'},{t:'29 岁',e:'有人每周四都坐在第七排，从不说话。'}],cast:[{n:'第七排的人',r:'每周四准时出现的陌生观众',rel:'你们还没说过一句话',d:'总在片尾字幕放完才离开。'},{n:'外公',r:'退休的老放映员',rel:'把电影院交给你的人',d:'说放电影的人，要比观众更早相信故事。'}],ch:[{t:'第一章 · 第七排',x:'今晚的雪下得很安静。\n你把胶片装上放映机，透过小窗往下看，第七排那个位置，果然又有人坐着。\n电影放到一半，你发现那人没有看银幕，而是回头看着放映室的窗口。\n你们隔着一束光，对视了一秒。'}],chat:[]},
+{id:'s2',code:'ψ-0613',div:'3.627481%',mood:'neon',if:'那年签下了那家唱片公司',name:'霓虹下的第二人生',title:'刚开完第一场巡演的独立歌手',line:'你赌了一把，没有去考公，而是去唱歌。如今你的名字印在了霓虹灯牌上，却很少有人知道你真正想唱的是什么。',tl:[{t:'22 岁',e:'在 livehouse 的后台签下合约，手在抖。'},{t:'24 岁',e:'第一首歌突然火了，可那是公司替你选的歌。'},{t:'27 岁',e:'巡演最后一站，你在安可时唱了一首没人听过的老歌。'}],cast:[{n:'阿 May',r:'经纪人',rel:'最懂你，也最会管你',d:'手机永远在响，但从没漏过你的消息。'},{n:'老周',r:'鼓手',rel:'一起从地下乐队走出来的人',d:'不爱说话，节拍从不出错。'}],ch:[{t:'第一章 · 安可',x:'灯光熄灭的那一刻，台下的声音像潮水一样涌上来。\n阿 May 在侧台对你比了一个“结束”的手势。\n你没有走。你重新走回麦克风前，说：最后一首，是写给一个没有选择这条路的人。'}],chat:[]}
+];S('pw_worlds',WL)}
+function saveW(){S('pw_worlds',WL)}
+function wById(id){return WL.filter(function(w){return w.id===id})[0]}
+function renderList(){$('#cnt').textContent=String(WL.length).padStart(2,'0')+' WORLDS';
+ $('#list').innerHTML=WL.length?WL.map(function(w,i){return'<button class="wc" data-w="'+w.id+'" style="--g:'+th(w.mood)+';animation-delay:'+(i*.06)+'s"><div class="c"><span>WORLD '+esc(w.code)+'</span><span>'+esc(w.div)+'</span></div><h3>'+esc(w.name)+'</h3><div class="who">另一个你 · '+esc(w.title)+'</div><p>如果当初'+esc(w.if)+'。'+esc(w.line)+'</p></button>'}).join(''):'<div class="foot" style="margin-top:6px">还没有任何世界。去写下第一个分岔点。</div>'}
+renderList();
+
+/* ---------- pages ---------- */
+function openPg(id){$('#'+id).classList.add('on')}
+function closePg(id){$('#'+id).classList.remove('on')}
+document.addEventListener('click',function(e){var c=e.target.closest('[data-close]');if(c){closePg(c.dataset.close);if(c.dataset.close==='wd')renderList()}});
+$('#back').onclick=function(){try{parent.closePar&&parent.closePar()}catch(e){history.back()}};
+
+/* form */
+var IFS=['没有离开那座城市','选了另一个专业','那天勇敢地说出了口','没有错过那班车','接受了那份工作','和那个人在一起了','出生在另一个时代','从小学了画画'];
+var TONES=['温柔治愈','浪漫','都市','奇幻','悬疑','古风','末世','校园'];
+var fTone='温柔治愈',fCast=[];
+function chipsHtml(L,sel){return L.map(function(x){return'<button class="chip'+(sel&&sel.indexOf(x)>=0?' on':'')+'" data-v="'+esc(x)+'">'+esc(x)+'</button>'}).join('')}
+function openForm(){$('#fIf').value='';$('#fReal').value='';$('#fChips').innerHTML=chipsHtml(IFS);$('#fTone').innerHTML=chipsHtml(TONES,[fTone]);var C=chars();fCast=[];$('#fCastW').style.display=C.length?'':'none';$('#fCast').innerHTML=chipsHtml(C.map(function(c){return c.name}),[]);openPg('fm')}
+$('#goIf').onclick=openForm;
+$('#fChips').onclick=function(e){var b=e.target.closest('.chip');if(b)$('#fIf').value=b.dataset.v};
+$('#fTone').onclick=function(e){var b=e.target.closest('.chip');if(!b)return;fTone=b.dataset.v;$('#fTone').innerHTML=chipsHtml(TONES,[fTone])};
+$('#fCast').onclick=function(e){var b=e.target.closest('.chip');if(!b)return;var v=b.dataset.v,i=fCast.indexOf(v);if(i>=0)fCast.splice(i,1);else fCast.push(v);b.classList.toggle('on',i<0)};
+$('#fGo').onclick=function(){var t=$('#fIf').value.trim().replace(/^如果当初/,'');if(!t)return toast('先写下那个分岔点');gen({if:t,real:$('#fReal').value.trim(),tone:fTone,cast:fCast.slice()})};
+$('#goRand').onclick=function(){var C=chars();var pick=C.length?[C[Math.floor(Math.random()*C.length)].name]:[];gen({if:'',real:'',tone:TONES[Math.floor(Math.random()*TONES.length)],cast:pick})};
+
+/* ritual */
+var rtT;
+function ritual(on){var r=$('#rt');if(!on){r.classList.remove('on');clearInterval(rtT);return}r.classList.add('on');var L=['正在偏离当前世界线','寻找另一个你','校准分歧率','世界正在成形'],i=0;$('#rtp').textContent=L[0];
+ rtT=setInterval(function(){$('#rtc').textContent=(Math.random()*5).toFixed(6)+'%';if(Math.random()<.06){i=(i+1)%L.length;$('#rtp').textContent=L[i]}},80)}
+
+var SYS='你是「平行世界」的世界线推演者，为用户虚构另一个版本的人生。文风高级、克制、有画面感，像好的文学作品，不要鸡汤，不要说教。只输出合法 JSON，不要解释，不要代码块。';
+function gen(o){if(!cfg())return needApi();var m=me();var C=o.cast.map(charBy).filter(Boolean);
+ var pr='用户今生的名字：'+m.name+(m.desc?'\n用户人设：'+m.desc.slice(0,800):'')+
+ '\n'+(o.if?'分岔点：如果当初'+o.if+(o.real?'\n（而这一世，用户实际上：'+o.real+'）':''):'分岔点：由你随机决定一个有意思的人生分岔，写进 if 字段（不含「如果当初」四字）。')+
+ '\n世界基调：'+o.tone+
+ (C.length?'\n以下今生的人也要出现在那个世界，但身份和与用户的关系因分岔而不同：\n'+C.map(function(c){return'【'+c.name+'】'+(c.desc?c.desc.slice(0,500):'')}).join('\n'):'')+
+ '\n\n推演那个世界里的另一个'+m.name+'，返回 JSON：{"if":"分岔点（不含如果当初）","name":"世界名，4~9 字，诗意","title":"另一个你在那个世界的身份，15 字内","line":"一句话概括那一生，50 字左右","mood":"从 dawn/dusk/neon/snow/sea/ember/forest 中选一个最贴合的","tl":[{"t":"年龄或年份","e":"那一年发生的事，30 字内"}],"cast":[{"n":"名字","r":"在那个世界的身份","rel":"与你的关系","d":"一句话","from":"若对应上面今生的人填其名字，否则空字符串"}],"ch":{"t":"第一章 · 小标题","x":"序章正文 300~450 字，第二人称「你」，用 \\n 分段，结尾留下悬念"}}。tl 写 4~6 条，cast 写 2~4 个人（今生的人必须包含在内）。';
+ ritual(true);closePg('fm');
+ call([{role:'system',content:SYS},{role:'user',content:pr}],1).then(function(t){var r=parse(t);if(!r.name||!r.ch)throw new Error('世界没能成形，再试一次');
+  var w={id:uid(),code:mkCode(),div:mkDiv(),mood:TH[r.mood]?r.mood:'snow',if:String(r.if||o.if||'').replace(/^如果当初/,''),name:r.name,title:r.title||'',line:r.line||'',tl:Array.isArray(r.tl)?r.tl:[],cast:(Array.isArray(r.cast)?r.cast:[]).map(function(c){return{n:c.n||c.name||'',r:c.r||'',rel:c.rel||'',d:c.d||'',from:c.from&&charBy(c.from)?c.from:''}}),ch:[{t:(r.ch&&r.ch.t)||'第一章',x:(r.ch&&r.ch.x)||''}],chat:[],tone:o.tone};
+  WL.unshift(w);saveW();renderList();setTimeout(function(){ritual(false);openWorld(w.id)},600)})
+ .catch(function(e){ritual(false);fail(e)})}
+
+/* world detail */
+var cur=null;
+function avOf(c){var x=c.from?charBy(c.from):null;return x&&x.img?'<img src="'+esc(x.img)+'">':esc((c.n||'?').slice(0,1))}
+function openWorld(id){var w=wById(id);if(!w)return;cur=w;$('#wbg').style.background=th(w.mood);$('#wt').textContent='WORLD '+w.code;var m=me();
+ var h='<div class="cover"><div class="code"><span>WORLD LINE '+esc(w.code)+'</span><span>Δ '+esc(w.div)+'</span></div><h1>'+esc(w.name)+'</h1><div class="if">如果当初'+esc(w.if)+'……</div></div>'+
+ '<div class="idc"><div class="ph">'+(m.img?'<img src="'+esc(m.img)+'">':esc(m.name.slice(0,1)))+'</div><div><small>ANOTHER '+esc(m.name).toUpperCase()+'</small><b>'+esc(w.title)+'</b><i>'+esc(w.line)+'</i></div></div>';
+ if(w.tl.length)h+='<div class="h4">TIMELINE · 另一种人生</div><div class="tl">'+w.tl.map(function(x){return'<div><em>'+esc(x.t)+'</em><p>'+esc(x.e)+'</p></div>'}).join('')+'</div>';
+ if(w.cast.length)h+='<div class="h4">PEOPLE · 这个世界的人</div><div class="cast">'+w.cast.map(function(c){return'<div class="cc"><div class="av">'+avOf(c)+'</div><b>'+esc(c.n)+'</b><div class="r">'+esc(c.r)+'</div><p>'+esc(c.rel)+(c.d?'。'+esc(c.d):'')+'</p>'+(c.from?'<span class="fr">今生 · '+esc(c.from)+'</span>':'')+'</div>'}).join('')+'</div>';
+ h+='<div class="h4">STORY · 剧情</div>'+w.ch.map(function(c,i){return'<div class="ch"><small>CHAPTER '+String(i+1).padStart(2,'0')+'</small><h5>'+esc(c.t)+'</h5><div class="tx">'+paras(c.x)+'</div></div>'}).join('');
+ h+='<div class="btns"><button class="bt" id="wNext">继续剧情</button><button class="bt pri" id="wMeet">遇见另一个我</button></div><button class="del" id="wDel">抹去这个世界</button>';
+ $('#wsc').innerHTML=h;$('#wsc').scrollTop=0;openPg('wd');
+ $('#wNext').onclick=nextCh;$('#wMeet').onclick=openMeet;$('#wDel').onclick=function(){confirmBox('抹去这个世界？','世界 '+w.code+' 的一切都会消失，包括你和另一个自己的对话。','抹去',function(){WL=WL.filter(function(x){return x.id!==w.id});saveW();closePg('wd');renderList()})}}
+$('#list').onclick=function(e){var b=e.target.closest('[data-w]');if(b)openWorld(b.dataset.w)};
+function worldBrief(w){var m=me();return'世界 '+w.code+'「'+w.name+'」。分岔点：如果当初'+w.if+'。在这个世界里，'+m.name+'是'+w.title+'。'+w.line+'\n人生节点：'+w.tl.map(function(x){return x.t+'：'+x.e}).join('；')+'\n这个世界的人：'+w.cast.map(function(c){var x=c.from?charBy(c.from):null;return c.n+'（'+c.r+'，'+c.rel+(x&&x.desc?'；今生人设参考：'+x.desc.slice(0,300):'')+'）'}).join('；')}
+var busy=false;
+function nextCh(){if(busy)return;if(!cfg())return needApi();var w=cur,b=$('#wNext');busy=true;b.disabled=true;b.textContent='世界线推进中…';
+ var prev=w.ch.slice(-3).map(function(c){return c.t+'\n'+c.x}).join('\n\n');
+ call([{role:'system',content:SYS},{role:'user',content:worldBrief(w)+'\n\n已有剧情（最近几章）：\n'+prev+'\n\n续写第 '+(w.ch.length+1)+' 章，承接上文，推进人物关系，有具体的场景和对白，300~450 字，第二人称「你」，用 \\n 分段，结尾留钩子。返回 JSON：{"t":"第'+'X章 · 小标题","x":"正文"}'}],.95)
+ .then(function(t){var r=parse(t);if(!r.x)throw new Error('没写出来，再试一次');w.ch.push({t:r.t||('第'+(w.ch.length+1)+'章'),x:r.x});saveW();openWorld(w.id);setTimeout(function(){var L=document.querySelectorAll('#wsc .ch');L[L.length-1].scrollIntoView({behavior:'smooth',block:'start'})},80)})
+ .catch(fail).then(function(){busy=false;var bb=$('#wNext');if(bb){bb.disabled=false;bb.textContent='继续剧情'}})}
+
+/* meet */
+function openMeet(){var w=cur,m=me();$('#mbg').style.background=th(w.mood);renderMsgs();openPg('mt');if(!w.chat.length)selfSpeak(true)}
+function renderMsgs(){var w=cur,m=me();var h='<div class="top"><div class="ph">'+(m.img?'<img src="'+esc(m.img)+'">':esc(m.name.slice(0,1)))+'</div><b>世界 '+esc(w.code)+' 的'+esc(m.name)+'</b><i>'+esc(w.title)+'</i></div>';
+ h+=w.chat.map(function(x){return'<div class="bb '+(x.r==='u'?'m':'o')+'"><div>'+esc(x.t)+'</div></div>'}).join('');$('#msgs').innerHTML=h;$('#msgs').scrollTop=1e6}
+function selfSpeak(first){var w=cur,m=me();if(!cfg())return needApi();busy=true;$('#msgs').insertAdjacentHTML('beforeend','<div class="bb o typ" id="typ"><div>···</div></div>');$('#msgs').scrollTop=1e6;
+ var sys='你是平行世界里的另一个'+m.name+'。'+worldBrief(w)+'\n你经历过的剧情：'+w.ch.map(function(c){return c.x}).join(' ').slice(-1500)+'\n现在，原本世界的'+m.name+(m.desc?'（今生的人设：'+m.desc.slice(0,500)+'）':'')+'穿过世界线来见你。你们是同一个人，却走了不同的路。用你这一世的身份、语气和记忆说话，自然、真实、有分寸，可以好奇对方的人生，可以有遗憾也可以释然。每次回复 1~3 句，口语化，不要旁白，不要加引号。';
+ var msgs=[{role:'system',content:sys}].concat(w.chat.slice(-20).map(function(x){return{role:x.r==='u'?'user':'assistant',content:x.t}}));
+ if(first)msgs.push({role:'user',content:'（你们第一次见面。你先开口。）'});
+ call(msgs,.95).then(function(t){t=String(t).trim().replace(/^["“]|["”]$/g,'');w.chat.push({r:'s',t:t});saveW()}).catch(fail).then(function(){busy=false;renderMsgs()})}
+$('#mGo').onclick=function(){var v=$('#mIn').value.trim();if(!v||busy)return;cur.chat.push({r:'u',t:v});saveW();$('#mIn').value='';$('#mIn').style.height='';renderMsgs();selfSpeak(false)};
+$('#mIn').addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(110,this.scrollHeight)+'px'});
+})();
+</script>
+</body>
+</html>
