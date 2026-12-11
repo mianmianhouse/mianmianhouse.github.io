@@ -241,6 +241,133 @@ html,body{background:#fbf1ec}
 .mask{background:#5a3a4455}
 .sht{background:linear-gradient(180deg,#fffaf6,#fbeeee);border-top:1px solid #ffffff}
 .toast{background:#4b3a40;color:#fff}
+
+/* ===== 星河开屏 ===== */
+#sOpen{background:radial-gradient(70% 45% at 30% 30%,#6b3f8a55,transparent 70%),radial-gradient(60% 40% at 75% 60%,#2f5aa055,transparent 70%),radial-gradient(120% 90% at 50% 40%,#2a2052 0%,#16133a 45%,#0a0a20 100%)}
+#gx{position:absolute;inset:0;width:100%;height:100%}
+.gsp{width:100%;height:min(80vw,380px)}
+body.op #dust{opacity:0}
+#dust{transition:opacity .6s}
+#sOpen .ttl span{background:linear-gradient(180deg,#ffffff,#ffd9c6 60%,#ffb6c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+#sOpen .ttl i{background:linear-gradient(transparent,#ffc8d8,transparent);animation-delay:5.4s}
+#sOpen .verse{color:#d4c6ef;animation-delay:5.9s}
+#sOpen .enter{color:#ffd9e4;animation:fo 1s 6.5s forwards,br 2.4s 7.5s ease-in-out infinite}
+#sOpen .enter:before,#sOpen .enter:after{background:#ffd9e4}
+#sOpen.skip .enter{animation:fo .3s forwards,br 2.4s .3s ease-in-out infinite!important}
+#sOpen.go .ttl,#sOpen.go .verse,#sOpen.go .enter{opacity:0!important}
+.flash{background:radial-gradient(circle,#fff,#fff3e8 45%,#fbe7e4 85%)}
+.orn{display:none}
+
+/* ===== 位面主题 ===== */
+.bgx,.scroll,.seal,.go,.cp,.box{transition:background .6s,color .4s,border-color .4s}
+/* 古风：水墨远山、宣纸卷轴 */
+body.th-gu .bgx{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 140 Q60 80 110 120 T220 100 T330 115 T400 95 V200 H0Z' fill='%23a59a8c' opacity='.22'/%3E%3Cpath d='M0 165 Q80 120 150 150 T290 140 T400 150 V200 H0Z' fill='%237d7266' opacity='.2'/%3E%3C/svg%3E") bottom/100% 38% no-repeat,radial-gradient(60% 40% at 78% 18%,#f6d9c7,transparent 70%),linear-gradient(180deg,#f8f2e7,#efe6d6)}
+body.th-gu .hd .tt,body.th-gu .box h3{color:#8a4b3a}
+body.th-gu .cp.on,body.th-gu .go,body.th-gu .ab.pr{color:#fff;background:linear-gradient(135deg,#c5584a,#8f2c24)}
+body.th-gu .mir .fr{background:conic-gradient(#8a6a44,#e9d3a8,#8a6a44,#5c4630,#8a6a44)}
+/* 仙侠：云海、玉简 */
+body.th-xian{--ink:#24433f;--mut:#6f8c8a}
+body.th-xian .bgx{background:radial-gradient(40% 14% at 20% 78%,#ffffffee,transparent 70%),radial-gradient(45% 12% at 80% 88%,#ffffffdd,transparent 70%),radial-gradient(35% 10% at 60% 30%,#ffffffaa,transparent 70%),radial-gradient(60% 35% at 50% 8%,#fff6d8,transparent 70%),linear-gradient(180deg,#e7f7fb 0%,#d3edf2 50%,#ece6fa 100%)}
+body.th-xian .mist{background:radial-gradient(50% 60% at 30% 70%,#ffffffee,transparent 70%),radial-gradient(45% 50% at 75% 80%,#d8f3ffcc,transparent 70%);animation-duration:10s}
+body.th-xian .hd .tt,body.th-xian .box h3{color:#2f8f86}
+body.th-xian .box h3:before{background:#5cc6b8}
+body.th-xian .cp.on,body.th-xian .go,body.th-xian .ab.pr{color:#fff;background:linear-gradient(135deg,#9ee6da,#3aa99b 55%,#2f7f9a);box-shadow:0 10px 26px #3aa99b44}
+body.th-xian .mir .fr{background:conic-gradient(#9ee6da,#ffffff,#8fc8ff,#9ee6da,#ffffff,#c9b8ff,#9ee6da);filter:drop-shadow(0 0 16px #9ee6da)}
+body.th-xian .mir .gl{background:radial-gradient(circle at 50% 45%,#ffffff,#d9f3f0 70%)}
+body.th-xian .mir .gl b,body.th-xian .mir .gl i{color:#2f8f86;border-color:#3aa99b66}
+body.th-xian .scroll{color:#24433f;border-radius:22px;background:linear-gradient(165deg,#f7fffd,#dff4ef 55%,#d3ecf3);border:1px solid #a9e2d9;box-shadow:0 0 0 6px #ffffff88,0 20px 50px #5cc6b833,inset 0 0 50px #ffffff}
+body.th-xian .scroll:before,body.th-xian .scroll:after{left:20%;right:20%;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#5cc6b8,transparent);box-shadow:0 0 10px #5cc6b8}
+body.th-xian .scroll:before{top:10px}body.th-xian .scroll:after{bottom:10px}
+body.th-xian .scroll .tex{display:none}
+body.th-xian .seal{border-radius:50%;border:1.5px solid #2f8f86;color:#2f8f86;box-shadow:inset 0 0 0 3px #dff4ef,inset 0 0 0 4px #2f8f8688;transform:none}
+body.th-xian .dyn,body.th-xian .pnm,body.th-xian .sig,body.th-xian .yuan small{color:#5f8a86}
+body.th-xian .blk h4,body.th-xian .vs small,body.th-xian .lg b,body.th-xian .pair i,body.th-xian .yuan b{color:#2f8f86}
+body.th-xian .blk h4:after{background:linear-gradient(90deg,#5cc6b866,transparent)}
+body.th-xian .blk p,body.th-xian .lg span,body.th-xian .vs{color:#24433f}
+body.th-xian .vs{border-color:#9fd9d0}
+body.th-xian .kw span{border-color:#8fd3c6;color:#2f8f86;background:#ffffff88}
+body.th-xian .lg div{background:#ffffff77;border-color:#bfe8e1}
+body.th-xian .yuan .m i{background:linear-gradient(90deg,#9ee6da,#2f8f86)}
+/* 江湖：墨迹、宣纸、刀光 */
+body.th-jh{--ink:#1f1d1b;--mut:#77726b}
+body.th-jh .bgx{background:radial-gradient(28% 18% at 88% 12%,#1f1d1b22,transparent 70%),radial-gradient(18% 10% at 8% 70%,#1f1d1b1c,transparent 70%),radial-gradient(40% 30% at 70% 95%,#a3261d14,transparent 70%),linear-gradient(180deg,#f4f2ec,#e6e3db)}
+body.th-jh .bgx:after{opacity:.1}
+body.th-jh .hd .tt,body.th-jh .box h3{color:#1f1d1b}
+body.th-jh .box h3:before{background:#a3261d;transform:skewX(-30deg);width:12px;height:3px}
+body.th-jh .cp.on,body.th-jh .go,body.th-jh .ab.pr{color:#f4f2ec;background:linear-gradient(100deg,#3a3734,#121110);box-shadow:0 10px 22px #0003}
+body.th-jh .mir .fr{background:conic-gradient(#1f1d1b,#9a948b,#1f1d1b,#a3261d,#1f1d1b)}
+body.th-jh .mir .gl{background:radial-gradient(circle at 50% 45%,#fbfaf6,#dcd8cf 70%)}
+body.th-jh .mir .gl b,body.th-jh .mir .gl i{color:#1f1d1b;border-color:#1f1d1b55}
+body.th-jh .scroll{color:#1f1d1b;border-radius:2px;background:linear-gradient(180deg,#fbfaf5,#f1eee6);border-left:6px solid #1f1d1b;box-shadow:0 20px 44px #0000002a}
+body.th-jh .scroll:before{left:auto;right:-6px;top:-8px;width:62%;height:6px;border-radius:0 3px 3px 0;background:linear-gradient(90deg,transparent,#1f1d1b 30%,#1f1d1b);box-shadow:none}
+body.th-jh .scroll:after{left:-6px;right:auto;bottom:-6px;width:40%;height:4px;background:linear-gradient(90deg,#a3261d,transparent);box-shadow:none}
+body.th-jh .seal{color:#a3261d;border-color:#a3261d;border-width:2.5px;border-radius:2px;transform:rotate(-7deg)}
+body.th-jh .idt{font-weight:900;letter-spacing:6px}
+body.th-jh .dyn,body.th-jh .pnm,body.th-jh .sig,body.th-jh .yuan small{color:#6a655e}
+body.th-jh .vs small,body.th-jh .lg b,body.th-jh .pair i{color:#a3261d}
+body.th-jh .blk h4{color:#1f1d1b}
+body.th-jh .blk h4:before{content:"";width:16px;height:3px;background:#a3261d;transform:skewX(-35deg)}
+body.th-jh .blk h4:after{background:linear-gradient(90deg,#1f1d1b55,transparent)}
+body.th-jh .blk p,body.th-jh .lg span,body.th-jh .vs{color:#1f1d1b}
+body.th-jh .vs{border-color:#1f1d1b44}
+body.th-jh .kw span{border-color:#1f1d1b66;color:#1f1d1b;border-radius:2px}
+body.th-jh .lg div{background:#1f1d1b08;border-color:#1f1d1b22;border-radius:2px}
+body.th-jh .yuan b{color:#1f1d1b}
+body.th-jh .yuan .m i{background:linear-gradient(90deg,#1f1d1b,#a3261d)}
+/* 异域：拱门、金线、几何星纹 */
+body.th-yy{--ink:#1d3c44;--mut:#7b7466}
+body.th-yy .bgx{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23c8963e' stroke-width='.8' opacity='.22'%3E%3Crect x='18' y='18' width='24' height='24'/%3E%3Crect x='18' y='18' width='24' height='24' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E") 0 0/60px 60px,radial-gradient(70% 40% at 50% 0%,#fff3d6,transparent 70%),linear-gradient(180deg,#fdf3e1,#f4dcb6 60%,#cfe5df)}
+body.th-yy .hd .tt,body.th-yy .box h3{color:#1f6f78}
+body.th-yy .box h3:before{background:#c8963e}
+body.th-yy .cp.on,body.th-yy .go,body.th-yy .ab.pr{color:#fff7e6;background:linear-gradient(135deg,#2a8a92,#14535c);box-shadow:0 0 0 1px #c8963e inset,0 10px 26px #14535c44}
+body.th-yy .mir .fr{background:conic-gradient(#c8963e,#fff0c8,#1f6f78,#c8963e,#fff0c8,#1f6f78,#c8963e)}
+body.th-yy .mir .gl{background:radial-gradient(circle at 50% 45%,#fff8ea,#f2dcb4 70%)}
+body.th-yy .mir .gl b,body.th-yy .mir .gl i{color:#1f6f78;border-color:#1f6f7866}
+body.th-yy .scroll{color:#1d3c44;margin-top:8px;padding-top:70px;text-align:center;border-radius:200px 200px 14px 14px;background:linear-gradient(180deg,#fffaf0,#fbf0da);border:1.5px solid #c8963e;box-shadow:0 0 0 5px #fffaf0,0 0 0 6.5px #c8963e,0 24px 50px #8a5a2244}
+body.th-yy .scroll:before,body.th-yy .scroll:after{display:none}
+body.th-yy .scroll .tex{display:none}
+body.th-yy .orn{display:block;position:absolute;left:50%;top:22px;width:28px;height:28px;margin-left:-14px;border:1.5px solid #c8963e;transform:rotate(45deg)}
+body.th-yy .orn:after{content:"";position:absolute;inset:-1.5px;border:1.5px solid #c8963e;transform:rotate(45deg)}
+body.th-yy .idt{padding-right:0}
+body.th-yy .kw{justify-content:center}
+body.th-yy .blk p{text-align:justify}
+body.th-yy .seal{top:auto;bottom:20px;right:22px;border-radius:50%;color:#1f6f78;border-color:#1f6f78;transform:rotate(-8deg)}
+body.th-yy .dyn,body.th-yy .pnm,body.th-yy .sig,body.th-yy .yuan small{color:#8a6a3a}
+body.th-yy .blk h4,body.th-yy .vs small,body.th-yy .lg b,body.th-yy .pair i,body.th-yy .yuan b{color:#1f6f78}
+body.th-yy .blk h4{justify-content:center}
+body.th-yy .blk h4:before{content:"";flex:1;height:1px;background:linear-gradient(270deg,#c8963e,transparent)}
+body.th-yy .blk h4:after{background:linear-gradient(90deg,#c8963e,transparent)}
+body.th-yy .blk p,body.th-yy .lg span,body.th-yy .vs{color:#1d3c44}
+body.th-yy .vs{border-color:#c8963e88}
+body.th-yy .kw span{border-color:#c8963e;color:#8a6a3a}
+body.th-yy .lg div{background:#c8963e14;border-color:#c8963e55;text-align:left}
+body.th-yy .yuan .m i{background:linear-gradient(90deg,#c8963e,#1f6f78)}
+body.th-yy .sig{text-align:left}
+/* 近代：民国旧报、装饰艺术 */
+body.th-jd{--ink:#2a2622;--mut:#7d7264}
+body.th-jd .bgx{background:repeating-linear-gradient(90deg,transparent 0 46px,#2a262208 46px 47px),radial-gradient(60% 40% at 50% 10%,#fff4dc,transparent 70%),linear-gradient(180deg,#f3ead8,#e4d6bc)}
+body.th-jd .bgx:after{opacity:.12}
+body.th-jd .hd .tt,body.th-jd .box h3{color:#2a2622}
+body.th-jd .box h3:before{background:#b08a4a}
+body.th-jd .cp.on,body.th-jd .go,body.th-jd .ab.pr{color:#f3e3bd;background:linear-gradient(180deg,#34302b,#1b1916);box-shadow:inset 0 0 0 1px #b08a4a,0 10px 24px #0003}
+body.th-jd .mir .fr{background:conic-gradient(#b08a4a,#f3e3bd,#2a2622,#b08a4a,#f3e3bd,#2a2622,#b08a4a)}
+body.th-jd .mir .gl{background:radial-gradient(circle at 50% 45%,#f8f1e2,#e2d3b6 70%)}
+body.th-jd .mir .gl b,body.th-jd .mir .gl i{color:#2a2622;border-color:#2a262255}
+body.th-jd .scroll{color:#2a2622;border-radius:3px;background:linear-gradient(180deg,#faf4e6,#f1e6cf);border:1px solid #2a2622;box-shadow:inset 0 0 0 5px #faf4e6,inset 0 0 0 6px #2a2622,0 22px 46px #3a2a1433;padding-top:56px}
+body.th-jd .scroll:before{left:50%;right:auto;top:14px;width:120px;height:22px;margin-left:-60px;border-radius:0;background:none;box-shadow:none;border-top:1px solid #b08a4a;border-bottom:1px solid #b08a4a}
+body.th-jd .scroll:after{left:50%;right:auto;top:20px;bottom:auto;width:10px;height:10px;margin-left:-5px;border-radius:0;background:#b08a4a;transform:rotate(45deg);box-shadow:none}
+body.th-jd .scroll .tex{opacity:.28;filter:sepia(1)}
+body.th-jd .seal{border-radius:50%;border:1.5px dashed #7a2e2a;color:#7a2e2a;font-size:12px;transform:rotate(-12deg);box-shadow:0 0 0 3px #faf4e6,0 0 0 4px #7a2e2a66}
+body.th-jd .idt{font-weight:800}
+body.th-jd .dyn,body.th-jd .pnm,body.th-jd .sig,body.th-jd .yuan small{color:#7d6a50}
+body.th-jd .blk h4{display:inline-flex;color:#f3e3bd;background:#2a2622;padding:4px 12px 4px 14px;letter-spacing:6px}
+body.th-jd .blk h4:after{display:none}
+body.th-jd .vs small,body.th-jd .lg b,body.th-jd .pair i,body.th-jd .yuan b{color:#7a2e2a}
+body.th-jd .blk p,body.th-jd .lg span,body.th-jd .vs{color:#2a2622}
+body.th-jd .vs{border-top:3px double #2a2622;border-bottom:3px double #2a2622}
+body.th-jd .kw span{border-color:#2a2622;color:#2a2622;border-radius:0}
+body.th-jd .lg div{background:#2a262208;border-color:#2a262233;border-radius:0}
+body.th-jd .yuan .m i{background:linear-gradient(90deg,#b08a4a,#7a2e2a)}
 </style>
 </head>
 <body>
@@ -249,20 +376,13 @@ html,body{background:#fbf1ec}
 
 <!-- ============ OPENING ============ -->
 <section class="scr on" id="sOpen">
+  <canvas id="gx"></canvas>
   <div class="op">
-    <div class="wheel" id="wheel">
-      <svg viewBox="-110 -110 220 220">
-        <circle class="r1" r="100"/>
-        <g class="spinA"><circle class="r3" r="92"/><g class="zhi" id="zhi"></g><g id="ticks"></g></g>
-        <g class="spinB"><circle class="r2" r="70"/><circle class="r2" r="66" style="stroke-dasharray:1 5;stroke-dashoffset:0;opacity:.6"/></g>
-      </svg>
-      <div class="moon"></div>
-      <div class="thread"><i></i></div>
-    </div>
-    <div class="ttl" id="ttl"><span style="animation-delay:3.4s">前</span><span style="animation-delay:3.65s">世</span><i></i><span style="animation-delay:3.95s">今</span><span style="animation-delay:4.2s">生</span></div>
-    <div class="verse">三生石上旧精魂</div>
+    <div class="gsp" id="gsp"></div>
+    <div class="ttl" id="ttl"><span style="animation-delay:4.7s">前</span><span style="animation-delay:4.95s">世</span><i></i><span style="animation-delay:5.25s">今</span><span style="animation-delay:5.5s">生</span></div>
+    <div class="verse">星河亿万 · 偏偏是你</div>
   </div>
-  <div class="enter">轻触 · 入轮回</div>
+  <div class="enter">轻触 · 入星河</div>
 </section>
 
 <!-- ============ HOME ============ -->
@@ -341,7 +461,11 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function toast(t,ms){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},ms||2400)}
 function list(){try{return JSON.parse(g('past_list')||'[]')}catch(e){return[]}}
 function saveList(L){try{LS.setItem('past_list',JSON.stringify(L.slice(0,40)));return true}catch(e){toast('存储空间满了');return false}}
-function show(id){['sOpen','sHome','sForm','sRit','sRes'].forEach(function(k){$('#'+k).classList.toggle('on',k===id)});var p=$('#'+id+' .pane');if(p){p.scrollTop=0;[].forEach.call(p.children,function(c){c.classList.remove('fade');void c.offsetWidth;c.classList.add('fade')})}}
+var THC={'':'#e9a27a',gu:'#8b7a66',xian:'#7fd3e6',jh:'#2b2b2b',yy:'#d9a441',jd:'#9a8060'},DC='#e9a27a',CUR='';
+var THM={'古风':'gu','仙侠':'xian','江湖':'jh','异域':'yy','近代':'jd'};
+function setTh(k){CUR=k||'';['gu','xian','jh','yy','jd'].forEach(function(x){document.body.classList.toggle('th-'+x,x===CUR)});DC=THC[CUR]}
+function realmOf(r){var s=(r.in&&r.in.sty)||'随缘';if(s==='随缘')s=(r.v&&r.v.realm)||'';s=String(s);for(var n in THM)if(s.indexOf(n)>=0)return THM[n];return 'gu'}
+function show(id){if(id==='sHome'||id==='sOpen')setTh('');['sOpen','sHome','sForm','sRit','sRes'].forEach(function(k){$('#'+k).classList.toggle('on',k===id)});var p=$('#'+id+' .pane');if(p){p.scrollTop=0;[].forEach.call(p.children,function(c){c.classList.remove('fade');void c.offsetWidth;c.classList.add('fade')})}}
 var sheetCb=null;function ask(t,p,y,cb){$('#shT').textContent=t;$('#shP').textContent=p;$('#shYes').textContent=y||'确定';sheetCb=cb;$('#sht').classList.add('on');$('#mask').classList.add('on')}
 function closeSheet(){$('#sht').classList.remove('on');$('#mask').classList.remove('on')}
 $('#mask').onclick=closeSheet;$('#shNo').onclick=closeSheet;$('#shYes').onclick=function(){closeSheet();sheetCb&&sheetCb()};
@@ -351,16 +475,58 @@ var DPR=Math.min(2,devicePixelRatio||1),cv=$('#dust'),cx=cv.getContext('2d'),W,H
 function sz(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
 sz();addEventListener('resize',sz);
 for(var i=0;i<90;i++)PT.push({a:Math.random()*6.28,d:60+Math.random()*Math.max(innerWidth,innerHeight)*.7,s:.0006+Math.random()*.0016,r:Math.random()*1.4+.3,p:Math.random()*6.28,dr:.02+Math.random()*.08});
-(function lp(){cx.clearRect(0,0,W,H);var ox=W/2,oy=H*.42;PT.forEach(function(q){q.a+=q.s*pull;q.d-=q.dr*pull;if(q.d<30){q.d=Math.max(W,H)*.7;q.a=Math.random()*6.28}q.p+=.03;var x=ox+Math.cos(q.a)*q.d,y=oy+Math.sin(q.a)*q.d*.75;cx.globalAlpha=Math.min(1,q.d/200)*(.35+Math.sin(q.p)*.3);cx.fillStyle='#e9a27a';cx.beginPath();cx.arc(x,y,q.r,0,6.28);cx.fill()});requestAnimationFrame(lp)})();
+(function lp(){cx.clearRect(0,0,W,H);var ox=W/2,oy=H*.42;PT.forEach(function(q){q.a+=q.s*pull;q.d-=q.dr*pull;if(q.d<30){q.d=Math.max(W,H)*.7;q.a=Math.random()*6.28}q.p+=.03;var x=ox+Math.cos(q.a)*q.d,y=oy+Math.sin(q.a)*q.d*.75;cx.globalAlpha=Math.min(1,q.d/200)*(.35+Math.sin(q.p)*.3);cx.fillStyle=DC;cx.beginPath();cx.arc(x,y,q.r,0,6.28);cx.fill()});requestAnimationFrame(lp)})();
 
 /* ---------- opening ---------- */
 var ZHI='子丑寅卯辰巳午未申酉戌亥'.split(''),ns='http://www.w3.org/2000/svg';
 function ring(gEl,r,delay,step){ZHI.forEach(function(z,k){var a=k/12*Math.PI*2-Math.PI/2,t=document.createElementNS(ns,'text');t.setAttribute('x',(Math.cos(a)*r).toFixed(2));t.setAttribute('y',(Math.sin(a)*r+2.5).toFixed(2));t.setAttribute('text-anchor','middle');t.setAttribute('transform','rotate('+(k*30)+' '+(Math.cos(a)*r).toFixed(2)+' '+(Math.sin(a)*r).toFixed(2)+')');if(delay!=null)t.style.animationDelay=(delay+k*step)+'s';t.textContent=z;gEl.appendChild(t)})}
-ring($('#zhi'),81,1.4,.11);ring($('#rz'),104);
-for(var k=0;k<72;k++){var a=k/72*Math.PI*2,l=document.createElementNS(ns,'line'),r1=k%6?95:93;l.setAttribute('x1',Math.cos(a)*r1);l.setAttribute('y1',Math.sin(a)*r1);l.setAttribute('x2',Math.cos(a)*97);l.setAttribute('y2',Math.sin(a)*97);l.setAttribute('class','tick');$('#ticks').appendChild(l)}
+ring($('#rz'),104);
+/* ---------- galaxy opening ---------- */
+var G=$('#gx'),gc=G.getContext('2d'),GW,GH,gRun=true,warp=0,gT0=performance.now(),GS=[],BS=[],TA=[],TB=[];
+function gsz(){GW=innerWidth;GH=innerHeight;G.width=GW*DPR;G.height=GH*DPR;gc.setTransform(DPR,0,0,DPR,0,0)}gsz();addEventListener('resize',gsz);
+var GC1=['#fff6e2','#ffe7c9','#ffd9c4'],GC2=['#ffc4d8','#f3b6ff','#c9b8ff','#ffd6e6'],GC3=['#a9c8ff','#c4b5ff','#ffb8d2','#9fe0ff','#e6d2ff'];
+for(var i=0;i<1400;i++){var r=Math.pow(Math.random(),.62),arm=i%3,sc=(Math.random()-.5)*(.25+.9*(1-r))+(Math.random()-.5)*.25,pal=r<.14?GC1:r<.42?GC2:GC3;
+ GS.push({r:r*(.96+Math.random()*.08),a:arm*2.094+r*5.6+sc,c:pal[i%pal.length],z:Math.random()*1.3+.3+(r<.14?.6:0),tw:Math.random()*6.28,dl:r*1.6})}
+for(i=0;i<180;i++)BS.push({x:Math.random(),y:Math.random(),z:Math.random()*1.1+.2,p:Math.random()*6.28,s:.5+Math.random()*2});
+function ez(x){x=Math.max(0,Math.min(1,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+function ctr(){var e=$('#gsp').getBoundingClientRect();return[GW/2,e.top+e.height/2]}
+var TILT=.4,ROT=-.42,cR=Math.cos(ROT),sR=Math.sin(ROT);
+function prj(cx,cy,rr,a,R){var x=Math.cos(a)*rr*R,y=Math.sin(a)*rr*R*TILT;return[cx+x*cR-y*sR,cy+x*sR+y*cR]}
+function glow(x,y,rad,col,al){if(rad<=0)return;var g=gc.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');gc.globalAlpha=Math.max(0,Math.min(1,al));gc.fillStyle=g;gc.beginPath();gc.arc(x,y,rad,0,6.283);gc.fill()}
+function star(x,y,col,k){glow(x,y,30*k,col,.55);glow(x,y,9*k,'#ffffff',.9);gc.globalAlpha=.7*k;gc.strokeStyle=col;gc.lineWidth=.8;gc.beginPath();gc.moveTo(x-22*k,y);gc.lineTo(x+22*k,y);gc.moveTo(x,y-22*k);gc.lineTo(x,y+22*k);gc.stroke();gc.globalAlpha=Math.min(1,k);gc.fillStyle='#fff';gc.beginPath();gc.arc(x,y,2.2*k,0,6.283);gc.fill()}
+function trail(T,col){for(var k=1;k<T.length;k++){gc.globalAlpha=(k/T.length)*.55;gc.strokeStyle=col;gc.lineWidth=(k/T.length)*2.2;gc.beginPath();gc.moveTo(T[k-1][0],T[k-1][1]);gc.lineTo(T[k][0],T[k][1]);gc.stroke()}}
+var MEET=4.3;
+function gframe(now){if(!gRun)return;var t=(now-gT0)/1000,c=ctr(),cx=c[0],cy=c[1],R=Math.min(GW*.62,GH*.42,360);
+ gc.globalCompositeOperation='source-over';gc.globalAlpha=1;gc.clearRect(0,0,GW,GH);gc.globalCompositeOperation='lighter';
+ BS.forEach(function(b){gc.globalAlpha=Math.max(0,Math.min(1,t*.8)*(.25+.35*Math.sin(b.p+t*b.s)));gc.fillStyle='#fff';gc.beginPath();gc.arc(b.x*GW,b.y*GH,b.z,0,6.283);gc.fill()});
+ var boost=t>MEET?1+.8*Math.exp(-(t-MEET)*1.6):1,fin=Math.min(1,t/2.2);
+ glow(cx,cy,R*.55*(1+warp*2),'#ffd9c2',.28*fin*boost);glow(cx,cy,R*.22,'#fff4e0',.55*fin*boost);
+ GS.forEach(function(q){var ap=Math.max(0,Math.min(1,(t-q.dl*.6)/1.2));if(!ap)return;var a=q.a+t*(.09/(.22+q.r)),rr=q.r*(1+warp*3.2),p=prj(cx,cy,rr,a,R);
+  var al=ap*(.45+.35*Math.sin(q.tw+t*2))*boost*(1-warp*.7);gc.globalAlpha=Math.max(0,Math.min(1,al));
+  if(warp>0){var p0=prj(cx,cy,q.r*(1+warp*2.2),a,R);gc.strokeStyle=q.c;gc.lineWidth=q.z;gc.beginPath();gc.moveTo(p0[0],p0[1]);gc.lineTo(p[0],p[1]);gc.stroke()}
+  else{gc.fillStyle=q.c;gc.beginPath();gc.arc(p[0],p[1],q.z,0,6.283);gc.fill()}});
+ var A,B,ST=.6;
+ if(t>ST){var pp=ez((t-ST)/(MEET-ST)),ra,rb,aa,ab;
+  if(t<MEET){ra=1.05*(1-pp)+.07*pp;rb=1.15*(1-pp)+.07*pp;aa=-2.5+pp*4.2;ab=aa+Math.PI+.5*(1-pp)}
+  else{var w=(t-MEET)*2.4;ra=rb=.07;aa=-2.5+4.2+w;ab=aa+Math.PI}
+  A=prj(cx,cy,ra*(1+warp*4),aa,R);B=prj(cx,cy,rb*(1+warp*4),ab,R);TA.push(A);TB.push(B);if(TA.length>46){TA.shift();TB.shift()}
+  var fi=Math.min(1,(t-ST)/.8);trail(TA,'#ffd59a');trail(TB,'#ff9fc4');
+  var tp=t<MEET?Math.max(0,(pp-.45)/.55):1;
+  if(tp>0){var lg=gc.createLinearGradient(A[0],A[1],B[0]+.01,B[1]+.01);lg.addColorStop(0,'#ffe0a8');lg.addColorStop(.5,'#ff6f8f');lg.addColorStop(1,'#ffb3d0');gc.globalAlpha=tp*fi;gc.strokeStyle=lg;gc.lineWidth=1.4+(t>MEET?1:0);gc.shadowColor='#ff7f9b';gc.shadowBlur=12;
+   var mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,dx=B[0]-A[0],dy=B[1]-A[1],sag=t<MEET?.18*(1-tp):0;gc.beginPath();gc.moveTo(A[0],A[1]);gc.quadraticCurveTo(mx-dy*sag,my+dx*sag,B[0],B[1]);gc.stroke();gc.shadowBlur=0}
+  var k=fi*(t>MEET?1.15:1);star(A[0],A[1],'#ffcf8a',k);star(B[0],B[1],'#ff8fbd',k)}
+ if(t>MEET){var e=t-MEET;
+  for(var j=0;j<2;j++){var ee=e-j*.35;if(ee>0&&ee<2.2){gc.globalAlpha=Math.max(0,1-ee/2.2)*.7;gc.strokeStyle=j?'#ffc2d6':'#ffe2b0';gc.lineWidth=1.6;gc.beginPath();gc.ellipse(cx,cy,ee*R*.55,ee*R*.55*TILT*1.6,ROT,0,6.283);gc.stroke()}}
+  glow(cx,cy,60+10*Math.sin(e*2.5),'#ff9fbf',.35);
+  if(e<.5)glow(cx,cy,R*(.3+e*1.6),'#ffffff',(.5-e)*1.2)}
+ gc.globalCompositeOperation='source-over';requestAnimationFrame(gframe)}
+requestAnimationFrame(gframe);
+document.body.classList.add('op');
 var t0=Date.now(),entered=false;
-$('#sOpen').onclick=function(){if(entered)return;if(Date.now()-t0<5200&&!$('#sOpen').classList.contains('skip')){$('#sOpen').classList.add('skip');return}
- entered=true;$('#sOpen').classList.add('go');pull=8;setTimeout(function(){$('#flash').classList.add('on')},700);setTimeout(function(){pull=1;show('sHome');renderBook()},1300)};
+$('#sOpen').onclick=function(){if(entered)return;var el=(performance.now()-gT0)/1000;
+ if(el<6.2&&!$('#sOpen').classList.contains('skip')){$('#sOpen').classList.add('skip');if(el<MEET+.15){gT0-=(MEET+.15-el)*1000;TA=[];TB=[]}return}
+ entered=true;$('#sOpen').classList.add('go');var w0=performance.now();(function wp(n){warp=Math.min(1,Math.max(0,(n-w0)/1100));warp=warp*warp;if(warp<1&&gRun)requestAnimationFrame(wp)})(w0);
+ setTimeout(function(){$('#flash').classList.add('on')},650);setTimeout(function(){gRun=false;document.body.classList.remove('op');show('sHome');renderBook()},1250)};
 
 /* ---------- home ---------- */
 function renderBook(){var L=list(),b=$('#book');$('#bkN').textContent=L.length?L.length+' 卷':'RECORDS';
@@ -375,14 +541,14 @@ function renderBook(){var L=list(),b=$('#book');$('#bkN').textContent=L.length?L
 /* ---------- form ---------- */
 var F={aSex:'',aHour:'',bSex:'',bRel:'',sty:'随缘'},mode='s',editIn=null;
 var HOURS=[['子','23-1'],['丑','1-3'],['寅','3-5'],['卯','5-7'],['辰','7-9'],['巳','9-11'],['午','11-13'],['未','13-15'],['申','15-17'],['酉','17-19'],['戌','19-21'],['亥','21-23']];
-function chips(id,opts,key,html){var w=$('#'+id);w.innerHTML='';opts.forEach(function(o,k){var b=document.createElement('button');b.className='cp'+(F[key]===o?' on':'');if(html)b.innerHTML=html[k];else b.textContent=o;b.onclick=function(){F[key]=F[key]===o&&key!=='sty'?'':o;chips(id,opts,key,html)};w.appendChild(b)})}
+function chips(id,opts,key,html){var w=$('#'+id);w.innerHTML='';opts.forEach(function(o,k){var b=document.createElement('button');b.className='cp'+(F[key]===o?' on':'');if(html)b.innerHTML=html[k];else b.textContent=o;b.onclick=function(){F[key]=F[key]===o&&key!=='sty'?'':o;chips(id,opts,key,html);if(key==='sty')setTh(THM[o]||'')};w.appendChild(b)})}
 function drawChips(){chips('aSex',['男','女','不说'],'aSex');chips('bSex',['男','女','不说'],'bSex');chips('bRel',['恋人','暗恋','朋友','家人','冤家','陌生人'],'bRel');
  chips('sty',['随缘','古风','仙侠','江湖','异域','近代'],'sty');chips('aHour',HOURS.map(function(h){return h[0]}),'aHour',HOURS.map(function(h){return h[0]+'时<small>'+h[1]+'点</small>'}))}
 function openForm(m,inp){mode=m;var p=m==='p';$('#fTt').textContent=p?'问前缘':'溯前世';$('#fH').textContent=p?'牵一根红线':'报上今生';$('#fP').textContent=p?'两个名字，一段前尘':'名字与生辰，是找回前世的线索';
  $('#aH').textContent=p?'你':'今生的你';$('#bBox').style.display=p?'':'none';$('#qL').textContent=p?'想问这段缘的什么（可不填）':'此生的执念或困惑（可不填）';
  $('#q').placeholder=p?'比如：为什么第一次见就觉得认识很久了？':'比如：为什么总是怕被丢下？为什么一见水就安心？';
  var i=inp||{};$('#aName').value=i.aName||g('past_name');$('#aBirth').value=i.aBirth||g('past_birth');$('#bName').value=i.bName||'';$('#bBirth').value=i.bBirth||'';$('#q').value=i.q||'';
- F={aSex:i.aSex||g('past_sex'),aHour:i.aHour||g('past_hour'),bSex:i.bSex||'',bRel:i.bRel||'',sty:i.sty||'随缘'};drawChips();show('sForm')}
+ F={aSex:i.aSex||g('past_sex'),aHour:i.aHour||g('past_hour'),bSex:i.bSex||'',bRel:i.bRel||'',sty:i.sty||'随缘'};drawChips();show('sForm');setTh(THM[F.sty]||'')}
 $('#goBtn').onclick=function(){var inp={aName:$('#aName').value.trim(),aBirth:$('#aBirth').value,aSex:F.aSex,aHour:F.aHour,bName:$('#bName').value.trim(),bBirth:$('#bBirth').value,bSex:F.bSex,bRel:F.bRel,q:$('#q').value.trim(),sty:F.sty};
  if(!inp.aName){toast('先报上你的名字');$('#aName').focus();return}if(mode==='p'&&!inp.bName){toast('写下那个人的名字');$('#bName').focus();return}
  LS.setItem('past_name',inp.aName);if(inp.aBirth)LS.setItem('past_birth',inp.aBirth);if(inp.aSex)LS.setItem('past_sex',inp.aSex);if(inp.aHour)LS.setItem('past_hour',inp.aHour);
@@ -393,9 +559,9 @@ function apiCfg(){var u=g('st_api_url').trim().replace(/\/+$/,'').replace(/\/cha
 var STY={'随缘':'朝代与地域由你根据此人的名字与生辰自由感应，可以是中国任何朝代，偶尔也可以是异国。','古风':'设定在中国古代真实朝代（如唐、宋、明），市井或宫廷皆可。','仙侠':'设定在仙侠世界：宗门、修士、妖族、天劫、飞升。','江湖':'设定在武侠江湖：门派、侠客、恩怨、刀剑。','异域':'设定在异国古代：如波斯、威尼斯、京都、敦煌丝路、北欧。','近代':'设定在民国或近代：旧上海、北平、战火、留洋。'};
 function who(n,s,b,h){return n+(s&&s!=='不说'?'（'+s+'）':'')+(b?'，生于'+b:'')+(h?'，'+h+'时生':'')}
 function buildMsgs(m,i){var base='你是「三生石」的守石人，能照见人的前世。你的文字古雅、有画面感、有情绪，像一篇精致的短篇小说，不说空话套话，不用“或许”“可能”。细节要具体：真实可感的物件、气味、地名、年份或年号。用中文。'+STY[i.sty||'随缘']+'\n只输出一个 JSON 对象，不要任何其他文字、不要代码块。';
- if(m==='s'){return[{role:'system',content:base+'\nJSON 格式：{"dynasty":"朝代或年号（如：南宋·淳熙年间）","place":"地点（如：临安府·西湖畔）","identity":"前世身份，6字以内（如：瓷窑画师）","name":"前世的名字","keywords":["三个两字关键词"],"verse":["判词四句，每句七字，押韵"],"life":"前世生平，320-420字，有起承转合，有一个让人心头一紧的瞬间","ending":"结局与死因，80-120字","legacy":[{"k":"天赋","v":"带到今生的天赋，40字"},{"k":"执念","v":"未放下的执念，40字"},{"k":"宿债","v":"欠下或被欠的一段债，40字"}],"echo":"今生印记：前世如何影响了此人今生的性格、喜好、恐惧，要和他的困惑呼应，120字","guide":"给今生的指引，温柔而具体，80字"}'},
+ if(m==='s'){return[{role:'system',content:base+'\nJSON 格式：{"realm":"此世所属之境，只能是 古风/仙侠/江湖/异域/近代 之一","dynasty":"朝代或年号（如：南宋·淳熙年间）","place":"地点（如：临安府·西湖畔）","identity":"前世身份，6字以内（如：瓷窑画师）","name":"前世的名字","keywords":["三个两字关键词"],"verse":["判词四句，每句七字，押韵"],"life":"前世生平，320-420字，有起承转合，有一个让人心头一紧的瞬间","ending":"结局与死因，80-120字","legacy":[{"k":"天赋","v":"带到今生的天赋，40字"},{"k":"执念","v":"未放下的执念，40字"},{"k":"宿债","v":"欠下或被欠的一段债，40字"}],"echo":"今生印记：前世如何影响了此人今生的性格、喜好、恐惧，要和他的困惑呼应，120字","guide":"给今生的指引，温柔而具体，80字"}'},
   {role:'user',content:'今生之人：'+who(i.aName,i.aSex,i.aBirth,i.aHour)+'。'+(i.q?'TA 此生的困惑：'+i.q:'')+'\n请照见 TA 的前世。'}]}
- return[{role:'system',content:base+'\n你要照见两个人上一世的缘分。JSON 格式：{"dynasty":"朝代或年号","place":"地点","relation":"两人前世关系，4字以内（如：师徒、宿敌、未婚夫妻、主仆）","title":"这段前缘的故事名，4-8字","a":{"name":"甲前世名","identity":"甲前世身份，6字内"},"b":{"name":"乙前世名","identity":"乙前世身份，6字内"},"score":"缘分指数，40-99的整数","keywords":["三个两字关键词"],"verse":["判词四句，每句七字，押韵"],"story":"两人前世的故事，380-480字，有初遇、羁绊、转折、离别，有一个具体的信物","ending":"结局，80-120字","token":"那件信物，以及它今生可能以什么形式出现，50字","echo":"今生为何再相遇：前世未了之事如何牵引两人，要和今生关系呼应，120字","guide":"给两人的寄语，80字"}'},
+ return[{role:'system',content:base+'\n你要照见两个人上一世的缘分。JSON 格式：{"realm":"此世所属之境，只能是 古风/仙侠/江湖/异域/近代 之一","dynasty":"朝代或年号","place":"地点","relation":"两人前世关系，4字以内（如：师徒、宿敌、未婚夫妻、主仆）","title":"这段前缘的故事名，4-8字","a":{"name":"甲前世名","identity":"甲前世身份，6字内"},"b":{"name":"乙前世名","identity":"乙前世身份，6字内"},"score":"缘分指数，40-99的整数","keywords":["三个两字关键词"],"verse":["判词四句，每句七字，押韵"],"story":"两人前世的故事，380-480字，有初遇、羁绊、转折、离别，有一个具体的信物","ending":"结局，80-120字","token":"那件信物，以及它今生可能以什么形式出现，50字","echo":"今生为何再相遇：前世未了之事如何牵引两人，要和今生关系呼应，120字","guide":"给两人的寄语，80字"}'},
   {role:'user',content:'甲：'+who(i.aName,i.aSex,i.aBirth,i.aHour)+'\n乙：'+who(i.bName,i.bSex,i.bBirth,'')+(i.bRel?'\n今生两人是：'+i.bRel:'')+(i.q?'\n想问：'+i.q:'')+'\n请照见两人的前缘。'}]}
 function parseV(t){t=String(t||'').replace(/```json|```/g,'');var a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('三生石没有给出清晰的影像，再试一次');return JSON.parse(t.slice(a,b+1))}
 var RT=['翻阅三生簿','渡过忘川水','拂去镜上尘','照见旧时月','寻回前世名','缘线渐清晰'],rtT=null;
@@ -413,16 +579,17 @@ function run(m,inp,replaceIdx){var cfg=apiCfg();if(!cfg){noApi();return}show('sR
 /* ---------- result ---------- */
 function vs(v){var a=Array.isArray(v.verse)?v.verse:String(v.verse||'').split(/[，。,\n]/).filter(Boolean);return a.map(esc).join('<br>')}
 function kws(v){return(Array.isArray(v.keywords)?v.keywords:[]).map(function(k){return'<span>'+esc(k)+'</span>'}).join('')}
-function renderRes(r){var v=r.v||{},i=r.in||{},p=r.m==='p',d=new Date(r.ts),h='';$('#rTt').textContent=p?'前缘':'前世';
+var SEAL={gu:['前世','之印'],xian:['天机','玄录'],jh:['江湖','旧事'],yy:['异乡','故梦'],jd:['旧梦','留影']};
+function renderRes(r){var v=r.v||{},i=r.in||{},p=r.m==='p',d=new Date(r.ts),h='',th=realmOf(r),sl=SEAL[th];if(th==='gu')sl=[p?'前缘':'前世','之印'];setTh(th);$('#rTt').textContent=p?'前缘':'前世';
  if(!p){var lg=(Array.isArray(v.legacy)?v.legacy:[]).map(function(x){return'<div><b>'+esc(x.k)+'</b><span>'+esc(x.v)+'</span></div>'}).join('');
-  h='<div class="scroll"><div class="tex"></div><div class="seal">前世<br>之印</div><div class="dyn">'+esc(v.dynasty)+(v.place?' · '+esc(v.place):'')+'</div><div class="idt">'+esc(v.identity)+'</div><div class="pnm">名 · '+esc(v.name)+'</div><div class="kw">'+kws(v)+'</div>'+
+  h='<div class="scroll"><div class="tex"></div><div class="seal">'+sl[0]+'<br>'+sl[1]+'</div><div class="orn"></div><div class="dyn">'+esc(v.dynasty)+(v.place?' · '+esc(v.place):'')+'</div><div class="idt">'+esc(v.identity)+'</div><div class="pnm">名 · '+esc(v.name)+'</div><div class="kw">'+kws(v)+'</div>'+
   '<div class="vs"><small>判 词</small>'+vs(v)+'</div>'+
   '<div class="blk"><h4>生平</h4><p>'+esc(v.life)+'</p></div><div class="blk"><h4>结局</h4><p>'+esc(v.ending)+'</p></div>'+
   (lg?'<div class="blk"><h4>前世遗留</h4><div class="lg">'+lg+'</div></div>':'')+
   '<div class="blk"><h4>今生印记</h4><p>'+esc(v.echo)+'</p></div><div class="blk"><h4>指引</h4><p>'+esc(v.guide)+'</p></div>'+
   '<div class="sig">三生石 录于 '+d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+'<br>今生 · '+esc(i.aName)+'</div></div>'}
  else{var a=v.a||{},b=v.b||{},sc=Math.max(0,Math.min(100,parseInt(v.score)||0));
-  h='<div class="scroll"><div class="tex"></div><div class="seal">前缘<br>之印</div><div class="dyn">'+esc(v.dynasty)+(v.place?' · '+esc(v.place):'')+'</div><div class="idt">'+esc(v.title||v.relation)+'</div><div class="pnm">前世 · '+esc(v.relation)+'</div>'+
+  h='<div class="scroll"><div class="tex"></div><div class="seal">'+sl[0]+'<br>'+sl[1]+'</div><div class="orn"></div><div class="dyn">'+esc(v.dynasty)+(v.place?' · '+esc(v.place):'')+'</div><div class="idt">'+esc(v.title||v.relation)+'</div><div class="pnm">前世 · '+esc(v.relation)+'</div>'+
   '<div class="pair"><div><b>'+esc(a.name)+'</b><small>'+esc(a.identity)+'<br>今生 · '+esc(i.aName)+'</small></div><i>红线</i><div><b>'+esc(b.name)+'</b><small>'+esc(b.identity)+'<br>今生 · '+esc(i.bName)+'</small></div></div>'+
   '<div class="yuan"><small>缘 分 指 数</small><b>'+sc+'</b><div class="m"><i data-w="'+sc+'"></i></div></div><div class="kw" style="justify-content:center">'+kws(v)+'</div>'+
   '<div class="vs"><small>判 词</small>'+vs(v)+'</div>'+
