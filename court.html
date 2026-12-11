@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#171816">
+<title>裁判小法庭</title>
+<style>
+:root{--bg:#171816;--bg2:#1e1f1c;--gold:#c8b58f;--gold2:#a8946c;--ivory:#eee9df;--muted:#8e8a80;--line:#c8b58f2a;--serif:"Songti SC","Noto Serif CJK SC","STSong",Georgia,serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg)}
+body{color:var(--ivory);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input,textarea{font-family:inherit}
+.scr{position:absolute;inset:0;display:none;overflow:hidden}
+.scr.on{display:block}
+.grain{position:absolute;inset:-50%;opacity:.08;pointer-events:none;z-index:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E")}
+.bgx{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,#2c2b25 0%,#1d1e1b 45%,#151614 100%);z-index:0}
+.bgx:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 79px,#ffffff03 80px);opacity:.7}
+
+/* ---------- opening (user supplied) ---------- */
+.stage{height:100%;position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#33322b 0%,#22231f 35%,#171816 76%)}
+.stage:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#ffffff04 48%,transparent 70%),repeating-linear-gradient(90deg,transparent 0 79px,#ffffff03 80px);opacity:.6;z-index:-1}
+.ambient{position:absolute;width:min(80vw,760px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#c4a87812,transparent 66%);filter:blur(18px);animation:breathe 7s ease-in-out infinite}
+.frame{position:absolute;inset:22px;border:1px solid #c8b58f25;pointer-events:none}
+.frame:before,.frame:after{content:"";position:absolute;background:var(--gold);opacity:.7}
+.frame:before{width:42px;height:1px;top:-1px;left:28px}.frame:after{width:1px;height:42px;top:28px;left:-1px}
+.corner{position:absolute;width:35px;height:35px;border-color:#c8b58f66;border-style:solid}
+.c1{top:22px;left:22px;border-width:1px 0 0 1px}.c2{top:22px;right:22px;border-width:1px 1px 0 0}.c3{bottom:22px;left:22px;border-width:0 0 1px 1px}.c4{bottom:22px;right:22px;border-width:0 1px 1px 0}
+.content{width:min(90vw,560px);position:relative;text-align:center;display:flex;align-items:center;flex-direction:column}
+.overline{font-size:9px;letter-spacing:.48em;color:var(--gold);opacity:0;animation:reveal .9s .25s forwards}
+.emblem{width:176px;height:160px;margin:30px 0 18px;opacity:0;transform:translateY(18px) scale(.94);animation:emerge 1.4s .45s cubic-bezier(.2,.75,.2,1) forwards}
+.emblem svg{width:100%;height:100%;overflow:visible}
+.draw{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.1s .65s ease forwards}
+.draw2{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.6s 1s ease forwards}
+.glow{filter:drop-shadow(0 0 8px #c8b58f3a)}
+.title{font-family:var(--serif);font-weight:400;font-size:clamp(35px,8vw,52px);letter-spacing:.25em;padding-left:.25em;opacity:0;transform:translateY(15px);animation:reveal 1s 1.35s forwards}
+.eng{font-family:Georgia,serif;font-size:10px;letter-spacing:.52em;padding-left:.52em;color:#b8aa91;margin-top:15px;opacity:0;animation:reveal 1s 1.65s forwards}
+.divider{height:1px;width:0;margin:28px 0 20px;background:linear-gradient(90deg,transparent,#bda982,transparent);animation:extend 1.2s 1.85s forwards}
+.motto{font-family:var(--serif);font-size:12px;letter-spacing:.34em;color:#c9c2b5;opacity:0;animation:reveal 1s 2.05s forwards}
+.enter{margin-top:42px;position:relative;display:flex;align-items:center;gap:22px;padding:14px 24px;border:1px solid #c8b58f70;background:#ffffff03;color:#e8e0d1;font-size:10px;letter-spacing:.3em;opacity:0;animation:reveal 1s 2.35s forwards;transition:background .3s,border .3s}
+.enter:before{content:"";position:absolute;inset:3px;border:1px solid #c8b58f1c;pointer-events:none}
+.enter:active{background:#c8b58f18;border-color:var(--gold)}
+.enter .arr{font-size:16px;color:var(--gold)}
+.meta{position:absolute;left:0;right:0;bottom:calc(37px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;padding:0 7vw;color:#77766e;font:9px Georgia,serif;letter-spacing:.25em;opacity:0;animation:reveal 1s 2.4s forwards}
+.meta span:last-child{color:#a69a84}
+.sweep{position:absolute;left:-30%;top:0;width:18%;height:100%;background:linear-gradient(90deg,transparent,#d6c39b0b,transparent);transform:skewX(-18deg);animation:sweep 3.5s 1.1s ease-in-out forwards;pointer-events:none}
+.transition{position:absolute;inset:0;background:#e9e2d5;opacity:0;pointer-events:none}
+.stage.leave .content{animation:leave .65s forwards}.stage.leave .transition{animation:lightout .7s .15s forwards}
+.oback{position:absolute;top:calc(env(safe-area-inset-top) + 30px);left:36px;color:#8e8a80;font-size:11px;letter-spacing:.3em;z-index:3;opacity:0;animation:reveal 1s 2.5s forwards}
+@keyframes reveal{to{opacity:1;transform:translateY(0)}}
+@keyframes emerge{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes extend{to{width:190px}}
+@keyframes breathe{50%{transform:scale(1.12);opacity:.65}}
+@keyframes sweep{0%{left:-30%;opacity:0}25%{opacity:1}100%{left:120%;opacity:0}}
+@keyframes leave{to{opacity:0;transform:scale(1.035);filter:blur(7px)}}
+@keyframes lightout{0%{opacity:0}45%{opacity:.88}100%{opacity:0}}
+@media(max-width:480px){.emblem{width:150px;height:142px;margin-top:25px}.meta{font-size:8px}.frame{inset:15px}.corner{width:25px;height:25px}.c1,.c2{top:15px}.c3,.c4{bottom:15px}.c1,.c3{left:15px}.c2,.c4{right:15px}.oback{left:28px}}
+
+/* ---------- shared chrome ---------- */
+.pane{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:1;padding:calc(env(safe-area-inset-top) + 8px) 22px calc(env(safe-area-inset-bottom) + 40px)}
+.fadein{animation:fin .55s cubic-bezier(.2,.75,.2,1)}
+@keyframes fin{from{opacity:0;transform:translateY(14px)}}
+.top{height:50px;display:flex;align-items:center;justify-content:space-between;position:relative}
+.top .bk{width:40px;height:40px;display:flex;align-items:center;justify-content:flex-start;color:var(--gold)}
+.top .ct{position:absolute;left:0;right:0;text-align:center;font:10px Georgia,serif;letter-spacing:.45em;color:var(--gold2);pointer-events:none}
+.top .rt{min-width:40px;text-align:right;color:var(--gold);font-size:12px;letter-spacing:.2em}
+.kicker{font:9px Georgia,serif;letter-spacing:.45em;color:var(--gold);margin:26px 0 12px}
+.h1{font-family:var(--serif);font-weight:400;font-size:34px;letter-spacing:.18em;margin:0}
+.sub{color:var(--muted);font-size:12px;letter-spacing:.2em;margin-top:12px}
+.rule{height:1px;background:linear-gradient(90deg,var(--gold2),transparent);opacity:.5;margin:26px 0}
+
+/* hall */
+.file-btn{position:relative;display:flex;align-items:center;gap:18px;width:100%;padding:22px 20px;border:1px solid #c8b58f55;background:linear-gradient(135deg,#c8b58f10,#ffffff02);text-align:left;margin-top:4px}
+.file-btn:before{content:"";position:absolute;inset:4px;border:1px solid #c8b58f18;pointer-events:none}
+.file-btn:active{background:#c8b58f1c}
+.file-btn .gv{width:46px;height:46px;border:1px solid #c8b58f60;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 46px}
+.file-btn b{display:block;font-family:var(--serif);font-weight:400;font-size:19px;letter-spacing:.2em;color:var(--ivory)}
+.file-btn small{display:block;margin-top:7px;font-size:10px;letter-spacing:.3em;color:var(--muted)}
+.file-btn .ar{margin-left:auto;color:var(--gold);font-size:18px}
+.stats{display:flex;margin:22px 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{flex:1;text-align:center;padding:16px 0}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font:300 24px Georgia,serif;color:var(--ivory)}
+.stats span{display:block;margin-top:6px;font-size:9px;letter-spacing:.35em;color:var(--muted)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:30px 0 12px}
+.sec b{font-family:var(--serif);font-weight:400;font-size:15px;letter-spacing:.3em}
+.sec span{font:9px Georgia,serif;letter-spacing:.4em;color:var(--gold2)}
+.case{position:relative;display:block;width:100%;text-align:left;padding:18px 18px 16px;margin-bottom:12px;background:linear-gradient(180deg,#ffffff06,#ffffff02);border:1px solid #ffffff0f;border-left:2px solid var(--gold2);animation:fin .5s both}
+.case:active{background:#c8b58f12}
+.case .no{font:10px Georgia,serif;letter-spacing:.2em;color:var(--gold2)}
+.case .tt{font-family:var(--serif);font-size:17px;letter-spacing:.08em;margin:8px 0 6px;color:var(--ivory);line-height:1.45}
+.case .pp{font-size:12px;color:var(--muted);letter-spacing:.08em}
+.case .pp i{font-style:normal;color:var(--gold2);margin:0 6px;font-family:Georgia,serif}
+.case .st{position:absolute;top:16px;right:16px;font-size:9px;letter-spacing:.25em;padding:4px 8px;border:1px solid #c8b58f45;color:var(--gold)}
+.case .st.ap{border-color:#b0574a80;color:#d08a7c}
+.bar{display:flex;height:3px;margin-top:14px;background:#ffffff12;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}.bar i+i{background:#6d6a62}
+.barl{display:flex;justify-content:space-between;font:10px Georgia,serif;letter-spacing:.1em;color:var(--muted);margin-top:7px}
+.empty{text-align:center;color:#6f6c64;padding:44px 0 20px;font-size:12px;letter-spacing:.25em;line-height:2.2}
+.empty svg{opacity:.4;margin-bottom:10px}
+
+/* form */
+.fgroup{margin-top:28px}
+.flab{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.flab b{font-family:var(--serif);font-weight:400;font-size:16px;letter-spacing:.3em}
+.flab span{font:9px Georgia,serif;letter-spacing:.4em;color:var(--gold2)}
+.fld{display:block;width:100%;background:none;border:0;border-bottom:1px solid #c8b58f35;color:var(--ivory);font-size:16px;padding:10px 2px;outline:0;letter-spacing:.05em;border-radius:0;transition:border-color .3s}
+.fld:focus{border-color:var(--gold)}
+.fld::placeholder{color:#66635c}
+textarea.fld{resize:none;min-height:104px;line-height:1.7;border:1px solid #c8b58f28;padding:12px 14px;background:#ffffff04;margin-top:12px}
+textarea.fld:focus{border-color:#c8b58f80}
+.party{position:relative;padding:20px 18px 18px;border:1px solid #ffffff10;background:#ffffff03;margin-top:14px}
+.party .tag{position:absolute;top:-8px;left:14px;background:var(--bg);padding:0 8px;font:9px Georgia,serif;letter-spacing:.4em;color:var(--gold)}
+.vs{text-align:center;font:italic 13px Georgia,serif;color:var(--gold2);letter-spacing:.3em;margin:16px 0 2px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{flex:1;min-width:30%;padding:14px 6px 12px;border:1px solid #ffffff14;text-align:center;transition:.25s}
+.chip b{display:block;font-family:var(--serif);font-weight:400;font-size:14px;letter-spacing:.15em}
+.chip small{display:block;margin-top:6px;font-size:9px;letter-spacing:.15em;color:var(--muted)}
+.chip.on{border-color:var(--gold);background:#c8b58f14}
+.chip.on b{color:var(--gold)}
+.primary{position:relative;display:flex;align-items:center;justify-content:center;gap:16px;width:100%;margin-top:36px;padding:18px;background:linear-gradient(180deg,#d4c29c,#b39f78);color:#1b1a17;font-size:13px;letter-spacing:.45em;font-weight:600}
+.primary:before{content:"";position:absolute;inset:3px;border:1px solid #1b1a1730;pointer-events:none}
+.primary:active{filter:brightness(.92)}
+.primary[disabled]{opacity:.45}
+.ghost{display:block;width:100%;margin-top:14px;padding:15px;border:1px solid #c8b58f45;color:var(--gold);font-size:12px;letter-spacing:.4em}
+.ghost.red{border-color:#ffffff12;color:#8a6c66}
+.note{font-size:11px;color:var(--muted);letter-spacing:.1em;line-height:1.8;margin-top:12px}
+
+/* trial */
+.trial{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.trial .sc{width:150px;height:140px}
+.trial .beam{transform-origin:90px 30px;animation:sway 2.4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.trial .ln{font-family:var(--serif);font-size:16px;letter-spacing:.35em;margin-top:34px;min-height:24px;transition:opacity .4s}
+.trial .ln2{font:9px Georgia,serif;letter-spacing:.5em;color:var(--gold2);margin-top:14px}
+.dots{display:flex;gap:8px;margin-top:28px}.dots i{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.25;animation:dt 1.4s infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes dt{40%{opacity:1}}
+
+/* verdict document */
+.paper{position:relative;margin:18px 0 0;padding:34px 24px 40px;background:#efe9dc;color:#2a2722;box-shadow:0 30px 60px #0008,0 0 0 1px #00000010;background-image:linear-gradient(#0000 0,#0000 100%),radial-gradient(ellipse at 30% 0,#fff8 0,#fff0 60%);animation:paperin .8s cubic-bezier(.2,.75,.2,1)}
+@keyframes paperin{from{opacity:0;transform:translateY(30px) scale(.98)}}
+.paper:before{content:"";position:absolute;inset:8px;border:1px solid #a8946c55;pointer-events:none}
+.paper:after{content:"";position:absolute;inset:11px;border:1px solid #a8946c25;pointer-events:none}
+.ph{text-align:center}
+.ph .court{font-family:var(--serif);font-size:13px;letter-spacing:.5em;color:#6b5f49}
+.ph h2{font-family:var(--serif);font-weight:700;font-size:25px;letter-spacing:.4em;margin:12px 0 10px;padding-left:.4em;color:#1d1b17}
+.ph .no{font-family:var(--serif);font-size:12px;letter-spacing:.12em;color:#6b5f49}
+.orn{display:flex;align-items:center;gap:10px;margin:20px 0}.orn:before,.orn:after{content:"";flex:1;height:1px;background:#a8946c70}.orn i{width:6px;height:6px;border:1px solid #a8946c;transform:rotate(45deg)}
+.pl{font-family:var(--serif);font-size:14px;line-height:2;letter-spacing:.05em}
+.pl b{font-weight:700;letter-spacing:.2em}
+.ps{margin-top:22px}
+.ps h3{font-family:var(--serif);font-size:15px;letter-spacing:.3em;margin:0 0 10px;color:#1d1b17;display:flex;align-items:center;gap:8px}
+.ps h3:before{content:"";width:3px;height:14px;background:#a8946c}
+.ps p{font-family:var(--serif);font-size:14.5px;line-height:2;margin:0;text-indent:2em;color:#36322b;white-space:pre-wrap}
+.ratio{margin:8px 0 4px}
+.ratio .rw{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:13.5px;margin:10px 0}
+.ratio .rw span{width:74px;flex:0 0 74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ratio .rw .tr{flex:1;height:8px;background:#d9d1c1;position:relative;overflow:hidden}
+.ratio .rw .tr i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#8c7652,#b39f78);transition:width 1.4s cubic-bezier(.2,.75,.2,1)}
+.ratio .rw .tr.d i{background:linear-gradient(90deg,#55504a,#857e72)}
+.ratio .rw em{font:700 15px Georgia,serif;font-style:normal;width:44px;text-align:right}
+.rul{counter-reset:r;margin:0;padding:0;list-style:none}
+.rul li{counter-increment:r;font-family:var(--serif);font-size:14.5px;line-height:1.95;padding-left:2.2em;position:relative;margin-bottom:6px;color:#2a2722}
+.rul li:before{content:counter(r,cjk-ideographic) "、";position:absolute;left:0;font-weight:700}
+.msg{margin-top:24px;padding:16px 18px;background:#e5dccb;font-family:var(--serif);font-style:italic;font-size:14px;line-height:1.9;color:#4a4134;position:relative}
+.msg:before{content:"“";position:absolute;top:-6px;left:8px;font:44px Georgia,serif;color:#a8946c80}
+.sig{margin-top:34px;text-align:right;font-family:var(--serif);font-size:13.5px;line-height:2.1;letter-spacing:.15em;position:relative;padding-right:4px}
+.seal{position:absolute;right:-6px;top:-24px;width:118px;height:118px;opacity:0;transform:scale(2.2) rotate(-28deg);mix-blend-mode:multiply}
+.seal.on{animation:stamp .5s .9s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes stamp{60%{opacity:.95}to{opacity:.88;transform:scale(1) rotate(-14deg)}}
+.final{display:inline-block;margin-top:14px;font:10px Georgia,serif;letter-spacing:.4em;color:#8c7652;border:1px solid #a8946c80;padding:5px 10px}
+.acts{display:flex;gap:12px;margin-top:26px}
+.acts button{flex:1;padding:15px 0;border:1px solid #c8b58f50;color:var(--gold);font-size:12px;letter-spacing:.35em}
+.acts button:active{background:#c8b58f15}
+.apl{margin-top:20px;padding:14px 16px;border-left:2px solid #c8b58f60;background:#ffffff05;font-size:12.5px;line-height:1.8;color:#b9b2a4}
+.apl b{color:var(--gold);font-weight:400;letter-spacing:.2em;font-size:11px;display:block;margin-bottom:4px}
+
+/* sheet */
+.mask{position:fixed;inset:0;background:#000a;z-index:20;display:none;align-items:flex-end;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.mask.on{display:flex}
+.sheet{width:100%;background:#1f201c;border-top:1px solid #c8b58f40;padding:26px 22px calc(env(safe-area-inset-bottom) + 22px);animation:up .35s cubic-bezier(.2,.75,.2,1)}
+@keyframes up{from{transform:translateY(100%)}}
+.sheet h4{margin:0 0 6px;font-family:var(--serif);font-weight:400;font-size:19px;letter-spacing:.3em}
+.sheet .k{font:9px Georgia,serif;letter-spacing:.45em;color:var(--gold2)}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 60px);transform:translateX(-50%);background:#2a2a25ee;border:1px solid #c8b58f50;color:var(--ivory);padding:12px 20px;font-size:12px;letter-spacing:.2em;z-index:30;display:none;max-width:86vw;text-align:center;line-height:1.7}
+.toast.on{display:block;animation:fin .3s}
+</style>
+</head>
+<body>
+
+<!-- 1. opening -->
+<div class="scr on" id="sOpen">
+<main class="stage" id="stage">
+ <div class="ambient"></div><div class="grain"></div><div class="sweep"></div>
+ <div class="frame"></div><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+ <button class="oback" data-a="home">‹ 返回</button>
+ <section class="content">
+  <div class="overline">THE COURT OF REASON</div>
+  <div class="emblem glow">
+   <svg viewBox="0 0 180 160" fill="none" aria-label="天平徽章">
+    <g stroke="#c8b58f" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+     <path class="draw" d="M90 17V127M68 127H112M77 137H103M84 147H96M62 30H118M90 17L82 27M90 17L98 27"/>
+     <path class="draw2" d="M62 30L38 78M62 30L86 78M118 30L94 78M118 30L142 78"/>
+     <path class="draw2" d="M25 78Q38 93 51 78M73 78Q86 93 99 78M81 78Q94 93 107 78M129 78Q142 93 155 78"/>
+     <path class="draw" d="M38 78H86M94 78H142"/>
+     <circle class="draw2" cx="90" cy="17" r="4"/>
+    </g>
+    <circle cx="90" cy="80" r="68" stroke="#c8b58f" stroke-opacity=".2" stroke-width=".7"/>
+   </svg>
+  </div>
+  <div class="title">裁判小法庭</div>
+  <div class="eng">MINI COURT</div>
+  <div class="divider"></div>
+  <div class="motto">让事实发声　让判断有据</div>
+  <button class="enter" id="enter">进入法庭 <span class="arr">↗</span></button>
+ </section>
+ <div class="meta"><span>EST. 2026</span><span>LISTEN · REASON · DECIDE</span></div>
+ <div class="transition"></div>
+</main>
+</div>
+
+<!-- 2. hall -->
+<div class="scr" id="sHall"><div class="bgx"></div><div class="grain"></div><div class="pane" id="hall"></div></div>
+<!-- 3. file -->
+<div class="scr" id="sFile"><div class="bgx"></div><div class="grain"></div><div class="pane" id="form"></div></div>
+<!-- 4. trial -->
+<div class="scr" id="sTrial"><div class="bgx"></div><div class="grain"></div>
+ <div class="trial">
+  <svg class="sc" viewBox="0 0 180 160" fill="none"><g stroke="#c8b58f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M90 17V127M68 127H112M77 137H103M84 147H96"/>
+   <g class="beam"><path d="M58 30H122"/><path d="M58 30L38 78M58 30L78 78M122 30L102 78M122 30L142 78"/><path d="M28 78Q58 98 88 78Z M92 78Q122 98 152 78Z" opacity=".9"/></g>
+   <circle cx="90" cy="17" r="4"/></g>
+   <circle cx="90" cy="80" r="68" stroke="#c8b58f" stroke-opacity=".18" stroke-width=".7"/></svg>
+  <div class="ln" id="tl">书记员宣读案由</div>
+  <div class="ln2" id="tl2">THE COURT IS IN SESSION</div>
+  <div class="dots"><i></i><i></i><i></i></div>
+ </div>
+</div>
+<!-- 5. verdict -->
+<div class="scr" id="sDoc"><div class="bgx"></div><div class="grain"></div><div class="pane" id="doc"></div></div>
+
+<div class="mask" id="mask"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var LS=localStorage,$=function(s){return document.querySelector(s)};
+function g(k){try{return LS.getItem(k)||''}catch(e){return ''}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function cases(){try{return JSON.parse(g('court_cases')||'[]')}catch(e){return []}}
+function saveCases(L){try{LS.setItem('court_cases',JSON.stringify(L));return true}catch(e){toast('存储空间满了');return false}}
+function toast(t,ms){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},ms||2400)}
+function show(id){['sOpen','sHall','sFile','sTrial','sDoc'].forEach(function(k){$('#'+k).classList.toggle('on',k===id)});var p=$('#'+id+' .pane');if(p){p.scrollTop=0;p.classList.remove('fadein');void p.offsetWidth;p.classList.add('fadein')}}
+function home(){try{parent.closeCourt()}catch(e){history.back()}}
+function cn(n){var d='〇一二三四五六七八九';return String(n).split('').map(function(c){return d[+c]}).join('')}
+function caseNo(c){return '（'+new Date(c.at).getFullYear()+'）绵法民初字第 '+String(c.no).padStart(3,'0')+' 号'}
+function dstr(t){var d=new Date(t);return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')}
+function dcn(t){var d=new Date(t);return cn(d.getFullYear())+'年'+['','一','二','三','四','五','六','七','八','九','十','十一','十二'][d.getMonth()+1]+'月'+(function(n){return n<=10?['','一','二','三','四','五','六','七','八','九','十'][n]:n<20?'十'+['','一','二','三','四','五','六','七','八','九'][n-10]:['','','二','三'][Math.floor(n/10)]+'十'+(n%10?['','一','二','三','四','五','六','七','八','九'][n%10]:'')})(d.getDate())+'日'}
+
+var ICO_BACK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+var ICO_GAVEL='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c8b58f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4.5l6 6M10.5 7.5l6 6M12 6l4.5 4.5M7.5 13.5l-4 4M4 21h10"/><rect x="9.5" y="5" width="6" height="8.5" rx="1" transform="rotate(45 12.5 9.25)"/></svg>';
+
+/* ---------- opening ---------- */
+document.getElementById('enter').addEventListener('click',function(){var st=$('#stage');st.classList.add('leave');setTimeout(function(){renderHall();show('sHall');st.classList.remove('leave')},650)});
+
+/* ---------- hall ---------- */
+function renderHall(){var L=cases(),done=L.filter(function(c){return c.v}).length,ap=L.filter(function(c){return c.ap&&c.ap.length}).length;
+ var h='<div class="top"><button class="bk" data-a="home">'+ICO_BACK+'</button><div class="ct">MINI COURT</div><span class="rt"></span></div>'+
+ '<div class="kicker">THE COURT OF REASON</div><h1 class="h1">裁判小法庭</h1><div class="sub">让事实发声 · 让判断有据</div>'+
+ '<div class="stats"><div><b>'+L.length+'</b><span>受理</span></div><div><b>'+done+'</b><span>审结</span></div><div><b>'+ap+'</b><span>上诉</span></div></div>'+
+ '<div class="sec"><b>立案</b><span>FILE A CASE</span></div>'+
+ '<button class="file-btn" data-a="new"><div class="gv">'+ICO_GAVEL+'</div><div><b>提交新的纠纷</b><small>写下双方说法 · 法官当庭宣判</small></div><span class="ar">›</span></button>'+
+ '<div class="sec"><b>卷宗</b><span>DOCKET</span></div>';
+ if(!L.length)h+='<div class="empty"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#c8b58f" stroke-width=".8"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h7M9 14h7M9 17h4"/></svg><br>暂无卷宗<br>本庭静候第一件案子</div>';
+ L.slice().reverse().forEach(function(c,i){var r=c.v&&c.v.ratio||[50,50];
+  h+='<button class="case" data-a="open" data-id="'+c.id+'" style="animation-delay:'+(i*.06)+'s"><div class="no">'+esc(caseNo(c))+'</div><div class="st'+(c.ap&&c.ap.length?' ap':'')+'">'+(c.v?(c.ap&&c.ap.length?'终审':'已宣判'):'待审')+'</div>'+
+  '<div class="tt">'+esc(c.title)+'</div><div class="pp">'+esc(c.p.n)+'<i>v.</i>'+esc(c.d.n)+' · '+dstr(c.at)+'</div>'+
+  (c.v?'<div class="bar"><i style="width:'+r[0]+'%"></i><i style="width:'+r[1]+'%"></i></div><div class="barl"><span>'+esc(c.p.n)+' '+r[0]+'%</span><span>'+r[1]+'% '+esc(c.d.n)+'</span></div>':'')+'</button>'});
+ $('#hall').innerHTML=h}
+
+/* ---------- file a case ---------- */
+var STY=[['strict','公正严谨','依理依据'],['gentle','温柔调解','促成和好'],['sharp','毒舌犀利','一针见血']],cur=null,sty='strict';
+function renderForm(c){cur=c||null;var d=c||{title:'',p:{n:'',s:''},d:{n:'',s:''},ev:'',sty:'strict'};sty=d.sty||'strict';
+ $('#form').innerHTML='<div class="top"><button class="bk" data-a="hall">'+ICO_BACK+'</button><div class="ct">FILE A CASE</div><span class="rt"></span></div>'+
+ '<div class="kicker">CASE FILING</div><h1 class="h1">立案登记</h1><div class="sub">如实陈述 · 本庭兼听则明</div>'+
+ '<div class="fgroup"><div class="flab"><b>案由</b><span>THE MATTER</span></div><input class="fld" id="fT" maxlength="40" placeholder="例：谁该去洗碗" value="'+esc(d.title)+'"></div>'+
+ '<div class="fgroup"><div class="flab"><b>当事人</b><span>THE PARTIES</span></div>'+
+ '<div class="party"><span class="tag">原告 · PLAINTIFF</span><input class="fld" id="fPn" maxlength="12" placeholder="原告名字" value="'+esc(d.p.n)+'"><textarea class="fld" id="fPs" placeholder="原告陈述：发生了什么，你的诉求是什么">'+esc(d.p.s)+'</textarea></div>'+
+ '<div class="vs">versus</div>'+
+ '<div class="party"><span class="tag">被告 · DEFENDANT</span><input class="fld" id="fDn" maxlength="12" placeholder="被告名字" value="'+esc(d.d.n)+'"><textarea class="fld" id="fDs" placeholder="被告答辩：对方说得对吗，你的理由是什么（可不填）">'+esc(d.d.s)+'</textarea></div></div>'+
+ '<div class="fgroup"><div class="flab"><b>证据</b><span>EVIDENCE</span></div><textarea class="fld" id="fE" style="min-height:80px;margin-top:0" placeholder="聊天记录、时间线、旁证…（可不填）">'+esc(d.ev)+'</textarea></div>'+
+ '<div class="fgroup"><div class="flab"><b>主审法官</b><span>PRESIDING JUDGE</span></div><div class="chips">'+STY.map(function(x){return '<button class="chip'+(x[0]===sty?' on':'')+'" data-a="sty" data-s="'+x[0]+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></button>'}).join('')+'</div></div>'+
+ '<button class="primary" data-a="submit">提交 · 开庭 <span style="font-size:16px">↗</span></button>'+
+ '<div class="note">裁判由你在「设置 › 聊天 API」里填的模型作出，仅供娱乐，不构成任何法律意见。</div>';
+ show('sFile')}
+
+/* ---------- AI ---------- */
+function apiCfg(){var u=g('st_api_url').trim().replace(/\/+$/,'').replace(/\/chat\/completions$/,''),k=g('st_api_key').trim();return u&&k?{u:u,k:k,m:g('st_api_model').trim()||'gpt-4o-mini'}:null}
+var STYP={strict:'你是一位公正严谨、逻辑缜密的法官，措辞庄重，讲证据、讲道理，判罚合理有度。',
+ gentle:'你是一位温柔的调解法官，重在化解矛盾、促成和好。语气温暖体贴，判罚是温馨的小惩罚（比如请对方喝奶茶、写一封道歉信、主动拥抱一次）。',
+ sharp:'你是一位毒舌犀利但有理有据的法官，说话幽默辛辣、一针见血，会吐槽双方的离谱之处，但结论公平。判罚有趣又带点“羞耻感”。'};
+function buildMsgs(c){var sys=STYP[c.sty||'strict']+'\n你在主持「绵绵屋小法庭」，审理朋友、情侣、家人之间的日常小纠纷。请根据双方陈述作出判决，用中文。只输出一个 JSON 对象，不要输出任何其他文字或代码块标记，格式：\n{"summary":"案情概要，2-3句","plaintiff":"原告主张要点，1-2句","defendant":"被告答辩要点，1-2句（被告没答辩就写被告未到庭答辩）","reasoning":"本庭认为：分析双方对错，4-6句","ratio":[原告责任百分比整数,被告责任百分比整数],"rulings":["判决第一项","第二项","第三项"],"message":"法官寄语，一两句温暖或有力的话"}\nratio 两数相加为 100，数字越大表示该方责任越大。rulings 2-4 条，要具体、可执行、贴合案情。';
+ var u='案由：'+c.title+'\n原告（'+c.p.n+'）陈述：'+c.p.s+'\n被告（'+c.d.n+'）答辩：'+(c.d.s||'（未答辩）')+(c.ev?'\n证据：'+c.ev:'');
+ var m=[{role:'system',content:sys},{role:'user',content:u}];
+ var A=c.ap||[];if(A.length&&c.v){var last=A[A.length-1],prev=A.slice(0,-1).map(function(a){return (a.who==='p'?'原告':'被告')+'曾上诉：'+a.t}).join('\n');m.push({role:'assistant',content:JSON.stringify(c.v)});m.push({role:'user',content:(prev?prev+'\n':'')+(last.who==='p'?'原告':'被告')+'不服上述判决，提起上诉。上诉理由：'+last.t+'\n请作为上诉审重新审理，可以维持原判也可以改判，在 reasoning 开头写明「维持原判」或「改判」及原因。仍只输出 JSON。'})}
+ return m}
+function parseV(t){t=String(t).replace(/```(json)?/g,'');var a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('法官的判决书格式不对，再开一次庭试试');var j=JSON.parse(t.slice(a,b+1));
+ var r=(j.ratio||[50,50]).map(function(x){return Math.max(0,Math.min(100,Math.round(+x||0)))});if(r.length<2)r=[50,50];if(r[0]+r[1]!==100){var s=r[0]+r[1]||100;r[0]=Math.round(r[0]*100/s);r[1]=100-r[0]}
+ return{summary:j.summary||'',plaintiff:j.plaintiff||'',defendant:j.defendant||'',reasoning:j.reasoning||'',ratio:r,rulings:[].concat(j.rulings||[]).map(String).slice(0,5),message:j.message||''}}
+var LINES=[['书记员宣读案由','THE CLERK READS THE MATTER'],['原告陈述','THE PLAINTIFF SPEAKS'],['被告答辩','THE DEFENDANT ANSWERS'],['法庭调查','EXAMINING THE FACTS'],['合议庭评议','THE BENCH DELIBERATES'],['即将宣判','THE VERDICT AWAITS']],tlT;
+function trialAnim(){var i=0;$('#tl').textContent=LINES[0][0];$('#tl2').textContent=LINES[0][1];clearInterval(tlT);tlT=setInterval(function(){i=Math.min(i+1,LINES.length-1);var a=$('#tl'),b=$('#tl2');a.style.opacity=0;setTimeout(function(){a.textContent=LINES[i][0];b.textContent=LINES[i][1];a.style.opacity=1},380)},2300)}
+function judge(c,back){var cfg=apiCfg();if(!cfg){noApi();return}
+ show('sTrial');trialAnim();var t0=Date.now();
+ fetch(cfg.u+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+cfg.k},body:JSON.stringify({model:cfg.m,messages:buildMsgs(c),temperature:.8})})
+ .then(function(r){return r.ok?r.json():r.text().then(function(t){var m=t;try{var j=JSON.parse(t);m=(j.error&&(j.error.message||j.error))||j.message||t}catch(e){}throw new Error('法庭连线失败（'+r.status+'）：'+String(m).slice(0,120))})})
+ .then(function(j){var v=parseV(j.choices[0].message.content);var w=Math.max(0,3200-(Date.now()-t0));setTimeout(function(){clearInterval(tlT);if(c.v&&!c.v0)c.v0=c.v;c.v=v;c.vat=Date.now();var L=cases(),k=L.findIndex(function(x){return x.id===c.id});if(k<0)L.push(c);else L[k]=c;saveCases(L);renderDoc(c,true)},w)})
+ .catch(function(e){clearInterval(tlT);toast(e.message,4200);if(back==='doc')renderDoc(c);else{renderForm(c)}})}
+function noApi(){openSheet('<div class="k">NO COUNSEL ON RECORD</div><h4>法官尚未就位</h4><div class="note" style="font-size:12.5px">开庭需要先在主屏「设置 › 聊天 API」里填好接口地址和 Key，法官才能出庭宣判。</div><button class="primary" data-a="goset">前往设置</button><button class="ghost" data-a="close">稍后再说</button>')}
+
+/* ---------- verdict ---------- */
+var SEAL='<svg class="seal" viewBox="0 0 120 120"><defs><path id="sp" d="M60 60m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs><g fill="none" stroke="#b8322a" stroke-width="3.2"><circle cx="60" cy="60" r="55"/></g><circle cx="60" cy="60" r="50.5" fill="none" stroke="#b8322a" stroke-width=".8"/><text fill="#b8322a" font-size="13.5" font-weight="700" font-family="Songti SC,STSong,serif" letter-spacing="3.2"><textPath href="#sp" startOffset="7%">绵 绵 屋 小 法 庭 · 审 判 专 用</textPath></text><path fill="#b8322a" d="M60 40l5.6 11.6 12.8 1.8-9.3 9 2.3 12.6L60 69l-11.4 6 2.3-12.6-9.3-9 12.8-1.8z"/><text x="60" y="94" text-anchor="middle" fill="#b8322a" font-size="9" font-family="Songti SC,serif" letter-spacing="2">判 决 章</text></svg>';
+function renderDoc(c,fresh){var v=c.v,ap=c.ap&&c.ap.length;
+ var h='<div class="top"><button class="bk" data-a="hall">'+ICO_BACK+'</button><div class="ct">'+(ap?'FINAL JUDGMENT':'JUDGMENT')+'</div><span class="rt"></span></div>'+
+ '<div class="paper"><div class="ph"><div class="court">绵 绵 屋 小 法 庭</div><h2>'+(ap?'终审判决书':'判决书')+'</h2><div class="no">'+esc(caseNo(c))+'</div></div><div class="orn"><i></i></div>'+
+ '<div class="pl"><b>原告</b>　'+esc(c.p.n)+'<br><b>被告</b>　'+esc(c.d.n)+'<br><b>案由</b>　'+esc(c.title)+'</div>'+
+ '<div class="ps"><h3>案情概要</h3><p>'+esc(v.summary)+'</p></div>'+
+ '<div class="ps"><h3>原告诉称</h3><p>'+esc(v.plaintiff)+'</p></div>'+
+ '<div class="ps"><h3>被告辩称</h3><p>'+esc(v.defendant)+'</p></div>'+
+ '<div class="ps"><h3>本庭认为</h3><p>'+esc(v.reasoning)+'</p></div>'+
+ '<div class="ps"><h3>责任认定</h3><div class="ratio"><div class="rw"><span>'+esc(c.p.n)+'</span><div class="tr"><i data-w="'+v.ratio[0]+'"></i></div><em>'+v.ratio[0]+'%</em></div><div class="rw"><span>'+esc(c.d.n)+'</span><div class="tr d"><i data-w="'+v.ratio[1]+'"></i></div><em>'+v.ratio[1]+'%</em></div></div></div>'+
+ '<div class="ps"><h3>判决如下</h3><ol class="rul">'+v.rulings.map(function(r){return '<li>'+esc(r.replace(/^[一二三四五六七八九十\d]+[、.．]\s*/,''))+'</li>'}).join('')+'</ol></div>'+
+ (v.message?'<div class="msg">'+esc(v.message)+'</div>':'')+
+ '<div class="sig">'+SEAL+'主审法官　'+(STY.filter(function(x){return x[0]===c.sty})[0]||STY[0])[1]+'<br>书 记 员　绵　绵<br>'+dcn(c.vat||c.at)+'</div>'+
+ '<div style="text-align:center"><span class="final">'+(ap?'本判决为终审判决':'如不服本判决 · 可提起上诉')+'</span></div></div>';
+ (c.ap||[]).forEach(function(a,i){h+='<div class="apl"><b>'+(a.who==='p'?'原告':'被告')+'上诉理由'+(c.ap.length>1?' · 第'+(i+1)+'次':'')+'</b>'+esc(a.t)+'</div>'});
+ h+='<div class="acts"><button data-a="appeal">上 诉</button><button data-a="retry">重 审</button></div><button class="ghost" data-a="edit">修改案情</button><button class="ghost red" data-a="del">撤销此案</button>';
+ $('#doc').innerHTML=h;show('sDoc');cur=c;
+ var sl=$('#doc .seal');setTimeout(function(){document.querySelectorAll('#doc .tr i').forEach(function(i){i.style.width=i.dataset.w+'%'})},fresh?500:60);
+ if(fresh){sl.classList.add('on')}else{sl.style.opacity=.88;sl.style.transform='scale(1) rotate(-14deg)'}}
+
+/* ---------- sheet ---------- */
+function openSheet(h){$('#sheet').innerHTML=h;$('#mask').classList.add('on')}
+function closeSheet(){$('#mask').classList.remove('on')}
+$('#mask').addEventListener('click',function(e){if(e.target.id==='mask')closeSheet()});
+var apWho='p';
+
+/* ---------- actions ---------- */
+document.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
+ if(a==='home')return home();
+ if(a==='hall'){renderHall();return show('sHall')}
+ if(a==='new')return renderForm();
+ if(a==='sty'){sty=b.dataset.s;document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b)});return}
+ if(a==='submit'){var T=$('#fT').value.trim(),Pn=$('#fPn').value.trim(),Ps=$('#fPs').value.trim(),Dn=$('#fDn').value.trim(),Ds=$('#fDs').value.trim(),E=$('#fE').value.trim();
+  if(!T)return toast('请写下案由');if(!Pn||!Dn)return toast('请写下原告和被告的名字');if(!Ps)return toast('原告还没有陈述');
+  var L=cases(),c=cur||{id:'c'+Date.now(),at:Date.now(),no:(L.reduce(function(m,x){return Math.max(m,x.no||0)},0)+1)};
+  c.title=T;c.p={n:Pn,s:Ps};c.d={n:Dn,s:Ds};c.ev=E;c.sty=sty;if(cur){c.v=null;c.v0=null;c.ap=[]}
+  var k=L.findIndex(function(x){return x.id===c.id});if(k<0)L.push(c);else L[k]=c;saveCases(L);return judge(c)}
+ if(a==='open'){var c2=cases().filter(function(x){return x.id===b.dataset.id})[0];if(!c2)return;cur=c2;return c2.v?renderDoc(c2):renderForm(c2)}
+ if(a==='edit')return renderForm(cur);
+ if(a==='retry')return judge(cur,'doc');
+ if(a==='del'){if(!confirm('撤销此案？卷宗将被销毁。'))return;saveCases(cases().filter(function(x){return x.id!==cur.id}));renderHall();return show('sHall')}
+ if(a==='appeal'){apWho='p';return openSheet('<div class="k">NOTICE OF APPEAL</div><h4>提起上诉</h4><div class="chips" style="margin-top:18px"><button class="chip on" data-a="apwho" data-w="p"><b>原告上诉</b><small>'+esc(cur.p.n)+'</small></button><button class="chip" data-a="apwho" data-w="d"><b>被告上诉</b><small>'+esc(cur.d.n)+'</small></button></div><textarea class="fld" id="apT" placeholder="上诉理由：哪里判得不公？有什么新证据？"></textarea><button class="primary" data-a="apgo">提交上诉</button><button class="ghost" data-a="close">取消</button>')}
+ if(a==='apwho'){apWho=b.dataset.w;document.querySelectorAll('#sheet .chip').forEach(function(x){x.classList.toggle('on',x===b)});return}
+ if(a==='apgo'){var t=$('#apT').value.trim();if(!t)return toast('请写下上诉理由');closeSheet();cur.ap=(cur.ap||[]).concat([{who:apWho,t:t,at:Date.now()}]);return judge(cur,'doc')}
+ if(a==='close')return closeSheet();
+ if(a==='goset'){closeSheet();try{parent.closeCourt();parent.openSt()}catch(e){}return}
+});
+</script>
+</body>
+</html>
